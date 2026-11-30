@@ -1126,7 +1126,8 @@ function accountButtons(p) {
   const self = p.admin && p.uid === auth.currentUser?.uid;
   if (p.admin && !self) return "";
   if (!p.hasMaster) return `<button class="btn btn-orange" data-acc-action="disable" ${d}>停用</button>`;
-  if (st.key === "ok") return `<button class="btn btn-light" data-acc-action="code" ${d}>重設密碼</button>` + (self ? "" : `<button class="btn btn-orange" data-acc-action="disable" ${d}>停用</button>`);
+  const relink = p.uid && p.active && !p.linked && !p.admin && p.home === "ok" ? `<button class="btn btn-green" data-acc-action="relink" ${d}>對應員工系統</button>` : "";
+  if (st.key === "ok") return relink + `<button class="btn btn-light" data-acc-action="code" ${d}>重設密碼</button>` + (self ? "" : `<button class="btn btn-orange" data-acc-action="disable" ${d}>停用</button>`);
   if (st.key === "off") return `<button class="btn btn-green" data-acc-action="enable" ${d}>恢復登入（原密碼）</button><button class="btn btn-light" data-acc-action="code" data-restore="1" ${d}>恢復並重設密碼</button>`;
   if (st.key === "left") return `<button class="btn btn-green" data-acc-action="code" data-restore="1" ${d}>恢復並給開通碼</button>`;
   return `<button class="btn btn-green" data-acc-action="code" ${d}>${p.codeExp ? "重新給開通碼" : "給開通碼"}</button>`;
@@ -1203,7 +1204,7 @@ function showIssuedCode(r) {
   $("code-person").textContent = `${r.employee}（帳號：${r.account}）`;
   $("code-value").textContent = r.code;
   const notes = [`${r.hours} 小時內有效，只能用一次。請直接交給本人，不要貼在群組。`];
-  if (HOME_STATE[r.home]) notes.push(`注意：${HOME_STATE[r.home]}。打卡與請假要先到員工系統的員工管理處理${r.home === "archived" ? "復職" : ""}。`);
+  if (HOME_STATE[r.home]) notes.push(`注意：${HOME_STATE[r.home]}。打卡與請假要先到員工系統的員工管理處理${r.home === "archived" ? "復職" : ""}，辦好後回到這裡按「對應員工系統」。`);
   notes.push("案件背表與作業台另有名單，新開通或恢復的同仁要另外加入。");
   $("code-note").textContent = notes.join("\n");
   $("codeModal").dataset.message = `${r.employee} 您好，總管理開通碼：${r.code}（${r.hours} 小時內有效，只能用一次）。\n1. 打開 https://homegoestate.github.io/mainmanagement/\n2. 按「登入有問題？」→「我有開通碼」\n3. 帳號輸入「${r.account}」，再自己設定新密碼\n請勿轉傳。`;
@@ -1226,6 +1227,10 @@ async function onAccountAction(e) {
       const issued = await adminApi("issueCode", uid ? { uid, restore } : { employee: name, restore });
       showLoading(false);
       showIssuedCode(issued);
+    } else if (accAction === "relink") {
+      showLoading(true, "對應員工系統中...");
+      const linked = await adminApi("relink", { uid });
+      alert(linked.home === "ok" ? `已把「${name}」接上員工系統。` : `尚未接上：${HOME_STATE[linked.home] || "請確認員工系統資料"}。`);
     } else if (accAction === "dismiss") {
       if (!confirm(`略過「${name}」這筆申請？不會改變任何帳號。`)) return;
       showLoading(true, "處理中...");
