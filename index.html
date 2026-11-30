@@ -54,17 +54,41 @@
 <body>
   <div id="loading-overlay"><div class="spinner"></div><div id="loadingText">連線雲端資料庫中...</div></div>
 
-  <section id="auth-section" class="auth-container">
+  <section id="auth-section" class="auth-container" style="overflow-y:auto;align-items:safe center">
     <div id="login-form" class="auth-box">
       <div class="auth-brand"><div class="brand-logo">宏</div><div><h1>宏國地政｜易丞地政</h1><p>內部 ERP 總控制管理</p></div></div>
       <h2><i class="fa-solid fa-shield-halved"></i> 員工安全登入</h2>
-      <div class="alert-box">請用原本的帳號（例如英文別名或中文姓名）和密碼登入。忘記密碼或新同仁開帳號，請聯絡楊翊晟。</div>
+      <div class="alert-box">請用原本的帳號（例如英文別名或中文姓名）和密碼登入。忘記密碼、帳號不能用或第一次使用，請按下方「登入有問題」。</div>
       <div class="input-group"><label>使用者名稱</label><input type="text" id="login-user" autocomplete="username" placeholder="例如：楊翊晟"></div>
       <div class="input-group"><label>密碼</label><input type="password" id="login-pass" autocomplete="current-password" placeholder="輸入密碼"></div>
       <div class="checkbox-group"><input type="checkbox" id="keep-login" checked><label for="keep-login">保持登入（固定裝置；共用裝置請取消）</label></div>
       <button id="btnLogin" class="btn btn-primary btn-block"><i class="fa-solid fa-right-to-bracket"></i> 登入系統</button>
       <div id="login-feedback" role="alert" hidden style="margin:12px 0 0;padding:11px 12px;border:1px solid #fbbf24;border-radius:12px;background:#fffbeb;color:#92400e;font-size:13px;line-height:1.65"></div>
+      <div id="login-help-hint" hidden style="margin:8px 0 0;font-size:13px;line-height:1.65;color:#475569">也可能是帳號還沒開通或已停用。不用重新註冊，按「登入有問題」就能申請。</div>
+      <div style="margin-top:12px"><button type="button" id="btnLoginHelp" class="btn btn-light btn-block"><i class="fa-solid fa-circle-question"></i> 登入有問題？忘記密碼／第一次使用</button></div>
       <div style="margin-top:12px"><a class="switch-link" href="./news.html">開啟新聞新知中心（不需先登入）</a></div>
+    </div>
+
+    <div id="help-form" class="auth-box hidden">
+      <div class="auth-brand"><div class="brand-logo">宏</div><div><h1>登入有問題</h1><p>申請開通，自己設定密碼</p></div></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px">
+        <button type="button" class="btn btn-primary" id="btnHelpTabAsk">① 申請開通</button>
+        <button type="button" class="btn btn-light" id="btnHelpTabCode">② 我有開通碼</button>
+      </div>
+      <div id="help-ask">
+        <div class="input-group"><label for="help-name">姓名或帳號</label><input type="text" id="help-name" autocomplete="username" maxlength="20" placeholder="例如：王小明"></div>
+        <div class="input-group"><label for="help-kind">遇到的狀況</label><select id="help-kind"><option value="forgot">忘記密碼</option><option value="blocked">帳號不能用／已停用</option><option value="new">第一次使用，還沒有帳號</option></select></div>
+        <button type="button" id="btnHelpAsk" class="btn btn-primary btn-block"><i class="fa-solid fa-paper-plane"></i> 送出申請</button>
+      </div>
+      <div id="help-code" class="hidden">
+        <div class="input-group"><label for="help-account">姓名或帳號</label><input type="text" id="help-account" autocomplete="username" maxlength="40"></div>
+        <div class="input-group"><label for="help-code-input">開通碼（8 位數字）</label><input type="text" id="help-code-input" inputmode="numeric" autocomplete="one-time-code" maxlength="9" placeholder="1234-5678"></div>
+        <div class="input-group"><label for="help-pass">自己設定新密碼（至少 8 碼）</label><input type="password" id="help-pass" autocomplete="new-password"></div>
+        <div class="input-group"><label for="help-pass2">再輸入一次</label><input type="password" id="help-pass2" autocomplete="new-password"></div>
+        <button type="button" id="btnHelpRedeem" class="btn btn-primary btn-block"><i class="fa-solid fa-key"></i> 設定密碼並登入</button>
+      </div>
+      <div id="help-feedback" role="alert" hidden style="margin:12px 0 0;padding:11px 12px;border-radius:12px;font-size:13px;line-height:1.65"></div>
+      <div style="margin-top:12px"><button type="button" id="btnHelpBack" class="btn btn-light btn-block"><i class="fa-solid fa-arrow-left"></i> 回登入</button></div>
     </div>
 
   </section>
@@ -107,7 +131,7 @@
             </div>
             <div class="input-group"><label>備註</label><input type="text" id="emp-note" placeholder="職務、專長、注意事項"></div>
             <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="btn btn-green" id="btnSaveEmployee"><i class="fa-solid fa-floppy-disk"></i> 新增 / 更新人員</button></div>
-            <p class="small-muted">這裡管理人員主檔。登入帳號、重設密碼與停權，請到下方「帳號與密碼管理」；密碼不再存在資料庫。</p>
+            <p class="small-muted">這裡只改姓名、角色、到職日與備註，不會改變能不能登入。開通、重設密碼、停用與恢復，都在下方「帳號與密碼管理」。</p>
           </div>
 
           <div class="admin-section">
@@ -117,17 +141,20 @@
 
           <div class="admin-section" id="account-admin-section">
             <h3><i class="fa-solid fa-key"></i> 帳號與密碼管理</h3>
-            <p class="small-muted">同仁的登入帳號同時適用總管理與員工系統。重設密碼、停用或新增帳號，兩個系統會一起更新。</p>
+            <p class="small-muted">每個人一列，一個按鈕做完：總管理、員工系統與人員主檔一起更新。密碼由同仁用開通碼自己設定，您不會看到。</p>
+            <div id="account-requests"></div>
             <div id="account-admin-status" class="small-muted" style="margin:8px 0"></div>
             <div class="table-responsive"><table><thead><tr><th>狀態</th><th>姓名</th><th>登入帳號</th><th>最近登入</th><th>操作</th></tr></thead><tbody id="account-table-body"><tr><td colspan="5">尚未載入</td></tr></tbody></table></div>
             <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px"><button class="btn btn-light" id="btnReloadAccounts"><i class="fa-solid fa-arrows-rotate"></i> 重新整理帳號清單</button></div>
-            <h4 style="margin:18px 0 8px">新增同仁登入帳號</h4>
-            <div class="form-grid">
-              <div class="input-group"><label>姓名（需已在人員主檔）</label><input type="text" id="acc-new-employee" placeholder="例如：王小明"></div>
-              <div class="input-group"><label>登入帳號</label><input type="text" id="acc-new-account" placeholder="例如：Ming"></div>
-              <div class="input-group"><label>初始密碼（至少 6 碼）</label><input type="password" id="acc-new-pass" autocomplete="new-password"></div>
+            <div id="account-create-legacy" class="hidden">
+              <h4 style="margin:18px 0 8px">新增同仁登入帳號</h4>
+              <div class="form-grid">
+                <div class="input-group"><label>姓名（需已在人員主檔）</label><input type="text" id="acc-new-employee" placeholder="例如：王小明"></div>
+                <div class="input-group"><label>登入帳號</label><input type="text" id="acc-new-account" placeholder="例如：Ming"></div>
+                <div class="input-group"><label>初始密碼（至少 6 碼）</label><input type="password" id="acc-new-pass" autocomplete="new-password"></div>
+              </div>
+              <button class="btn btn-green" id="btnCreateAccount" style="margin-top:8px"><i class="fa-solid fa-user-plus"></i> 建立登入帳號</button>
             </div>
-            <button class="btn btn-green" id="btnCreateAccount" style="margin-top:8px"><i class="fa-solid fa-user-plus"></i> 建立登入帳號</button>
           </div>
 
           <div class="admin-section">
@@ -147,6 +174,18 @@
     </div>
   </div>
 
+  <div class="modal" id="codeModal">
+    <div class="modal-card" style="width:min(460px,96vw)">
+      <div class="modal-head"><h3><i class="fa-solid fa-key"></i> 開通碼</h3><button class="btn btn-light" type="button" id="btnCloseCodeModal" aria-label="關閉"><i class="fa-solid fa-xmark"></i></button></div>
+      <div class="modal-body">
+        <div id="code-person" style="font-weight:800;color:#0f2e46"></div>
+        <div id="code-value" class="mono" style="font-size:34px;font-weight:900;letter-spacing:.08em;text-align:center;padding:14px 0;color:#0f2e46"></div>
+        <div id="code-note" class="alert-box" style="white-space:pre-line"></div>
+      </div>
+      <div class="modal-foot"><span class="small-muted">關閉後不會再顯示。</span><button class="btn btn-primary" type="button" id="btnCopyCode"><i class="fa-solid fa-copy"></i> 複製訊息</button></div>
+    </div>
+  </div>
+
   <div class="modal" id="passwordModal">
     <div class="modal-card" style="width:min(440px,96vw)">
       <div class="modal-head"><h3><i class="fa-solid fa-key"></i> 修改我的密碼</h3><button class="btn btn-light" type="button" id="btnClosePasswordModal"><i class="fa-solid fa-xmark"></i></button></div>
@@ -157,7 +196,7 @@
         <div class="input-group"><label>再次輸入新密碼</label><input type="password" id="pw-new2" autocomplete="new-password"></div>
         <div id="pw-feedback" role="alert" hidden style="margin-top:8px;padding:10px 12px;border-radius:12px;font-size:13px;line-height:1.6"></div>
       </div>
-      <div class="modal-foot"><span class="small-muted">忘記目前密碼請聯絡楊翊晟。</span><button class="btn btn-primary" type="button" id="btnChangePassword"><i class="fa-solid fa-floppy-disk"></i> 更新密碼</button></div>
+      <div class="modal-foot"><span class="small-muted">忘記目前密碼：登出後按「登入有問題」。</span><button class="btn btn-primary" type="button" id="btnChangePassword"><i class="fa-solid fa-floppy-disk"></i> 更新密碼</button></div>
     </div>
   </div>
 
@@ -644,6 +683,7 @@ async function login() {
     const el = $("login-feedback");
     el.textContent = friendlyAuthError(err);
     el.hidden = false;
+    const hint = $("login-help-hint"); if (hint) hint.hidden = false;
   } finally { showLoading(false); }
 }
 
@@ -660,7 +700,7 @@ function enterDashboard(session, openAdmin = false) {
   subscribeAdminData();
   if (openAdmin || session.isCEO) {
     $("admin-link").style.display = "block";
-    if (openAdmin) showAdminPanel(); else loadPage(-1);
+    if (openAdmin) showAdminPanel(); else { loadPage(-1); refreshAdminBadge(); }
   } else {
     $("admin-link").style.display = "none";
     loadPage(-1);
@@ -969,7 +1009,7 @@ function renderEmployeeTable() {
       <td>${user ? `<span class="tag tag-ops">${escapeHtml(loginKey)}</span><div class="small-muted">最近登入：${user.lastLoginAt ? new Date(user.lastLoginAt).toLocaleDateString("zh-TW") : "-"}</div>` : `<span class="tag tag-off">未建立</span><div class="small-muted">建議帳號：${escapeHtml(loginKey)}</div>`}</td>
       <td><div class="row-actions">
         <button class="btn btn-light" onclick="editEmployee('${rec.name}')">編輯</button>
-        ${rec.isActive ? `<button class="btn btn-orange" onclick="deactivateEmployee('${rec.name}')">停用</button>` : `<button class="btn btn-green" onclick="reactivateEmployee('${rec.name}')">啟用</button>`}
+        ${accountOverview ? "" : (rec.isActive ? `<button class="btn btn-orange" onclick="deactivateEmployee('${rec.name}')">停用</button>` : `<button class="btn btn-green" onclick="reactivateEmployee('${rec.name}')">啟用</button>`)}
         <button class="btn btn-light" onclick="hardDeleteEmployee('${rec.name}')">封存說明</button>
       </div></td>
     </tr>`;
@@ -999,11 +1039,12 @@ async function saveEmployee() {
   const onboardDate = $("emp-onboard").value;
   const note = $("emp-note").value.trim();
   if (!name) return alert("請輸入姓名/帳號");
-  const rec = buildEmployeeRecord({ ...(employeesCache[name] || {}), name, roleCode, onboardDate, note, isActive: true });
+  const rec = buildEmployeeRecord({ ...(employeesCache[name] || {}), name, roleCode, onboardDate, note, isActive: employeesCache[name] ? employeesCache[name].isActive !== false : true });
   showLoading(true, "儲存人員資料中...");
   try {
     await update(ref(db, "employees/" + safeKey(name)), rec);
-    alert("員工主檔已更新，既有其他欄位保留。新同仁的登入帳號與密碼請由系統管理員建立。");
+    alert("人員主檔已更新。要開通登入，請到下方「帳號與密碼管理」按「給開通碼」。");
+    loadAccounts();
   } catch (err) { alert("儲存失敗：" + err.message); }
   finally { showLoading(false); }
 }
@@ -1059,11 +1100,88 @@ function setAccountStatus(msg, isError = false) {
   const el = $("account-admin-status");
   if (el) { el.textContent = msg || ""; el.style.color = isError ? "#b91c1c" : ""; }
 }
+let accountOverview = null;
+async function publicAccountApi(action, payload) {
+  if (!ADMIN_API_URL) throw new Error("開通服務尚未設定，請聯絡楊翊晟。");
+  let data;
+  try {
+    const res = await fetch(ADMIN_API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action, payload }) });
+    data = await res.json();
+  } catch { throw new Error("目前無法連線，請確認網路後再試。"); }
+  if (!data.ok) throw new Error(data.error === "未登入" ? "開通服務還在更新，請先用 LINE 聯絡楊翊晟。" : (data.error || "操作失敗"));
+  return data.result;
+}
+const REQUEST_KIND = { forgot: "忘記密碼", blocked: "帳號不能用／已停用", new: "第一次使用" };
+const HOME_STATE = { none: "員工系統沒有此人", archived: "員工系統仍為離職封存", disabled: "員工系統停止登入中", duplicate: "員工系統有同名資料" };
+// One row per person: what stops them from signing in, and the single button that fixes it.
+function accountState(p) {
+  if (p.uid && p.active && p.masterActive) return { key: "ok", label: "可登入", on: true };
+  const waiting = p.codeExp ? "等本人輸入開通碼" : "";
+  if (p.pending && p.masterActive) return { key: "pending", label: waiting || "尚未開通", on: false };
+  if (!p.uid) return { key: p.masterActive ? "none" : "left", label: p.masterActive ? "尚未開通" : "已停用，沒有登入帳號", on: false };
+  return { key: p.pending ? "left" : "off", label: waiting || "已停用", on: false };
+}
+function accountButtons(p) {
+  const st = accountState(p), d = `data-uid="${escapeAttr(p.uid)}" data-name="${escapeAttr(p.employee)}"`;
+  const self = p.admin && p.uid === auth.currentUser?.uid;
+  if (p.admin && !self) return "";
+  if (!p.hasMaster) return `<button class="btn btn-orange" data-acc-action="disable" ${d}>停用</button>`;
+  if (st.key === "ok") return `<button class="btn btn-light" data-acc-action="code" ${d}>重設密碼</button>` + (self ? "" : `<button class="btn btn-orange" data-acc-action="disable" ${d}>停用</button>`);
+  if (st.key === "off") return `<button class="btn btn-green" data-acc-action="enable" ${d}>恢復登入（原密碼）</button><button class="btn btn-light" data-acc-action="code" data-restore="1" ${d}>恢復並重設密碼</button>`;
+  if (st.key === "left") return `<button class="btn btn-green" data-acc-action="code" data-restore="1" ${d}>恢復並給開通碼</button>`;
+  return `<button class="btn btn-green" data-acc-action="code" ${d}>${p.codeExp ? "重新給開通碼" : "給開通碼"}</button>`;
+}
+function renderAccountOverview() {
+  const { people, requests } = accountOverview;
+  const rank = { ok: 0, pending: 1, none: 1, off: 2, left: 3 };
+  people.sort((a, b) => rank[accountState(a).key] - rank[accountState(b).key] || String(a.employee).localeCompare(String(b.employee), "zh-Hant"));
+  $("account-table-body").innerHTML = people.map(p => {
+    const st = accountState(p);
+    const home = p.uid && p.active ? (HOME_STATE[p.home] || (p.linked || p.admin ? "" : "員工系統尚未對應")) : "";
+    return `<tr>
+      <td><span class="status-dot ${st.on ? "" : "off"}"></span> ${escapeHtml(st.label)}</td>
+      <td><b>${escapeHtml(p.employee)}</b>${p.admin ? ' <span class="tag tag-ops">管理員</span>' : ""}${home ? `<div class="small-muted" style="color:#b45309">${escapeHtml(home)}</div>` : ""}</td>
+      <td>${escapeHtml(p.account)}</td>
+      <td class="small-muted">${p.lastLogin ? new Date(p.lastLogin).toLocaleString("zh-TW", { hour12: false }) : "-"}</td>
+      <td><div class="row-actions">${accountButtons(p)}</div></td></tr>`;
+  }).join("") || `<tr><td colspan="5">尚無人員</td></tr>`;
+  $("account-requests").innerHTML = requests.length ? `<div class="alert-box"><b>有 ${requests.length} 件登入申請</b>（給開通碼前，請先確認是本人）` + requests.map(r => {
+    const p = people.find(x => normalizeName(x.employee) === normalizeName(r.employee));
+    const when = r.at ? new Date(r.at).toLocaleString("zh-TW", { hour12: false }) : "";
+    const st = p && accountState(p);
+    return `<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px"><span><b>${escapeHtml(r.employee || r.name)}</b>｜${REQUEST_KIND[r.kind] || ""}｜${escapeHtml(when)}${r.count > 1 ? `（第 ${Number(r.count)} 次）` : ""}${p ? `｜目前：${escapeHtml(st.label)}` : "｜人員主檔沒有此人，確定是同仁再到上方新增"}</span>` +
+      (p ? `<button class="btn btn-green" data-acc-action="code" ${st.key === "off" || st.key === "left" ? 'data-restore="1"' : ""} data-uid="${escapeAttr(p.uid)}" data-name="${escapeAttr(p.employee)}">給開通碼</button>` : "") +
+      `<button class="btn btn-light" data-acc-action="dismiss" data-key="${escapeAttr(r.key)}" data-name="${escapeAttr(r.employee || r.name)}">略過</button></div>`;
+  }).join("") + "</div>" : "";
+  updateAdminBadge(requests.length);
+}
+function updateAdminBadge(n) {
+  const link = document.querySelector("#admin-link a");
+  if (!link) return;
+  link.querySelector(".admin-badge")?.remove();
+  if (n) link.insertAdjacentHTML("beforeend", ` <span class="tag tag-off admin-badge" title="登入申請" style="white-space:nowrap">申請 ${Number(n)}</span>`);
+}
+async function refreshAdminBadge() {
+  if (currentAccess?.admin !== true) return;
+  try { updateAdminBadge((await adminApi("overview")).requests.length); } catch (err) { console.warn("account requests", err); }
+}
 async function loadAccounts() {
   if (currentAccess?.admin !== true) return;
   if (!ADMIN_API_URL) { setAccountStatus("帳號管理後端尚未設定，暫時無法在此重設密碼或新增帳號。"); return; }
   setAccountStatus("讀取帳號清單中...");
   try {
+    let overview = null;
+    try { overview = await adminApi("overview"); }
+    catch (err) { if (err.message !== "未知的動作") throw err; }
+    accountOverview = overview;
+    $("account-create-legacy").classList.toggle("hidden", !!overview);
+    if (overview) {
+      renderAccountOverview();
+      renderEmployeeTable();
+      setAccountStatus(`共 ${overview.people.length} 人，可登入 ${overview.people.filter(p => accountState(p).on).length} 人。`);
+      return;
+    }
+    // Older backend still deployed: keep the previous list working.
     const rows = await adminApi("list");
     rows.sort((a, b) => (a.active === b.active ? String(a.employee).localeCompare(String(b.employee), "zh-Hant") : (a.active ? -1 : 1)));
     $("account-table-body").innerHTML = rows.map(r => `<tr>
@@ -1080,12 +1198,39 @@ async function loadAccounts() {
     setAccountStatus(`共 ${rows.length} 個帳號。`);
   } catch (err) { setAccountStatus("讀取失敗：" + err.message, true); }
 }
+const RESTORE_NOTE = "恢復後可以看到總管理與員工系統的資料。";
+function showIssuedCode(r) {
+  $("code-person").textContent = `${r.employee}（帳號：${r.account}）`;
+  $("code-value").textContent = r.code;
+  const notes = [`${r.hours} 小時內有效，只能用一次。請直接交給本人，不要貼在群組。`];
+  if (HOME_STATE[r.home]) notes.push(`注意：${HOME_STATE[r.home]}。打卡與請假要先到員工系統的員工管理處理${r.home === "archived" ? "復職" : ""}。`);
+  notes.push("案件背表與作業台另有名單，新開通或恢復的同仁要另外加入。");
+  $("code-note").textContent = notes.join("\n");
+  $("codeModal").dataset.message = `${r.employee} 您好，總管理開通碼：${r.code}（${r.hours} 小時內有效，只能用一次）。\n1. 打開 https://homegoestate.github.io/mainmanagement/\n2. 按「登入有問題？」→「我有開通碼」\n3. 帳號輸入「${r.account}」，再自己設定新密碼\n請勿轉傳。`;
+  $("codeModal").classList.add("show");
+}
+function closeCodeModal() { $("codeModal").classList.remove("show"); $("code-value").textContent = ""; $("codeModal").dataset.message = ""; }
+async function copyIssuedCode() {
+  try { await navigator.clipboard.writeText($("codeModal").dataset.message); alert("已複製，請貼給本人。"); }
+  catch { prompt("無法自動複製，請手動複製：", $("codeModal").dataset.message); }
+}
 async function onAccountAction(e) {
   const btn = e.target.closest("[data-acc-action]");
   if (!btn) return;
-  const { accAction, uid, name } = btn.dataset;
+  const { accAction, uid, name, key } = btn.dataset;
+  const restore = btn.dataset.restore === "1";
   try {
-    if (accAction === "reset") {
+    if (accAction === "code") {
+      if (!confirm(restore ? `「${name}」目前是停用（離職）狀態。確定要恢復，並產生開通碼？\n${RESTORE_NOTE}\n本人輸入開通碼、設好密碼後才會生效。` : `為「${name}」產生開通碼？\n本人用開通碼設好新密碼後，原密碼才會失效。`)) return;
+      showLoading(true, "產生開通碼中...");
+      const issued = await adminApi("issueCode", uid ? { uid, restore } : { employee: name, restore });
+      showLoading(false);
+      showIssuedCode(issued);
+    } else if (accAction === "dismiss") {
+      if (!confirm(`略過「${name}」這筆申請？不會改變任何帳號。`)) return;
+      showLoading(true, "處理中...");
+      await adminApi("closeRequest", { key });
+    } else if (accAction === "reset") {
       const pw = prompt(`為「${name}」設定新密碼（至少 6 碼）。兩個系統會一起更新：`);
       if (pw === null) return;
       if (pw.length < 6) return alert("密碼至少 6 碼。");
@@ -1094,13 +1239,65 @@ async function onAccountAction(e) {
       alert(`已重設「${name}」的密碼，請口頭告知本人。`);
     } else {
       const active = accAction === "enable";
-      if (!confirm(active ? `恢復「${name}」的登入？` : `停用「${name}」的登入？總管理與員工系統都會無法登入，資料保留。`)) return;
+      if (!confirm(active ? `恢復「${name}」的登入？\n${RESTORE_NOTE}` : `停用「${name}」的登入？總管理與員工系統都會無法登入，資料保留。`)) return;
       showLoading(true, active ? "恢復登入中..." : "停用登入中...");
       await adminApi("setActive", { uid, active });
     }
     await loadAccounts();
   } catch (err) { alert("未完成：" + err.message); }
   finally { showLoading(false); }
+}
+
+// ---- Login help (public): ask for a code, or use a code to set one's own password ----
+function helpFeedback(msg, ok = false) {
+  const el = $("help-feedback");
+  el.textContent = msg; el.hidden = !msg; el.style.whiteSpace = "pre-line";
+  el.style.background = ok ? "#ecfdf5" : "#fffbeb"; el.style.color = ok ? "#065f46" : "#92400e";
+  el.style.border = "1px solid " + (ok ? "#a7f3d0" : "#fbbf24");
+}
+function showHelpTab(tab) {
+  $("help-ask").classList.toggle("hidden", tab !== "ask");
+  $("help-code").classList.toggle("hidden", tab !== "code");
+  $("btnHelpTabAsk").className = "btn " + (tab === "ask" ? "btn-primary" : "btn-light");
+  $("btnHelpTabCode").className = "btn " + (tab === "code" ? "btn-primary" : "btn-light");
+  helpFeedback("");
+}
+function openLoginHelp() {
+  const typed = $("login-user").value.trim();
+  if (typed) { $("help-name").value = typed; $("help-account").value = typed; }
+  $("login-form").classList.add("hidden"); $("help-form").classList.remove("hidden");
+  showHelpTab("ask");
+}
+function closeLoginHelp() {
+  ["help-code-input", "help-pass", "help-pass2"].forEach(id => { $(id).value = ""; });
+  $("help-form").classList.add("hidden"); showLogin();
+}
+async function submitLoginHelp() {
+  const name = $("help-name").value.trim();
+  if (!name) return helpFeedback("請輸入姓名或帳號。");
+  $("btnHelpAsk").disabled = true; helpFeedback("送出中...", true);
+  try {
+    await publicAccountApi("requestAccess", { name, kind: $("help-kind").value });
+    $("help-account").value = name;
+    helpFeedback("申請已送出。\n請用 LINE 或當面告訴楊翊晟，本人確認後會給您 8 位數開通碼，再按上方「② 我有開通碼」自己設定密碼。", true);
+  } catch (err) { helpFeedback(err.message); }
+  finally { $("btnHelpAsk").disabled = false; }
+}
+async function redeemLoginCode() {
+  const account = $("help-account").value.trim(), code = $("help-code-input").value.replace(/[^0-9]/g, "");
+  const pass = $("help-pass").value;
+  if (!account) return helpFeedback("請輸入姓名或帳號。");
+  if (code.length !== 8) return helpFeedback("開通碼是 8 位數字。");
+  if (pass.length < 8) return helpFeedback("新密碼至少 8 碼。");
+  if (pass !== $("help-pass2").value) return helpFeedback("兩次輸入的密碼不一致。");
+  $("btnHelpRedeem").disabled = true; helpFeedback("設定中，約需幾秒鐘...", true);
+  try {
+    const done = await publicAccountApi("redeemCode", { account, code, password: pass });
+    closeLoginHelp();
+    $("login-user").value = done.account; $("login-pass").value = pass;
+    await login();
+  } catch (err) { helpFeedback(err.message); }
+  finally { $("btnHelpRedeem").disabled = false; }
 }
 async function createAccountFromForm() {
   const employee = $("acc-new-employee").value.trim();
@@ -1269,6 +1466,16 @@ $("btnLogin").addEventListener("click", (e) => { e.preventDefault(); login(); })
 $("login-pass").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); login(); } });
 $("btnSaveEmployee").addEventListener("click", saveEmployee);
 $("account-table-body").addEventListener("click", onAccountAction);
+$("account-requests").addEventListener("click", onAccountAction);
+$("btnCloseCodeModal").addEventListener("click", closeCodeModal);
+$("btnCopyCode").addEventListener("click", copyIssuedCode);
+$("btnLoginHelp").addEventListener("click", openLoginHelp);
+$("btnHelpBack").addEventListener("click", closeLoginHelp);
+$("btnHelpTabAsk").addEventListener("click", () => showHelpTab("ask"));
+$("btnHelpTabCode").addEventListener("click", () => showHelpTab("code"));
+$("btnHelpAsk").addEventListener("click", submitLoginHelp);
+$("btnHelpRedeem").addEventListener("click", redeemLoginCode);
+$("help-pass2").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); redeemLoginCode(); } });
 $("btnOpenChangePassword").addEventListener("click", openPasswordModal);
 $("btnClosePasswordModal").addEventListener("click", closePasswordModal);
 $("btnChangePassword").addEventListener("click", changeMyPassword);

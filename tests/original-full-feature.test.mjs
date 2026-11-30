@@ -19,10 +19,10 @@ const modules=[
 ["desk","https://homegoestate.github.io/case/desk.html"],
 ["receipts","https://homegoestate.github.io/receipts/"],
 ["quotation","https://homegoestate.github.io/quotation/"],
-["ai","https://homegoestate.github.io/AI-question-assistant/"],
+["ai","https://homegoestate.github.io/market-ask/"],
 ["land","https://yangceo-taiwan.github.io/Land-efficiency-assessment/"],
 ["inherit","https://homegoestate.github.io/inherit/"],
-["bank","https://homegoestate.github.io/Bank-choice/"]];
+["bankConditions","https://homegoestate.github.io/mainmanagement/bank-conditions/"],["fenping","https://homegoestate.github.io/mainmanagement/fenping/"]];
 test("preserve the 42 original ERP interface IDs still in service",()=>{
  const current=new Set([...s.matchAll(/\bid=["']([^"']+)["']/g)].map(x=>x[1]));
  assert.equal(ids.length,42);assert.equal(ids.length+retiredIds.length,60);
@@ -37,11 +37,11 @@ test("preserve the user's exact navy and gold interface CSS",()=>{
  const css=s.slice(s.indexOf("<style>"),s.indexOf("</style>")+"</style>".length);
  assert.equal(createHash("sha256").update(css).digest("hex"),"18b674d7387b14a8acec8921eae227eb2ce38d9ad9b4d55dbec1c7292f934d72");
 });
-test("preserve all eight original module addresses plus the desk module",()=>{
+test("keep every current module address (re-baselined 2026-12-01 after market-ask, bank conditions and fenping went live)",()=>{
  const start=s.indexOf("const DASHBOARD_ITEMS = ["),end=s.indexOf("];",start);
  assert.ok(start>=0&&end>start);
  const body=s.slice(start,end);
- assert.equal([...body.matchAll(/module: "/g)].length,9);
+ assert.equal([...body.matchAll(/module: "/g)].length,10);
  for(const [name,url] of modules){assert.ok(body.includes('module: "'+name+'"'));assert.ok(body.includes(url),"Missing "+url);}
 });
 test("preserve staff and CEO management controls (Firebase Authentication era)",()=>{

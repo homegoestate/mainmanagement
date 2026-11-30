@@ -135,7 +135,7 @@ test('logout signs out of both systems and removes only ERP identity keys, prese
   const tab=new StorageFixture({[KEY]:JSON.stringify(subject),'hg_cloud_session':'YATING'});
   let reloads=0,signedOut=0,ssoOut=0;
   const {ctx}=fixture({local,tab,extra:{confirm:()=>true,alert:()=>{},location:{reload:()=>reloads++},
-    auth:{},signOut:async()=>{signedOut++;},signOutEmployeeSystem:async()=>{ssoOut++;}}});
+    auth:{},signOut:async()=>{signedOut++;},signOutEmployeeSystem:async()=>{ssoOut++;},lockAllocationFrame:()=>{},lockBankFrame:()=>{}}});
   vm.runInContext(logoutSrc,ctx);
   await ctx.logout();
   assert.equal(reloads,1);assert.equal(signedOut,1);assert.equal(ssoOut,1);
