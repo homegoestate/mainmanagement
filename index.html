@@ -50,6 +50,17 @@
     .latest-news-link:hover{background:#eef6ff;text-decoration:none}.latest-news-link .idx{color:#0f5f99;font-weight:900;min-width:24px}.latest-news-link .date{font-size:12px;color:#64748b;font-weight:700;margin-top:3px}.news-divider{height:1px;background:#e5eaf0;margin:16px 0}.password-help{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:10px 12px;color:#475569;font-size:13px;line-height:1.6}.alias-note{font-size:11px;color:#64748b;margin-top:3px}
 
   </style>
+  <style id="hg-member-style">
+    .hg-feedback{margin:12px 0 0;padding:11px 12px;border:1px solid #fbbf24;border-radius:12px;background:#fffbeb;color:#92400e;font-size:13px;line-height:1.65;white-space:pre-line}.hg-feedback.ok{border-color:#a7f3d0;background:#ecfdf5;color:#065f46}
+    .auth-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+    #people-list{display:grid;gap:8px}.hg-person{display:grid;grid-template-columns:minmax(150px,1.3fr) minmax(130px,1fr) minmax(190px,1.4fr) auto;gap:12px;align-items:center;border:1px solid #e5eaf0;border-radius:14px;padding:11px 14px;background:#fff;font-size:14px}.hg-person.off{background:#f8fafc}.hg-person .sys{display:flex;gap:6px;flex-wrap:wrap}.hg-person .btn{padding:9px 14px}
+    .hg-chip{display:inline-flex;gap:5px;align-items:center;padding:4px 9px;border-radius:999px;font-size:12px;font-weight:800;background:#f1f5f9;color:#64748b;white-space:nowrap}.hg-chip.on{background:#dcfce7;color:#166534}
+    #people-inbox h4{margin:0 0 8px;color:#9a3412}.hg-inbox{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;border:1px solid #fed7aa;background:#fff7ed;border-radius:14px;padding:11px 14px;margin-bottom:8px;font-size:14px}.hg-inbox .row-actions .btn{padding:9px 14px;font-size:13px}
+    .people-head{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}.people-head .row-actions .btn{padding:10px 14px;font-size:13px}
+    #pm-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}#pm-fields .input-group{margin:0}#pm-fields .wide{grid-column:1/-1}#pm-fields .checkbox-group{margin:4px 0 0}#pm-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}#pm-actions:empty{display:none}#pm-actions .btn{padding:9px 13px;font-size:13px}
+    #email-banner{max-width:1260px;margin:0 auto 18px;display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}#email-banner[hidden],#my-email [hidden],#pm-fields [hidden],[hidden].btn{display:none!important}
+    @media(max-width:768px){.hg-person{grid-template-columns:1fr auto}.hg-person .sys{grid-column:1/-1;order:3}.hg-person .btn{grid-column:1/-1;order:4}#pm-fields{grid-template-columns:1fr}#admin-panel .admin-title{padding-top:46px}}
+  </style>
 </head>
 <body>
   <div id="loading-overlay"><div class="spinner"></div><div id="loadingText">連線雲端資料庫中...</div></div>
@@ -58,37 +69,56 @@
     <div id="login-form" class="auth-box">
       <div class="auth-brand"><div class="brand-logo">宏</div><div><h1>宏國地政｜易丞地政</h1><p>內部 ERP 總控制管理</p></div></div>
       <h2><i class="fa-solid fa-shield-halved"></i> 員工安全登入</h2>
-      <div class="alert-box">請用原本的帳號（例如英文別名或中文姓名）和密碼登入。忘記密碼、帳號不能用或第一次使用，請按下方「登入有問題」。</div>
+      <div class="alert-box">用姓名或英文帳號登入都可以。</div>
       <div class="input-group"><label>使用者名稱</label><input type="text" id="login-user" autocomplete="username" placeholder="例如：楊翊晟"></div>
       <div class="input-group"><label>密碼</label><input type="password" id="login-pass" autocomplete="current-password" placeholder="輸入密碼"></div>
       <div class="checkbox-group"><input type="checkbox" id="keep-login" checked><label for="keep-login">保持登入（固定裝置；共用裝置請取消）</label></div>
       <button id="btnLogin" class="btn btn-primary btn-block"><i class="fa-solid fa-right-to-bracket"></i> 登入系統</button>
       <div id="login-feedback" role="alert" hidden style="margin:12px 0 0;padding:11px 12px;border:1px solid #fbbf24;border-radius:12px;background:#fffbeb;color:#92400e;font-size:13px;line-height:1.65"></div>
-      <div id="login-help-hint" hidden style="margin:8px 0 0;font-size:13px;line-height:1.65;color:#475569">也可能是帳號還沒開通或已停用。不用重新註冊，按「登入有問題」就能申請。</div>
-      <div style="margin-top:12px"><button type="button" id="btnLoginHelp" class="btn btn-light btn-block"><i class="fa-solid fa-circle-question"></i> 登入有問題？忘記密碼／第一次使用</button></div>
+      <div id="login-help-hint" hidden style="margin:8px 0 0;font-size:13px;line-height:1.65;color:#475569">忘記密碼按「忘記密碼」；第一次使用或離職後回任，按「加入會員」。</div>
+      <div class="auth-pair"><button type="button" id="btnOpenForgot" class="btn btn-light">忘記密碼</button><button type="button" id="btnOpenJoin" class="btn btn-light">加入會員</button></div>
+      <div id="join-status" class="hg-feedback ok" role="status" hidden></div>
       <div style="margin-top:12px"><a class="switch-link" href="./news.html">開啟新聞新知中心（不需先登入）</a></div>
     </div>
 
-    <div id="help-form" class="auth-box hidden">
-      <div class="auth-brand"><div class="brand-logo">宏</div><div><h1>登入有問題</h1><p>申請開通，自己設定密碼</p></div></div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px">
-        <button type="button" class="btn btn-primary" id="btnHelpTabAsk">① 申請開通</button>
-        <button type="button" class="btn btn-light" id="btnHelpTabCode">② 我有開通碼</button>
+    <div id="join-form" class="auth-box hidden">
+      <div class="auth-brand"><div class="brand-logo">宏</div><div><h1>加入會員</h1><p>自己設定帳號密碼，楊翊晟核准後就能登入</p></div></div>
+      <div id="join-fields">
+        <div class="input-group"><label for="join-name">姓名（真實姓名）</label><input type="text" id="join-name" autocomplete="name" maxlength="20" placeholder="例如：王小明"></div>
+        <div class="input-group"><label for="join-account">登入帳號（可不填，空白就用姓名登入）</label><input type="text" id="join-account" autocomplete="username" maxlength="30" placeholder="例如：Ming"></div>
+        <div class="input-group"><label for="join-email">Email（建議填，忘記密碼時自己收驗證碼）</label><input type="email" id="join-email" autocomplete="email" maxlength="120" placeholder="name@example.com"></div>
+        <div class="input-group"><label for="join-pass">密碼（至少 8 碼）</label><input type="password" id="join-pass" autocomplete="new-password"></div>
+        <div class="input-group"><label for="join-pass2">再輸入一次</label><input type="password" id="join-pass2" autocomplete="new-password"></div>
+        <p class="small-muted" style="margin:6px 0 0">Email 只用來寄驗證碼與帳號通知，停用帳號時一併刪除，登入後也可以自己移除。</p>
+        <button type="button" id="btnJoinSend" class="btn btn-primary btn-block"><i class="fa-solid fa-user-plus"></i> 送出申請</button>
       </div>
-      <div id="help-ask">
-        <div class="input-group"><label for="help-name">姓名或帳號</label><input type="text" id="help-name" autocomplete="username" maxlength="20" placeholder="例如：王小明"></div>
-        <div class="input-group"><label for="help-kind">遇到的狀況</label><select id="help-kind"><option value="forgot">忘記密碼</option><option value="blocked">帳號不能用／已停用</option><option value="new">第一次使用，還沒有帳號</option></select></div>
-        <button type="button" id="btnHelpAsk" class="btn btn-primary btn-block"><i class="fa-solid fa-paper-plane"></i> 送出申請</button>
+      <div id="join-done" class="hidden" style="text-align:center">
+        <div class="alert-box" style="text-align:left"><b>申請已送出，還差一步：</b><br>請用 LINE 或當面，把下面的核對碼告訴楊翊晟。</div>
+        <div class="small-muted">核對碼</div>
+        <div id="join-pin" class="mono" style="font-size:44px;font-weight:900;letter-spacing:.2em;color:#0f2e46;padding:6px 0 6px .2em"></div>
+        <div id="join-next" class="small-muted" style="white-space:pre-line;text-align:left"></div>
       </div>
-      <div id="help-code" class="hidden">
+      <div id="join-feedback" class="hg-feedback" role="alert" hidden></div>
+      <div style="margin-top:12px"><button type="button" class="btn btn-light btn-block" data-auth-back="1"><i class="fa-solid fa-arrow-left"></i> 回登入</button></div>
+    </div>
+
+    <div id="forgot-form" class="auth-box hidden">
+      <div class="auth-brand"><div class="brand-logo">宏</div><div><h1>忘記密碼</h1><p>收驗證碼，自己設定新密碼</p></div></div>
+      <div id="forgot-ask">
+        <div class="input-group"><label for="forgot-account">姓名或帳號</label><input type="text" id="forgot-account" autocomplete="username" maxlength="40" placeholder="例如：王小明"></div>
+        <button type="button" id="btnForgotSend" class="btn btn-primary btn-block"><i class="fa-solid fa-paper-plane"></i> 寄驗證碼</button>
+        <button type="button" id="btnForgotHave" class="btn btn-light btn-block"><i class="fa-solid fa-key"></i> 我已經有驗證碼或開通碼</button>
+      </div>
+      <div id="forgot-code" class="hidden">
         <div class="input-group"><label for="help-account">姓名或帳號</label><input type="text" id="help-account" autocomplete="username" maxlength="40"></div>
-        <div class="input-group"><label for="help-code-input">開通碼（8 位數字）</label><input type="text" id="help-code-input" inputmode="numeric" autocomplete="one-time-code" maxlength="9" placeholder="1234-5678"></div>
-        <div class="input-group"><label for="help-pass">自己設定新密碼（至少 8 碼）</label><input type="password" id="help-pass" autocomplete="new-password"></div>
+        <div class="input-group"><label for="help-code-input">驗證碼或開通碼（8 位數字）</label><input type="text" id="help-code-input" inputmode="numeric" autocomplete="one-time-code" maxlength="9" placeholder="1234-5678"></div>
+        <div class="input-group"><label for="help-pass">新密碼（至少 8 碼）</label><input type="password" id="help-pass" autocomplete="new-password"></div>
         <div class="input-group"><label for="help-pass2">再輸入一次</label><input type="password" id="help-pass2" autocomplete="new-password"></div>
-        <button type="button" id="btnHelpRedeem" class="btn btn-primary btn-block"><i class="fa-solid fa-key"></i> 設定密碼並登入</button>
+        <button type="button" id="btnHelpRedeem" class="btn btn-primary btn-block"><i class="fa-solid fa-right-to-bracket"></i> 設定密碼並登入</button>
+        <button type="button" id="btnForgotAgain" class="btn btn-light btn-block">重新寄驗證碼</button>
       </div>
-      <div id="help-feedback" role="alert" hidden style="margin:12px 0 0;padding:11px 12px;border-radius:12px;font-size:13px;line-height:1.65"></div>
-      <div style="margin-top:12px"><button type="button" id="btnHelpBack" class="btn btn-light btn-block"><i class="fa-solid fa-arrow-left"></i> 回登入</button></div>
+      <div id="help-feedback" class="hg-feedback" role="alert" hidden></div>
+      <div style="margin-top:12px"><button type="button" class="btn btn-light btn-block" data-auth-back="1"><i class="fa-solid fa-arrow-left"></i> 回登入</button></div>
     </div>
 
   </section>
@@ -100,7 +130,7 @@
       <div class="sidebar-header"><div class="sidebar-title"><i class="fa-solid fa-building-columns"></i> HomeGo ERP</div><div class="sidebar-sub">單一登入｜權限管理｜新聞新知｜模組入口</div></div>
       <div class="session-pill"><div class="name" id="display-username">User</div><div class="role" id="display-role">Role</div></div>
       <ul class="nav-links" id="sidebar-nav-links"></ul>
-      <div class="user-info"><button class="btn btn-light btn-block" id="btnOpenChangePassword" type="button"><i class="fa-solid fa-key"></i> 修改我的密碼</button><button class="btn btn-red btn-block" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> 登出</button></div>
+      <div class="user-info"><button class="btn btn-light btn-block" id="btnOpenChangePassword" type="button"><i class="fa-solid fa-user-gear"></i> 我的帳號</button><button class="btn btn-red btn-block" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> 登出</button></div>
     </aside>
 
     <main class="main-content">
@@ -109,6 +139,7 @@
           <div class="welcome-banner"><h2>早安，<span id="grid-username">夥伴</span>！</h2><p>今天也請依照 SOP 留痕作業，重要異動以系統紀錄為準。</p></div>
           <div class="top-actions"><a class="btn btn-gold" id="btnOpenNews" href="./news.html?source=portal" style="text-decoration:none" title="直接開啟完整新聞中心"><i class="fa-solid fa-newspaper"></i> 今日新聞新知</a><button class="btn btn-light" id="btnOpenNewsInline" type="button" title="在總管理內閱讀新聞"><i class="fa-solid fa-book-open"></i> 站內閱讀</button><button class="btn btn-light" id="btnRefreshSession"><i class="fa-solid fa-arrows-rotate"></i> 更新登入身份</button></div>
         </div>
+        <div id="email-banner" class="alert-box warning-box" hidden><span>登記 Email，以後忘記密碼可以自己重設，不用等人處理。</span><span style="display:flex;gap:8px"><button type="button" class="btn btn-primary" id="btnBannerEmail" style="padding:9px 14px">現在登記</button><button type="button" class="btn btn-light" id="btnBannerLater" style="padding:9px 14px">稍後</button></span></div>
         <div class="quick-panel">
           <div class="panel-card"><h3><i class="fa-solid fa-bullhorn"></i> 今日不動產新知快訊</h3><div class="news-ticker"><div class="news-ticker-inner" id="newsTickerInner">登入後自動載入每日新聞...</div></div></div>
           <div class="panel-card"><h3><i class="fa-solid fa-id-badge"></i> 目前登入身份</h3><div id="sessionSummary" class="small-muted"></div></div>
@@ -122,6 +153,15 @@
       <section id="admin-panel">
         <div class="admin-wrap">
           <div class="admin-title"><h2><i class="fa-solid fa-crown"></i> CEO 人員與系統管理</h2><button class="btn btn-light" onclick="loadPage(-1)"><i class="fa-solid fa-house"></i> 回首頁</button></div>
+          <div class="admin-section hidden" id="people-section">
+            <div class="people-head"><h3 style="border:0;padding:0;margin:0"><i class="fa-solid fa-users-gear"></i> 人員與帳號</h3><div class="row-actions"><button type="button" class="btn btn-green" id="btnAddPerson"><i class="fa-solid fa-user-plus"></i> 新增同仁</button><button type="button" class="btn btn-light" id="btnReloadPeople"><i class="fa-solid fa-arrows-rotate"></i> 重新整理</button></div></div>
+            <p class="small-muted" style="margin:6px 0 12px">同仁可以自己在登入頁「加入會員」，您按核准；也可以由您直接新增。密碼都由本人設定，您不會看到。</p>
+            <div id="people-inbox"></div>
+            <div id="people-status" class="small-muted" style="margin:8px 0"></div>
+            <div id="people-list"></div>
+          </div>
+
+          <div id="legacy-people">
           <div class="admin-section">
             <h3><i class="fa-solid fa-user-plus"></i> 新增 / 修改人員</h3>
             <div class="form-grid">
@@ -157,6 +197,8 @@
             </div>
           </div>
 
+          </div>
+
           <div class="admin-section">
             <h3><i class="fa-solid fa-clock-rotate-left"></i> 登入紀錄</h3>
             <div class="table-responsive"><table><thead><tr><th>帳號</th><th>姓名</th><th>最近登入裝置</th><th>最近登入時間</th></tr></thead><tbody id="user-table-body"></tbody></table></div>
@@ -174,6 +216,19 @@
     </div>
   </div>
 
+  <div class="modal" id="personModal">
+    <div class="modal-card" style="width:min(600px,96vw)">
+      <div class="modal-head"><h3 id="pm-title"></h3><button class="btn btn-light" type="button" id="btnPmClose" aria-label="關閉"><i class="fa-solid fa-xmark"></i></button></div>
+      <div class="modal-body">
+        <div class="alert-box" id="pm-note"></div>
+        <div id="pm-fields"></div>
+        <div id="pm-feedback" class="hg-feedback" role="alert" hidden></div>
+        <div id="pm-actions"></div>
+      </div>
+      <div class="modal-foot"><span class="small-muted">每次異動都有紀錄。</span><button class="btn btn-primary" type="button" id="btnPmSave"></button></div>
+    </div>
+  </div>
+
   <div class="modal" id="codeModal">
     <div class="modal-card" style="width:min(460px,96vw)">
       <div class="modal-head"><h3><i class="fa-solid fa-key"></i> 開通碼</h3><button class="btn btn-light" type="button" id="btnCloseCodeModal" aria-label="關閉"><i class="fa-solid fa-xmark"></i></button></div>
@@ -188,15 +243,24 @@
 
   <div class="modal" id="passwordModal">
     <div class="modal-card" style="width:min(440px,96vw)">
-      <div class="modal-head"><h3><i class="fa-solid fa-key"></i> 修改我的密碼</h3><button class="btn btn-light" type="button" id="btnClosePasswordModal"><i class="fa-solid fa-xmark"></i></button></div>
+      <div class="modal-head"><h3><i class="fa-solid fa-user-gear"></i> 我的帳號</h3><button class="btn btn-light" type="button" id="btnClosePasswordModal"><i class="fa-solid fa-xmark"></i></button></div>
       <div class="modal-body">
-        <div class="alert-box">新密碼會同時套用到總管理與員工系統。其他已登入的手機或電腦可以繼續使用，下次登入時請用新密碼。</div>
+        <div id="my-email" hidden style="border-bottom:1px solid #e5eaf0;margin-bottom:14px;padding-bottom:14px">
+          <div style="font-weight:800;color:#0f2e46">Email（忘記密碼時收驗證碼）</div>
+          <div id="my-email-state" class="small-muted" style="margin:4px 0 8px"></div>
+          <div style="display:flex;gap:8px"><input type="email" id="my-email-input" aria-label="Email" autocomplete="email" maxlength="120" style="flex:1;min-width:0;padding:11px 12px;border:1px solid #d1d5db;border-radius:12px;font-size:16px"><button type="button" class="btn btn-primary" id="btnMyEmailSend" style="white-space:nowrap">寄驗證碼</button></div>
+          <div id="my-email-code" hidden style="margin-top:8px"><div style="display:flex;gap:8px"><input type="text" id="my-email-code-input" aria-label="8 位數驗證碼" inputmode="numeric" autocomplete="one-time-code" maxlength="9" placeholder="8 位數驗證碼" style="flex:1;min-width:0;padding:11px 12px;border:1px solid #d1d5db;border-radius:12px;font-size:16px"><button type="button" class="btn btn-green" id="btnMyEmailConfirm">確認</button></div></div>
+          <div id="my-email-feedback" class="hg-feedback" role="alert" hidden></div>
+          <button type="button" class="switch-link" id="btnMyEmailRemove" hidden style="border:0;background:none;padding:0;margin-top:8px">移除登記的 Email</button>
+        </div>
+        <div style="font-weight:800;color:#0f2e46;margin-bottom:6px">修改密碼</div>
+        <div class="alert-box">新密碼會同時套用到總管理與員工系統。</div>
         <div class="input-group"><label>目前密碼</label><input type="password" id="pw-current" autocomplete="current-password"></div>
-        <div class="input-group"><label>新密碼（至少 6 碼）</label><input type="password" id="pw-new" autocomplete="new-password"></div>
+        <div class="input-group"><label>新密碼（至少 8 碼）</label><input type="password" id="pw-new" autocomplete="new-password"></div>
         <div class="input-group"><label>再次輸入新密碼</label><input type="password" id="pw-new2" autocomplete="new-password"></div>
         <div id="pw-feedback" role="alert" hidden style="margin-top:8px;padding:10px 12px;border-radius:12px;font-size:13px;line-height:1.6"></div>
       </div>
-      <div class="modal-foot"><span class="small-muted">忘記目前密碼：登出後按「登入有問題」。</span><button class="btn btn-primary" type="button" id="btnChangePassword"><i class="fa-solid fa-floppy-disk"></i> 更新密碼</button></div>
+      <div class="modal-foot"><span class="small-muted">忘記目前密碼：登出後按「忘記密碼」。</span><button class="btn btn-primary" type="button" id="btnChangePassword"><i class="fa-solid fa-floppy-disk"></i> 更新密碼</button></div>
     </div>
   </div>
 
@@ -706,6 +770,7 @@ function enterDashboard(session, openAdmin = false) {
     loadPage(-1);
   }
   fetchNews({ auto: true });
+  refreshMyAccount();
 }
 
 function renderDashboardUI() {
@@ -1164,7 +1229,7 @@ function updateAdminBadge(n) {
 }
 async function refreshAdminBadge() {
   if (currentAccess?.admin !== true) return;
-  try { updateAdminBadge((await adminApi("overview")).requests.length); } catch (err) { console.warn("account requests", err); }
+  try { const o = await adminApi("overview"); updateAdminBadge(o.requests.length + (o.joins || []).length); } catch (err) { console.warn("account requests", err); }
 }
 async function loadAccounts() {
   if (currentAccess?.admin !== true) return;
@@ -1176,6 +1241,14 @@ async function loadAccounts() {
     catch (err) { if (err.message !== "未知的動作") throw err; }
     accountOverview = overview;
     $("account-create-legacy").classList.toggle("hidden", !!overview);
+    const people = overview?.version >= 4;
+    $("people-section").classList.toggle("hidden", !people);
+    $("legacy-people").classList.toggle("hidden", people);
+    if (people) {
+      await loadStaff();
+      renderPeople();
+      return;
+    }
     if (overview) {
       renderAccountOverview();
       renderEmployeeTable();
@@ -1197,17 +1270,17 @@ async function loadAccounts() {
           : `<button class="btn btn-green" data-acc-action="enable" data-uid="${escapeAttr(r.uid)}" data-name="${escapeAttr(r.employee)}">恢復登入</button>`)}
       </div></td></tr>`).join("") || `<tr><td colspan="5">尚無帳號</td></tr>`;
     setAccountStatus(`共 ${rows.length} 個帳號。`);
-  } catch (err) { setAccountStatus("讀取失敗：" + err.message, true); }
+  } catch (err) { setAccountStatus("讀取失敗：" + err.message, true); $("people-status").textContent = "讀取失敗：" + err.message + "。請按「重新整理」。"; }
 }
 const RESTORE_NOTE = "恢復後可以看到總管理與員工系統的資料。";
 function showIssuedCode(r) {
   $("code-person").textContent = `${r.employee}（帳號：${r.account}）`;
   $("code-value").textContent = r.code;
   const notes = [`${r.hours} 小時內有效，只能用一次。請直接交給本人，不要貼在群組。`];
-  if (HOME_STATE[r.home]) notes.push(`注意：${HOME_STATE[r.home]}。打卡與請假要先到員工系統的員工管理處理${r.home === "archived" ? "復職" : ""}，辦好後回到這裡按「對應員工系統」。`);
-  notes.push("案件背表與作業台另有名單，新開通或恢復的同仁要另外加入。");
+  if (HOME_STATE[r.home]) notes.push(`注意：${HOME_STATE[r.home]}。打卡與請假${accountOverview?.version >= 4 ? "請按這位同仁的「管理」，在「員工系統」選好再儲存。" : `要先到員工系統的員工管理處理${r.home === "archived" ? "復職" : ""}，辦好後回到這裡按「對應員工系統」。`}`);
+  if (!(accountOverview?.version >= 4)) notes.push("案件背表與作業台另有名單，新開通或恢復的同仁要另外加入。");
   $("code-note").textContent = notes.join("\n");
-  $("codeModal").dataset.message = `${r.employee} 您好，總管理開通碼：${r.code}（${r.hours} 小時內有效，只能用一次）。\n1. 打開 https://homegoestate.github.io/mainmanagement/\n2. 按「登入有問題？」→「我有開通碼」\n3. 帳號輸入「${r.account}」，再自己設定新密碼\n請勿轉傳。`;
+  $("codeModal").dataset.message = `${r.employee} 您好，總管理開通碼：${r.code}（${r.hours} 小時內有效，只能用一次）。\n1. 打開 https://homegoestate.github.io/mainmanagement/\n2. 按「忘記密碼」→「我已經有驗證碼或開通碼」\n3. 帳號輸入「${r.account}」，再自己設定新密碼\n請勿轉傳。`;
   $("codeModal").classList.add("show");
 }
 function closeCodeModal() { $("codeModal").classList.remove("show"); $("code-value").textContent = ""; $("codeModal").dataset.message = ""; }
@@ -1253,56 +1326,351 @@ async function onAccountAction(e) {
   finally { showLoading(false); }
 }
 
-// ---- Login help (public): ask for a code, or use a code to set one's own password ----
-function helpFeedback(msg, ok = false) {
-  const el = $("help-feedback");
-  el.textContent = msg; el.hidden = !msg; el.style.whiteSpace = "pre-line";
-  el.style.background = ok ? "#ecfdf5" : "#fffbeb"; el.style.color = ok ? "#065f46" : "#92400e";
-  el.style.border = "1px solid " + (ok ? "#a7f3d0" : "#fbbf24");
+// ---- Members (backend v4, 2026-12-01): join, forgot password, my account, people administration ----
+function hgFeedback(id, msg, ok = false) {
+  const el = $(id);
+  el.textContent = msg || ""; el.hidden = !msg; el.classList.toggle("ok", !!ok);
 }
-function showHelpTab(tab) {
-  $("help-ask").classList.toggle("hidden", tab !== "ask");
-  $("help-code").classList.toggle("hidden", tab !== "code");
-  $("btnHelpTabAsk").className = "btn " + (tab === "ask" ? "btn-primary" : "btn-light");
-  $("btnHelpTabCode").className = "btn " + (tab === "code" ? "btn-primary" : "btn-light");
+function helpFeedback(msg, ok = false) { hgFeedback("help-feedback", msg, ok); }
+function showAuthBox(id) {
+  ["login-form", "join-form", "forgot-form"].forEach(x => $(x).classList.toggle("hidden", x !== id));
+  $("auth-section").scrollTop = 0;
+}
+function closeAuthBoxes() {
+  ["join-pass", "join-pass2", "help-code-input", "help-pass", "help-pass2"].forEach(id => { $(id).value = ""; });
+  $("join-pin").textContent = "";
+  showAuthBox("login-form");
+  refreshJoinStatus();
+}
+function openJoin() {
+  const typed = $("login-user").value.trim();
+  if (typed && !$("join-name").value) $("join-name").value = typed;
+  $("join-fields").classList.remove("hidden"); $("join-done").classList.add("hidden");
+  hgFeedback("join-feedback", ""); showAuthBox("join-form");
+}
+async function sendJoin() {
+  const name = $("join-name").value.trim(), account = $("join-account").value.trim(), email = $("join-email").value.trim(), password = $("join-pass").value;
+  const say = m => hgFeedback("join-feedback", m);
+  if (normalizeName(name).length < 2) return say("請輸入真實姓名。");
+  if (email && !/^\S+@\S+\.\S+$/.test(email)) return say("Email 格式不正確。");
+  if (password.length < 8) return say("密碼至少 8 碼。");
+  if (password !== $("join-pass2").value) return say("兩次輸入的密碼不一致。");
+  $("btnJoinSend").disabled = true; hgFeedback("join-feedback", "送出中，約需幾秒鐘...", true);
+  try {
+    const done = await publicAccountApi("join", { name, account, email, password });
+    erpStorageWrite(localStorage, "hg_join_receipt", done.receipt);
+    $("join-pass").value = ""; $("join-pass2").value = "";
+    $("join-pin").textContent = done.pin;
+    $("join-next").textContent = done.kind === "rejoin"
+      ? "您以前有帳號，會沿用原本的資料。\n核准後，楊翊晟會給您開通碼，請按「忘記密碼」→「我已經有驗證碼或開通碼」設定新密碼。"
+      : `核准後，直接用帳號「${done.account}」和剛才設定的密碼登入，不用再做別的事。\n14 天內沒有核准，申請會自動失效。`;
+    $("join-fields").classList.add("hidden"); $("join-done").classList.remove("hidden");
+    hgFeedback("join-feedback", "");
+  } catch (err) { say(err.message); }
+  finally { $("btnJoinSend").disabled = false; }
+}
+async function refreshJoinStatus() {
+  const box = $("join-status"), receipt = erpStorageRead(localStorage, "hg_join_receipt");
+  box.hidden = true;
+  if (!receipt) return;
+  try {
+    const { state, kind } = await publicAccountApi("joinStatus", { receipt });
+    if (state === "gone") return erpStorageRemove(localStorage, "hg_join_receipt");
+    box.textContent = state !== "approved" ? "您的加入申請正在等楊翊晟核准。"
+      : kind === "rejoin" ? "您的加入申請已核准。請向楊翊晟拿開通碼，按「忘記密碼」設定新密碼。" : "您的加入申請已核准，請用當時設定的帳號密碼登入。";
+    box.hidden = false;
+  } catch (err) { console.warn("join status", err); }
+}
+function showForgotStep(code) {
+  $("forgot-ask").classList.toggle("hidden", code); $("forgot-code").classList.toggle("hidden", !code);
   helpFeedback("");
 }
-function openLoginHelp() {
+function openForgot() {
   const typed = $("login-user").value.trim();
-  if (typed) { $("help-name").value = typed; $("help-account").value = typed; }
-  $("login-form").classList.add("hidden"); $("help-form").classList.remove("hidden");
-  showHelpTab("ask");
+  if (typed) { $("forgot-account").value = typed; $("help-account").value = typed; }
+  showForgotStep(false); showAuthBox("forgot-form");
 }
-function closeLoginHelp() {
-  ["help-code-input", "help-pass", "help-pass2"].forEach(id => { $(id).value = ""; });
-  $("help-form").classList.add("hidden"); showLogin();
-}
-async function submitLoginHelp() {
-  const name = $("help-name").value.trim();
-  if (!name) return helpFeedback("請輸入姓名或帳號。");
-  $("btnHelpAsk").disabled = true; helpFeedback("送出中...", true);
+async function sendForgot() {
+  const account = $("forgot-account").value.trim();
+  if (!account) return helpFeedback("請輸入姓名或帳號。");
+  $("btnForgotSend").disabled = true; helpFeedback("處理中...", true);
   try {
-    await publicAccountApi("requestAccess", { name, kind: $("help-kind").value });
-    $("help-account").value = name;
-    helpFeedback("申請已送出。\n請用 LINE 或當面告訴楊翊晟，本人確認後會給您 8 位數開通碼，再按上方「② 我有開通碼」自己設定密碼。", true);
+    await publicAccountApi("forgot", { account });
+    $("help-account").value = account; $("help-code-input").value = "";
+    showForgotStep(true);
+    helpFeedback("登記過 Email 的帳號：驗證碼已寄出，30 分鐘內有效，也請看垃圾信匣。\n沒有登記 Email：已通知楊翊晟，會給您 8 位數開通碼，一樣填在這裡。", true);
   } catch (err) { helpFeedback(err.message); }
-  finally { $("btnHelpAsk").disabled = false; }
+  finally { $("btnForgotSend").disabled = false; }
 }
 async function redeemLoginCode() {
   const account = $("help-account").value.trim(), code = $("help-code-input").value.replace(/[^0-9]/g, "");
   const pass = $("help-pass").value;
   if (!account) return helpFeedback("請輸入姓名或帳號。");
-  if (code.length !== 8) return helpFeedback("開通碼是 8 位數字。");
+  if (code.length !== 8) return helpFeedback("驗證碼或開通碼是 8 位數字。");
   if (pass.length < 8) return helpFeedback("新密碼至少 8 碼。");
   if (pass !== $("help-pass2").value) return helpFeedback("兩次輸入的密碼不一致。");
   $("btnHelpRedeem").disabled = true; helpFeedback("設定中，約需幾秒鐘...", true);
   try {
     const done = await publicAccountApi("redeemCode", { account, code, password: pass });
-    closeLoginHelp();
+    closeAuthBoxes();
     $("login-user").value = done.account; $("login-pass").value = pass;
     await login();
   } catch (err) { helpFeedback(err.message); }
   finally { $("btnHelpRedeem").disabled = false; }
+}
+
+// ---- My account: registered e-mail ----
+let myAccount = null;
+async function refreshMyAccount() {
+  try { myAccount = await adminApi("me"); } catch (err) { myAccount = null; console.warn("my account", err); }
+  if (currentSession && myAccount) erpStorageRemove(localStorage, "hg_join_receipt");
+  const snooze = Number(erpStorageRead(localStorage, "hg_email_later") || 0);
+  $("email-banner").hidden = !(myAccount && myAccount.mail && !myAccount.verified && Date.now() > snooze);
+  renderMyEmail();
+}
+function renderMyEmail() {
+  const box = $("my-email"), m = myAccount;
+  box.hidden = !m || (!m.mail && !m.email);
+  if (box.hidden) return;
+  $("my-email-state").textContent = m.verified ? `已登記：${m.email}。忘記密碼時，驗證碼會寄到這裡。` : m.email ? `已填 ${m.email}，還沒驗證。按「寄驗證碼」完成驗證。` : "還沒登記。登記後，忘記密碼可以自己重設，不用等人處理。";
+  $("my-email-input").placeholder = m.email ? "要改才填新的 Email" : "name@example.com";
+  $("btnMyEmailRemove").hidden = !m.email;
+}
+async function myEmailAction(kind) {
+  const say = (m, ok) => hgFeedback("my-email-feedback", m, ok);
+  try {
+    if (kind === "send") {
+      const email = $("my-email-input").value.trim();
+      if (!email && !(myAccount?.email && !myAccount.verified)) return say("請輸入 Email。");
+      say("寄送中...", true);
+      const r = await adminApi("emailStart", email ? { email } : {});
+      $("my-email-code").hidden = false; $("my-email-code-input").value = "";
+      say(`驗證碼已寄到 ${r.email}，${r.minutes} 分鐘內有效，也請看垃圾信匣。`, true);
+    } else if (kind === "confirm") {
+      const code = $("my-email-code-input").value.replace(/[^0-9]/g, "");
+      if (code.length !== 8) return say("驗證碼是 8 位數字。");
+      say("確認中...", true);
+      await adminApi("emailConfirm", { code });
+      $("my-email-code").hidden = true; $("my-email-input").value = "";
+      await refreshMyAccount();
+      say("Email 已登記完成。", true);
+    } else {
+      if (!confirm("移除登記的 Email？之後忘記密碼，要請楊翊晟給開通碼。")) return;
+      await adminApi("emailRemove");
+      await refreshMyAccount();
+      say("已移除。", true);
+    }
+  } catch (err) { say(err.message); }
+}
+
+// ---- People administration (one list, one button per person) ----
+const STAFF_URL = EMULATOR_MODE ? "http://127.0.0.1:8788/rpc/" : "https://stsbxxredsudldyxwqpw.supabase.co/rest/v1/rpc/";
+const STAFF_KEY = "sb_publishable_Ii9luYqjDErotcRxiBVEtw_StDtZc5w"; // public key, same as the case pages
+let staffList = null, staffNote = "", personView = null;
+async function staffApi(fn, body = {}) {
+  const sharedAuth = sharedEmployeeAuth();
+  await sharedAuth.authStateReady();
+  if (!sharedAuth.currentUser) throw new Error("請登出再登入一次，才能更新案件背表名單。");
+  const token = await sharedAuth.currentUser.getIdToken();
+  let res;
+  try { res = await fetch(STAFF_URL + fn, { method: "POST", headers: { "Content-Type": "application/json", apikey: STAFF_KEY, Authorization: "Bearer " + token }, body: JSON.stringify(body) }); }
+  catch { throw new Error("案件背表名單目前連不上。"); }
+  const data = await res.json().catch(() => null);
+  if (!res.ok) throw new Error(res.status === 404 ? "案件背表名單的連動還沒開啟。" : (data?.message || "案件背表名單更新失敗。"));
+  return data;
+}
+async function loadStaff() {
+  try { staffList = await staffApi("case_staff_list"); staffNote = ""; }
+  catch (err) { staffList = null; staffNote = err.message; }
+}
+const staffRow = uid => (uid && staffList ? staffList.find(s => s.uid === uid) : null) || null;
+const staffOn = uid => staffRow(uid)?.active === true;
+async function setStaff(uid, name, active) {
+  if (!staffList || staffOn(uid) === active) return "";
+  try { await staffApi("case_staff_set", { p_uid: uid, p_name: name, p_active: active }); return ""; }
+  catch (err) { return "案件背表名單沒有更新：" + err.message; }
+}
+const roleOptions = selected => ["OPS", "ACCOUNTING", "MANAGER", "SENIOR", "STAFF"].map(k => `<option value="${k}" ${k === (selected || "OPS") ? "selected" : ""}>${roleLabel(k)}</option>`).join("");
+const todayTaipei = () => new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Taipei" }).format(new Date());
+const when = v => v ? new Date(v).toLocaleString("zh-TW", { hour12: false, month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }) : "-";
+function personSystems(p) {
+  const st = accountState(p), homeOk = !!p.uid && p.home === "ok" && (p.linked || p.admin);
+  const homeWhy = HOME_STATE[p.home] || (homeOk ? "" : "員工系統尚未對應");
+  const chip = (label, on, why) => `<span class="hg-chip ${on ? "on" : ""}" title="${escapeAttr(why || "")}"><i class="fa-solid ${on ? "fa-check" : "fa-xmark"}"></i> ${label}</span>`;
+  return { homeOk, homeWhy, html: chip("總管理", st.on, st.label) + chip("員工系統", homeOk, homeWhy) + (staffList ? chip("案件背表", staffOn(p.uid), "") : "") };
+}
+function renderPeople() {
+  const { people, joins, requests } = accountOverview;
+  const rank = { ok: 0, pending: 1, none: 1, off: 2, left: 3 };
+  people.sort((a, b) => rank[accountState(a).key] - rank[accountState(b).key] || String(a.employee).localeCompare(String(b.employee), "zh-Hant"));
+  $("people-list").innerHTML = people.map((p, i) => {
+    const st = accountState(p);
+    return `<div class="hg-person ${st.on ? "" : "off"}"><div class="who"><b>${escapeHtml(p.employee)}</b> <span class="small-muted">${escapeHtml(p.role || "")}${p.admin ? "・管理員" : ""}</span>
+      <div class="small-muted">${escapeHtml(p.account)}${p.email ? `｜${escapeHtml(p.email)}${p.emailOk ? "" : "（未驗證）"}` : ""}</div></div>
+      <div class="state"><span class="status-dot ${st.on ? "" : "off"}"></span> ${escapeHtml(st.label)}<div class="small-muted">最近登入 ${escapeHtml(when(p.lastLogin))}</div></div>
+      <div class="sys">${personSystems(p).html}</div>
+      <button type="button" class="btn btn-light" data-person="${i}">管理</button></div>`;
+  }).join("") || `<div class="small-muted">尚無人員</div>`;
+  const joinCards = joins.map((j, i) => `<div class="hg-inbox"><div><b>${escapeHtml(j.employee)}</b> 申請加入 <span class="small-muted">${escapeHtml(when(j.at))}｜帳號 ${escapeHtml(j.account)}${j.email ? `｜${escapeHtml(j.email)}` : ""}</span>
+      <div class="small-muted">${j.locked ? "核對碼錯太多次，請按「不核准」，請本人重新申請" : j.kind === "rejoin" ? "以前有帳號：核准後給開通碼，沿用原本資料" : j.hasMaster ? (j.masterActive ? "人員主檔已有此人" : "離職同仁申請回任") : "新同仁"}</div></div>
+      <div class="row-actions">${j.locked ? "" : `<button type="button" class="btn btn-green" data-join="${i}">核准</button>`}<button type="button" class="btn btn-light" data-reject="${i}">不核准</button></div></div>`);
+  const reqCards = requests.map((r, i) => {
+    const p = people.find(x => normalizeName(x.employee) === normalizeName(r.employee));
+    return `<div class="hg-inbox"><div><b>${escapeHtml(r.employee || r.name)}</b> ${escapeHtml(REQUEST_KIND[r.kind] || "登入有問題")} <span class="small-muted">${escapeHtml(when(r.at))}${r.count > 1 ? `｜第 ${Number(r.count)} 次` : ""}</span>
+      <div class="small-muted">${p ? "給碼前，請先確認是本人" : "名單裡沒有這個人，多半是打錯字或外人"}</div></div>
+      <div class="row-actions">${p ? `<button type="button" class="btn btn-green" data-reqcode="${i}">給開通碼</button>` : ""}<button type="button" class="btn btn-light" data-reqdrop="${i}">略過</button></div></div>`;
+  });
+  const cards = joinCards.concat(reqCards);
+  $("people-inbox").innerHTML = cards.length ? `<h4>待處理 ${cards.length} 件</h4>` + cards.join("") : "";
+  $("people-status").textContent = `共 ${people.length} 人，可登入 ${people.filter(p => accountState(p).on).length} 人。` + (accountOverview.mail ? "" : "寄信功能尚未開啟，忘記密碼會改由您給開通碼。") + (staffNote ? staffNote : "");
+  updateAdminBadge(cards.length);
+}
+function homeOptions(choices, editing) {
+  const live = choices.filter(c => !c.archived), old = choices.filter(c => c.archived), d = v => v || "未填";
+  if (live.length > 1) return [["none", "有兩筆同名在職資料，請到員工系統核對"]];
+  if (live.length) return live[0].disabled ? [["none", "停止登入中，不變"], ["enable:" + live[0].key, "恢復登入"]] : [["none", "已有在職資料，自動對應"]];
+  if (old.length) {
+    const list = old.map(c => ["restore:" + c.key, `復職：到職 ${d(c.joinDate)}～離職 ${d(c.leaveDate)}（末碼 ${String(c.key).slice(-4)}）`]);
+    return editing ? [["none", "離職封存，不變"], ...list] : old.length > 1 ? [["", "有兩筆離職資料，請選一筆"], ...list, ["none", "先不處理"]] : [...list, ["none", "先不處理"]];
+  }
+  return editing ? [["none", "沒有資料，不變"], ["create", "建立在職資料（打卡、請假）"]] : [["create", "建立在職資料（打卡、請假）"], ["none", "這個人不用員工系統"]];
+}
+function openPerson(mode, item = null) {
+  const p = item || {}, editing = mode === "edit", st = editing ? accountState(p) : null, self = editing && p.uid && p.uid === auth.currentUser?.uid, locked = editing && p.admin && !self;
+  personView = { mode, item };
+  $("pm-title").textContent = mode === "add" ? "新增同仁" : mode === "approve" ? `核准加入：${p.employee}` : p.employee;
+  $("pm-note").textContent = mode === "add" ? "填完按一次：人員主檔、登入帳號、員工系統、案件背表一起建好，並產生開通碼給本人自己設密碼。"
+    : mode === "approve" ? (p.kind === "rejoin" ? "以前有帳號的同仁：核准後會產生開通碼，請交給本人設定新密碼。" : "核准後，本人用自己設定的密碼就能登入，不用再給任何東西。")
+    : `${st.label}｜登入帳號 ${p.account}${p.email ? `｜${p.email}${p.emailOk ? "" : "（未驗證）"}` : "｜未登記 Email"}`;
+  const choices = p.homeChoices || [], opts = homeOptions(choices, editing), isCEO = p.roleCode === "CEO";
+  const field = (label, html, wide) => `<div class="input-group ${wide ? "wide" : ""}"><label>${label}</label>${html}</div>`;
+  $("pm-fields").innerHTML =
+    (mode === "add" ? field("姓名", `<input type="text" id="pm-name" maxlength="20" autocomplete="off" placeholder="真實姓名">`) : "") +
+    (mode === "approve" ? field("本人告知的 4 位核對碼", `<input type="text" id="pm-pin" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="請向本人確認">`, true) : "") +
+    (isCEO || locked ? "" : field("角色", `<select id="pm-role">${roleOptions(p.roleCode)}</select>`)) +
+    (mode === "approve" || locked ? "" : field(mode === "add" ? "登入帳號（可不填，空白用姓名）" : "登入帳號（改了之後，舊的也能用）", `<input type="text" id="pm-account" maxlength="30" autocomplete="off" value="${escapeAttr(editing ? p.account : "")}">`)) +
+    (locked ? "" : field("到職日", `<input type="date" id="pm-onboard" value="${escapeAttr(editing ? p.onboardDate : (mode === "approve" && p.hasMaster && p.masterActive && p.onboardDate) || todayTaipei())}">`)) +
+    (mode === "approve" || locked ? "" : field("備註", `<input type="text" id="pm-memo" maxlength="100" autocomplete="off" value="${escapeAttr(editing ? p.note : "")}">`)) +
+    (p.admin ? "" : field("員工系統（打卡、請假）", `<select id="pm-home">${opts.map(([v, t]) => `<option value="${escapeAttr(v)}">${escapeHtml(t)}</option>`).join("")}</select><div id="pm-home-note" class="small-muted"></div>`, true)) +
+    (p.admin ? "" : `<div id="pm-gender-box" class="input-group" hidden><label>性別（員工系統假別用，可不填）</label><select id="pm-gender"><option value="">不填</option><option value="female">女</option><option value="male">男</option></select></div>`) +
+    (p.admin ? "" : `<label class="checkbox-group wide"><input type="checkbox" id="pm-staff" ${staffList ? "" : "disabled"} ${staffList && (editing ? staffOn(p.uid) : true) ? "checked" : ""} ${editing && !p.uid ? "disabled" : ""}><span>可以看案件背表與作業台（內含客戶個資）${staffList ? "" : "｜" + escapeHtml(staffNote)}</span></label>`);
+  const act = (a, t, c) => `<button type="button" class="btn ${c}" data-pm="${a}">${t}</button>`;
+  $("pm-actions").innerHTML = !editing || locked ? "" : (p.hasMaster ? "" : act("disable", "停用", "btn-orange")) + (!p.hasMaster ? "" :
+    st.key === "ok" ? act("code", "給開通碼（重設密碼）", "btn-light") + (p.email ? act("clearEmail", "清除 Email", "btn-light") : "") + (self ? "" : act("disable", "停用（離職）", "btn-orange"))
+    : st.key === "off" ? act("enable", "恢復登入（原密碼）", "btn-green") + act("code", "恢復並給開通碼", "btn-light")
+    : st.key === "left" ? act("code", "恢復並給開通碼", "btn-green") : act("code", p.codeExp ? "重新給開通碼" : "給開通碼", "btn-green"));
+  $("btnPmSave").hidden = locked || (editing && !p.hasMaster);
+  $("btnPmSave").innerHTML = mode === "add" ? '<i class="fa-solid fa-user-plus"></i> 新增並產生開通碼' : mode === "approve" ? '<i class="fa-solid fa-check"></i> 核准' : '<i class="fa-solid fa-floppy-disk"></i> 儲存修改';
+  hgFeedback("pm-feedback", locked ? "這是管理員帳號，只能由本人修改。" : "");
+  $("personModal").classList.add("show");
+  syncPersonHome();
+}
+function syncPersonHome() {
+  const v = $("pm-home")?.value;
+  if (v === undefined) return;
+  $("pm-gender-box").hidden = v !== "create";
+  $("pm-home-note").textContent = v.startsWith("restore") ? "復職後，特休從上面的到職日重新起算；年資要不要合併，請到員工系統核對。" : "";
+}
+function closePerson() { $("personModal").classList.remove("show"); $("pm-fields").innerHTML = ""; personView = null; }
+function personHome() {
+  const v = $("pm-home") ? $("pm-home").value : "none";
+  if (!v) throw new Error("請選擇員工系統要怎麼處理。");
+  const [mode, key] = v.split(/:(.*)/s);
+  return { mode, key: key || "", gender: $("pm-gender")?.value || "" };
+}
+async function savePerson() {
+  const { mode, item } = personView, val = id => $(id)?.value.trim() ?? "";
+  const say = m => hgFeedback("pm-feedback", m);
+  try {
+    const home = personHome(), staff = $("pm-staff")?.checked === true;
+    const base = { roleCode: $("pm-role") ? val("pm-role") : "", onboardDate: val("pm-onboard"), home };
+    let done = null, name = "", notes = [];
+    if (mode === "add") {
+      name = val("pm-name");
+      if (normalizeName(name).length < 2) return say("請輸入真實姓名。");
+      const old = accountOverview.people.find(p => normalizeName(p.employee) === normalizeName(name));
+      if (old && accountState(old).on) return say(`「${old.employee}」已經可以登入，請直接在名單按「管理」。`);
+      const restore = !!old && !old.masterActive;
+      if (old && old.homeChoices?.length && home.mode === "create") { openPerson("edit", old); return say(`「${old.employee}」原本就在名單裡，已改成修改畫面。請按下面的「${restore ? "恢復並" : ""}給開通碼」。`); }
+      if (restore && !confirm(`「${old.employee}」是離職停用的同仁。確定要恢復，並產生開通碼？`)) return;
+      showLoading(true, "新增同仁中，約需十幾秒...");
+      done = await adminApi("invite", { ...base, employee: name, account: val("pm-account"), note: val("pm-memo"), restore });
+    } else if (mode === "approve") {
+      const pin = val("pm-pin");
+      if (!/^\d{4}$/.test(pin)) return say("請輸入本人告知的 4 位核對碼。");
+      name = item.employee;
+      showLoading(true, "核准中，約需十幾秒...");
+      done = await adminApi("approveJoin", { ...base, id: item.id, pin });
+    } else {
+      name = item.employee;
+      showLoading(true, "儲存中...");
+      await adminApi("updatePerson", { employee: name, roleCode: base.roleCode, onboardDate: base.onboardDate, note: val("pm-memo"), account: val("pm-account") });
+      if (home.mode !== "none") {
+        const h = await adminApi("home", { employee: name, onboardDate: base.onboardDate, home });
+        if (HOME_STATE[h.home]) notes.push(HOME_STATE[h.home]);
+      }
+    }
+    const uid = done?.uid || item?.uid;
+    if (uid && !item?.admin && $("pm-staff") && !$("pm-staff").disabled) { const why = await setStaff(uid, name, staff); if (why) notes.push(why); }
+    showLoading(false);
+    closePerson();
+    if (done?.code) showIssuedCode(done);
+    else alert((mode === "approve" ? `已核准「${name}」，本人現在就能用自己設的密碼登入。` : `「${name}」已儲存。`) + (HOME_STATE[done?.home] ? `\n${HOME_STATE[done.home]}。` : ""));
+    if (notes.length) alert("還有一件事沒完成，請再按一次「管理」→「儲存修改」：\n" + notes.join("\n"));
+    await loadAccounts();
+  } catch (err) { say(err.message); if (mode === "approve") accountOverview && loadAccounts(); }
+  finally { showLoading(false); }
+}
+async function giveCode(p) {
+  const st = accountState(p), restore = st.key === "off" || st.key === "left";
+  if (!confirm(restore ? `「${p.employee}」目前是停用（離職）狀態。確定要恢復，並產生開通碼？\n本人用開通碼設好密碼後才會生效。` : `為「${p.employee}」產生開通碼？\n本人設好新密碼後，原密碼才會失效。`)) return;
+  showLoading(true, "產生開通碼中...");
+  const issued = await adminApi("issueCode", p.uid ? { uid: p.uid, restore } : { employee: p.employee, restore });
+  if (restore && staffRow(issued.uid)) { const why = await setStaff(issued.uid, p.employee, true); if (why) alert(why); }
+  showLoading(false);
+  closePerson();
+  showIssuedCode(issued);
+}
+async function onPersonAction(a) {
+  const p = personView?.item;
+  if (!p) return;
+  try {
+    if (a === "code") await giveCode(p);
+    else if (a === "clearEmail") {
+      if (!confirm(`清除「${p.employee}」登記的 Email？之後忘記密碼要由您給開通碼，或本人登入後重新登記。`)) return;
+      showLoading(true, "處理中..."); await adminApi("clearEmail", { uid: p.uid }); closePerson();
+    } else {
+      const active = a === "enable";
+      if (!confirm(active ? `恢復「${p.employee}」的登入？${staffRow(p.uid) ? "\n案件背表名單也會一併恢復。" : ""}` : `停用「${p.employee}」？\n總管理、員工系統、案件背表會立刻不能用，登記的 Email 一併刪除；案件與出勤資料都保留。\n離職日與特休結算，另到員工系統辦「離職封存」。`)) return;
+      showLoading(true, active ? "恢復中..." : "停用中...");
+      // 停用時兩邊各自執行：其中一邊失敗，另一邊仍會關掉。
+      const [main, list] = await Promise.allSettled([adminApi("setActive", { uid: p.uid, active }), staffRow(p.uid) ? setStaff(p.uid, p.employee, active) : Promise.resolve("")]);
+      const problems = [main.status === "rejected" ? "登入" + (active ? "恢復" : "停用") + "沒有完成：" + main.reason.message : "", list.status === "fulfilled" ? list.value : String(list.reason?.message || "")].filter(Boolean);
+      if (problems.length) alert("請再按一次：\n" + problems.join("\n")); else closePerson();
+    }
+    await loadAccounts();
+  } catch (err) { hgFeedback("pm-feedback", err.message); }
+  finally { showLoading(false); }
+}
+async function onPeopleClick(e) {
+  const b = e.target.closest("button");
+  if (!b || !accountOverview) return;
+  const d = b.dataset, { people, joins, requests } = accountOverview;
+  try {
+    if (d.person) openPerson("edit", people[d.person]);
+    else if (d.join) openPerson("approve", joins[d.join]);
+    else if (d.reject) {
+      if (!confirm(`不核准「${joins[d.reject].employee}」的加入申請？申請資料會刪除，對方可以重新申請。`)) return;
+      showLoading(true, "處理中..."); await adminApi("rejectJoin", { id: joins[d.reject].id }); await loadAccounts();
+    } else if (d.reqcode) {
+      const p = people.find(x => normalizeName(x.employee) === normalizeName(requests[d.reqcode].employee));
+      if (p) { await giveCode(p); await loadAccounts(); }
+    } else if (d.reqdrop) {
+      if (!confirm("略過這筆申請？不會改變任何帳號。")) return;
+      showLoading(true, "處理中..."); await adminApi("closeRequest", { key: requests[d.reqdrop].key }); await loadAccounts();
+    }
+  } catch (err) { alert("未完成：" + err.message); }
+  finally { showLoading(false); }
 }
 async function createAccountFromForm() {
   const employee = $("acc-new-employee").value.trim();
@@ -1355,13 +1723,14 @@ function pwFeedback(msg, ok = false) {
 function openPasswordModal() {
   ["pw-current", "pw-new", "pw-new2"].forEach(id => { $(id).value = ""; });
   pwFeedback("");
+  hgFeedback("my-email-feedback", ""); $("my-email-code").hidden = true; $("my-email-input").value = ""; renderMyEmail();
   $("passwordModal").classList.add("show");
 }
 function closePasswordModal() { $("passwordModal").classList.remove("show"); }
 async function changeMyPassword() {
   const current = $("pw-current").value, next = $("pw-new").value, next2 = $("pw-new2").value;
   if (!current || !next) return pwFeedback("請輸入目前密碼與新密碼。");
-  if (next.length < 6) return pwFeedback("新密碼至少 6 碼。");
+  if (next.length < 8) return pwFeedback("新密碼至少 8 碼。");
   if (next !== next2) return pwFeedback("兩次輸入的新密碼不一致。");
   if (next === current) return pwFeedback("新密碼不能和目前密碼相同。");
   const mainUser = auth.currentUser;
@@ -1474,12 +1843,28 @@ $("account-table-body").addEventListener("click", onAccountAction);
 $("account-requests").addEventListener("click", onAccountAction);
 $("btnCloseCodeModal").addEventListener("click", closeCodeModal);
 $("btnCopyCode").addEventListener("click", copyIssuedCode);
-$("btnLoginHelp").addEventListener("click", openLoginHelp);
-$("btnHelpBack").addEventListener("click", closeLoginHelp);
-$("btnHelpTabAsk").addEventListener("click", () => showHelpTab("ask"));
-$("btnHelpTabCode").addEventListener("click", () => showHelpTab("code"));
-$("btnHelpAsk").addEventListener("click", submitLoginHelp);
+$("btnOpenForgot").addEventListener("click", openForgot);
+$("btnOpenJoin").addEventListener("click", openJoin);
+document.querySelectorAll("[data-auth-back]").forEach(b => b.addEventListener("click", closeAuthBoxes));
+$("btnJoinSend").addEventListener("click", sendJoin);
+$("join-pass2").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); sendJoin(); } });
+$("btnForgotSend").addEventListener("click", sendForgot);
+$("forgot-account").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); sendForgot(); } });
+$("btnForgotHave").addEventListener("click", () => { $("help-account").value = $("forgot-account").value.trim(); showForgotStep(true); });
+$("btnForgotAgain").addEventListener("click", () => { $("forgot-account").value = $("help-account").value.trim(); showForgotStep(false); });
 $("btnHelpRedeem").addEventListener("click", redeemLoginCode);
+$("btnBannerEmail").addEventListener("click", openPasswordModal);
+$("btnBannerLater").addEventListener("click", () => { erpStorageWrite(localStorage, "hg_email_later", String(Date.now() + 7 * 86400000)); $("email-banner").hidden = true; });
+$("btnMyEmailSend").addEventListener("click", () => myEmailAction("send"));
+$("btnMyEmailConfirm").addEventListener("click", () => myEmailAction("confirm"));
+$("btnMyEmailRemove").addEventListener("click", () => myEmailAction("remove"));
+$("btnAddPerson").addEventListener("click", () => openPerson("add"));
+$("btnReloadPeople").addEventListener("click", loadAccounts);
+$("people-section").addEventListener("click", onPeopleClick);
+$("btnPmClose").addEventListener("click", closePerson);
+$("btnPmSave").addEventListener("click", savePerson);
+$("pm-actions").addEventListener("click", (e) => { const a = e.target.closest("[data-pm]")?.dataset.pm; if (a) onPersonAction(a); });
+$("pm-fields").addEventListener("change", (e) => { if (e.target.id === "pm-home") syncPersonHome(); });
 $("help-pass2").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); redeemLoginCode(); } });
 $("btnOpenChangePassword").addEventListener("click", openPasswordModal);
 $("btnClosePasswordModal").addEventListener("click", closePasswordModal);
@@ -1515,6 +1900,7 @@ if ("serviceWorker" in navigator) {
     }
     await initializeErpDeviceIdentity();
     await restoreSession();
+    if (!currentSession) refreshJoinStatus();
   } catch (err) {
     console.error(err);
     window.__portalStartup.notice('初始化未完成，請確認連線後重新載入。');
