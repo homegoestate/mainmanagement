@@ -1,22 +1,804 @@
 {
   "schemaVersion": 2,
-  "fetchedAt": "2026-12-02T05:52:40.977808+00:00",
+  "fetchedAt": "2026-12-02T15:07:25.677606+00:00",
   "status": "ok",
   "feedsSucceeded": 26,
   "feedsChecked": 26,
   "errors": [],
   "fetchedItems": 200,
   "total": 200,
-  "latestPublishedAt": "2026-12-02T05:37:30+00:00",
+  "latestPublishedAt": "2026-12-02T15:00:26+00:00",
   "items": [
+    {
+      "title": "【即時新聞】埃森哲(ACN)與印度Jio合資4.8億美元佈局企業AI，搶攻歐美市場商機 - CMoney投資網誌",
+      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNMkhpTGVJYkY0VkhLYlpSakQxRGM4ZlFta3YwUVVzWGNxUVphWlk1NktuRGJER2g0WFJJdENvU20xaUhxWUZPSW1ibjJ6VlpYd3JQcmFGNDAtbEFpLXdjRWtRaEF5WlpTOTN2c0c2ai1zd1lUYzNYN3JKcERTN0RRMDBuUEZNckpsVU1Ra1RZN0w?oc=5",
+      "date": "2026-12-02T15:00:26+00:00",
+      "source": "CMoney投資網誌",
+      "sourceUrl": "https://cmnews.com.tw",
+      "categories": [
+        "ai"
+      ]
+    },
+    {
+      "title": "快新聞／市場聚焦聯準會利率決策！美股開盤漲跌互見 道瓊小漲、那指走跌 - 民視財經網",
+      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1YWG42azAyNXRvbnNnQ05oS3ZwOUtYNTMySzczblVWVjN2aHlFUVpHSjhnbkpxTkNaSm13eDM1UmI2ZXlCRktCOVhBR05FTjBtV1RrRlFTZS05bzdxZGhSQ0Y4OGN0dw?oc=5",
+      "date": "2026-12-02T14:49:54+00:00",
+      "source": "民視財經網",
+      "sourceUrl": "https://finance.ftvnews.com.tw",
+      "categories": [
+        "finance"
+      ]
+    },
+    {
+      "title": "AI 回彈動能回落、Fed 成關鍵變數；英偉達聽證與晶片股震盪牽動美股 - CMoney投資網誌",
+      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPMzNlNXpmY1BYcGIwWktQZmNpS2NGSms4U05GM3NYSmcya3AyUTBlNjVRZGZrVG1oMXp2Mk83bE0xRDZTbkhsMDFwR3pibzRJN3RBd0pFLWhsRkFhc0JPUmx1YXJHNkJoWjhyd3o1YmJQTWhXWFV4RG1PTEg3a2tNb0QybWVXTVR1S0M1UFpR?oc=5",
+      "date": "2026-12-02T14:23:30+00:00",
+      "source": "CMoney投資網誌",
+      "sourceUrl": "https://cmnews.com.tw",
+      "categories": [
+        "finance"
+      ]
+    },
+    {
+      "title": "企業AI競爭邁入執行力時代SUPER 8 Studio 協助中部企業打造AI原生組織 - 蕃新聞",
+      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBjYkQzNG5Kb1Y3SDJiaUszVGxsX3NURERZSC1KUFMzMUFTMENCekV5V2NRTW10OWh3QUJnZF93LVhjU0lBcU1UT3NDQ2M4QjBEWFE?oc=5",
+      "date": "2026-12-02T14:05:47+00:00",
+      "source": "蕃新聞",
+      "sourceUrl": "https://n.yam.com",
+      "categories": [
+        "ai"
+      ]
+    },
+    {
+      "title": "澳幣：經濟成長降溫，澳洲央行延長暫停調整利率的時間 – 大華銀行 - www.tmgm.com",
+      "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNZzRsZkJ2ay1VTEtKMV81aUtOeG1WT2wyTThERFMzb20xSVZTSUVFM3VpMVpEWWFpb0ZEelZiXzNESFpCT2pDbUt3XzZnYzBJS2hhU0lZTVRQME5MeElCREp3Z0tfU3RsZ0hCRThubU1PaUJmenRJUnMyaWx1UEVfdENLajFRaVUybHVjMVZIbkN1VDhNUEFsWWx0TTRaNG9RZnQyZVJwYnlodEJsTE12RmFnUjZJdTV6Wk5EMWFpMDE?oc=5",
+      "date": "2026-12-02T13:57:20+00:00",
+      "source": "www.tmgm.com",
+      "sourceUrl": "https://www.tmgm.com",
+      "categories": [
+        "finance"
+      ]
+    },
+    {
+      "title": "台中捷運綠線4大土地開發案進度曝光！四維國小站完工、南屯站動工車站周邊街區跟著升級- 生活新聞 - PChome Online新聞",
+      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPOVM0R1JjSlY1ZGVGdXZGczdHS0p3MFhxZVZFb3lMcXp0VUFwWEFiTFNOS0s5NjZHTkZRcXJRQnc1Wm1aSTlCWVdNTzNyajJVME9DSVpyckRDLUVCNjVUYzVtblZSLUU3ZnRIQ3ktZHg3M3ROSENTMEpIZWRKUzJvelJpQzh2eDRX?oc=5",
+      "date": "2026-12-02T13:44:17+00:00",
+      "source": "PChome Online新聞",
+      "sourceUrl": "https://news.pchome.com.tw",
+      "categories": [
+        "land"
+      ]
+    },
+    {
+      "title": "波蘭茲羅提：波蘭央行鷹派展望支撐PLN - BBH - www.tmgm.com",
+      "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOd1U4ZnhUQWxpaEdsTWQ2OXowVWljdXhQNEhZNzhSdkNMR1pWLTZYOGYtUk1NcWtXMTdYX2NJMEpHM1BXZWpUeE12ZXk0TDUwSHFWSWZ2eFlvNl9RbVlVVHQ3YnEzZU5qZk5kTUdTR1A4NkYzTkN5Zl9JMFdUNEJSUE1BeWM1T0JPLUllMVJlaXRYRU5sNGlhWnlZanRPcnAwUE9QYW9Yd0NwM0RJVlNRVVJLeGZwOWM?oc=5",
+      "date": "2026-12-02T13:34:32+00:00",
+      "source": "www.tmgm.com",
+      "sourceUrl": "https://www.tmgm.com",
+      "categories": [
+        "finance"
+      ]
+    },
+    {
+      "title": "#財富加速移轉 兩大制度改變，民法特留分修正、贈與稅免稅額增加 - 商周",
+      "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBLaG1tQm9qaVllME1STXFZVnFpeTZFQUQyUjRzeGVhZGZkRHoyZHJxX0Y0VlRHZTdCM2xRaTI1ZU9HY1lrUEVRMDE4N2piamttcDU1Z0JrZ0tKWkM2bHFyRGJ6Y0R0Z0l3SURPMF9EZ3g?oc=5",
+      "date": "2026-12-02T13:29:39+00:00",
+      "source": "商周",
+      "sourceUrl": "https://www.businessweekly.com.tw",
+      "categories": [
+        "tax"
+      ]
+    },
+    {
+      "title": "#AI搶電 AI帳單誰埋單？美國逼企業付、台灣凍漲國庫付 - 商周",
+      "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1kSnI3TzJXbFdOQlc5ZTRPaEZYVDhlYkVWU2tOYzdiS2NFMnNJWmlDQ21uaFBWcDJ2M0w3ai1CclhyVXdBZWsxQmRreHFXU0VIcWRVVEVpc0s2RmM4Z2tCb05GUE0wMEROSDhsSVBwUXA?oc=5",
+      "date": "2026-12-02T13:29:33+00:00",
+      "source": "商周",
+      "sourceUrl": "https://www.businessweekly.com.tw",
+      "categories": [
+        "ai"
+      ]
+    },
+    {
+      "title": "美新創推平價 AI 上下文層 中小企業無數據團隊也能串接內部資料 - 商傳媒",
+      "link": "https://news.google.com/rss/articles/CBMitgNBVV95cUxOd1lIMEZwMVVidnRiNUxhMGJ3c1NMbzJESWdqbmNHV1pCaFdsNWFva1JSNmFKem9TOFcwX0VNVlV4OXRqVmQzYTFSZ2I4MzktLV8yQllJOWNDZkotanpNSF84TDBfRFJTZnJZLW90RFFKYVZlX09QNGE3Z1hTTVZHQWZFUkJYTGNVY3J4ZnJxa21FX3ozNWIxQmlFLS0zVmRpT21GLTd0VjVYMDZTdWozSWZnU2ZadlN3NFk3X0l0YWIteGFpZkoyVE5sRGVTZDFSQWFzRjgzUUdCOWJtdk9ra00tb3gzMWkzaXNmTVZkVDAtdDJJb1RSd0U0bE03QWZHeE84YTdyMFFnRkZpTGlSdE9iSkJHODdiMDZlT3FDQ054QXV3aDVrcUhxaXVIMlFaYUNXRHFNeEp1RXVzSDMtMVpLa2ZPTXBEeUNVVTBGTGszQTc1MFVZbl9vWE1IOFdpd1dvTjJYcC0zZzdvRk5UcHh6RTY2NjRrWElFYkZHelJoNV90QnpiQUNmR1laT09lcnMzN0ktaXdQOFJJb3Q3YUNKRGVDSlRocjdjS1RfT2lIczlhLXc?oc=5",
+      "date": "2026-12-02T13:14:34+00:00",
+      "source": "商傳媒",
+      "sourceUrl": "https://sunmedia.tw",
+      "categories": [
+        "ai"
+      ]
+    },
+    {
+      "title": "利率還沒到頂？93名經濟學家全押Fed下周升息 明年恐再升 - 鉅亨網",
+      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFAxeldZMTBMNnYzeXFNc1oxc202ZDEzZmVpdmxMZEljZS1ydFRMM2VNYkJDYml4aTlvTjJnZ2xGSjJaVkd0OS1CRGNSVG9GRmc?oc=5",
+      "date": "2026-12-02T13:00:11+00:00",
+      "source": "鉅亨網",
+      "sourceUrl": "https://news.cnyes.com",
+      "categories": [
+        "finance"
+      ]
+    },
+    {
+      "title": "憂政策急轉彎？Fed下周才準備要升息 已有人押注最快2027年底降息 - 世界新聞網",
+      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9nNXMxRlFENkRpa1B2RUk5Rk12S0p4WVo3RTViWDFxNEV6U05MT0RBZVFVdTFPUnk2eHNSdzNDOGRLR3ZNdUhOb2l3YS01cnRmdDRIbXNySF9SeU82NXZJbTZlbndEVUnSAWdBVV95cUxPZzVzMUZRRDZEaWtQdkVJOUZNdktKeFlaN0U1YlgxcTRFelNOTE9EQWVRVXUxT1J5NnhzUnczQzhkS0d2TXVITm9pd2EtNXJ0ZnQ0SG1zckhfUnlPNjV2SW02ZW53RFVJ?oc=5",
+      "date": "2026-12-02T12:59:23+00:00",
+      "source": "世界新聞網",
+      "sourceUrl": "https://www.worldjournal.com",
+      "categories": [
+        "finance"
+      ]
+    },
+    {
+      "title": "Fed 又要升息了！？現在買債券，該注意哪些事情？ 這次要研究的是玉山嚴選非投債（00988B）-股人阿勳 - CMoney投資網誌",
+      "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQeGJCcHkyUU1xT200b3k3VUNoRHg0T1VxRGdaZlQ3WGROWWZqS3VoWms4TjRWSlZHSkdLN2pCMDlQQTNDNmU0U0oxZFZxSUQ1aHdVNURlR19CdU1OczY2NmVaazA4cHFIQUUtbkcwVHI5MXpJTXdLYVdTeVpYVHRpWUZ0eklmQQ?oc=5",
+      "date": "2026-12-02T12:40:51+00:00",
+      "source": "CMoney投資網誌",
+      "sourceUrl": "https://cmnews.com.tw",
+      "categories": [
+        "finance"
+      ]
+    },
+    {
+      "title": "下周才準備要升息...竟已有人押注 Fed 最快2027年底降息？！ - 經濟日報",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1YVDZtYzA1Rk0wblRQc1o3WUNSNEloUkVDdWlwOUowQUlpbjJiZWZYVlllOHZfTW02M0hDWGRRWC1EM1dDNW1jNlBnTl9pcFpWTm1XM3dRZlVyUdIBX0FVX3lxTE8zSllnS2p1TTZpZTZGRkJRcG9ycDZCeEg5b3lfUG00bFpia1M5bjZHN2sxS2lodHhzZmZZc3VZVl9WT29hdV9FNlFyemNSdkpNMExZQjhlRlFVSVFRR2RZ?oc=5",
+      "date": "2026-12-02T12:39:52+00:00",
+      "source": "經濟日報",
+      "sourceUrl": "https://money.udn.com",
+      "categories": [
+        "finance"
+      ]
+    },
+    {
+      "title": "大陸央行逆回購淨回籠逾1年最大 公債利率創新低後關注監管進一步訊號 | 大陸政經 | 兩岸 - 經濟日報",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5FdnQwZk1SQXZnVG1QWXJ2Z3VwRG03V1ZjR25taGtQaUYzSHpiREdxV2Npbmh4VkEwbUg4U1FXbFdxUzc4T1U4cWp1MlFqU0d0aDllWHpSSDlxdw?oc=5",
+      "date": "2026-12-02T12:15:55+00:00",
+      "source": "經濟日報",
+      "sourceUrl": "https://money.udn.com",
+      "categories": [
+        "finance"
+      ]
+    },
+    {
+      "title": "黃偉哲肯定《地政8年，幸福台南》專書 見證台南市地政建設成果與城市蛻變 - 台灣民眾電子報",
+      "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFAweUc5QUxzMnJUQS1pa3ZPbG5mamxwSEVtM2xlUTRBQmpldzV1ZURtSzZDckZRbXh0MFctdmlOMUN0QlBGMmpqYw?oc=5",
+      "date": "2026-12-02T12:09:46+00:00",
+      "source": "台灣民眾電子報",
+      "sourceUrl": "https://www.allnews.tw",
+      "categories": [
+        "law"
+      ]
+    },
+    {
+      "title": "【即時新聞】Anthropic(ANT)獲目標價上看120美元，AI定價與代幣使用量成獲利關鍵指標 - CMoney投資網誌",
+      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPSEJJYTk3VmZ1SVFwM1Y5OVZkU2lDVERhbHkyaDlOZU81X0xQWXk2VWgyY25ZZ2NmZDJHS3NDWWZENmpDcmR5Y2I0VXdZcGJPbDhZMVJfRlNvY3dkclFKQlU3RDItUnFEbE01MFd3Y184OUxQM0hqZXlueTFudHN3d0QzVjVRWWlaVUpXczFKVGc?oc=5",
+      "date": "2026-12-02T12:03:04+00:00",
+      "source": "CMoney投資網誌",
+      "sourceUrl": "https://cmnews.com.tw",
+      "categories": [
+        "ai"
+      ]
+    },
+    {
+      "title": "俄羅斯統計局遭網攻延發數據 央行擬依內部調查定利率 - 民視財經網",
+      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9Cd3UxZlgyZlpxV202MFc2bVNTQ2xBX1d1SUdLa1pYNTJwVmNUYU5JbzdlbWR4S1lIeEFVaHFHT0ZoYUZJNXZabmc0LXJDQU9DWUtjZkxXdjVFUmVYUm5UMnk4RVZsZw?oc=5",
+      "date": "2026-12-02T11:42:34+00:00",
+      "source": "民視財經網",
+      "sourceUrl": "https://finance.ftvnews.com.tw",
+      "categories": [
+        "finance"
+      ]
+    },
+    {
+      "title": "AI低價補貼時代告終，企業買家先看價格再談效能 - BigGo 財經",
+      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9YeGZKajZCR3hlUzVSTE9DdXhLM2dpTk1sNExMYzFMOThaTjB6R0s2dld0RDJhb29mN3JjTXRKbXRnalFtX0dGTGV1bHN1RTdvbnMyT05MMVRZcGdtNV9pWkpBRzM3b25jeGs2cVh0LUJUTWZjaVgyQnNn?oc=5",
+      "date": "2026-12-02T11:26:00+00:00",
+      "source": "BigGo 財經",
+      "sourceUrl": "https://finance.biggo.com.tw",
+      "categories": [
+        "ai"
+      ]
+    },
+    {
+      "title": "AWS 推出全新 AI 控管功能 智慧模型路由助企業大砍半數成本 - 商傳媒",
+      "link": "https://news.google.com/rss/articles/CBMijgNBVV95cUxPNF9LdHdlVTFBVTFIOEg3aWxJaExlMkdDOVFCLTJ5Nl9BWmNYZS1EMTF1a0hjcjNsVmsyT3N6ZDVWbXNOOW5xNjBHSTRacUhOLW90X3hLVl9zTWFBanVKbmswclJaX20zM25Fa195NGpoTTR3amNGZjVrclQxdV9BWkhlYW1jYy1ZZVozYnhYWlBOT2NSVDZzOHc0aUJydkdkekRpSTJGY05VVmdhaUpFWUZkQ3pGOWpUMHRKbHUwaE8yZFU0bnAybEJ3X0Ixb2VlQlBHT0o2SWZaekhOdkxrM3VtYjJLX1REMDdGeWNmZEN3RzlVZ0g5bG45MFdvMGVoSkpoU09NQlNkdlpGajF4Wnh5VVJsRER5cUhyWU8zY1RDR3RFMERIOWM0akhKV2V6NXc2aXRSVXZhdDE0UHgzY0tpbm90MWh1SFdvblJIWW1LaDFLTm1McUFrb1VPb1F4XzV3R05uYnNOSXpGZ0RZd01UT0FZZFJpNVZDLS1GZ2VJY0RMZWoxN3QyRjhfZw?oc=5",
+      "date": "2026-12-02T11:25:48+00:00",
+      "source": "商傳媒",
+      "sourceUrl": "https://sunmedia.tw",
+      "categories": [
+        "ai"
+      ]
+    },
+    {
+      "title": "Airwallex 增設 AI 長 瞄準財務部門八成重複任務自動化 - 商傳媒",
+      "link": "https://news.google.com/rss/articles/CBMi2gJBVV95cUxQcG5KTVlkLW1VcEpNYkV5ZVBlVXVYcFBIWVl5a2lnUTNZZUxfeENTWXhwOXNTV0VMWlRrUGZBSDdMMk1USHVsdDRxbkZXQjVZNGkzeFBhOFlNakQ5c0ZkTTl6NW5yMnU4WHI3NXBISUxKbGE0Wk55S3ZvTktsd0pyNDktLWZQTGo2clRad1ZMSEc4ZzhXWkdkZnZIS2MzYW1ITFl1LXROV202aGh2Zkg1Y3VhcVBqQzhud1dLX1llamR4czVQR1hJbi1xcElHd1ZFNEFoV2dSZ3NjWXRYZTBvd2M3SnpjeVM0aHEwT3U3ay1BSXlJdzRIaExUVDZ0bjhXblBZdDRNS1VibHJWVUN5a2JIM19hTmd3Z01qTzE3WGY3WVBiYlVxVm1RUFB5ZUVXOGF6SHpBZFN1SWw4anRPNXY0VUtUbF9ORDlUZHg1Q00yWGtmbnpiaVl3?oc=5",
+      "date": "2026-12-02T11:16:30+00:00",
+      "source": "商傳媒",
+      "sourceUrl": "https://sunmedia.tw",
+      "categories": [
+        "ai"
+      ]
+    },
+    {
+      "title": "國稅局：申報房地合一稅買發票虛列成本 恐遭詐又挨罰 - 聚財網",
+      "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE84S0JPeWEwbTNXaE82TGtPSktxTENLNFRMclUtcFh4enE2NVhjakRfTnBtcExxcGZqeGg1cVJPbnBfNjZ1UFFNQ0JIdjE?oc=5",
+      "date": "2026-12-02T11:15:09+00:00",
+      "source": "聚財網",
+      "sourceUrl": "https://news.wearn.com",
+      "categories": [
+        "tax"
+      ]
+    },
+    {
+      "title": "新竹市政府持續推動智慧地政服務 115年再獲績優獎 - LIFE 生活網",
+      "link": "https://news.google.com/rss/articles/CBMiyAJBVV95cUxPbnZnTmQzVHJJRVFUdXRkVV94VGdDbGZ5WHNQd0dRSGhSTEloaUE0RDBSN1p5VnJvUDY5allPd2UtWmpfYWY3RTB0Zi1DOEFHUk9ud3A4VWhid2c3Yk5xN2UtY0Q2NXFDbUd0Sml5RnZadWR2Q0tWM0ZSQ0syUVNxR3NGdjhXWjd0Ri1rXzRNOVVxajM5Um5OQ2xmanQwNlJ2S0xtZUUwZGR2YUZEQno5TktEMlFYZW9TbkZ1YjlDcVo0N0ozcm5qb2tqTWNLU0RnTGdac2h3V05McUZLWHhvLWdmcURteF9MYnBJdjYyaUdCVXdFbjNmamFYMkNPTzFWQlBCcHA1bDNPM3VySW1ILWJVMjViNUZKLUs1emNCQXNfdk83VlQtYnFzQk1aenNMdjRWRjBnclhRbGQtd3NuNnFBMUpYaHdn?oc=5",
+      "date": "2026-12-02T11:12:14+00:00",
+      "source": "LIFE 生活網",
+      "sourceUrl": "https://life.tw",
+      "categories": [
+        "law"
+      ]
+    },
+    {
+      "title": "國稅局：申報房地合一稅買發票虛列成本 恐遭詐又挨罰 - 經濟日報",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1HTUYydFpHa1FJZW5LejVLdUJRdFphNjNHd2pJM1RPOHZuME9aZUJBUjVudHdVWHgyLVNRNko1c21sU0VQeVdRNEltTHlTaXI5YWFGTU14OWxsZ9IBX0FVX3lxTFBGR2psZlctanZlMjRyUEJNcUFRN2hxWGEtX3llTWx6SXZSR001YlBDNmFJQlJBc19DWmxrV0l2UmRkVGZ6SVVXdEt2Ujl5RGw5S2JhRW9DNlBhTkNLRDdn?oc=5",
+      "date": "2026-12-02T11:00:29+00:00",
+      "source": "經濟日報",
+      "sourceUrl": "https://money.udn.com",
+      "categories": [
+        "tax"
+      ]
+    },
+    {
+      "title": "企業導入AI可能無意間觸法 勞動部最新指引出爐日曝 - Yahoo新聞",
+      "link": "https://news.google.com/rss/articles/CBMi3wJBVV95cUxPcDU3bVhHa1I0Um5kUm9kYlA4T3owbVZqN2FOVF80WUNlRGtxSVNVRHNRXzM1ZzVqNVM5VUMtUE1MZ2dsYmpWWWlvMy1fNkxLRWo1dEd0Wk9mSTF5QTlmdmpHTlpST1F4T2hjVW9Rd0R6UVp5bG0wNHljOXloblJZZTYtOEdjRnZNLUJrRndrc29aUmhUejUtb3ptR0xyNU5RSW5haWFlbjhIZzlocUt1ZkRNcmxjTEtwRDVEWUF2MFRzOVBwRnRGQ2FpcXpOR3pjc28yTUhZSnlHTldoemlvU3MwTE9aYmllZmhDYzZ0cFlJbUVncmdWd0kzaTM1czhDRU1XX2o2QVU4UDhwUjk2c1NlWW11Z1Z4cWNyNThmclMzUGxFNnBfa1NHWHR5TnNvQW9XRWdDM2FoU2dyQ0E1cS1TSmt0a1VCNXg5cWVKYVhYZ3VkaW9EbE02X0VKbU0?oc=5",
+      "date": "2026-12-02T10:56:00+00:00",
+      "source": "Yahoo新聞",
+      "sourceUrl": "https://tw.news.yahoo.com",
+      "categories": [
+        "ai"
+      ]
+    },
+    {
+      "title": "年底買賣、贈與土地注意！晚1天申報 「土增稅」荷包大失血 - 好房網News",
+      "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFA0YmliUmtMVWdvdHpEWUE0RFFJeEpJU1ZDWVdkd3ZPNjBaYm5ub2VFeVg1amhGM1VXVFlzNFBFdzZiYzB1azNEYWVlajlxY0ZWUlNJOUtyd2d2Z2VXZnpabkhhakVLWTk2Uzg3SDgwMlTSAXBBVV95cUxQNGJpYlJrTFVnb3R6RFlBNERRSXhKSVNWQ1lXZHd2TzYwWmJubm9lRXlYNWpoRjNVV1RZczRQRXc2YmMwdWszRGFlZWo5cWNGVlJTSTlLcndndmdlV2Z6Wm5IYWpFS1k5NlM4N0g4MDJU?oc=5",
+      "date": "2026-12-02T10:31:00+00:00",
+      "source": "好房網News",
+      "sourceUrl": "https://news.housefun.com.tw",
+      "categories": [
+        "tax"
+      ]
+    },
+    {
+      "title": "AI浪潮下 一大批程式設計師被擠下牌桌 - 鉅亨網",
+      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE91YjFwcGxhYmpOZC1IWmRYNzhicDJxVTBwVXo2ZVYwT1YwYm5TaExaU2dqSW42NHFSSkdMY1dVQzM3WkdTc0MxSlRjUEM3b0U?oc=5",
+      "date": "2026-12-02T10:20:06+00:00",
+      "source": "鉅亨網",
+      "sourceUrl": "https://news.cnyes.com",
+      "categories": [
+        "ai"
+      ]
+    },
+    {
+      "title": "房價軟著陸！六都僅北市年增0.76% - 台灣好報",
+      "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1lVzNfMEQ4ZTRjekFtbUVBZUV2ZHBuMWRNSTQ2dHUtdGNYcmxPTDN4eEEtV2ZodTUzZGdpbGtvMERLdV9QRXNxNVpIeUxnbVUyTUhz?oc=5",
+      "date": "2026-12-02T10:19:18+00:00",
+      "source": "台灣好報",
+      "sourceUrl": "https://newstaiwan.net",
+      "categories": [
+        "market"
+      ]
+    },
+    {
+      "title": "防黑客自動化攻擊 政府向中小企推免費 AI 保安掃描 - 電腦廣場",
+      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQQ043VjBrTThMSDIwdzZ5ckJMWklERnBXM1RjZUxVVDNkYXBSWk1vVWV1eU9vdDFBUDg4WDJvaEdfS2VNSnV3RnJxVXhja0gzUlZoY0dUUElBV2RfeE5LdDB0VE5EVTFvTnlicTRIemRVa3dJNy1hdG1IbUNrZFZHQXBDWEtrYlJxblhvU2JjcVJDdVdzbWxQdnRuTmF3aHM?oc=5",
+      "date": "2026-12-02T10:17:03+00:00",
+      "source": "電腦廣場",
+      "sourceUrl": "https://www.pcmarket.com.hk",
+      "categories": [
+        "ai"
+      ]
+    },
+    {
+      "title": "美債殖利率破5%! 聯準會12月升息箭在弦上| 金融 - 非凡新聞台",
+      "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5aOG5NTVh6NGMxYjRLVC05cVZLMW54X0wyOVlISWFJcHRUYzQzQy1iTUtDanA0NV8yTHhNRjJ3WW5FbDVTRG11YklxcG5TbXE3ZkxDekFIbjlpZFFH?oc=5",
+      "date": "2026-12-02T10:09:30+00:00",
+      "source": "非凡新聞台",
+      "sourceUrl": "https://news.ustv.com.tw",
+      "categories": [
+        "finance"
+      ]
+    },
+    {
+      "title": "仲量聯行助「高雄捷運橘線O9 苓雅運動園區站BC 基地土地開發案」正式簽約- 房市 - 工商時報",
+      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFB0QVhPRUdiOTlCT1VRLTZ0bFpUZjZUa2Nzc2M4c2JPSlJxT1NEa0pFeEZhNlMyaURwYlZnRWFwTUFZbUVNamNZV3FRQ0MtRTNSUm94NWFvWk9PWl85TDlN?oc=5",
+      "date": "2026-12-02T10:02:00+00:00",
+      "source": "工商時報",
+      "sourceUrl": "https://www.ctee.com.tw",
+      "categories": [
+        "land"
+      ]
+    },
+    {
+      "title": "AI狂潮下的「冷戰基礎建設」：從Okta到NetApp，看企業如何為代理型AI時代重塑資料與身分底層 - 美股放大鏡",
+      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPSzZESE1GZ3hfQkZvZVh0Y0gxLUYzMGJTZHF5ZXk0V09zN21SZFhGbHFYbWlwVG5GN3pCT2NkSjBiVS1zSFBSN3AwLXFVVjJ2V0ttZk8tZ3phVlgyMk5OcjRqeTI3RFgzdm9FbmtTZjRyWkloQWZKbHJSNURMd3ZiR1ZHcVh3MFE2bURXNG8yNWFfT29a?oc=5",
+      "date": "2026-12-02T10:00:45+00:00",
+      "source": "美股放大鏡",
+      "sourceUrl": "https://www.forecastock.tw",
+      "categories": [
+        "ai"
+      ]
+    },
+    {
+      "title": "2027年留意經濟五大變數！富邦估Fed明年利率不變 台灣今、明年各升半碼 - Yahoo新聞",
+      "link": "https://news.google.com/rss/articles/CBMipANBVV95cUxPWk5tSVh0c0dtbjVVY0FaSUFqTkdvenc5ZXJKSDFTcWZuMm1lZWpVZDFNZjdOU2Z2QXhQWXh4bHd6WkYxbDgtWlBFTVhNOVdWakF1R1RNcVJxanJWRTZMS1Q5TlZYWUt5R09iVkFPbUZHWDhpdFNQcXhiUE45Q2FoZm0wTVhHczUzR091NzRsXzZkaHRqSWpVVVAyNGY0NmlSbWhxYmFYVFZpM0dHQm5lamUxT0dHc0d5RWFYQXFIZDdfdmhmNFhuZ2ZUM0dvX1hPblcwX2thZnRjOGxTMmlmQ2RUTjNQWVNBREFtRWpfSWJhMWM1VFA5QVpKSW5oRnB0Y3hET0RTQjM4Ym9tcncySjlIZnBTRXRiTFF2LWVJN29sdHBhbWFMNHJDbkRzMVhVZ3NndHFBTzVpT3YyV2tjV0Q3U3pjV0J1RWtWZllKbC02ckwzM3ZvamRlaFBWOFN1MXFrMXBWbnN6UzZ5aWVtam9mdzZxWm1vWjlDUDA0VnNpZ1hDbnZZX2ZnM01pT3dMUF8tdFB6WWFSYmZicG9pMklPb2g?oc=5",
+      "date": "2026-12-02T09:57:38+00:00",
+      "source": "Yahoo新聞",
+      "sourceUrl": "https://tw.news.yahoo.com",
+      "categories": [
+        "finance"
+      ]
+    },
+    {
+      "title": "企業轉型迎融資優勢 第一金看好AI助攻永續 - UDN",
+      "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFAtMWkzUUdobXVLdF81Rk54NUJhNENVMFZZT29Gc1ZvTjZVWTZuLWhiVVlFQ1BIaEpuV0VnY2hrMkhQck1sc2Rub2h6QV8wOTZz0gFWQVVfeXFMTmgzeEVPelBMWVNGSE4zeXFhZ3VjYXVjemUzV0ZoaW5pWDg1MDZlVktNODNqVFNrWHhOaGhlQWtfV3pCeG1INlNtTHpsa0ktclZ1bVhDR2c?oc=5",
+      "date": "2026-12-02T09:44:01+00:00",
+      "source": "UDN",
+      "sourceUrl": "https://udn.com",
+      "categories": [
+        "ai"
+      ]
+    },
+    {
+      "title": "2027年繼承、贈與免稅額雙漲！遺產稅多159萬、贈與稅達273萬 - PChome Online新聞",
+      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPUHEwbk56ODFpaG1IZ2FKWnJpQXRaRDZEWVFYVld0dXcwbTNaRGNGcWlDQUdRenVqY3RGdDBlQ1lZNTY1Xy1zMUFZcHJKb2tCNEg1YnNYUzlqUjRQdTdzZTg3RVEtN3dKM1FhZmZOcDliVDBrNWVCeDRUOFc4dzMxLVJHSTJKOEcz?oc=5",
+      "date": "2026-12-02T09:39:03+00:00",
+      "source": "PChome Online新聞",
+      "sourceUrl": "https://news.pchome.com.tw",
+      "categories": [
+        "tax"
+      ]
+    },
+    {
+      "title": "父母房地分名登記相繼繼承怎報稅？資深地政士邱明芳揭「節稅精算與帶租約出售」圓滿攻略- 生活新聞 - PChome Online新聞",
+      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNSFZxWjFvc0pHY28yUFI0UUJUTDZWdk8tRUVZZTlENHVMVjR2c21ONnBCR3lQU0JZa3FXWTZaWkpua1NKVzhobi1ZbUJjVDJrb2tQR3ZVWm50cDh2a2loOUZFa1BPUzhrZHFlRmdMQmZsYzBaRXRqeDJ3Y2s1MU4xV25PcDhrOG1X?oc=5",
+      "date": "2026-12-02T09:31:08+00:00",
+      "source": "PChome Online新聞",
+      "sourceUrl": "https://news.pchome.com.tw",
+      "categories": [
+        "inherit",
+        "law",
+        "tax"
+      ]
+    },
+    {
+      "title": "AWS 全面推進 AI Agent 布局 深度整合雲端辦公與軟體工程工作流 - 商傳媒",
+      "link": "https://news.google.com/rss/articles/CBMijANBVV95cUxPVXBYbGVLMWFubDNfVHRuSzZKdkRaOWNpQ2JUYU9tMDBIOE5hc1BPM3dCZi1MalU2ZFR2SUkzcG5sM1BkMndBR2Q5SERPNV9haXJPRG54QkRtLXNCVXdva2I3ZWdmY3Bsc2tIR3RsVGZPWkFGaEFNay1vSFNxZGdDVUxKb2VUcFF1RDN0VnFTU0xFUXJVdTUwdXdUS01jT3RTRFRHY1R5VUtRS3l6Z2VxdTdmVl8yV3F1QTJQQXZCT1F6RHhYVmtRVVI3czMyVVdhUHVHVVMtWEVzd0U3YUc5YlQ2am5wT0JUbndXdlZ6eDlwSHFGZmVoR002STlxSEIzZnhyTnlaTDU4dURXZ0VxdnBVOVpCb1VJeFRYSDd0ZHQzU1VZSEhOOEdFWi1YSnNDZV9FekdtVHNMZU9fZzMtM1p5cUt1a0VyWmhCcFFZeUQ3VDZsazhyajdnYWJHbnptY2lYdzBNbDZzazFHWVZhaE00R2hIaTFoN3hfREpPZmFRdXRYaWpTSGVBbEs?oc=5",
+      "date": "2026-12-02T09:30:02+00:00",
+      "source": "商傳媒",
+      "sourceUrl": "https://sunmedia.tw",
+      "categories": [
+        "ai"
+      ]
+    },
+    {
+      "title": "獨家／立院刪上古惡法「兄弟姊妹特留分」 地政士曝2悲劇嘆可惜做半套| 房產 - 三立新聞",
+      "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE43VGk1b0NiRURPbVVmU3dIZGZlT0JXanZ5Uk0wYzhqY05jcDV0Z2doUXhYcjBqNnd3dmNMd1dpSUF2dWRVSEFPaA?oc=5",
+      "date": "2026-12-02T09:19:39+00:00",
+      "source": "三立新聞",
+      "sourceUrl": "https://www.setn.com",
+      "categories": [
+        "law"
+      ]
+    },
+    {
+      "title": "線上遊戲架構全面翻新 AI與自動化成維運關鍵 - 商傳媒",
+      "link": "https://news.google.com/rss/articles/CBMizgJBVV95cUxPbTZObFk0X180UnItWGxGWHdKV0JNNXRvQ2tMYi1rcV9ONXRYamJWakxzdER0ZGxIV01WRHlJMWt4ZTh6M0xPOGRFZ2ZscEtBeG5JaHNhVmlJNFZ4OV9TcFlZQkgtcXZUTlhkY2lxZ0hUZWNDQm1oZnVEeXNlejNENmlKc2dKS1JDR1BUdm83amNoZDlGQWNjZlNRVXd5VkpwWUcxbnppOFZ2YnluVTh2Y1dLNFYtYXllV2VHT0Y2Zmd4QkxTVThUYnllZXNHQmlIX0lacHk0NGhkbXdReFV6elAySXZIWXFabFQ2MzUzMHJQZVNtLU5YUWdReUszVnVRaXFUdi1NQnNJd3dWZmZNUDZpbWJaOEVTY1BfY1V3WHJDdE16aHNjVWlrT0RBeUF1RWhOVjg5MW9fSmJiSjdhYV95am9jWHJvOUtsLTJR?oc=5",
+      "date": "2026-12-02T09:17:45+00:00",
+      "source": "商傳媒",
+      "sourceUrl": "https://sunmedia.tw",
+      "categories": [
+        "ai"
+      ]
+    },
+    {
+      "title": "迎戰AI勒索威脅 Dell攜技成以SRP守護企業資料 - CIO Taiwan",
+      "link": "https://news.google.com/rss/articles/CBMiREFVX3lxTE9pTjdVbHVFNUIyUFBoa1NmYUZad2xJdXBOTlpzXzZVbHB5QWtDeDRodm9fV3hQWmxpblEzZEFKZ2FMLXBy?oc=5",
+      "date": "2026-12-02T09:16:17+00:00",
+      "source": "CIO Taiwan",
+      "sourceUrl": "https://www.cio.com.tw",
+      "categories": [
+        "ai"
+      ]
+    },
+    {
+      "title": "全台房價年跌2.67％！六都僅北市年增0.76% 信義：急跌期慢慢過去 - Yahoo股市",
+      "link": "https://news.google.com/rss/articles/CBMikANBVV95cUxQbnFpcUxkN3JMUmEwZ3p6amtYclVDYUNqTmZZX1lMNk1uOTdXbjlBUGlYSDNlekVUYW50OWU2TTR3UGpqSlVFNUlka3p4ODI2cWV5RW9sM3BCUW5NN014UDZsX1NtZGFNclRHaTd0dEwtMy1CWERiSUkxSWFCMm5zNE04R3FFWVVfbTl6SjlvYkZLQVlEcDhCU0luR3dMRlVJYjVUc2J0c1h1TGY2UGU4amFSeHNxSEJBQWdaNTdfVy15ZFlhbVVUSXAxTEJDS1h2LWJHNXhaalZQQTNlSVo5NEp4TjlUOWdwUTRuc2VSVEdMbG83R3o5VklxNlRHMEZDUVczR2tSNE1fZDhkS1lNeGEyMjVWeVRDdjRHc21SOC1CenZSZmFsb0JRVFRfYVVqbzh6VlVvVjlaU0tpWm1hMHdPTW44T2czVzk5TXdSWUh0MFNxN2QyYWtUa2RPZGw3X2tXWWdDczBCZXJwTzlPMlFTb3NQc01jYmtJNi1JMGluckw2ZmsyX2NrdGVYdERo?oc=5",
+      "date": "2026-12-02T09:15:29+00:00",
+      "source": "Yahoo股市",
+      "sourceUrl": "https://tw.stock.yahoo.com",
+      "categories": [
+        "market"
+      ]
+    },
+    {
+      "title": "芬蘭企業家轉戰軍工 AI國防系統拚自主 - 中央社 CNA",
+      "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1qTEFmNW8tY0VWSmFtSlVjem15OThacUNiXzc5ck9FSUE4N1lqWFk5dWNNSncwc3ZxOUNXSTVYT2djdWNuZlg1UUpucy1WcFFaM0lTQWVsOA?oc=5",
+      "date": "2026-12-02T09:05:39+00:00",
+      "source": "中央社 CNA",
+      "sourceUrl": "https://www.cna.com.tw",
+      "categories": [
+        "ai"
+      ]
+    },
+    {
+      "title": "代理型 AI 恐釀成本債 CIO 須建上下文層統一治理 - CIO Taiwan",
+      "link": "https://news.google.com/rss/articles/CBMiREFVX3lxTE1KckF2YkZjQ19NSldFSGllV1RGLXlUQUJodWR6N29sVXRpcTFyemFVQ2dfcjViVnZ5MHJfemMzelE4Smhf?oc=5",
+      "date": "2026-12-02T09:01:13+00:00",
+      "source": "CIO Taiwan",
+      "sourceUrl": "https://www.cio.com.tw",
+      "categories": [
+        "ai"
+      ]
+    },
+    {
+      "title": "富邦金羅瑋：央行年底、明年初各升半碼，新台幣恐貶向 33.5 元 - Business Insider Taiwan",
+      "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9fQlc1YVM3dXI3N1BZSUlGTW9RNHFJN1YybnFkS1VLSi1yU21zOXU3aDhJTUNqYzF1bU5telBvaXZfbHpVeVJ6cmk0ZjFHWXNlYnhKdzNmaw?oc=5",
+      "date": "2026-12-02T09:00:00+00:00",
+      "source": "Business Insider Taiwan",
+      "sourceUrl": "https://www.businessinsider.tw",
+      "categories": [
+        "finance"
+      ]
+    },
+    {
+      "title": "AI 帳單燒太快 GMI Cloud 要從源頭替企業管理 Token 消耗 - Business Insider Taiwan",
+      "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBhcEJrUkZEaTBjV1BMemcxNkFJWGF6RjRKWWtDTW8wZDRjeW9yd29YdUtINUlUd2lZNno2d19XWUhSVFpDY1JNXzB3YmVHdkVTeERobEh4RQ?oc=5",
+      "date": "2026-12-02T09:00:00+00:00",
+      "source": "Business Insider Taiwan",
+      "sourceUrl": "https://www.businessinsider.tw",
+      "categories": [
+        "ai"
+      ]
+    },
+    {
+      "title": "仁寶擬推出新一代企業伺服器，加速AI代理應用升級 - Yahoo股市",
+      "link": "https://news.google.com/rss/articles/CBMi0AJBVV95cUxQT3lYa004REw0WXBMdm0xTEZOaTRuVENDcXlRVm93a2hZR2JoQmFoUU16VkJWRWhyS1ZySUhzUnZ5ZVh3VFAyVFdDX3lxZXVuNE81Q25QWmpGWHhEZG5YLXBUNTluYllCRXh0QS1DYWJkQWxsaHN6ZjNYb050Vkg5QU92OGt2SVptSVVpVVJGaDJSQzNKM3pMa0FwSmgteG9HbVFVNk9CblRsZTJVSzV2a0ZvRFhCMDRXakhUby1xeDRPUW9nRjRTa0xoaGdsQkdfUlpNRnMtN09pY1Y3emhFVVF6LW5YeWpmRnJIODBwd1l1Skg3N1hwZWxQaHlXZmZ1b0xDVXVoRDJXejNuWHhrRDhaLVhxSFpnWDVrU3BfRXpGMXBtbG8tdUVzbkJYUzBZeVdDVkxHRFBBblZaMWFwd1ljRl9XX3ZOVUpVUGRPZFM?oc=5",
+      "date": "2026-12-02T08:43:00+00:00",
+      "source": "Yahoo股市",
+      "sourceUrl": "https://tw.stock.yahoo.com",
+      "categories": [
+        "ai"
+      ]
+    },
+    {
+      "title": "凱鈿LynxOffice上線 搶攻AI代理企業應用版圖 - 鉅亨網",
+      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE40ZDVMQVZmQjQ5UktsNGZiNnVBckdtMEFTVW1pTk5VRmp3ZzBVQnlOZ1d1WDR1NVhDUmVTYUxLaVdQQnRtYlBPaTR3eGFWOWc?oc=5",
+      "date": "2026-12-02T08:35:46+00:00",
+      "source": "鉅亨網",
+      "sourceUrl": "https://news.cnyes.com",
+      "categories": [
+        "ai"
+      ]
+    },
+    {
+      "title": "美國現場／企業不敢放手讓AI Agent上場，AWS執行長點名三道關卡 - 遠見雜誌",
+      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE1fTlVoZ2U1REdZdG56YlAwVm5tYmdaZmJjUmxjaHNnMmdWeG85RkVERnBPUDBpMVpjOE4zQkdkT2I2dlhFSXFldkNTdXJIZw?oc=5",
+      "date": "2026-12-02T08:33:00+00:00",
+      "source": "遠見雜誌",
+      "sourceUrl": "https://www.gvm.com.tw",
+      "categories": [
+        "ai"
+      ]
+    },
+    {
+      "title": "能源戰略左右商用不動產價值 仲量聯行拔擢能源業務全球主管 - 蕃新聞",
+      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE11YUFlNnJQTUprV0Q5d1dOOV81YmRVRlFrc3ZYc19RS1FIOU9JV2RvQjVvOVhFLUJLeE8wdkhWQS1LcUFhcWh1RmUwWTFENGRlVGc?oc=5",
+      "date": "2026-12-02T08:26:13+00:00",
+      "source": "蕃新聞",
+      "sourceUrl": "https://n.yam.com",
+      "categories": [
+        "law"
+      ]
+    },
+    {
+      "title": "〈房產〉房價軟著陸 Q2房價指數全台年減2.67% 六都僅北市微增 - 鉅亨網",
+      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBEMk9DOTQxbU9wTjhpNFB2blU5TEdQWXNQTGJkb3RCZFN4bW1SY2xxYWhxaVg3REFsZE1tcUk3bXBwOXZMWDdfRjlFN1RobVU?oc=5",
+      "date": "2026-12-02T08:23:03+00:00",
+      "source": "鉅亨網",
+      "sourceUrl": "https://news.cnyes.com",
+      "categories": [
+        "market"
+      ]
+    },
+    {
+      "title": "工廠房屋稅減半優惠 需符合3要件 - 蕃新聞",
+      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1WRGhwMmFpbFY3azdXWHhybjlJbEpXcEZVUlpjRHFfVk5hNU1WMWhZMG94enpGb3c5R29XVlRIcFQ4Vm9FWklMSmdVSlpBSUR5N3c?oc=5",
+      "date": "2026-12-02T08:06:21+00:00",
+      "source": "蕃新聞",
+      "sourceUrl": "https://n.yam.com",
+      "categories": [
+        "tax"
+      ]
+    },
+    {
+      "title": "仁寶規劃推出NVIDIA Vera RTX PRO伺服器 全面加速企業AI代理 - UDN",
+      "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9CZWl0bXA5YTA5b253cU9PeEpqem5BMldLamZLbFNJdk1xdHhfMXRNYWY0S2wzQkVCZ0FuRElCd0oxMDVad093SlhOemJXNXBZ0gFWQVVfeXFMTjNNWFZveE1jMmdQSmFtZFF5bTc2Y3pNMTZyMFpkRThfd2pRb0NGVkdzRk1MdlByVVVfcUhEelN3NDVhQ3RwZnFKU3hUTHpTa0h6ZTJGOGc?oc=5",
+      "date": "2026-12-02T08:05:00+00:00",
+      "source": "UDN",
+      "sourceUrl": "https://udn.com",
+      "categories": [
+        "ai"
+      ]
+    },
+    {
+      "title": "AI 代理自主運作引發資安隱憂 美業者提六大課責治理架構 - 商傳媒",
+      "link": "https://news.google.com/rss/articles/CBMijgNBVV95cUxPakpjTzZBYzVrWGNPZzJXbGRjNU0wUXdLQ0pmUWFXb2lhd3BXVXVfNEt6RF9semlOaDhSSmdQQ2d6UDU3b1pCTWI3R04yMTJZMUhUZ2NoZVRLUzNqZWM2WnNhWFpKT0ZaVW13Z193QWlwR2lpOEdLeHdSdGFQcXV0dlc3NGZOTzUzelRfM1RZM0RZY084V1ZTaHY3MmhWcTh4QV9nc2twQmdYQnlzWlBZeGVEdFNGTlhKR1cwUU1Rc1BJd2lqeWFRVU9mSWR1SXJMV1hPbldoRXUwSUdzZm94R0UzR29VLVVoeG5PY0RNdFFCdmNaTTdOYm54QkNKM0Jvekl2MlBiYmd2bXNJN3pULS1NWUE5SW9FSkNsVHJ4TFo2eHItSmF0akpURVZCaXg4N0ZLRDFqRTUwVDdxVnVScFBUVmtKX3dDRHQ5ZElab0RWQUZlOTFuTHhPQkViYlY2TDNsQ3EwS3JHWTZZVXBDSmFZYkNIVXVLVU1kcWFzRjVSenVzcmZNZXktdUJUQQ?oc=5",
+      "date": "2026-12-02T08:04:47+00:00",
+      "source": "商傳媒",
+      "sourceUrl": "https://sunmedia.tw",
+      "categories": [
+        "ai"
+      ]
+    },
+    {
+      "title": "從農地重劃到開發重鎮 黃偉哲肯定《地政8年，幸福臺南》寫下古都新篇章 - 焦點時報",
+      "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9Bb1VGTVFlOFc0NlpxQVdPN2NVdENwRnpNQnRJbjhnVFBlSkFhUnZ6d1F6allEN3A4LURaMl85Ui1QVTJTZEI0M21iekNEWkZYbmlQZWtHYw?oc=5",
+      "date": "2026-12-02T08:03:33+00:00",
+      "source": "焦點時報",
+      "sourceUrl": "https://focus.586.com.tw",
+      "categories": [
+        "law"
+      ]
+    },
+    {
+      "title": "圖解》2027年稅制新制一次看！遺產稅、贈與稅、綜所稅免稅額變多少？ 新舊制度對照懶人包 - 風傳媒",
+      "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9ZOG01QVZoM0x1dUZJZTgyUHRqOTlHOHdCbzRBT3gzYmdNd0UwZ3Z2TWZGalhBbUNEZEEwdlQ2NGFBTUlIc0lZMGdYNHVySGNV?oc=5",
+      "date": "2026-12-02T07:46:00+00:00",
+      "source": "風傳媒",
+      "sourceUrl": "https://www.storm.mg",
+      "categories": [
+        "tax"
+      ]
+    },
+    {
+      "title": "勞動部中旬將推企業導入AI指引 協助雇主不踩法規紅線 - Yahoo新聞",
+      "link": "https://news.google.com/rss/articles/CBMi6wJBVV95cUxNT1VvWmpKdHFGSzM0WnBYdFdHbXB3ZFRDSlExR01WX2JXREJMZVFHNkJUWDF6MEdfajhrZkdGeEFQS0NzVW8zc1NpSHpHeS14WUpoSWdHNVJJcDEzd0VMZDdEdkdxdEVxOUhvZzBKOEV4a09GSHNMUk1Eek11eGFaaWlSa25QOGwtYlpGc0ZpWWtIX3B4S255aGRsaFdFd2ZIaUpiaEVWUFl3c0Y0QnBiZkVwczBXc2ZoWVllRmVsNmNOVTljRmJBM0s5OGQ0VXRRSzY2VzJWOVBFUTMtV3dNMkY1dHRhdmZxaE03ZG1Xc1UtVnhNNUJaQ1k2T0RGR0NzNkt2T3RiRlNoX2ZiWThYR0xUQUhtSXRkb2N6ckx2eFh3VkNRdldZSm1FdlF4UEFpT2lBLUNSUUhCRzRhUnhjbG1Hd0JIZnBRa2pCTjFkN0ZQUUk1R1FaU1N4c1c5aVdZY2VSMmFFekxnc1k?oc=5",
+      "date": "2026-12-02T07:34:38+00:00",
+      "source": "Yahoo新聞",
+      "sourceUrl": "https://tw.news.yahoo.com",
+      "categories": [
+        "ai"
+      ]
+    },
+    {
+      "title": "仁寶擬推出新一代企業伺服器，加速AI代理應用升級- 新聞 - MoneyDJ",
+      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOOV9KRnVNY0E5bm9MaHUxazVFRXhZREVmMHRFcUFmc1hUZ3ZaTE9YRG1YRnhqaEMwX0pYa3JWUGtQZmxzUldrRjFYYk9iSGFMcXEyc3dYRzhTeVNJZklBU2dUY2U1QnNaU3VSeXBXTjBSUEVCYk9ZOEFkWTl0dTYtRzctTjBsVzFOd2xKWjFzeFJadw?oc=5",
+      "date": "2026-12-02T07:34:00+00:00",
+      "source": "MoneyDJ",
+      "sourceUrl": "https://www.moneydj.com",
+      "categories": [
+        "ai"
+      ]
+    },
+    {
+      "title": "美元攀升近21個月高點！日圓貶破160大關面臨干預風險 - 民視財經網",
+      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFB6VUlveFF4TXJIalZ0VXV3STB3Ri1rUW9NamhIU0dqUzNVZGpzM3lvMG1MQ1lwdmIwUWlsTjNFZnJPRk9GbzFtQTA1NklIZjhvbm44SFh2RkFwRjB3RzQ5NEJPU2ljZw?oc=5",
+      "date": "2026-12-02T07:27:11+00:00",
+      "source": "民視財經網",
+      "sourceUrl": "https://finance.ftvnews.com.tw",
+      "categories": [
+        "finance"
+      ]
+    },
+    {
+      "title": "戴爾科技 AI Data Platform 擴展 GPU 加速能力 提升企業代理式 AI 資料處理效能與安全性 - 資安人科技網",
+      "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNQVJwZS0zT19TRzlXb2N3R1cwM1plWGFkdzZyd3RLVjdrQ1UxcjlGeDd3MGc0UWNUUWhtNERKeDVhejVPdldKWUVQOW5vbVRzcXFwQm1sRXVJQzVlbkVJWGdqT3dUcDlMSWo1bU4zb2poMGE1ZllyVFJnZ2ZxdzRLY0xB?oc=5",
+      "date": "2026-12-02T07:09:26+00:00",
+      "source": "資安人科技網",
+      "sourceUrl": "https://www.informationsecurity.com.tw",
+      "categories": [
+        "ai"
+      ]
+    },
+    {
+      "title": "差103萬就還清！夫妻背房貸20年含淚賣房 退休後1開銷壓垮老本 - 中時新聞網",
+      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBWVmYzUXRXZkdnUkJlQzFNNGRJd0ZpZGRSa3lBTTZoVU9QSFhmN2xpbUFINGpDTFVud3JEakF4WmxRM3ByeW5XSFZwWU50MlpGb09kMnNncF8zUkh6cHRr?oc=5",
+      "date": "2026-12-02T06:44:00+00:00",
+      "source": "中時新聞網",
+      "sourceUrl": "https://house.chinatimes.com",
+      "categories": [
+        "loan"
+      ]
+    },
+    {
+      "title": "企業導入AI恐侵害勞工隱私 勞動部12月中公布指引 - 中時新聞網",
+      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5DdGMwRWp6b0ZVVGFfVks3MnFOSkR3eFlBdkQ2SkE5NFVCcFFSM3MwX0RIUDlkOE91WndhZkJsNmlIOGpOYV9DNWthZ0ZKaFd1bHl2RzRMaHZxTnRlc2xMRExKemt3VHR2elRBSFRB?oc=5",
+      "date": "2026-12-02T06:42:56+00:00",
+      "source": "中時新聞網",
+      "sourceUrl": "https://www.chinatimes.com",
+      "categories": [
+        "ai"
+      ]
+    },
+    {
+      "title": "破除 AI 裁員迷思，PolyAI 揭客服離職率破 200% 真相 - TechNews 科技新報",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFB6UGJPaGQtSDdKS29Fd0YxTUdicXNhSzJOVXVpT1J1TlpOQ0FSUVR1NzRTSW0yUW9jb24wX29yclRtVDVCcUtGTldCXzZWQThHbmNfazJ4NGV4Zw?oc=5",
+      "date": "2026-12-02T06:42:46+00:00",
+      "source": "TechNews 科技新報",
+      "sourceUrl": "https://finance.technews.tw",
+      "categories": [
+        "ai"
+      ]
+    },
+    {
+      "title": "2016 年實施房地合一稅：2021 升級 2.0 版，持 2 年內45%、自住滿6 年有400 萬免稅額｜喚月部落格 - moonvoke.com",
+      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE10QVgxZzNFMnllOWRSTzBja0dpbWZOa0dkQ2NyUHdKcGpEZzFGNG9aMUpMZ2gwZTN1ZENPdGxFQTRCTkltVTBfZnNuLW05eWQ0UmIySnhn?oc=5",
+      "date": "2026-12-02T06:42:11+00:00",
+      "source": "moonvoke.com",
+      "sourceUrl": "https://moonvoke.com",
+      "categories": [
+        "tax"
+      ]
+    },
+    {
+      "title": "房市迎曙光？國泰建設：股市資金活水有望挹注 - 591新聞",
+      "link": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE93cllMTHBJRmh3bUhlU2pWT2h2ZFF5ejd5ckY5VmRYMnNsdjF0QUxwSmFVOTVmWG9ydzA5a21nTno5VUYwOHNfS0NB0gFPQVVfeXFMUGtYQjJQdVFRck1Dc1FwYWZVa0RDYl9uSWhIUHY4V2VlUFM3SnRnQ0E2OG9Mamp4Q3BGZ1EyTFFwb3Ryb1JfTjJ0X21fT0xISQ?oc=5",
+      "date": "2026-12-02T06:42:05+00:00",
+      "source": "591新聞",
+      "sourceUrl": "https://news.591.com.tw",
+      "categories": [
+        "market"
+      ]
+    },
+    {
+      "title": "韓國物理AI企業宣告明年為商用化元年，攜手AWS搶攻全球市場 - BigGo 財經",
+      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE8wVVZibXlmWEhmUWZwRzlOVVdDbGxKNUtoY1V4d2p4MVk1SXY2aXdyRURMWllHUS1OemFoWHBpYzVCNzFpS3QzcGlleXA0X29IX0N6d1NCUHpnU0xBQ1dSVWRXNHVNV0hEa2l6QmF2d3hNWW9EaXEwN0dn?oc=5",
+      "date": "2026-12-02T06:36:00+00:00",
+      "source": "BigGo 財經",
+      "sourceUrl": "https://finance.biggo.com.tw",
+      "categories": [
+        "ai"
+      ]
+    },
+    {
+      "title": "明年面臨地緣政治3大經濟關鍵變數 股市掌握AI成長脈動 - ETtoday財經雲",
+      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1PZHVtbVRIckJQZmhESHV3UUFXZTNFN09Db1FqeFNHZUJmWHVURHFrcDNhc0lHMzViQ0p4ZllEdHJxSnBjOU00bUdnTk5WZzU5X0HSAVBBVV95cUxPdGg4TTJOaTI0cFlkTkdrV3JJX0NiVkxCcG9valFyTzhNWVpBYXExUzZnYjlsTTBRSHZxYW5xU21RNVZMdi1YbU8tMUdZaHlXQg?oc=5",
+      "date": "2026-12-02T06:30:00+00:00",
+      "source": "ETtoday財經雲",
+      "sourceUrl": "https://finance.ettoday.net",
+      "categories": [
+        "ai"
+      ]
+    },
+    {
+      "title": "陳零九停工18個月！「扛3千萬房貸」喊：怎麼辦 - Yahoo新聞",
+      "link": "https://news.google.com/rss/articles/CBMimwJBVV95cUxOWW8wVm9EV09YUmlKUkY2cHpRSEtJcTRwMmhwUWZzaTk5LWF5TF9lRDVPeEhSQnEwQnk1aDZPdnFzUzR3VEFid0Y4RGNvY0VSMDA3NG5BNS1zVVpWYjVsbnpReDlrR3MwSDRwdGYzSDJraGNsOTVqQ2xva3o4UWhCUnY1d1pEaTZ2bzliNGlrSHdXZ1REdDY3ODh3UENLMWJrQVlvV0dwOWRrOVE2VzVCVVpsMTZZc0t4QmZFRHE5QUw1MUtsbE4xWkhCVHNsYjF2bEZwNEhKVEx3ejk4R096TXdMZF90RnFZa3p5d2ExeGM3ZjV2NWZYSEtsWG1QSmUwVXNIYVRlSG5BbFZqOVY4NGwxeUNHNjl0clpB?oc=5",
+      "date": "2026-12-02T06:23:19+00:00",
+      "source": "Yahoo新聞",
+      "sourceUrl": "https://tw.news.yahoo.com",
+      "categories": [
+        "loan"
+      ]
+    },
+    {
+      "title": "高雄市阿蓮區門牌整編全面完成 8個非都市計畫區里更新 - 蕃新聞",
+      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9EZEFNaHJsUWttcmQ2ZXZUWEpYTHl5VUJ4WWZZZjFmclZKMV83QUJwWmxQYmN1N1ZVN0lSWnRTc0F6UFA4d3VlQThRQkkxVHo3MkE?oc=5",
+      "date": "2026-12-02T06:20:17+00:00",
+      "source": "蕃新聞",
+      "sourceUrl": "https://n.yam.com",
+      "categories": [
+        "land"
+      ]
+    },
+    {
+      "title": "新加坡力壓香港爭奪亞太龍頭 吸引逾40家AI企業進駐 - 商傳媒",
+      "link": "https://news.google.com/rss/articles/CBMi9gJBVV95cUxPRjdpdUh6N3dGUXN1VmJ6WnoxSlR0WjFtdXpNV1JLa3FpYm40cVFDRlpMbEpsSE9FWjRnNVY3SVNRSkhmNmU2aENHTVdtbGIwbHFkMWp5SmRqejdocFJJdllOUkIzd3E1SFFLaE1lVllJTFdnOXNjVDB6b2o5a3NOY3VGYVNVOHBsV01aT000VE5FSXVMWW9uaEc3X2RJbU5PUHpwTUQ1alp1N041S1ZnYXNPYVVxbVljTEE1aWVpbEctZFVITGxNdFZ4UWtNVXpSUlE5aXpWV2NON1E1UnZsUTVab3E2bVBRWGcyNmd1YnhvWnJXVkloTjJRd3Bkc2ZGbzZSQjY0RnZ3Ulg1RVlYdzJ0bUNwdnNaRTdGVUk1R0JSR1BxcnVYbWs1QXJCa255N0Q0TWRiVDBfQ19TeVk4SVBtTWJCOV94THk5RHg3UXMzYk9lUTZuVFQtM1NyWGQ0VUEwbmxJSFB0MEJldHp3ekhHbUF5dw?oc=5",
+      "date": "2026-12-02T06:15:04+00:00",
+      "source": "商傳媒",
+      "sourceUrl": "https://sunmedia.tw",
+      "categories": [
+        "ai"
+      ]
+    },
+    {
+      "title": "台南市長肯定《地政8年，幸福臺南》專書 記錄地政建設成果 - 報新聞 Mega News",
+      "link": "https://news.google.com/rss/articles/CBMi6AJBVV95cUxQUWY5eHRLek5hOTNGR3RQVDk0OW0wNFVZa3BRRERfaXg0T1o2dENuT21qdnZzQzliS05EMmVxMG1lNHpfRXBMOFFZcUl3TlZWNDhfeFhyVTZQaVMxQmxONjVRQ05LdXBzQ3YtbGJ0UFVULWFLZE56SVVPNnRaQmNpNkhKUHM4dHJJUVkwUW5NdnIwS042WGZHaTBXTnEtNENYY0lld1hQamJRTUhVSEZjN0FjdkdySWlmbVVNZHpJXzRYUmhoOEE2Nmdtd0RwUnVOU05jNkZtQ3duWHJwNlRpMzRza1V5QWl1ZUMwSW9GendITjZOc2t0UDZUYk5Xc0VwR1dqVVBSejJJRDhBWlVLeHlqY2ZIUHVsMHNjYzBRMHZpMFE3YnllaF9MYXhmSThlakRWVzdMOHdoa1ZGaXJSdElvaGNfRWdpb1VKcDNuQUNxOVcxbmlTNHZXTDQ1SDg1MDdXUWIwMFY?oc=5",
+      "date": "2026-12-02T06:13:58+00:00",
+      "source": "報新聞 Mega News",
+      "sourceUrl": "https://www.contentplatform.info",
+      "categories": [
+        "law"
+      ]
+    },
+    {
+      "title": "南市表揚13名優良不動產從業人員 黃偉哲盼專業誠信打造安心交易環境 - 蕃新聞",
+      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5CWnhNa0FVTGxqZTBqbkNhRTRzYjZxbFlqNnZxWGhUdVJKZXFYa0lQLUZqV1p2dWFmZFB1VmNGLUZFYXNKZ1otV1A0aC1EQmJnSXc?oc=5",
+      "date": "2026-12-02T06:13:51+00:00",
+      "source": "蕃新聞",
+      "sourceUrl": "https://n.yam.com",
+      "categories": [
+        "law"
+      ]
+    },
+    {
+      "title": "台中市推動捷運土地開發 4大基地展現新風貌 - 蕃新聞",
+      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9xOEFYQ3NzYmE1U250S3hXWXFKMl91RXpKeWl3ODM5YXZwMlFUNnBoMHBhbk5HLUUwNEJLSktxaHFhM0Y2UDl6VkY2U1BiUUJ2eWc?oc=5",
+      "date": "2026-12-02T06:09:15+00:00",
+      "source": "蕃新聞",
+      "sourceUrl": "https://n.yam.com",
+      "categories": [
+        "land"
+      ]
+    },
+    {
+      "title": "中共管控令人窒息 AI初創企業和人才出走海外 - 大紀元",
+      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFA0RTZ4akI2cDNnZGRXazhnTzFmbEhxbE9sdnVwMEVKdFdRSTNTLVdoX0tsLWVqSHd6czVpQmdYc3JHX0J3UGNXUHk3VExkVGdFM0ZuTXJYMWNwU0F3M2JsVtIBZkFVX3lxTE1QZUZ3M1oyY2l3eTl5MWJiTnMzUEFLNkd0cnlsNmhUaHhPQ3FnZXZYQURFLXZ0RE9VVTBxTUJ2N0FxR1Z6cV9yWjZYUUV5c3JtYkZYaWhuSlNsQ2tEU0JpbEh3c1JLdw?oc=5",
+      "date": "2026-12-02T06:09:00+00:00",
+      "source": "大紀元",
+      "sourceUrl": "https://www.epochtimes.com",
+      "categories": [
+        "ai"
+      ]
+    },
+    {
+      "title": "SaaS 黃金年代將結束？科技投資人：AI 讓軟體如鋁箔紙般廉價 - TechNews 科技新報",
+      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBubnlnUl95eE44cUhsbTZMMVdmSlFyX2QyWl9XaUVFcno0NlNSRTFxbVpJMklfV1hpSjhsZF9peWx1Mm05SUNBb0JxcFlIYkxvZ25FZ0l3VUpmc1U?oc=5",
+      "date": "2026-12-02T06:03:02+00:00",
+      "source": "TechNews 科技新報",
+      "sourceUrl": "https://finance.technews.tw",
+      "categories": [
+        "ai"
+      ]
+    },
+    {
+      "title": "防企業濫用AI影響勞工權益 勞動部12月中旬公布指引 - 知新聞",
+      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE8ta2J6Y1I4YmFzV2NiZm50d0w4SVV1YnNnTG5mN3V4amxkZ28tUVRTSmpvZHJKZnFXS0s5QzFLOTZqd3RzREZfbEpidXZzWjN3eHZ5emkzWTVEd3JHQmlvMU82YnEtNGp6WUswbF9oRQ?oc=5",
+      "date": "2026-12-02T06:01:00+00:00",
+      "source": "知新聞",
+      "sourceUrl": "https://www.knews.com.tw",
+      "categories": [
+        "ai"
+      ]
+    },
+    {
+      "title": "日圓又貶破160，日本政府為何還不出手？央行升息添變數，市場緊盯這條警戒線 | 林彥呈 | 財經 - 風傳媒",
+      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5mN05HR2hJSnVaWnQ2aTFFYVR6OUZpdzYwZnptbWhUN1Rxd2FPVU1TbW5YNVJ4SFhpdUszZ0NJVjV5MVZmTG9CcUV1OTRsUQ?oc=5",
+      "date": "2026-12-02T05:57:00+00:00",
+      "source": "風傳媒",
+      "sourceUrl": "https://www.storm.mg",
+      "categories": [
+        "finance"
+      ]
+    },
+    {
+      "title": "台灣年底不升息了？法巴改口：央行明年3月或9月才調利率| 金融要聞| 產經 - UDN",
+      "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5HdzJxdlVLcFk1MXM4Vl9CWTZZNGl4Y0p6c2xJYUYwcW5ZNldGWUJ2VUQwQUlVX1Q5eXo5WFZCQ21qNFhNV251S05yN3BYWVE2?oc=5",
+      "date": "2026-12-02T05:54:57+00:00",
+      "source": "UDN",
+      "sourceUrl": "https://udn.com",
+      "categories": [
+        "finance"
+      ]
+    },
     {
       "title": "中國央行逆回購淨回籠逾1年最大 國債利率創新低後關注監管進一步信號 - Yahoo 財經",
       "link": "https://news.google.com/rss/articles/CBMiygNBVV95cUxQUmUwY1ZJajBibzQ3NXdBbFMwcU5fazBJY1FRMWVKMU94em04MFp1Y2diZ21Tc21McFgwc2JsUUpWeUF3M0tkUlk4QzlTR2NFYm14MkxtWHloUTRtam54Q1cycWJZaUZ5SWJJdnFEcVgxVVpIamI1ZnJ2d3lHOGQwZzJaTWpzaHlOemQzVGQ3cEc0MERCT0hmZU9fa3Z0a21tV3FyN3JINC1vc0RUTEY3aUxZQ3BuWFVxNnA1YlFsQWtHa1pGb2UzdWp6X2VSelZaZWtUSVI2NGpiLUVQQl9jM1FzNWk2cGR6UVJQX01zd1RYQVJLMGpzaXdBSFlaSmdjLTlIejFXRG41WXVwQjVUYk5rb3JIRWdKVnM4V3F4MUVNaWRtX01DX2tUZjdSbjl6ZTIzc1BxYXRDellaM3pJY2pZN2ZBM1hCY0NYNHltWFlQb1UyMzFHVno2WE1LUUJ5U0xESjJ1Wkw2bmEyV0dzZEhscnIzMW4xTlRjMGVhZVpGb3huWWR1M2FrMGdQSFl2T1ZTWWhnV2Zaak9iOTAzVGhkSXVucnloRjZZSGtFT2RWdE1yVkVsdFloTWJjZURfeVkxUzJIZHBGdw?oc=5",
-      "date": "2026-12-02T05:37:30+00:00",
+      "date": "2026-12-02T05:42:11+00:00",
       "source": "Yahoo 財經",
       "sourceUrl": "https://hk.finance.yahoo.com",
       "categories": [
         "finance"
+      ]
+    },
+    {
+      "title": "AI人才招募盲點 專家：企業缺流程拆解力 - 蕃新聞",
+      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5kOWNIbDI5aUdNSGJnM3VaR0ZZUnFXV3ZWTUwtX2w2OTdxU1NwbzBqcU5kUlJVS0h0OVhwOHkyc2ZReHJiUE5ENFhjRWxrNDhsZnc?oc=5",
+      "date": "2026-12-02T05:40:08+00:00",
+      "source": "蕃新聞",
+      "sourceUrl": "https://n.yam.com",
+      "categories": [
+        "ai"
       ]
     },
     {
@@ -30,11 +812,31 @@
       ]
     },
     {
+      "title": "10年期美債殖利率重返5% 美股照樣走揚 - 鉅亨網",
+      "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBjUjVFYnByaWUzeUVUdGpnVi0zYkhRamd0MUU0NmpVZWg3V3dMdmFrQ0w1TmY0c20xdHR4ajdBUzFxV1FkSDhMTGNrTQ?oc=5",
+      "date": "2026-12-02T05:30:05+00:00",
+      "source": "鉅亨網",
+      "sourceUrl": "https://m.cnyes.com",
+      "categories": [
+        "finance"
+      ]
+    },
+    {
       "title": "聯準會升息50個基點機率攀升，美元漲勢延續，金價再臨下行壓力 - www.tmgm.com",
       "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPX1BydVlNVHZ6MVFYa3Z3UktkY1lpZmgyR05nU1NpdnZRYXgwVTlQS1Bjem9EUW92TlJrTk5qVENNVFlWY0hYV3VvaDRzYV9WTlRoNkhSb09Rei1KOENibThyT0lSNHFpN09tT0t4ZzQ2UTA4ZTlfWHBFeVZGdm9BMQ?oc=5",
       "date": "2026-12-02T05:22:51+00:00",
       "source": "www.tmgm.com",
       "sourceUrl": "https://www.tmgm.com",
+      "categories": [
+        "finance"
+      ]
+    },
+    {
+      "title": "Fed 本月升息機率高 富達：高殖利率環境延續 固定收益投資價值浮現 - 經濟日報",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE00U0U1YUd6bndJb1BXcXdqUHhRM0prM3o4VzVuVE1vaVBlSjhJUjRPbDhvMFpoczNkTjJ3cGc4cUt6enlva0Y0dEVPVkNKOENBR1BvX3BCRWJUZ9IBX0FVX3lxTE92aVI1d3Y2MzU2bEF5dHZsWXlaLUpqQlNGS1N0eHFvTGFvQWhsdGVCWjRuRW4tRGt1T0hISXhFWDV2dW5CcE5qRUk3Ql9NVDRQNmVxc0lfWno5YTJTVnBv?oc=5",
+      "date": "2026-12-02T05:19:34+00:00",
+      "source": "經濟日報",
+      "sourceUrl": "https://money.udn.com",
       "categories": [
         "finance"
       ]
@@ -50,16 +852,6 @@
       ]
     },
     {
-      "title": "台中市推動捷運土地開發 4大基地展現新風貌 - 蕃新聞",
-      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9xOEFYQ3NzYmE1U250S3hXWXFKMl91RXpKeWl3ODM5YXZwMlFUNnBoMHBhbk5HLUUwNEJLSktxaHFhM0Y2UDl6VkY2U1BiUUJ2eWc?oc=5",
-      "date": "2026-12-02T05:16:58+00:00",
-      "source": "蕃新聞",
-      "sourceUrl": "https://n.yam.com",
-      "categories": [
-        "land"
-      ]
-    },
-    {
       "title": "企業用AI篩履歷引歧視疑慮 勞動部AI指引12月中公布 - 自由時報",
       "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5KSWp6Q2JRM0thdHgwaTJEeloxQWN6MUtMTHBhTmcwSWpGbVFDc05TbzAzZWEydkdsdXpuMGNEMnFrME9fZGI4V1BMZXdqeGJ3U1VXSGYtbm0?oc=5",
       "date": "2026-12-02T05:05:29+00:00",
@@ -70,6 +862,16 @@
       ]
     },
     {
+      "title": "房價真鬆動了2》六都房貸負擔率多減輕 桃園市除外！ - 自由財經",
+      "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5jeXlzUUp5QkVQNDVJUWRaTEFCZkRneGFDZ3BsWjk0RFdrbE5zUlNyUlMtM2c4N2tnemFHLS0wZ1llR0Zha20wa1hNWHZEaXRIeHg4MWY5UjhoS0hNWjN4a3ZoMmHSAWRBVV95cUxOY3l5c1FKeUJFUDQ1SVFkWkxBQmZEZ3hhQ2dwbFo5NERXa2xOc1JTclJTLTNnODdrZ3phRy0tMGdZZUdGYWttMGtYTVh2RGl0SHh4ODFmOVI4aEtITVozeGt2aDJh?oc=5",
+      "date": "2026-12-02T05:05:00+00:00",
+      "source": "自由財經",
+      "sourceUrl": "https://ec.ltn.com.tw",
+      "categories": [
+        "loan"
+      ]
+    },
+    {
       "title": "房價真鬆動了2》六都房貸負擔率多減輕 桃園市除外！ - 自由時報",
       "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1mYkpTd1NVYjRPSVVaYWwxYkNTcWJlRWQ5c2x4YXZsT2E3MnVna0RybmFELWNjQkRSdk1NOEltWE85Tll5RmhiV0NWc0F6eXZnVF8xTFpWU2I?oc=5",
       "date": "2026-12-02T05:05:00+00:00",
@@ -77,6 +879,16 @@
       "sourceUrl": "https://stock.ltn.com.tw",
       "categories": [
         "loan"
+      ]
+    },
+    {
+      "title": "企業用AI如何保障勞權？洪申翰：指引最快12月中公布| 產業 - 太報 TaiSounds",
+      "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE8xU3JIdnR2aDJsbW9YQTlRamdQN0JNeGM0b2U5aTdweW1ZWWRWQ0dVSlRFTXBnQzFxNzhNb0JlOUlDcTRnanJtWkI3QkZmazVQMWtXZUZkSG9VcW1S?oc=5",
+      "date": "2026-12-02T04:51:19+00:00",
+      "source": "太報 TaiSounds",
+      "sourceUrl": "https://www.taisounds.com",
+      "categories": [
+        "ai"
       ]
     },
     {
@@ -100,6 +912,16 @@
       ]
     },
     {
+      "title": "網銀盜轉、企業勒索頻傳！TeamT5 蔡松廷曝「AI 自動掃描」攻破邊緣網頁 - 聚財網",
+      "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5OZ3IyakhBbDRLXzBjM3N0STJ3ZTV5XzIwWGVWVEQ2aEVCbkJKNHo5aEo0V3Jld1FZYV9hMVhJMnFfV0NfS2V3a0FDVXk?oc=5",
+      "date": "2026-12-02T04:40:59+00:00",
+      "source": "聚財網",
+      "sourceUrl": "https://news.wearn.com",
+      "categories": [
+        "ai"
+      ]
+    },
+    {
       "title": "【12:30 即時新聞】所羅門(2359) 盤中續揚，機器人與工業AI題材受關注 - CMoney投資網誌",
       "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPZVB1OHQ5REY1X0dVblh1bTFDZHRVYmhKd3p0TFJOazFOYXJvT3NwNkl2SGRFZFNDeThmWVdQTTNiWE5md3F3eUNvUmpqRGRZVjQ4OXRoTmRTOWd2NExSU1FBbVhJUldGZE5aeGdfZzBEWlZha0p6Y1lnMmJiekR1LVBfZlpENW8zQVFqMGVR?oc=5",
       "date": "2026-12-02T04:31:20+00:00",
@@ -107,6 +929,16 @@
       "sourceUrl": "https://cmnews.com.tw",
       "categories": [
         "ai"
+      ]
+    },
+    {
+      "title": "巴菲特過世後，1,560億美元如何安排？接班人、家族信託與身後資產處置一篇看懂 - Harper's BAZAAR",
+      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQOU5CSUNlaVduYWNJOXd3UURxTWpnOW9mQnR4dS1HVlZJaUdnRmZHQmFrOHJmLTVEaTRNVmd6RWV4Nl9DTi1EOHhUbkh0czBxcjZIV00zQzBsejNCU2VzV3hPLWdPeE5pYTFpc0ZjZzd6eXIzRi02QnZsM0g4a3JDWHUwVUE4M1FucEJBR0s5bTZ0TGFIM2VPeWdKS0sxX2dmdXZraGRENHdRZw?oc=5",
+      "date": "2026-12-02T04:30:20+00:00",
+      "source": "Harper's BAZAAR",
+      "sourceUrl": "https://www.harpersbazaar.com",
+      "categories": [
+        "inherit"
       ]
     },
     {
@@ -140,6 +972,16 @@
       ]
     },
     {
+      "title": "遠見40週年國際論壇2〉台灣從「硬體大國」走向「AI應用大國」，落地、資安、人才缺一不可 - 遠見雜誌",
+      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9Ja3gwcXBQY3ZCYXhPaUxaWnF1Y0c1c0tXM3B3TkJIcnNtVHZBV3hfS0ZCYnYxbXBTclplV1ZHc19scTVIQlhJNGtseUxDdw?oc=5",
+      "date": "2026-12-02T04:05:00+00:00",
+      "source": "遠見雜誌",
+      "sourceUrl": "https://www.gvm.com.tw",
+      "categories": [
+        "ai"
+      ]
+    },
+    {
       "title": "聯準會升息50個基點機率攀升，美元延續漲勢，金價再度面臨下行壓力 - www.tmgm.com",
       "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBBQVlrbWZqWkN6cEtXV0xKb0dlUW54TWlSUDYxMTZESXFYQVhXNEFjNER0alFCRlJHNGJnREVZWGo5ZUptdnVGSUVRaWF0dE9lZExBN0o0aUlCTUpuaFNJSll6M0RyRzEyZWlYalA0YzdXVFRkWlJHZTRjZw?oc=5",
       "date": "2026-12-02T04:04:24+00:00",
@@ -151,7 +993,7 @@
     },
     {
       "title": "屏東大武營重劃區精華住宅地公開標售 底價逾9.1億元、12月31日開標 - 蕃新聞",
-      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE14SEE1UGJzTTdpZ0xWYnk2XzdyaG9YOW8zc215WXJLZUUxd2Nxc28wWWYzZEpfNmxfbGZBTkxnLTYwcnRzVUNoRDZSZTVFRkt4eWc?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE8tYXVjZFAxLWtrZnZVdTZoT1NqeUZldEhXU1gwYUFlZ25zaGZkUmJUbE9BM3lWZVBxaTJkXzc5RVN0TGtlSnpjWDR2VVhlX3pDdGc?oc=5",
       "date": "2026-12-02T04:04:03+00:00",
       "source": "蕃新聞",
       "sourceUrl": "https://n.yam.com",
@@ -162,7 +1004,7 @@
     {
       "title": "無人繼承金額高達數十億元 不要辛苦賺錢 最後竟「充公」讓政府花！ - 台灣好新聞",
       "link": "https://news.google.com/rss/articles/CBMivANBVV95cUxQTXdveEFZNjkyT1lBM3NLTnBhV2FNdDlaeFpOd19mUWZMaFA2aDJHUGNCam5xd1EtT2tXSEJqVkpzSlNkdGZiVkFvVzJnTF9ESkw1d3JqLV9zN0VfdXRxZzhvajNIa05FTVFuWXg4dVYtazdVVk00ZHlyLTZXU2MzZ29Ka1BQUkVpYnI5RlF2OG9UaVk4akphZmZId1lMSXdQbmRjazNuNUhfaGktVTBpd0pjYXFmdW9valQydS01UlRRNkxyRWpQYktJN0pKRlFxN2FQNFMwWE5jVWJMV2p2by1mdnF4Y1BwdXFMX0VkVnNvcEJJSko4eGF2dGlWMzFPelR1Qkc4amp6Wm9RcjV2SmRLazFjVDVZN3U5M1R3bURUU1RfamJzNS1yUjZ0d2RMcGUyWVU3VHlCNjMxRGVWQVR2M0J3Xy1NTE56dHBXdFRJaGp4S3dsWDBIY2w3b2g5ZFhfWUxLQVBFMUMtQjlMYjhfdzBMb1U5UG1mUE84ZVpJUVR3QnNfeGQ5S0d5ejV0RGRPV19zYzJtRGx4VEFLUTVsX29Tb3AxNURMcy0zb3lBb0RPMXpxU2RqZVk?oc=5",
-      "date": "2026-12-02T04:02:56+00:00",
+      "date": "2026-12-02T04:03:37+00:00",
       "source": "台灣好新聞",
       "sourceUrl": "https://www.taiwanhot.net",
       "categories": [
@@ -191,6 +1033,17 @@
       ]
     },
     {
+      "title": "臺南地政8年成果亮眼！推動千公頃土地開發 阻詐逾1.57億元守護市民 - https://www.yesmedia.com.tw/",
+      "link": "https://news.google.com/rss/articles/CBMizAJBVV95cUxQTEZIalJIWW52dnQxQXo3X1VLR0xDel8telhJcTNibVFJS2Z2R0ZVMDUzYmVUU2ZjaVN0RkQzY3M1cmFnZzlzeU42dmxGSFE3YnBTZjNockR5b09YbnV2ZngtWUY5UEZCc013ZnVNWnZaLWtuWG1YZ2I3X2pFZ1l5WEJtdEdfaG02YUE1Z2pha2Q5X2hDUFdyTV9LV1ZRLUNkenItRHR1aG5QMkxOYklPQ3E4akJBOGNCR0htcFFRM2Yxc0piR3dxQTBiM1JfaS1BNkw4eEVtY1hZR0JqR00xYkUzXzNLUHA5MWlQcm91eVo5cEhLZjdMbU9EQUNveUpnQzVPNHB1S2NfNjBtenRtczlfQjlkaE0zOE9TbVU2ZWVrb0Zac04wem1mLXhTbkllbU1ISDNJbVM4Tk4yNmhqV3hfdm1rWXlKMmdfMA?oc=5",
+      "date": "2026-12-02T03:52:42+00:00",
+      "source": "https://www.yesmedia.com.tw/",
+      "sourceUrl": "https://www.yesmedia.com.tw",
+      "categories": [
+        "land",
+        "law"
+      ]
+    },
+    {
       "title": "臺南地政8年成果亮眼！推動千公頃土地開發 阻詐逾1.57億元守護市民 - 蕃新聞",
       "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5QaW9vb0pnODNsaDVOSXQ1SDdwLXl0bmFUMURUWUNOdGxUNzc4amQwbDRhM0ZVZzhuWGxkLXNpS29tV3lLWjhRTnNreUZwZlM4cFE?oc=5",
       "date": "2026-12-02T03:52:42+00:00",
@@ -198,6 +1051,16 @@
       "sourceUrl": "https://n.yam.com",
       "categories": [
         "land"
+      ]
+    },
+    {
+      "title": "臺南地政8年成果亮眼！推動千公頃土地開發 阻詐逾1.57億元守護市民 - LIFE 生活網",
+      "link": "https://news.google.com/rss/articles/CBMi7wJBVV95cUxPZWpRUHZsdmdIVVJMQlpqZy12OC0yeTV3NHNSUWtXM0Yzc2plenREMnd0alZxVzJYeVFiS3JiZE1rbldncGt5Z05yUzJBUGFaejBfR3hJQmo1U1owd280MTFEZmVDTVBJdExuUTA2cDN5M1RMcnlZcnpkNnZqMVZ3bG83cW9yTmhsMDM4d1JJclVFYlBwd09pMVNCaFN5aWxsT1ZOTklKNEJzUDVyUjdrQ3FKWUQwVFFiUkMyXzBwbFhNZkk4TTA5d1R6TGxvOHRhMTlFQy1yR25oV2tEbkVCVDRfTzdyMHJZY0JBYnJJVUpKSFJwTWQ1aTVsSHpPUEFSLVBTcERiSGdUc3JXTk8yTVRWNnVxdTVVOVViTWZOY0JoSFdMeWlfUjBDWnVVWEQ5eTBmQlZlalVqTUtIbjZRNzN2M0JmcktON1ZXaTJyRXJfenZ3N0xYTmtYLXUxVnphRy03M2R2V0VlY1ROY2Zz?oc=5",
+      "date": "2026-12-02T03:52:42+00:00",
+      "source": "LIFE 生活網",
+      "sourceUrl": "https://life.tw",
+      "categories": [
+        "law"
       ]
     },
     {
@@ -218,6 +1081,16 @@
       "sourceUrl": "https://www.ttv.com.tw",
       "categories": [
         "ai"
+      ]
+    },
+    {
+      "title": "日圓兌美元貶破160 美國升息預期心理提前啟動 - ETtoday新聞雲",
+      "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBYYnhkRnJmdTFudUdZdjlxV2FFQWhvRkhYT2JxdnZNWUNZSVRJQWs0OWFDSzlmV2lMa0daNGxYRXRLUHYxMXBoY1JEWVhwWkFGUnJaeHUwcUZ4aVhGblHSAVBBVV95cUxOMU5ydXpZMGZUUk9BNldac1VfZjlDQ2VmcWlFMWREY0k0Wk1lX29lTXlxRDRpbVpBVjRGekFKd0pnajNudjZDME1lN1NlRWhENw?oc=5",
+      "date": "2026-12-02T03:44:00+00:00",
+      "source": "ETtoday新聞雲",
+      "sourceUrl": "https://www.ettoday.net",
+      "categories": [
+        "finance"
       ]
     },
     {
@@ -261,6 +1134,16 @@
       ]
     },
     {
+      "title": "台中霧峰585筆土地重測完成！大里地政12／5加開假日換狀櫃檯 當場領權狀 - 蕃新聞",
+      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9hbkozZlJPblE0SktId3RqX2VGMmpYWkFZRDQzV0lsSDhwUDh0OE9LaUt3ZTRPSnBMeHo3ajdPTVJqZHpsUWJXcml0Z0dNQlFQbWc?oc=5",
+      "date": "2026-12-02T03:31:43+00:00",
+      "source": "蕃新聞",
+      "sourceUrl": "https://n.yam.com",
+      "categories": [
+        "law"
+      ]
+    },
+    {
       "title": "獨家》嘉義醫賣房被課76萬房地合一稅 控房仲代書沒查核 二審遭駁確定 - 中時新聞網",
       "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5kaThzdk5zRld0OENGVFNWZDdMOEpoWnQ2ZWhqM1hMcG10bzM0N2FvWkNuYUVEQVBxYmdYTWdkek85MjRrZTFiME9XbTY1eGdpRWNIRzRqc1JpLXNZV1diYXJlVDU0Rk9Eam1HWmV3?oc=5",
       "date": "2026-12-02T03:31:41+00:00",
@@ -268,6 +1151,16 @@
       "sourceUrl": "https://www.chinatimes.com",
       "categories": [
         "tax"
+      ]
+    },
+    {
+      "title": "〈富邦投資展望〉羅瑋：川普不是跛鴨是「憤怒鳥」 估美明年利率不變、台今明年各升息半碼 - 鉅亨網",
+      "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9HcDdmU1JLVFBlbGNCLXJDRkJGQUp2RjEwTWloY1VCd25WbWZMU3IyZUQ0SS1JVG5nX3dHcURMNTh2ZlJ1clJCaFFIVQ?oc=5",
+      "date": "2026-12-02T03:29:23+00:00",
+      "source": "鉅亨網",
+      "sourceUrl": "https://m.cnyes.com",
+      "categories": [
+        "finance"
       ]
     },
     {
@@ -292,11 +1185,51 @@
       ]
     },
     {
+      "title": "巴菲特5.2兆遺產為何交付慈善信託？美國遺產稅最高40% 3子女仍掌捐贈決策權 - FTNN新聞",
+      "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9xRTFETHB1eXR2amZDQmJDQUl3bldBbkpfOUk2S0JpTXlhdGVETG9FczRfMXR2OXBidmVHODRVemRsMTNQTGd4VEgtcw?oc=5",
+      "date": "2026-12-02T03:10:00+00:00",
+      "source": "FTNN新聞",
+      "sourceUrl": "https://www.ftnn.com.tw",
+      "categories": [
+        "inherit"
+      ]
+    },
+    {
+      "title": "巴菲特5.2兆遺產「逾99.5%交付慈善信託」！設3大鐵律：3名子女須一致同意 - Yahoo股市",
+      "link": "https://news.google.com/rss/articles/CBMigwJBVV95cUxNemVkZWRpd1BZRnluNEtPaXNlWFpZXzdhV2ZSTDBVZWZnYkRnRmJ6NFdlZnF6QWh0RWxISTF6OUM4Q1l2TkpSa0IwUHh0UEIyel9CV0dMaHRVMXNnaWdwbFZJbEtqYjBBX3BlV2tIVGF0MGlTY0sxTHZyVjRycmtnek1BOWZIZHdOZ1JsLWVDRTcxb0lZNTYyWG1Wc2JDOVp5NE9BQllVdlpSV1VoLVRPaVQ0R1ZGbXdrVUR2aTFGS2ppWnFXellJTTg2OWRRSnNmNzNmSnFBOTFFVHdzUUxwdFhRSEYtTl93dUNUbHRmVVZVMHdFMnhnaVp3RjJSRUJpTEVn?oc=5",
+      "date": "2026-12-02T03:04:35+00:00",
+      "source": "Yahoo股市",
+      "sourceUrl": "https://tw.stock.yahoo.com",
+      "categories": [
+        "inherit"
+      ]
+    },
+    {
+      "title": "祖產分割卡15年仍須報遺產稅！土地未過戶、清單查不到 漏列應繼分恐遭補稅 - 樂屋網",
+      "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE83WlhRdnZaS1BadzdVWlhYNTI1YkNPQ19ZRWttblVPUFZ3UzhWb0Etd2lTQ0w5em9OZDNXX2dFdjNTY2t4MGs2UFhycmp0RHBXQ25TZjJQM0hqcmVLalE?oc=5",
+      "date": "2026-12-02T03:02:55+00:00",
+      "source": "樂屋網",
+      "sourceUrl": "https://extra.rakuya.com.tw",
+      "categories": [
+        "law"
+      ]
+    },
+    {
       "title": "政府推租補卻沒解決房東成本！網友批稅金、房貸與賣房優惠全被忽略- 生活新聞 - PChome Online新聞",
       "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOMXlwTXpUNVBmNlJqbVlRdmR5YWZHVV9QN2YtVVE1UWxMcnlOYXV4QkFGVzd6aXZwYkFteU1DMmQxRGlTb1IzeDM3cWtLWkRZTllhZ0FELUZIbGZBTTR4X0JZeEZyOHRWOWxJczZZUE1reXI0SUpXWmhDaTI2TjJ6czNtT3BnNzha?oc=5",
       "date": "2026-12-02T02:56:54+00:00",
       "source": "PChome Online新聞",
       "sourceUrl": "https://news.pchome.com.tw",
+      "categories": [
+        "loan"
+      ]
+    },
+    {
+      "title": "新聞幕後／新青安2.0排富？學者批「根本是劫貧濟富」：一開始就是錯誤 - 三立新聞",
+      "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFBTSHdnamd6MWdYX2xGRFZFMlJieUVhX0tsTHpEdUVwMHlqVnZJeENwYWI5Nk9wdGFxVi1oaWF3VFZoQlczZDJmaNIBTEFVX3lxTE5BZ0Z6ZkZ6TzFEMllOaFFITWpPNzA1NUFTYjBRWWVqYUZYQlJkYXJEcmZLZS1TRmpSd1gwZGlyeVhGVFFiUV8tZVpfMDg?oc=5",
+      "date": "2026-12-02T02:56:08+00:00",
+      "source": "三立新聞",
+      "sourceUrl": "https://www.setn.com",
       "categories": [
         "loan"
       ]
@@ -312,10 +1245,10 @@
       ]
     },
     {
-      "title": "12月賣地跨年申報恐影響稅額！土地增值稅30日期限成關鍵公告現值調整須留意- 生活新聞 - PChome Online新聞",
+      "title": "12月賣地跨年申報恐影響稅額！土地增值稅30日期限成關鍵公告現值調整須留意- 生活新聞 - PChome Online 新聞",
       "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPLVlhV3E3MGloTVAwU0xjcGMzRDZmejMxLU0yNFlQWmhJZGQ4cHhTamM2TExNRlNzY2VBYnB0NS1hLV9uUXE0amVVeF9aYVNXbEZfREFVSWNKcm1VaEduQXpXcG4wWXB0Nl9paWRHTXdVM2V2OVdNeHREckdNZmNWR1JMMUVueGtC?oc=5",
       "date": "2026-12-02T02:35:47+00:00",
-      "source": "PChome Online新聞",
+      "source": "PChome Online 新聞",
       "sourceUrl": "https://news.pchome.com.tw",
       "categories": [
         "tax"
@@ -332,11 +1265,31 @@
       ]
     },
     {
+      "title": "短期利率壓力籠罩 瑞銀下調今年底金價預測 | MoneyDJ理財網 - LINE TODAY",
+      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1OMGpVR2VLcVlXSHRJRnQ5VWJKMTQ0LU1nWUp5ZDZWZEIwbkJkYjlNeDBwZ1RZcGczcmxWRUpwaHUyV2JWMDZTUGVkQ2JUYWs2dDBPN1ZR?oc=5",
+      "date": "2026-12-02T02:30:46+00:00",
+      "source": "LINE TODAY",
+      "sourceUrl": "https://today.line.me",
+      "categories": [
+        "finance"
+      ]
+    },
+    {
       "title": "AI 帶動企業級 SSD 需求，NAND 快閃記憶體 2026 年第三季營收季增 23% 創新高 - TechNews 科技新報",
       "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPTDJSNHFKZ0R6ZzNzX25icDhpVmV2bmNtTGFUU1Rwd21xRHg3bEhGcVpoNGxLZUM5N3l1eW1oT3VBaTdweWxpcjJsMFZmZXZVcXBaUnNPRDhDVGl2bGtjQWpLUHA3U2dFRzdZeGdLbWlJOE5HV1d1YzM0c0MyYzRVdTc3MEFjcGdUVnF5ajFOZW9PQVhhQmlZYVdlUUZOUHpRWkFRajVUY09lMUpvOEtz?oc=5",
       "date": "2026-12-02T02:22:03+00:00",
       "source": "TechNews 科技新報",
       "sourceUrl": "https://technews.tw",
+      "categories": [
+        "ai"
+      ]
+    },
+    {
+      "title": "馬克宏：黃仁勳對法國並非安全威脅 AI釀禍責在企業 - Rti 中央廣播電臺",
+      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1ua1Jla3FsNDNTQVdjWTBQeHpUOU45a3BadnpvRF9zT0Y3MVpOMk9scUpSMVJKT01EMFJncFcyMW5SQmFsXy1OTGhSUzJ3N1ZuRUozWTJuY2g?oc=5",
+      "date": "2026-12-02T02:14:45+00:00",
+      "source": "Rti 中央廣播電臺",
+      "sourceUrl": "https://www.rti.org.tw",
       "categories": [
         "ai"
       ]
@@ -359,6 +1312,16 @@
       "sourceUrl": "https://n.yam.com",
       "categories": [
         "law"
+      ]
+    },
+    {
+      "title": "凱鈿整合AI代理與企業文件流程，推AI PC辦公軟體- 新聞 - MoneyDJ",
+      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQMmVCc0kwZGxEU1cyNV9mVWhNRkVqeGlSbkMtRUUwcmtMV2dmbzAwOExpcF9Ca3hwQWpMcTYzSEJIRGNSeWZPVjUwOGFmNjJ0WFdSTkFMdkFyNzRjMWkxZFNDQ3R0WXdISFNma01Wc2VfaVNCekMwbGt3Tk1yZjk2T3l0d1Ntc1kyTEstb3ltQ3FFZw?oc=5",
+      "date": "2026-12-02T02:08:00+00:00",
+      "source": "MoneyDJ",
+      "sourceUrl": "https://www.moneydj.com",
+      "categories": [
+        "ai"
       ]
     },
     {
@@ -412,25 +1375,23 @@
       ]
     },
     {
-      "title": "2027年繼承、贈與免稅額雙漲！遺產稅多159萬、贈與稅達273萬 - PChome Online新聞",
-      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPUHEwbk56ODFpaG1IZ2FKWnJpQXRaRDZEWVFYVld0dXcwbTNaRGNGcWlDQUdRenVqY3RGdDBlQ1lZNTY1Xy1zMUFZcHJKb2tCNEg1YnNYUzlqUjRQdTdzZTg3RVEtN3dKM1FhZmZOcDliVDBrNWVCeDRUOFc4dzMxLVJHSTJKOEcz?oc=5",
-      "date": "2026-12-02T01:51:47+00:00",
-      "source": "PChome Online新聞",
-      "sourceUrl": "https://news.pchome.com.tw",
+      "title": "Amazon Discovery Labs為什麼受關注？解析AWS如何用1億美元推動科學AI - mashdigi.com",
+      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9kdFFfMW10TEwweXI2VDVidkR0SW1Da0k0MmYzUGVHZmVGZ2EzMWlFNFFwWG15YmlwRkgtRWVOMFpRYXdqTWZRWV9nYjl0SmliMDY2VUxaRVRmS1RZQ0xGdWNtZUotUnkwSVBKSk5B?oc=5",
+      "date": "2026-12-02T02:00:40+00:00",
+      "source": "mashdigi.com",
+      "sourceUrl": "https://mashdigi.com",
       "categories": [
-        "tax"
+        "ai"
       ]
     },
     {
-      "title": "父母房地分名登記相繼繼承怎報稅？資深地政士邱明芳揭「節稅精算與帶租約出售」圓滿攻略- 生活新聞 - PChome Online新聞",
-      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNSFZxWjFvc0pHY28yUFI0UUJUTDZWdk8tRUVZZTlENHVMVjR2c21ONnBCR3lQU0JZa3FXWTZaWkpua1NKVzhobi1ZbUJjVDJrb2tQR3ZVWm50cDh2a2loOUZFa1BPUzhrZHFlRmdMQmZsYzBaRXRqeDJ3Y2s1MU4xV25PcDhrOG1X?oc=5",
-      "date": "2026-12-02T01:45:55+00:00",
-      "source": "PChome Online新聞",
-      "sourceUrl": "https://news.pchome.com.tw",
+      "title": "馬克宏：黃仁勳對法國並非安全威脅AI釀禍責在企業| 國際 - 中央社 CNA",
+      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE4ydWRkRUVYaFpERGk3MDQtVkJzcEstODJGWXI4bFpYckI0R0tnUVBqUDAtLUotZW1DOXdFZ3l3VzI0cUpHNnZmYks5ZG5kR1RDR19xRVRQeW5lc3I5ekhj?oc=5",
+      "date": "2026-12-02T01:51:00+00:00",
+      "source": "中央社 CNA",
+      "sourceUrl": "https://www.cna.com.tw",
       "categories": [
-        "inherit",
-        "law",
-        "tax"
+        "ai"
       ]
     },
     {
@@ -454,6 +1415,16 @@
       ]
     },
     {
+      "title": "買方殺價 「屋主不甩」？林口房市超穩？在地專家揭降價幅度 - 鉅聞天下",
+      "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9DazBuSGd2a3NfQ1l6bEZIN0RzN0F2YmxWWHAyOVRGLWU0WFF5ZnR2Z2ZMT2JHNlVJMUZMckJ6bXljWnhLSnhGQmR2Q0UxUnlieGlyTFYtZ3ZJLWxkQ0E?oc=5",
+      "date": "2026-12-02T01:43:07+00:00",
+      "source": "鉅聞天下",
+      "sourceUrl": "https://www.bigmedia.com.tw",
+      "categories": [
+        "market"
+      ]
+    },
+    {
       "title": "黃偉哲肯定《地政8年，幸福臺南》專書 見證臺南市地政建設成果與城市蛻變 - 新媒體經紀人",
       "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1RdkdRNE9fam5jcFcyUjFibm4tVWZ2NFNnbU9hTDNXYnhQWk11SGluRHFnQ2xqaFZTOUtsSUlYRzRxUkg1T0JkU3FLZHBOUlp2MWRuS3R5dl9BZFh3MHBWTzVR?oc=5",
       "date": "2026-12-02T01:36:01+00:00",
@@ -461,6 +1432,16 @@
       "sourceUrl": "https://media.posu.tw",
       "categories": [
         "law"
+      ]
+    },
+    {
+      "title": "美10年期公債殖利率重返5.06%，市場加碼押注聯準會進一步緊縮 - BigGo 財經",
+      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBOOVNhM0t2UmRlZ3VwbGlzeDh1dDVJZ2E2WWhnbFMtWFZGQTJHU3A3SDZOY1pEY0JZNzBNd1hyeU8xRVlzZFVURkEzZFRSMU5HdkZjS2RqVkNtcG1PTjJwU2FsNHRWM1B1YmNGZXk3aFZGWTI1amxWTExn?oc=5",
+      "date": "2026-12-02T01:26:00+00:00",
+      "source": "BigGo 財經",
+      "sourceUrl": "https://finance.biggo.com.tw",
+      "categories": [
+        "finance"
       ]
     },
     {
@@ -484,6 +1465,26 @@
       ]
     },
     {
+      "title": "輝達與合作夥伴將於2030年在以色列資料中心部署超過20萬顆AI晶片 - 經貿透視雙周刊",
+      "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1HWFdQTXkwY25oWjM3SHd0REpKQUhSdVVuNnVSNzdGaVFTcVp2U1dhaUlOUkctSEExSzBpcW5uQk9XdWRmMHFDdzBrUy03OVgzN2t1cmtoUERDbllaenZsRm9XVjMxck1Z?oc=5",
+      "date": "2026-12-02T01:16:44+00:00",
+      "source": "經貿透視雙周刊",
+      "sourceUrl": "https://www.trademag.org.tw",
+      "categories": [
+        "ai"
+      ]
+    },
+    {
+      "title": "在聯準會停止升息之前，散戶投資者都押注在歐元的錯誤方向上 - FXStreet",
+      "link": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxQazh6RnJib1pTOXFIRmlLNWNTQkN5b0JJX0hLWWtWaWtXWWIyWG1rWW1uMFdsMmdEOHViaE9wTHh6SDd3ZkFpUjFCbFBNQU9fZjlsdG1rcGg2YXZnSmlkckNSSUJtY0djZDR3YURwLXJRWFRvWHRkbmQ2UkVMR2pWYW1hYzJCT09sVzlIM0pfSGl3Y2dqM1BxRktlUWtrbWtUWlQ1a18tNjVGd2tWVDRRZk1wd1ZTVVRXZE5JRFVuN2JFUEFoaGREZWVVRksyWUdxbXdYOXppME5XUFItaVNmMDZhWEk5UDJDaHE4bFlR?oc=5",
+      "date": "2026-12-02T01:10:03+00:00",
+      "source": "FXStreet",
+      "sourceUrl": "https://www.fxstreet.hk",
+      "categories": [
+        "finance"
+      ]
+    },
+    {
       "title": "Medical AI運用前，先問工作方式變了沒～Medical AI：從流程再造到架構與技術(1) - CIO Taiwan",
       "link": "https://news.google.com/rss/articles/CBMiREFVX3lxTE5IYldmRGtveVBFX0pFcFVpeV9sLVlsaXgtQm84SFh2N2YteWFNUHpRY3dPY1BGa1ZKNTYwaFlKdHFGWXJQ?oc=5",
       "date": "2026-12-02T01:04:24+00:00",
@@ -491,6 +1492,16 @@
       "sourceUrl": "https://www.cio.com.tw",
       "categories": [
         "ai"
+      ]
+    },
+    {
+      "title": "國際財經：利率期權大單湧現，交易員砸4千萬美元押注Fed最快明年底重啟降息 - 富聯網",
+      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNSHN1d1YwenJ4M1ZqUGJpb3ppbGJDeWZEMldFUlI4aHF2YVFDWFVKY3NfVE00VVRHLUx5ZERJV3ppUHJWdnlOZEFFWDBuSnZaOXpHcGdldDNRU1BpbllmbHpNZXNTbW1PZ0FiSUw1N0ZUSlIwYmVpQ3NZMFdjSGpGeHJrV2JrUzdp?oc=5",
+      "date": "2026-12-02T00:58:00+00:00",
+      "source": "富聯網",
+      "sourceUrl": "https://ww2.money-link.com.tw",
+      "categories": [
+        "finance"
       ]
     },
     {
@@ -514,6 +1525,16 @@
       ]
     },
     {
+      "title": "假日多、又碰上房貸撥款緩慢 11月六都買賣移轉棟數全數呈現月衰退 - 自由財經",
+      "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9QMlVXYzR1dzBLQVlYZkhqTmdIcVZnMVFYdjFlaVpzZDF0Q1BCREs5MTY0NG1JSlNDZGFMckdFRWhaMnRDLTllZkYtem5ENF9EYTFCLUJENFp4SzE3eDNkTGxtbkPSAWRBVV95cUxPUDJVV2M0dXcwS0FZWGZIak5nSHFWZzFRWHYxZWlac2QxdENQQkRLOTE2NDRtSUpTQ2RhTHJHRUVoWjJ0Qy05ZWZGLXpuRDRfRGExQi1CRDRaeEsxN3gzZExsbW5D?oc=5",
+      "date": "2026-12-02T00:41:40+00:00",
+      "source": "自由財經",
+      "sourceUrl": "https://ec.ltn.com.tw",
+      "categories": [
+        "loan"
+      ]
+    },
+    {
       "title": "瑞芳地政AI智慧櫃檯上線 自助申請謄本體驗送好禮 - 享新聞",
       "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5IU2NHLWZZWEVGU1RaeXo3bVZnWnhCZHA4YmdxYXpDY0xzVkV4OWNBeHNjd2UtR2J2VkVpMGVMTnlKWTl5WGJJUXVHUWs5Zw?oc=5",
       "date": "2026-12-02T00:35:57+00:00",
@@ -521,6 +1542,16 @@
       "sourceUrl": "https://i-news.com.tw",
       "categories": [
         "law"
+      ]
+    },
+    {
+      "title": "AI加速網路攻擊，趨勢科技預測2027年企業AI代理與雲端基礎設施也成攻擊目標 - iThome",
+      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBUQWtTaGowbExXZVBNMXdHVlU0WHQxZGFQSU1FWXA0aHoteTJ3c3JuVmVYVDFBeUx2QmkyUENpYmt0Z2FZaWNjVWZSZEJ6UQ?oc=5",
+      "date": "2026-12-02T00:31:10+00:00",
+      "source": "iThome",
+      "sourceUrl": "https://www.ithome.com.tw",
+      "categories": [
+        "ai"
       ]
     },
     {
@@ -534,18 +1565,8 @@
       ]
     },
     {
-      "title": "趨勢科技預測2027年資安威脅，AI將加速網路攻擊，企業AI代理與雲端基礎設施也成攻擊目標 - iThome",
-      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBUQWtTaGowbExXZVBNMXdHVlU0WHQxZGFQSU1FWXA0aHoteTJ3c3JuVmVYVDFBeUx2QmkyUENpYmt0Z2FZaWNjVWZSZEJ6UQ?oc=5",
-      "date": "2026-12-02T00:31:10+00:00",
-      "source": "iThome",
-      "sourceUrl": "https://www.ithome.com.tw",
-      "categories": [
-        "ai"
-      ]
-    },
-    {
       "title": "五都11月買賣移轉量縮近1成！選舉、股市震盪、房貸緊縮成三大壓力 - 好房網News",
-      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5MTGh2SHBmRWw5ZDh0NkVIeFhXVVJiNll5YW0tSS0wZUZCSU54RjF4RHJ2RTdDdTBwdFNGWEdjR3A2QWtXdFVBcGZpT0NhZ2pUYS11dUFsd2ZtLVZnSWZEMURsejFzRHdISjJF0gFwQVVfeXFMT2haS2o4LVhYQTJUZk1PZDNQbUFHNktsUzlrTmxvNjZibXVGdHF2U0tMNXBmN204WWZiejRUWWtfQVZSQUdwMW9xU2pCdEk2X0F3XzhOTGcyYmhkcmtUMS1BQWIxMTBNZVFZOU5abGtLUQ?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9oWktqOC1YWEEyVGZNT2QzUG1BRzZLbFM5a05sbzY2Ym11RnRxdlNLTDVwZjdtOFlmYno0VFlrX0FWUkFHcDFvcVNqQnRJNl9Bd184TkxnMmJoZHJrVDEtQUFiMTEwTWVRWTlOWmxrS1HSAXBBVV95cUxPaFpLajgtWFhBMlRmTU9kM1BtQUc2S2xTOWtObG82NmJtdUZ0cXZTS0w1cGY3bThZZmJ6NFRZa19BVlJBR3Axb3FTakJ0STZfQXdfOE5MZzJiaGRya1QxLUFBYjExME1lUVk5Tlpsa0tR?oc=5",
       "date": "2026-12-02T00:12:00+00:00",
       "source": "好房網News",
       "sourceUrl": "https://news.housefun.com.tw",
@@ -614,6 +1635,26 @@
       ]
     },
     {
+      "title": "國際財經：新加坡吸引逾40家AI企業設點，與香港競逐亞洲AI樞紐占優勢 - 富聯網",
+      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOaGQ1MGhJcGtfRUlYN1BTVEZURVZHNERPcEQxaHpKaEg1VGxrN3hPQzU3NkoxeXdsMjlmUUFwM1I0TFg5eDRqbzE4REZwd0lISUFtZ0ZDT2JodnhZd3QwMUxDaWFtYzFVUDV6NEJpTlM2WGtvSXBFWE5Nd3Z4dDJZY2huMnY5eEV4?oc=5",
+      "date": "2026-12-01T23:18:00+00:00",
+      "source": "富聯網",
+      "sourceUrl": "https://ww2.money-link.com.tw",
+      "categories": [
+        "ai"
+      ]
+    },
+    {
+      "title": "LTN經濟通》AI浪潮推進器? 成敗全在黃仁勳 - 自由財經",
+      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBYcjNETHVld0tmbnNZdDZxT2N0cVNiSnhlSXdWZU9HS2xqaGRnSGNiVlR5YklPUTV3ZmRnWk5HTk0zUUlwb2VJTzBHZWQ2ODNla1ZlQ3R6N2xCdkdPODIw0gFkQVVfeXFMTXNobjZGX2RlOEQ5VnJHc2RxOWdnUGphN1VtVGJURFdCeDBkbEg4LU93bDZvNDkzNk9FUFBLYTl6TjVreWstZF9vMUlvNHZISkRwVmlWdDRDT3AzbUg3cDhaTXUtVA?oc=5",
+      "date": "2026-12-01T23:00:00+00:00",
+      "source": "自由財經",
+      "sourceUrl": "https://ec.ltn.com.tw",
+      "categories": [
+        "ai"
+      ]
+    },
+    {
       "title": "LTN經濟通》AI浪潮推進器? 成敗全在黃仁勳 - 自由時報",
       "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9SSkszUGdvbGYtT3ROTm9QY2VoMGl4eTUyYnpPUFNLR3ZTSlFUd2VLZTJqQ0UwX2xvdC14RDJXYmVHaUFyNUpMamR2VXAwalh2cWpZN25ydUw?oc=5",
       "date": "2026-12-01T23:00:00+00:00",
@@ -624,11 +1665,11 @@
       ]
     },
     {
-      "title": "LTN經濟通》AI浪潮推進器? 成敗全在黃仁勳 - 自由財經",
-      "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1zaG42Rl9kZThEOVZyR3NkcTlnZ1BqYTdVbVRiVERXQngwZGxIOC1Pd2w2bzQ5MzZPRVBQS2E5ek41a3lrLWRfbzFJbzR2SEpEcFZpVnQ0Q09wM21IN3A4Wk11LVTSAWRBVV95cUxNc2huNkZfZGU4RDlWckdzZHE5Z2dQamE3VW1UYlREV0J4MGRsSDgtT3dsNm80OTM2T0VQUEthOXpONWt5ay1kX28xSW80dkhKRHBWaVZ0NENPcDNtSDdwOFpNdS1U?oc=5",
-      "date": "2026-12-01T23:00:00+00:00",
-      "source": "自由財經",
-      "sourceUrl": "https://ec.ltn.com.tw",
+      "title": "AWS Continuum自主資安服務升級！串聯三大核心能力與OpenAI深度結盟 - mashdigi.com",
+      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5vSmwwcUVycjNhc3F6OXBzLVVYSWpiVExQNDE5UGNHTW56UGJlSVpnSWlYRldmX2hCNWxuMzd6QkVzODljWWlVa3lnaUEwSE9BUGI1R3QtSFVVd1NsNnVZdW9QSGZSV1ZKR3c?oc=5",
+      "date": "2026-12-01T22:57:45+00:00",
+      "source": "mashdigi.com",
+      "sourceUrl": "https://mashdigi.com",
       "categories": [
         "ai"
       ]
@@ -641,6 +1682,16 @@
       "sourceUrl": "https://news.cnyes.com",
       "categories": [
         "finance"
+      ]
+    },
+    {
+      "title": "Supermicro 推出專為運行VAST AI 操作系統而設的1U 全快閃DBox，為大規模AI 及企業工作負載提供近3 PB 的高效能儲存容量- 國際新聞 - PChome Online新聞",
+      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQdGU1M2tBcXQ3cmVCLWVQcFc4WXU0WUpTM2VoZEZCaFV3ckNYaFk2b2FybGoxUTAzSVA2X1VjdExrX2dicG5VeG9EWnJTRDBVNnlnU1g5eXk2V1IwS1ZybFRiQS1jMm41X2xJUGRmbjJrZERmT25vM0w3NG00dUduRUZNemYwNHRCdjRv?oc=5",
+      "date": "2026-12-01T22:52:00+00:00",
+      "source": "PChome Online新聞",
+      "sourceUrl": "https://news.pchome.com.tw",
+      "categories": [
+        "ai"
       ]
     },
     {
@@ -664,7 +1715,27 @@
       ]
     },
     {
-      "title": "一句「老了我養你」！他幫兒付房貸、供孫讀大學最後卻住進老人院- 財經 - 中時新聞網",
+      "title": "「大人提」、「小人提」計畫修正！勞動部加碼補助、AI與淨零課程最高補助80% - 104人力銀行",
+      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9Wci1oYXQtSk9YY3N3UXUxNS1XYlltS0NDWVBzZUh0aFViVXM2R0d2YXFjNnl4aDBVbDAwTzc2YTktX0hMYzlKdDZWVU5pSHo0czl3eDFaeER0U2dQNGU1M28xRURjRDNVLUE?oc=5",
+      "date": "2026-12-01T22:13:07+00:00",
+      "source": "104人力銀行",
+      "sourceUrl": "https://vip.104.com.tw",
+      "categories": [
+        "ai"
+      ]
+    },
+    {
+      "title": "AI釀禍誰負責？法國總統馬克宏：企業承擔而非執行長 - 民視新聞網",
+      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFB3NFRTQjA2ZW5ySDJsZDgtNjg2dll1NUdvYlllSExYdVh6TUc4WTBsd09jbUl0NTlFWW4yZGZqY3BXNDFGUWFSeHV5UHpMUHhpOHVSbG1qM1p6c09YNlFoRA?oc=5",
+      "date": "2026-12-01T22:01:29+00:00",
+      "source": "民視新聞網",
+      "sourceUrl": "https://www.ftvnews.com.tw",
+      "categories": [
+        "ai"
+      ]
+    },
+    {
+      "title": "一句「老了我養你」！他幫兒付房貸、供孫讀大學 最後卻住進老人院 - 財經 - 中時新聞網",
       "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9GZEZTUHJxRV95YnNaNkRuZjlrMTVYcWEyRU1wd1pHbFdkcGg4bFpnMERmN2Z4NTJwbDdzamtBTFM1OEo5YVZ1bVdkNDk5SGswSWN3QWpjenFIbHFULU9uS2syVVhScVNWYUlscE9n?oc=5",
       "date": "2026-12-01T22:00:30+00:00",
       "source": "中時新聞網",
@@ -714,23 +1785,14 @@
       ]
     },
     {
-      "title": "台灣人工智慧學校執行長陳伶志｜打造負責任AI，讓台灣從硬體代工走向信任價值鏈 - 天下雜誌",
-      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9KUzUtTG1iQUYxMXlTdWo4b0VhLWcyOGkyWEowTmxsb29QQUtoZkZXWjVfX05lOEpjeFRMTTNkRV96NVl6Rno4ekF5SF9zUVM1SWc?oc=5",
-      "date": "2026-12-01T18:56:15+00:00",
-      "source": "天下雜誌",
-      "sourceUrl": "https://www.cw.com.tw",
-      "categories": [
-        "ai"
-      ]
-    },
-    {
       "title": "獨家／比省錢更重要！財產傳承只怕繳稅金？蕭琪琳揭「遇一事」就完了 - 三立新聞",
       "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFBhbkxId083NW1pRFZWb3NYV1lpQnktV1BNVkxfaDFqdzlxbmhIOUotVnBHbkMyaHY0N090Ums3ZlVZbU85T0Voa9IBTEFVX3lxTFBTcVZYV09oTGI1YTdBRnczVzNDZjdLeXlvZEprRUtpblZGc29XaEtGSjcwMnJtdEpfLXpUTV9HYkgwVGJoMVRqUEJvN2I?oc=5",
       "date": "2026-12-01T18:54:38+00:00",
       "source": "三立新聞",
       "sourceUrl": "https://www.setn.com",
       "categories": [
-        "inherit"
+        "inherit",
+        "tax"
       ]
     },
     {
@@ -744,233 +1806,24 @@
       ]
     },
     {
-      "title": "惠譽發布台灣金融業展望 匯率波動衝擊已減緩 - DIGITIMES",
-      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE93U0w5WDRWYkRySVExc0l5QWlOUU1meXR3azRsR3hPdFdLbmQ2bVhkenRackhZQVQ0bDdQNzRXTDViWVZ3YkZlV0xtUERvMnVhRXE5YmtpSWdfVkV2VUJfbHZ1S1BBMHdfWmtz?oc=5",
-      "date": "2026-12-01T18:34:00+00:00",
-      "source": "DIGITIMES",
-      "sourceUrl": "https://www.digitimes.com.tw",
-      "categories": [
-        "finance"
-      ]
-    },
-    {
       "title": "討論牆 | 信用管制「就到這裡」是真的！央行利率連九凍 專家：房市有望緩回溫 - LINE TODAY",
       "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5iaE9SRmVlNjc0ajRZN2owYS1BZlF6Xy1rWjNaNDYxNDRBa0xnWVFjUkRkaHYyUjk4bGtMQjdlTjRnR3F4TGxwSHlyQS1yaGQ2YkVjNmV4eUNaNUJ0QVRNOUpwS1U?oc=5",
       "date": "2026-12-01T18:15:10+00:00",
       "source": "LINE TODAY",
       "sourceUrl": "https://today.line.me",
       "categories": [
-        "finance"
-      ]
-    },
-    {
-      "title": "Agent AI引爆Token需求 企業布局雲地分工運算策略 - DIGITIMES",
-      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1YbFp1eUlCU0VSVG42aFgwN0UzWXdvM29wZjBnTlYyVmpMRXpaSUF2RTV1dFlybHhRLWxfVU1mVHdsczNtb1RaVkw5dnp4OGVGel9vVVpQY3ZPdjllR3B0eXN4RUpaMFVLVktj?oc=5",
-      "date": "2026-12-01T18:07:00+00:00",
-      "source": "DIGITIMES",
-      "sourceUrl": "https://www.digitimes.com.tw",
-      "categories": [
-        "ai"
-      ]
-    },
-    {
-      "title": "金融業AI轉型陷瓶頸 僅6%中型企業用於高階決策 - 商傳媒",
-      "link": "https://news.google.com/rss/articles/CBMiywJBVV95cUxQdjBjQXNYWFRBNE1VLXBWbFNTTEg5WWZVLWZFYU5LOGtfb0p5T0hjQTl6MFJMX2dSLW9YeE5GVEFfeGdneC1DaGJWcHk1RDhEWUtsa0RUWWhvcWw2bDZvYkdNcWg4TU9aMjFfOGpHWVNCRWVqRmppeWhSN1E1Z3BPdlU5WFU0eEkyMHIxQTV5VGV3WEFJWWM5X3ZuVWNkOU9WcVREdTNtbjhQX3VTYXdtYjdQSEg3QVByQUxPeDBBN3BXNVBmU1NPOFNibjRpUEVBUWZVaW5rRXlGaVV1WU9QODJfVFpFZzlWY3BIbmx2bnJvaFhyOHF4bGRCaFlyMGk5cmRqR1RqWXF6MzdrUGtjcmkwajdoUnNwZTdCaEtkdnpqdnJXR2tGYWdYalJ0Mm0zdHVjZmFkUmlTMlVWcHVzTHNCMUJ0SVliS1o0?oc=5",
-      "date": "2026-12-01T17:49:49+00:00",
-      "source": "商傳媒",
-      "sourceUrl": "https://sunmedia.tw",
-      "categories": [
-        "ai"
-      ]
-    },
-    {
-      "title": "中國家庭房貸消費貸雙降 分析：經濟入死螺旋 - 大紀元",
-      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE4tdnpoM2RxNGxGVHdMUk9WcjZrc21jUnhzdDk4M3VnQ1M1ZS1kN3QwWTNTZURaZU1zQ29Lc0IyZkRSTTd2emo1emJ3eVZMellPM04tMjdBWVhFWHNRcjhvStIBZkFVX3lxTE9zQTRRSmQzWGptMTF2ZEVVZmVER1Q2SVNEUUhXQXJXY0YwZG5Tb045UWlacWc2bjF3TlFYRGloQ1lzLVd0OFplclpGSlB5QVhIa0RlN1hQeE05RkIwWjlVdlR4cVRfQQ?oc=5",
-      "date": "2026-12-01T17:43:00+00:00",
-      "source": "大紀元",
-      "sourceUrl": "https://www.epochtimes.com",
-      "categories": [
+        "finance",
         "loan"
       ]
     },
     {
-      "title": "【即時新聞】特斯拉(TSLA)等科技巨頭承壓！美債殖利率破5%，市場押注聯準會再升息一碼 - CMoney投資網誌",
-      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQaWpEUGk3SzVycU1Nd0pGV09Pd29Fdmg3UzFXZnEwaFNpVVBxMTN2V2NqbDg3X3JtR0hySlRqYndwNEJTbDRfSUxuNVc3VF9ndnFvTGpKT0c2a19sdklaUkJvRy0wdHljS3BDTTRfSndlZnJlZm9hZEprWWNlUWNhTGl3dmN4cnQzMDZBUjVFbFY?oc=5",
-      "date": "2026-12-01T17:06:24+00:00",
-      "source": "CMoney投資網誌",
-      "sourceUrl": "https://cmnews.com.tw",
+      "title": "獨家／都更信託就安全？變爛尾樓房地都沒了！住保會籲修法：別裝聾作啞 - 三立新聞",
+      "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE1fLVZBZ1BTTzhoVzFqUWRLc2FCNFBncXpvRWFMVkNiN2oyRF9sVFpoamdDU2JDVXp3NUdoVzZLNU4wQW1fdUoxVtIBTEFVX3lxTE4xZDZDZ284SUNKQUdhMF9ab2NjbUZLTHdRQWpkc1gyLVdXcEJLeWl0YXVrVVZiZFU5TEdrTkVSNVpXazNZLWJ2NndfQXM?oc=5",
+      "date": "2026-12-01T14:23:50+00:00",
+      "source": "三立新聞",
+      "sourceUrl": "https://www.setn.com",
       "categories": [
-        "finance"
-      ]
-    },
-    {
-      "title": "AI股回溫掀波瀾 債息、油價齊揚 轉向就業與聯準會審視輝達風暴 - CMoney投資網誌",
-      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNR1lQRlFFcC1EaFJyYWN1d0w3enJfaXB4Ti00TUVpM3BSZ0JndW11UlFzdlVNS2Z0dnh0YkQxeXprdkdLanNSNDdVc0lRc3d5alFOcWU1X0JJUFdsbGtzNERwVUU0dFVZelZQcXFtN3ZTd3NidWF6OG1ZZFdzalU5UDlZSGhvUHRfOTlTOFRB?oc=5",
-      "date": "2026-12-01T16:38:04+00:00",
-      "source": "CMoney投資網誌",
-      "sourceUrl": "https://cmnews.com.tw",
-      "categories": [
-        "finance"
-      ]
-    },
-    {
-      "title": "AWS Greenlight自動化推理服務登場，以數學證明打造AI代理縱深信任防線 - mashdigi.com",
-      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE16NUE5VThtdTF1bjRFRzJvWTQtX0RERDdUNkZ2SmxKTFh1OENKbFJWRkppelpEMEk2ZjkyRG5KWGNsbTZxNGlKNm5UUlNQNndkQmtoUXo0UkNZczgyMnIwUXQzS18zVWpWeE5DdzJ0SEdQMkEt?oc=5",
-      "date": "2026-12-01T16:30:46+00:00",
-      "source": "mashdigi.com",
-      "sourceUrl": "https://mashdigi.com",
-      "categories": [
-        "ai"
-      ]
-    },
-    {
-      "title": "物流巨頭導入 AI Agent 報關審核年省近 13 萬小時 - 商傳媒",
-      "link": "https://news.google.com/rss/articles/CBMiwwJBVV95cUxPMFRjRDljMGhRUnlFOXowMzhGXzUtbUFBNjhuRzk0bmtJTlVmanUwZ1hYRTh5V3o4ZEFtRERfR3VDV0RKbkh3OFhMVEdoNXloempydGtfSmpWYXdGMkp4aG82TFJnd0dNQUVhWHhURlRxN2hxMEdlZVowSVhQOUtkMVBPMFBZbUtremd1b1MtVjd2aks0cE5MUDhKbEpQMUprdWxBZU90d1JYZ0tEUk1NNE5tdVNCWlplM0RDNk1zWmx4MUUwSzdYbms4b0VseFROdkRWSm1iU21maFdyMnNYZ1VVTVJsNGRhLWFDVlVuVlhLaEljY0dGWWtKMDdaeHEyU2dpYkplcEpxTkVpb1FURFdwTVVfMGcxY2MwNlEtRnJma1dPTWs1cnlRNEk0OEdjcmNrNTA2aDNhZTdGd0EtdGlJZw?oc=5",
-      "date": "2026-12-01T16:27:27+00:00",
-      "source": "商傳媒",
-      "sourceUrl": "https://sunmedia.tw",
-      "categories": [
-        "ai"
-      ]
-    },
-    {
-      "title": "2026「台灣AI影響力大獎」頒獎典禮：從企業轉型到社會創新，37組獲獎者獲肯定 - 天下雜誌",
-      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE1pQy0zd1dmV3JQdlJHZTNKQ3AyTi11RUN4NUdYTkI4UEdIdk5nWXlON1Jta2hKcms4bkdTRGoteHN3V0J3aVlTM2FQOE9jQQ?oc=5",
-      "date": "2026-12-01T15:40:18+00:00",
-      "source": "天下雜誌",
-      "sourceUrl": "https://www.cw.com.tw",
-      "categories": [
-        "ai"
-      ]
-    },
-    {
-      "title": "聯準會：AI 風險使升息前景更趨複雜 - 紐約梅隆銀行 - www.tmgm.com",
-      "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPZTJfOTNsWUZsZ2F6b1ZpLUg0MFkyY3hSbHVYS3U0YnJXZjluSGZUWWh4VTBpc1l1V1MyRTV0TExUbjNmMjlvWUoxajdKajVwUFYydll3cU1HTFhjMDk3d1ZjRUdmX1U0WGZEWUhhbFJ3UHBBM280eWJhRU1lMTVVdldiZjN3Y0FEaF9fZWZnTnp4NWQ4Z2ViRzg5RVR0V0pGUXhhbmRISUxrakU1YzNON0wxck02TC1VUzNhNUFJN0ptQQ?oc=5",
-      "date": "2026-12-01T15:04:35+00:00",
-      "source": "www.tmgm.com",
-      "sourceUrl": "https://www.tmgm.com",
-      "categories": [
-        "finance"
-      ]
-    },
-    {
-      "title": "企業 AI 競爭邁入執行力時代 - 翻爆",
-      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9SRl8zdlVKTVktTUZHSDdYb1NzMEJLVHJMSXpQVkhhMnV5UTF0cTNpemZZd1NjUnpIeVhfZFZGNnJqcEVRcWhkeWFQSlZybmF5OXdtMVNNOFUtdw?oc=5",
-      "date": "2026-12-01T15:03:49+00:00",
-      "source": "翻爆",
-      "sourceUrl": "https://turnnewsapp.com",
-      "categories": [
-        "ai"
-      ]
-    },
-    {
-      "title": "AI Agent失控頻傳 企業治理與監督機制成合規關鍵 - 蕃新聞",
-      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5xTWFjNk10Z285dXl5bkVQV3M1RjU4OHpqZ1prWXhsbHB3RGI5bXhYNVBPMnlkQ0hielBhUDFDWjJnNTdxUjViZVhmN0d6aTVMNWc?oc=5",
-      "date": "2026-12-01T15:02:35+00:00",
-      "source": "蕃新聞",
-      "sourceUrl": "https://n.yam.com",
-      "categories": [
-        "ai"
-      ]
-    },
-    {
-      "title": "輝達在日本推AI黑客松 助八大企業落地Agentic技術 - 商傳媒",
-      "link": "https://news.google.com/rss/articles/CBMiywJBVV95cUxOU2IyRTVQSVlqSEszS3FCblY3RFd4Z0Mta0dkQjFmUWt6U2ZnOGVWWWpfbTF5RzE4NjdsaGdBanJQY1NSTXhfYm53QUhmd3RFSFloZGljY1NSOGU5S1pnX1M5SmVBNEd2YkJaT2pvb2RKZ3dXVktMLTNucnJveDFNVFRxMGZpWnByWFRJQjVPRkdFTmpNbXNVSEJucFo2S0pwamZSc0k5MGM2N1hVSXRFSjFtMTJEZDBLRUQzQnNtYXNvMHl0RnlIcVBxRkcyS1RHSzZla01XRVFBc2ozRERtOFpfZFZYMklVOG0td3pQa0R0MDdwWnBfZHduZkhRanhiODluZXhCdnJrenBHUjZCelRKdVdMZGoxX2lIakVLcTZHcXN3TTUxcUtRZ3V4V2JidlU5emRPUjBhYVNKdFNCWnFTMzJCZ3FxcWdR?oc=5",
-      "date": "2026-12-01T15:00:12+00:00",
-      "source": "商傳媒",
-      "sourceUrl": "https://sunmedia.tw",
-      "categories": [
-        "ai"
-      ]
-    },
-    {
-      "title": "南投智慧地政IG660再獲肯定 勇奪地方政府數位轉型典範唯一優等獎 - Yahoo新聞",
-      "link": "https://news.google.com/rss/articles/CBMilANBVV95cUxNdXA4bjF3QWZLdTBCUG11MlQ4Q1hBc3V4S2YzcThuVDVVMDJxWm9uS29aVmUteGY5OUJtcmZlVFB5NHJNRXhxSXhIeUZtdlZhcWhGS1pRTjZGTW1nUlFValQ0eFRIOWtPaE1Pc2NfQ1E4djQ3cURBM242YTZxcDMyNHdYdUNIR01uemJZUkZkQ1dYd0lneFB5dkxXTHhuWHpvQ0JSVWZWMlNBbnJMWnVmUDNQYkJ2RnYwODc2cFJVZ28xSG54R180WGE3WDZpNmNjTHpXakh6VzNkbEloRlcxQ003UXFrLUZSeERkQ0VxQWxCdnlMaUh2TmlYUkVEUzJtbkZSM2tEeTg1RDFsSzE2WXhENVdaVHl3Q0J1cElXUVJBcVBXNnVnRTlTMWdhZlJDNlRaQk14Qk1nR3U5ZExaQXI3VHN3QWRRTVhHTU1rYlZuYjR4dEpFclV4dmNfNjk2dzB5NlFOUUozZUtSVVVEZml1M1NpYkRnenB4ZkhEbFRVWmkwUGJQMWIwb2tSZ2s2ZE5sRQ?oc=5",
-      "date": "2026-12-01T14:54:05+00:00",
-      "source": "Yahoo新聞",
-      "sourceUrl": "https://tw.news.yahoo.com",
-      "categories": [
-        "law"
-      ]
-    },
-    {
-      "title": "一輩子的房產，別讓一次疏忽化為烏有！不動產防詐十大守則 - PeoPo 公民新聞",
-      "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9hZURiVEVrTHhhcHV0eXo0UzY1RjVhR1Z3RFFQTkdBSE51S0c5MXRBcXZDM3o2QUtEOG9hWi12a3IzT21kREpvYw?oc=5",
-      "date": "2026-12-01T14:40:00+00:00",
-      "source": "PeoPo 公民新聞",
-      "sourceUrl": "https://www.peopo.org",
-      "categories": [
-        "law"
-      ]
-    },
-    {
-      "title": "老屋拆了房屋稅卻沒結束！漏辦「這手續」恐影響名下免稅資格 - 自由時報",
-      "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9oTlliTDdnZGYyaVlsMnFWeS0tanl5S2dCdG1pZE1wdFV4cFF4RWczaFo2UTRQQlpROHhJYy05V010LW9VekxkZzhHTDRuZElK?oc=5",
-      "date": "2026-12-01T14:28:00+00:00",
-      "source": "自由時報",
-      "sourceUrl": "https://estate.ltn.com.tw",
-      "categories": [
-        "tax"
-      ]
-    },
-    {
-      "title": "南投智慧地政IG660再獲肯定 勇奪地方政府數位轉型典範唯一優等獎 （圖2縣府提供） - 台灣華報",
-      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5sVnNRZkFzQi0tOTFBR3BzRnJaRnpQR1lDN3RQZFJhWUVNNW5YTmIxQzZVTlFpell4Qnk2QWIzNzBuUXdZZTBta2hQdDJibzJ0UlFfek5UQy16OUhLaXhSSnpLLTJKU2Rzc2JJ?oc=5",
-      "date": "2026-12-01T14:15:57+00:00",
-      "source": "台灣華報",
-      "sourceUrl": "https://www.kingtop.com.tw",
-      "categories": [
-        "law"
-      ]
-    },
-    {
-      "title": "美國AI權力遊戲：Nvidia押注開源模型迎戰中國與華府壓力 - 美股放大鏡",
-      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOdFRpSUxUODlDYzRGOTBIVWlCd2lyQnJNRVFjQjE1dlpZbjV0NXUtLVNCYm5QUHNOSlk3Z1h6LU9Xdi0tNkd2VzNuZ1FjbHBONV9xb3VaMnNfcWZQTFpIdkQ1RF8wRWRUTm1oX2FGRExjTk9STU5pUG9aZHdFWmt4TzdEcW1zMGh5cGhQUGpwcVJnUDhE?oc=5",
-      "date": "2026-12-01T14:00:42+00:00",
-      "source": "美股放大鏡",
-      "sourceUrl": "https://www.forecastock.tw",
-      "categories": [
-        "ai"
-      ]
-    },
-    {
-      "title": "【即時新聞】通膨壓力未解！摩根大通(JPM)等華爾街投行預期聯準會將於2027年重啟升息 - CMoney投資網誌",
-      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOb0RXQWh4bkdUVWZnMl9kWW9TSmE3bDRsOTQ4WG83YkJGeEs3S2RjeWpEcFZQVGtuSW5KbXp0UUkzNXRmNXc3UTNaR19VSHBuaE5SX0RhWWZPZU85bUJFTkJKcmh0QlJuQVhnVngxN3Q5N3l6dWdFLWx1ZDhiOHlEVWRsR3VFaFM1QjRSMFhTbHE?oc=5",
-      "date": "2026-12-01T13:59:53+00:00",
-      "source": "CMoney投資網誌",
-      "sourceUrl": "https://cmnews.com.tw",
-      "categories": [
-        "finance"
-      ]
-    },
-    {
-      "title": "你半年後要用的 AI 工具，現在還沒發明出來 | Anjan Kundavaram｜MTS - BigGo 財經",
-      "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5VWjUzdWptT3VuY0Rpb1dib2Iyd2FScXBCazNzelhiTFJVSE9FQW5IVjdqUEszbWV4T0tnaGo0ZDFIQ1AtWXdnVmdwam41ck93cmhuQzVJYnRQLUd2WGhUemlDMA?oc=5",
-      "date": "2026-12-01T13:35:08+00:00",
-      "source": "BigGo 財經",
-      "sourceUrl": "https://finance.biggo.com.tw",
-      "categories": [
-        "ai"
-      ]
-    },
-    {
-      "title": "Fed明年恐再升息！多家機構押注1月動手 花旗逆勢估降3碼 - Yahoo股市",
-      "link": "https://news.google.com/rss/articles/CBMi7AJBVV95cUxPYklWa0dnWUEwQ1ZPMjFSUDhzaEV6NWtFNHZMcFU3Y0U3OV9wQ0gtWjg1RHhrUjhzQWQ1YzFwd3hBRExETlRsV2tzTFY1THhoZVlobjZzS3Y3Q0hqTjFOMnd2VWNGSFRiMF9KZnlXRVhxdUNodjBUS2Eya196LVNLNFNaYTVGdDQ3aVZ4SjNsXzZPcnUyd1hXM2hCcTctRFlnandLVjNKalZzdHU3UGFKVlRmSUxsalZFRFRXZWlGSUpTR1h6QU91UV95WGp3YktmbUVOSnpYYU84UXNqOUl6UDN3VVNnTmlTRmdTbHIxeWVCVVVtRGpOQUgwRTAzemNOSWdJRmtzeFRSY29JdnFhcFVUdVRHcTJ3eENwMHFlVEZCa29mR09aaXFPV0hhOW0yOEtXVndSQk4zUV9tbE9FSDYteUR1alZSWk1GWWdva3J5aFpucGYteVE0U05XcV82U0l5LTFSYXAtdkQ2?oc=5",
-      "date": "2026-12-01T13:34:42+00:00",
-      "source": "Yahoo股市",
-      "sourceUrl": "https://tw.stock.yahoo.com",
-      "categories": [
-        "finance"
-      ]
-    },
-    {
-      "title": "Fed明年恐再升息！多家機構押注1月動手 花旗逆勢估降3碼 - 鉅亨網",
-      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9mb196dHRlNjZmZFV0aDR2NmFvQmJDSmZlT0NtWG83dnNiTkJacmNmRkJaQ2pMWGlJZkxFZHpVXzhsdDZYXzZWOUpBX2hLV0U?oc=5",
-      "date": "2026-12-01T13:34:42+00:00",
-      "source": "鉅亨網",
-      "sourceUrl": "https://news.cnyes.com",
-      "categories": [
-        "finance"
+        "inherit"
       ]
     },
     {
@@ -994,216 +1847,6 @@
       ]
     },
     {
-      "title": "美元：美聯儲定價支持美元– 荷蘭國際集團 - FXStreet",
-      "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOcGd5VUhuWXZqeGNtNEJ4NDdjTlgwQkhQVjEyc202MDA1cmN3bmpWMWtrb3hCTmVEaVJwYzItMkNPdzRaV2pCRmo2YXl3cGJTTHY2UjNsNVlMTHJQR1ZhRXJHU1g2NG5YYnhaMUtDcXIyMW80Wm1IdjljWE9qamtBTEJHaWN1VG1SWHV5ZzRVRjlXcHd0TmpNMmltZmh4dW1xOTBwUC1xdjRtc3hrUE5sVlVmZ1RLSHJuOWc?oc=5",
-      "date": "2026-12-01T13:01:00+00:00",
-      "source": "FXStreet",
-      "sourceUrl": "https://www.fxstreet.hk",
-      "categories": [
-        "finance"
-      ]
-    },
-    {
-      "title": "通膨難退！華爾街多家經紀行預告：聯準會最遲2027年再升息，明年1月機率最高 - CMoney投資網誌",
-      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPUzNQQkc5ZEdqZzIwdERLTVU3MzY5LWd5eTNsRWpKeEJ4MnlwUVNZOTMxdUJqSW9vOXRuWF9UT2w0Mmd1S3dqR2JUcTdLbVAtOWV0YTI4YUpJU2U5dGNpUTNYbzF6X2pyMm1Nam1mMTJRYUcxWTZ4UmxyN3czZ2gzNllEdnBTdWRUaWdMcWZB?oc=5",
-      "date": "2026-12-01T12:53:23+00:00",
-      "source": "CMoney投資網誌",
-      "sourceUrl": "https://cmnews.com.tw",
-      "categories": [
-        "finance"
-      ]
-    },
-    {
-      "title": "全球股市迎接12月開門紅、美元回落但利率風險未解——AI熱潮與聯準會決議左右市場走向 - CMoney投資網誌",
-      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNbXFqa2V1a05IbG1GNi1aOWdnSHdYSFVVVkkxRktTQmZTU2JvUGU2QkZveDJaMFBRZEJTYnZzUW4yd1F4UUcxVnVmT3pUUHJLRDVXUXJXMW9OZFFJQnh4QmJ3N3VJcmRIOXhpaEN4WmFObkRjNkhnRUhZTzhBZmo1c3M4ajhRQktGU01vY2xB?oc=5",
-      "date": "2026-12-01T12:53:17+00:00",
-      "source": "CMoney投資網誌",
-      "sourceUrl": "https://cmnews.com.tw",
-      "categories": [
-        "finance"
-      ]
-    },
-    {
-      "title": "資策會 AI Tech Day 2026展現可信任技術布局與跨域應用 | 產業熱點 | 產業 - 經濟日報",
-      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5mT2FYanpsMVZ0WjBOemlTRUJ4VTBKNWgzTmVJMmRFa3JJeEtFMkVBWmtYYmM0N1kxQjR4bVJmSUE3VTFBYWxZeWhOMUZPbkhPNWtSUVpfUlUyQQ?oc=5",
-      "date": "2026-12-01T12:49:14+00:00",
-      "source": "經濟日報",
-      "sourceUrl": "https://money.udn.com",
-      "categories": [
-        "ai"
-      ]
-    },
-    {
-      "title": "南市表揚13名優良不動產從業人員 - 台灣民眾電子報",
-      "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE04b04xZFNfb0tpLWFwQzJQb0QxZXJna3Y2SHl4STNwM1lkejZRM3VQVWFTREM1aHc2WW5USmpIcGtXVWhNLWtneA?oc=5",
-      "date": "2026-12-01T12:39:27+00:00",
-      "source": "台灣民眾電子報",
-      "sourceUrl": "https://www.allnews.tw",
-      "categories": [
-        "law"
-      ]
-    },
-    {
-      "title": "AI賦能與綠色轉型並進 中郵獲台灣企業永續獎3殊榮 - Yahoo新聞",
-      "link": "https://news.google.com/rss/articles/CBMi1AJBVV95cUxOdXdGYTk1S3hqcjZiTll4enZCeEFUY2UyQ3BZWnRnaXhpeUF6YmpXV0NQMVRLWGdLVEZKNmExdXRZMC1HZFpvLWNIYktkU0w2RFV4Q3VoXzBHQUlYZzNzZFFFUkV3a3R2b09QMkhEYjYwM1VVNDA0NGN0QWdhcjJ6TkUxb1Y1cXJrNTVkU3I1a2lncEh0dHRLdS1WX3hRQTdmWmdiRFB3aGZTam5SU3luUVJMS3BLblJSVzAyejFhbWg2M1pkU2QtRUNXY0ZPLXZqbFFHQkFSYjZaaXZrRzNhOVBxREVRX1BjWHRGT3ZhOTdSb1phUTk3Tjl1VzN1emlRTXNRc1VtOVZMR0VmVE9LaFNlbjN2Y3RvSC1BdHNtZE01RjR1VlUwQ2lUc2xHeFdJWVNOVVpPRVB3SG9TYWhRbUNDb0M0ZlFJWVFUckhwTWlkWmls?oc=5",
-      "date": "2026-12-01T12:36:44+00:00",
-      "source": "Yahoo新聞",
-      "sourceUrl": "https://tw.news.yahoo.com",
-      "categories": [
-        "ai"
-      ]
-    },
-    {
-      "title": "全球股市12月開局走高 美元高檔回落市場靜待聯準會決策 - 民視財經網",
-      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5jZDVPUTRiNWY2RGgyZ1RBZjN4VmQyUFo2YzFzdWhCVFlHeUMzUXRNSW4yUWZnZE5SLTVheVJ0a1ZqSlJSRXhsSm5LekNOZjFIV0p2NTN0bHZ6WVBWWjBQU3diNVdMQQ?oc=5",
-      "date": "2026-12-01T12:30:46+00:00",
-      "source": "民視財經網",
-      "sourceUrl": "https://finance.ftvnews.com.tw",
-      "categories": [
-        "finance"
-      ]
-    },
-    {
-      "title": "AI股愈漲愈危險？黃仁勳回鍋帶動反彈 債市押注Fed明年3月前升息3次 - 鉅亨網",
-      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1ocEF1TFotSkwwZmNZb2ZTZnpraWlIaW9TZi1EWnU3N2NrVUFTMEZKWVhaMEFxZHdJV3A2Zjh0RjJYYmI5THFvZ3BDQi1uS1E?oc=5",
-      "date": "2026-12-01T12:30:05+00:00",
-      "source": "鉅亨網",
-      "sourceUrl": "https://news.cnyes.com",
-      "categories": [
-        "finance"
-      ]
-    },
-    {
-      "title": "遺產稅「照抄」國稅局清單就沒事？漏掉這1筆財產 恐遭補稅處罰 - 自由時報",
-      "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE0zUnV5akwtZEd5NEIzdS0tNFFfSTU1ZDNzV3NHTEFrNllPMXR0aVRFWWczRGxxMjUwem1acUFyRVdUM21fTGlrcndqMXlXUXhu?oc=5",
-      "date": "2026-12-01T12:28:00+00:00",
-      "source": "自由時報",
-      "sourceUrl": "https://estate.ltn.com.tw",
-      "categories": [
-        "tax"
-      ]
-    },
-    {
-      "title": "久其軟件(002279.SZ)：今年一直在全面推進“雲+AI”戰略轉型，聚焦數字政府、數字企業、數字傳播三大核心賽道 - TradingView",
-      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE45QUxtZkpPUGx5ZkNvY0dUYUtTaWJMdEZhdl8yZEx1YkFLQl9zNjRwdGVQTDlfVk0xdk5GRUlQbTVjTHhUdTZJUE03b25TTVZrMjhaRjRIYjFJNk1DVldLRWFSS0JtS1JqSVE?oc=5",
-      "date": "2026-12-01T12:17:13+00:00",
-      "source": "TradingView",
-      "sourceUrl": "https://es.tradingview.com",
-      "categories": [
-        "ai"
-      ]
-    },
-    {
-      "title": "【即時新聞】標普500創2008年來最差11月！輝達(NVDA)市值縮水1.3兆美元，華爾街緊盯聯準會動向 - CMoney投資網誌",
-      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPLVNhS05TeU1LVXpnN1BYYmdLUG9OQ1BMcHQzWkk4MVdaS3VfU1hGemF4RElLdGFMOE1EX1ZTcGJUN095WU9pR2Vuc2l3QmFiNVRnYjJPSFpfWFJqbW9qODhEYW51RjE1NHBiTjBOYVdpelRLcmFCWWltYTJXOG9jVkRYMTRabndnelRaazQzeG0?oc=5",
-      "date": "2026-12-01T12:07:47+00:00",
-      "source": "CMoney投資網誌",
-      "sourceUrl": "https://cmnews.com.tw",
-      "categories": [
-        "finance"
-      ]
-    },
-    {
-      "title": "IMF估2026全球通膨達4.7％ 台灣物價漲2.07％，房貸與租金怎麼看？ - 房地王新聞",
-      "link": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE1QN0g5TlpGX3d1SWlnVXhPdXlVOUFhRWJXVWRXUEhLdlFMTk1jVE1veURIcjBpR3VPN3luSHkyeFpIQWhQd1E?oc=5",
-      "date": "2026-12-01T12:03:37+00:00",
-      "source": "房地王新聞",
-      "sourceUrl": "https://news.housetube.tw",
-      "categories": [
-        "loan"
-      ]
-    },
-    {
-      "title": "聯準會升息能推高比特幣價格？Hayes的利息賬還差一筆買盤 - 鉅亨網",
-      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE10WGlsWXM0bHV6cHl0cDJyYi1ORkxRYU94RWNqXzVLREsyb0NQWTgzNno3elI3aG0zZmRrczRNUjloR2kwQjl3RFVETzBQd0k?oc=5",
-      "date": "2026-12-01T12:00:12+00:00",
-      "source": "鉅亨網",
-      "sourceUrl": "https://news.cnyes.com",
-      "categories": [
-        "finance"
-      ]
-    },
-    {
-      "title": "快訊｜減稅利多！財政部公告明年遺產稅免稅額升至1492萬、贈與稅273萬 - 蕃新聞",
-      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE01WWpQOUwzdnVMU3lMWU1IZDZwXzRBUjhPdDFqeHRqTEJBS0ktTkNteVdDR3VaMDZ1bHRQU25GZC1DZ0FDa1NFemt1MkJtcHA2RkE?oc=5",
-      "date": "2026-12-01T11:57:17+00:00",
-      "source": "蕃新聞",
-      "sourceUrl": "https://n.yam.com",
-      "categories": [
-        "tax"
-      ]
-    },
-    {
-      "title": "台中市大里地政所假日不打烊 12/5重測換狀隨到隨辦 - Yahoo新聞",
-      "link": "https://news.google.com/rss/articles/CBMi1gJBVV95cUxObVFPcXItYWNKVFBxNXFHNVhhdTA3MzlFcHFuUFR2X21KT0lvd3JZTERYV1I5UXVZWEwwTmRGVW5TbVhwUnpPV0ZxWGx4WDJRUHNPaThvQUd1Q296TFY3cDhicnlMMnhGYlJPdVkzUTlrekw0akxJb2hDanBYTHl5VUEzbFROdnFNOElvZEtqbHNzZEV6MnVuUkphdHM4TWY5ZU1ZaWhLRmVfVTI3RU1ybm4zcmVIUnluY0NWV1E0b1FfdEdwb1JZd0U1ekdqSzZvTUtBTnNUMkYyeGcyVzJNSkR0bEdXRjZqUmdxUTBuM1NWeW5EU2ZOVFF5ckpkMlVjcmxiM2FUT0MxaUljamw5WWVOVTVNOE41MUdidWNSUmFnQWRFamVyTFNSU0VaY1RUMzFqYlBCMDRuZmFvRWQ5Z1hIU1M0NFRkM0N1VUFwZzQyUnltanc?oc=5",
-      "date": "2026-12-01T11:54:40+00:00",
-      "source": "Yahoo新聞",
-      "sourceUrl": "https://tw.news.yahoo.com",
-      "categories": [
-        "law"
-      ]
-    },
-    {
-      "title": "企業搶導入 AI Agent AWS 攜手業者推數據準備加速器 - 商傳媒",
-      "link": "https://news.google.com/rss/articles/CBMizAJBVV95cUxPUVRZUjIwa005NmFXdXpkenJHQnpoNzRBdGZCYWR2UGQtVUtkYjJsTjEzd2xHZHZNX2ZmbmJ3cjdmeExadWg0SmtJWWtUR0M3alRBNnloSm5GeGFJblBhV05kZmFieU1zbjNGU3hMZ0J2QmhkdHVPZ1lUVVFkd1ZLMEZfTnZES2FsNFI3VWJ1STY0RXhuUkpCN0FxeUIzTmpiYkZ0VFNfWEZJUWFVTUdxX1I0YnkyQXZTQ2pSVmdlWGUxTldlZ2dtR2hhWVZVRUwtNXRKcEF4RWJXNExUMVduLTZCaHFKbGFGZ3ptWHJMS1czOGk5RDNyX05QTGhab0xoWWRHQW03andyUF9rbkE0anFaRkJkRGNpdU5GeUQwaXVTTVRPc18ySE1Jcm9kczBVam1iUmVMRFJrUk5OTWVSUUF2ZnlBRGdIWXp5dQ?oc=5",
-      "date": "2026-12-01T11:50:35+00:00",
-      "source": "商傳媒",
-      "sourceUrl": "https://sunmedia.tw",
-      "categories": [
-        "ai"
-      ]
-    },
-    {
-      "title": "2026地價稅繳稅最後一天，信用卡分期0利率、回饋優惠！悠遊付、台灣Pay...最高拿7%抽萬元商品券 - 今周刊",
-      "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNVy0wSTc4ZVZ6eWtGSjF2NVd4ejk0N2xYTHA3VVNLQlF0SnlFVk0wMUlLeld3VnVMWXpodzBjc3p1RlNZUGZiYzFISGxvc0FmT3k4RVRwZUkwTTdTd2hLRlc1Vkx6VUhHRWh6ekUxT2FVODJVSFN0X2RGTDNZT0lsQQ?oc=5",
-      "date": "2026-12-01T11:40:30+00:00",
-      "source": "今周刊",
-      "sourceUrl": "https://www.businesstoday.com.tw",
-      "categories": [
-        "tax"
-      ]
-    },
-    {
-      "title": "物價漲破10%！財政部公告：贈與稅、遺產稅免稅額明年雙調升 - TVBS新聞",
-      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1Td0E5dUhnT2d5d2ItVG90alNPc1Rjd3JvdkNCUnV0eG5sQXNubnQzWTRvend2TnRiSGU2WER2TG55d2NiYVUtUmE2REhOTEk?oc=5",
-      "date": "2026-12-01T11:36:00+00:00",
-      "source": "TVBS新聞",
-      "sourceUrl": "https://news.tvbs.com.tw",
-      "categories": [
-        "tax"
-      ]
-    },
-    {
-      "title": "房貸利率喊到3.5%還只做VIP！無薪轉族申貸碰壁掀銀行授信公平性爭議- 生活新聞 - PChome Online新聞",
-      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPajdhOElWb3BkVF8zT2JySDhnQUdpazlSa3RDQWY3c0x3WjlRa2h2RlFTRVA4bXAtYUs5TVducWx2OVY3R09HZVRVcTE2R0tnVXE1NUNoZVAzdVVYV0YzT2M1elAxZGVhQUZWaS01SVZGM1pncndkekFqM3pjTk1qc3NLcFdjdVdG?oc=5",
-      "date": "2026-12-01T11:03:51+00:00",
-      "source": "PChome Online新聞",
-      "sourceUrl": "https://news.pchome.com.tw",
-      "categories": [
-        "loan"
-      ]
-    },
-    {
-      "title": "SOFTSWISS報告稱，透過人工智慧自動化，其12個團隊每月節省了4,000個工時。 - Yogonet",
-      "link": "https://news.google.com/rss/articles/CBMi4wNBVV95cUxPbFJFY01WSl9Mc01pRHBZbjNjQ2IzTWtSdkxyUmw5SllCVV9xRk5KUnh1R3dzZVdsMUZGaGVXcTU0d2M0SVhFSzNuaFBVZ1pnbUlxT0RQTWVJanVrNXVlYlhWRWdGQllNN3lZUEZVSUdpdWlrZmwwNjRjUm80bDZITEZDMTN1MDBoWUJvclE2d2xvc2ZOSGdvdF9iRi0zdEVSTjZNRW9nR2RSWEc1aTFaT0QtZURDSTlXVm1NTE5tSUZTeUZKOS1kWWRmMHluT3Vuc1dpUGxxakxYOUhPWHZZdDFOYkNKRnFRN0lJMC1ZMXdBOUkwYU9Idkk4R0FfdWd5MENJMVJaRU1DS2ptRW5kaExhelkwLTVLcGlKOVM1TVpaeEVPaWhrb2xZOGtJU2l5TC1wbThzME5MZXlDOVJmcmloTzUyek5RYmlJOGxlaU5iLVlfQnJGX2RMejBpUGRaNmJOVWJuMy14aFljdG5JLXB5OG0wRm5GUURISlVhcDJPQjBZaU1JN2xCeU5lYmd4dm95cExZQ3Z6NjJVVTYtUWY5QUduZGRpSHMycF9OZUtJWTExdzgtNUJHRUlmdk9XU3o5MVotRVlfbDBqZ2ZQVTFHd0pkN0E0OVc4NUdFRmROeVE?oc=5",
-      "date": "2026-12-01T11:00:03+00:00",
-      "source": "Yogonet",
-      "sourceUrl": "https://www.yogonet.com",
-      "categories": [
-        "ai"
-      ]
-    },
-    {
-      "title": "僅7.5%企業靠AI獲利！員工狂用AI，財報卻看不到ROI？如何跳脫省錢陷阱，滾出長期複利－AI創新百強｜商周 - 商周",
-      "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE0zMENkcXQwNDdBdFczZG43N2dYczNBdkVzbTFhdnFNM19ENjRhYkMtTDFWNml0ZmNSRWE3cHV4UEN3Sm4zdkNTdEZCQW9oZ3hieE1qbHcwQVlhVzhXZmpGeWJpZy1ZcU9h?oc=5",
-      "date": "2026-12-01T10:51:53+00:00",
-      "source": "商周",
-      "sourceUrl": "https://www.businessweekly.com.tw",
-      "categories": [
-        "ai"
-      ]
-    },
-    {
       "title": "台南首店！瑞典家具品牌開幕 緊鄰在地「房價新高點」 - 華視新聞網",
       "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE5Ndnp5bjlQTFFrcTUxZnZCYWttNi1mTXZTOVFBRy1SOWpXYVZlRmNmb1d4dHhpM2xsTWF3MDM5aEEwNG5FNlNXSnRncWdWVldrZFFMTkZYbTVHdE10eWY0NHducThEM0dqZ3kxXzNzd0MxQQ?oc=5",
       "date": "2026-12-01T10:45:00+00:00",
@@ -1211,26 +1854,6 @@
       "sourceUrl": "https://news.cts.com.tw",
       "categories": [
         "market"
-      ]
-    },
-    {
-      "title": "房貸又信貸！大操槓桿買台股？全台雙貸族42.3萬人創新高 - 三立新聞",
-      "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFA5RjhtZ0FwTl9ndXVxSEZ3TU9qQW9POTYwbExvTnNsUWcyakZHXzNKellwdkJ5X2JrSGg5QXVmdXNfTHdpakVVSNIBTEFVX3lxTE9za2JjR0sySGlnVDlPMnhGWU9NVWFSMXpKQW9OUUFHR21vd2k3dW51cy1URVdrdm5xcHlXSXB4X0R3cTl1eUVHeFhxc04?oc=5",
-      "date": "2026-12-01T10:43:42+00:00",
-      "source": "三立新聞",
-      "sourceUrl": "https://www.setn.com",
-      "categories": [
-        "loan"
-      ]
-    },
-    {
-      "title": "明年遺產稅免稅額調高至1492萬元贈與稅免稅額提高到273萬元- 其他 - 旺得富理財網",
-      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE04NzZTcUdhbXowem5JdjQ1czk0X1A4ZXlkdm96eFlfSThKOFpuc0Y4OU40MWt4bGJyUGZsOUttakRTSGlKYkMtaDNyTlAtVmVSQlE4RmF1a25Yc1FQR3puWmNEZUs2dVBfN1E?oc=5",
-      "date": "2026-12-01T10:43:41+00:00",
-      "source": "旺得富理財網",
-      "sourceUrl": "https://wantrich.chinatimes.com",
-      "categories": [
-        "tax"
       ]
     },
     {
@@ -1254,94 +1877,13 @@
       ]
     },
     {
-      "title": "繼承父親房子稅金暴增4倍！ 自住優惠「3大門檻」一次看 - 好房網News",
-      "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBTRHZjLU5Zel9KVjBWS1JRRjQ5Q1FuUXZGWnV6RXVod3BQQWpXdlUtT0NrTkwydURkc0cwYWc2Xzh3V2p0RUpJOFNqeFlrcHBJV2E1eC1fZmM2QzJraWl4bFZhZmkwSXRxTVk5Y0lBNlrSAXBBVV95cUxQU0R2Yy1OWXpfSlYwVktSUUY0OUNRblF2Rlp1ekV1aHdwUEFqV3ZVLU9Da05MMnVEZHNHMGFnNl84d1dqdEVKSThTanhZa3BwSVdhNXgtX2ZjNkMya2lpeGxWYWZpMEl0cU1ZOWNJQTZa?oc=5",
-      "date": "2026-12-01T10:35:00+00:00",
-      "source": "好房網News",
-      "sourceUrl": "https://news.housefun.com.tw",
-      "categories": [
-        "tax"
-      ]
-    },
-    {
-      "title": "技宸推新品拓工業運算商機 續擴邊緣AI應用版圖 - 台視全球資訊網",
-      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQUmdTeVBNLTlNTFZEVzRUVTcwb3g1QUZBS1dDT05KUlVzZ1JGbHpkLTRRcDA3VXMtU0lGeDMxSklQU0lyc0FCV3EwaG5fakhBXzFMQ3RlUHh3V0FFYkM3RmNOUE14eHF2ZzVrREFzbl9Od0xIZUhEMzhBSUxUd1h3dXk2ZFhicFVsSXZHVWUtdWUwZw?oc=5",
-      "date": "2026-12-01T10:32:32+00:00",
-      "source": "台視全球資訊網",
-      "sourceUrl": "https://www.ttv.com.tw",
-      "categories": [
-        "ai"
-      ]
-    },
-    {
-      "title": "【即時新聞】輝達(NVDA)黃仁勳復職帶動科技股反彈，AI估值與聯準會升息成市場焦點 - CMoney投資網誌",
-      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNWjN3S3ZjTURkd0hyV013UUZTM2U1dlY4VEk0aXNXN0FTbEVHMEFWYTdVblZHTkdZbHZzTXZObm54bFRYR3Z3QjJzVW1XNjFsaWJGRlVpOFlrb083VGFQOExzd09QNFN3QmNqSnBYczNHUVYxd251dXg1TmJNaEFDM19pRDhtUXlQOTZBc0s3c3c?oc=5",
-      "date": "2026-12-01T10:31:07+00:00",
-      "source": "CMoney投資網誌",
-      "sourceUrl": "https://cmnews.com.tw",
-      "categories": [
-        "ai",
-        "finance"
-      ]
-    },
-    {
-      "title": "祖產卡關沒過戶也要報稅！國稅局示警：遺產稅漏報恐遭罰 - 好房網News",
-      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1IaHVfVlRRU3NoWGdGNDA4b3BqZkdoNGVfVlhEbjFtZXdyNm16UjNodXBUNXkxQ3UyR0RHVG5MMXBsektaeTg5aEZkc0NMcXZNdVhkS0pwN1cwTnZERzAwQTRBaGxWa1FCd1JB0gFwQVVfeXFMUDR0UV9OcXNnaEpRdW1JczhFSlUzcjNGM3BaOHV3ZUdaT2dXMk9MMTVHbEM0T253QmpfOGsyUmFWQlQ1SUI2MmFxSVkzMllkR1NxY0dpX0traHFXMkFSLUVxR2pfT2d4WVd1em54TGF6eQ?oc=5",
-      "date": "2026-12-01T10:31:00+00:00",
-      "source": "好房網News",
-      "sourceUrl": "https://news.housefun.com.tw",
-      "categories": [
-        "tax"
-      ]
-    },
-    {
-      "title": "【即時新聞】Anthropic(ANT)狂飆16%重返強勢，取代輝達成為AI類股新領頭羊！ - CMoney投資網誌",
-      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQVkdvM0xIUmpEQzBlSTE2a2lMOTVBTnhOa0wzZlM2N3JEMUZ0cUFPcm93TENBOHFRV0swTTRaNHFjTlVfT2ltN09NNFNuelpzZ2h2MzhvZlBpVDhiN2RlSk5QVE1NeTZOcmFtTWVvWmd2Q21qTmFmeGhsTzdTeVJLaDBfX3BfV0E1OWJhUWRtX2k?oc=5",
-      "date": "2026-12-01T10:29:54+00:00",
-      "source": "CMoney投資網誌",
-      "sourceUrl": "https://cmnews.com.tw",
-      "categories": [
-        "ai"
-      ]
-    },
-    {
       "title": "股災影響房市？五都交易量月減9％表現冷清 - 中時新聞網",
       "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5YSklMOTFybHZXRGYzd3pkajExLXV4TnhVZWxYdG15Y1ZlcUpRZWdBMV8tc2ZRLTl6bVdsazcwalpWODJiNEk3cWdHeXM4MDFKb2gtSS1ySWEwRjhOUnpZ?oc=5",
-      "date": "2026-12-01T10:26:34+00:00",
+      "date": "2026-12-01T10:33:26+00:00",
       "source": "中時新聞網",
       "sourceUrl": "https://house.chinatimes.com",
       "categories": [
         "market"
-      ]
-    },
-    {
-      "title": "美元自20月高點回落 美就業資料、聯準會與Nvidia聽證成市場分水嶺 - CMoney投資網誌",
-      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPMGx2bFdYSFZZay03RHdOUVBzSXJCc1FJSmF2d3E5SlVGZDIwLThCelR2YmVzbzlUU3pPNFpJbjQteVRuN1ZlWW4yQWh0Q3M2R0NqTWVQbjl0S3dTdzI5cXBIRUxETnI4YnF1c1NyM3NWOWJvUDAyQW0yZHZqaFpEUkp4czk3Rzc2WkZZOUlR?oc=5",
-      "date": "2026-12-01T10:25:44+00:00",
-      "source": "CMoney投資網誌",
-      "sourceUrl": "https://cmnews.com.tw",
-      "categories": [
-        "finance"
-      ]
-    },
-    {
-      "title": "美元自20月高點回落 美就業資料、聯準會與Nvidia聽證成市場分水嶺 - 美股放大鏡",
-      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOcHJ4ZjFfQlVKUGtNck9UNzdjR1J6T0pHN3JNMU1mcmtSQWtxNHNxSUhDWV9LRGswSkRCa181LTlBLUxxVkpEcS1MZUtyZmtWWUVWOEY3WnR1blc3ZlFHMG9CQkYycFM4a0RLRzhyNWVvMllDSzhiMTJIcnFQMGhETmZDajZLNFN5TTM3ZG8tU2NYaGZi?oc=5",
-      "date": "2026-12-01T10:25:30+00:00",
-      "source": "美股放大鏡",
-      "sourceUrl": "https://www.forecastock.tw",
-      "categories": [
-        "finance"
-      ]
-    },
-    {
-      "title": "減稅利多！明年遺產稅免稅額調升至1492萬元、贈與稅273萬元 - NOWnews今日新聞",
-      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1Kc0Mydk1wZVJiY3dZS3YyNWZuZm9WcW1aQ3Z2c0lUbUF1ODFMOWNBcmRaVlhWVUJuenV4eGZ5UFpyLVRfRHR1SFNoV0EyX1g3SHfSAVJBVV95cUxNSnNDMnZNcGVSYmN3WUt2MjVmbmZvVnFtWkN2dnNJVG1BdTgxTDljQXJkWlZYVlVCbnp1eHhmeVBaci1UX0R0dUhTaFdBMl9YN0h3?oc=5",
-      "date": "2026-12-01T10:20:41+00:00",
-      "source": "NOWnews今日新聞",
-      "sourceUrl": "https://www.nownews.com",
-      "categories": [
-        "tax"
       ]
     },
     {
@@ -1355,86 +1897,6 @@
       ]
     },
     {
-      "title": "聯準會升息預期撐腰美元 新台幣震盪1.22角收小紅 - 自由時報",
-      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE15MWtnd3JtTlI3VUZ3WGtVeDlJdlZ2c0dNNUdaNk9UUHdlWENJVnhHM1dOaFlBRFZ2ZEZWMS0yTmZFRUpTNnVaSHhPTU5ualRrcl9hejlpdVA?oc=5",
-      "date": "2026-12-01T10:19:19+00:00",
-      "source": "自由時報",
-      "sourceUrl": "https://stock.ltn.com.tw",
-      "categories": [
-        "finance"
-      ]
-    },
-    {
-      "title": "2027(116年)贈與稅免稅額增至273萬！合法節稅跨年度額度翻倍、小孩結婚多給100萬免稅：2地雷別踩 - Yahoo股市",
-      "link": "https://news.google.com/rss/articles/CBMitgRBVV95cUxNQVc5ck5PUVNfRGEySk91U0kyUVZhNTZrSmNxQ1Zaa2gybzFXRDZCSmplbHNkVzVnbzVzdndiaG5WUnlRRG8wNjB2dGZVWHR5YnA0WEcxWTYwU3JKdURZYjAyOXpqejBWQWpRTU8wZzN4MDZDdFJQN0Vab3JfVnhoVV9oU1UxZkhGbnpWUXVJS2dDZGtLX1k0SGJ4VDhSSlBrb0QzU1VyUmtGQU9KU0kzbmpjb2xFOEhCaDQ5WUFsMENSdnBlQzlqOVZQUXdNQ3FMbk9JbU9QZHlTWmN2UXFGTVVhcW52Nl9mUjZzemdHQ3RyaDdrTUFLNUdrU2JSQzNnVVdzdTdHemRTVlZ1MDFSRHFYQ1NGZXR2NERsSnVSZVd0T2hkMTJIOGtmb1E2S1RoT3ZFRlZQaWZFMlZqQzFrb0pQdEQxdTIxRmZMZ1VnTjRkYUoyQmh0ZXBHQUh6Xzh1UndXSkpHOGVob0dPeWZab0dXb0R1NWNpdkNEamhxRGU2bm00OUkwWGZVYl9lSzF6amV5eGNUUlB3Wm9QQ1lWOThyUUxia1NkNndVSnZUMVYwcmhTTTJORDdVMlNST2QzZHBaOThjTDVST01ZOXdfQzN1U1AtVGNVTmJkLW1rM1pXTjJIc2d4OWd6NVZVZ2xpMDM3NWFMM1M0MnRHTS1YUF9yUlhNWUZqa0V3SFdIVWpqemp1UGZ4UU1vNmx3dzhpWTZ4cjFWa0k5c3lOZmVuNDkwcFZYZw?oc=5",
-      "date": "2026-12-01T10:17:51+00:00",
-      "source": "Yahoo股市",
-      "sourceUrl": "https://tw.stock.yahoo.com",
-      "categories": [
-        "tax"
-      ]
-    },
-    {
-      "title": "美債總額衝上40兆美元 再融資洪峰限縮聯準會降息空間 - 商傳媒",
-      "link": "https://news.google.com/rss/articles/CBMi-gJBVV95cUxOb3VGWDFSbDQ0al82RUVBLUpVWDlqaUkwRFZiOGkyYTRzTjJqbXR6aDUxQzZhUHI4WTRFekRUdGJJWkk4WGpWdG5mWXFuZUl2SVJ2V1hldTVZVWdQNzlwRF9uVUxzbE1RdGMwTnJ2angzNk5zdE9Oa3E0QmVXMmxYX24wQkYwUUE4MS1PM2hBX1l3LUZHQ2RWSjdUTWIxWENxMGhiZkRybHhjM296SHBPekdqemdKNEt3MXJXSlF5b1Z1SGtzTjhOYXI0NjlYclV4Tld4SmxJVmVqN24zZjFxMlA3QkpTc0FiR29xdFR3VTFaczFPcGJQbU4zOUpiMDVkcHdGMzBDY1VlU2JkU3paU2thUHFKcm9JbWo0am8yZGZQSDN4dC10NEZIX3JTako3aEg4UENxSVpURTFqYkFnUmpiTG5LSHFndUwzNjhnc2FLZWZGUGg3eFR5bk10Z1pQWDN0VlpfLUhtWTZjOEJWc1VsbFVGbE1xbWc?oc=5",
-      "date": "2026-12-01T10:15:08+00:00",
-      "source": "商傳媒",
-      "sourceUrl": "https://sunmedia.tw",
-      "categories": [
-        "finance"
-      ]
-    },
-    {
-      "title": "地價稅懶人包》11/30前快繳！稅率試算、自用住宅申請與補單一覽 - NOWnews懶人包",
-      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFAzOS1EX1ZtMk1fYjdBRXl2ajAtNmJ1MWZOVWN4UjVMbzlvbFpncERBd2xIYzZvQ05PRENlYlB2OUdFZXpTNlVrU1RHNC1UdUU5eFE?oc=5",
-      "date": "2026-12-01T10:14:31+00:00",
-      "source": "NOWnews懶人包",
-      "sourceUrl": "https://onepage.nownews.com",
-      "categories": [
-        "tax"
-      ]
-    },
-    {
-      "title": "SAP與微軟同台示警 企業導入AI代理首要建立控制與治理架構 - 商傳媒",
-      "link": "https://news.google.com/rss/articles/CBMijgNBVV95cUxQQlhCbl9YemVmZkV1WUYwenRtT0FPazFaWVNiaFJoS0tsYXpLeFhoZ1NJQW9yOU10VEpwN25uQWFjWldqRWY3bEdCanVKNWtXNHJCVzFLT1BXNXc3a2xSWU1PVmZFMDJEdXRmUlhoTnFUMWtKaGpKTHRyLTh5c3JzNWVsTExFTmJiRk8zd2FSRWlrRGpwNGdHSHlCSmYtbU9vaEJfY0FYeXVzRng2WC1UYzZJcHU1MmFrQTdaTTZXODBRczFzRnhDZHR6czE0aFBlbWR5UkdTM0hqUGNMNXlTZVl1VWNocWZyb01UZVZJLWd4SFZzRng0QUFvWUNyLXVBQ2d5eEJtYkhvU2ZFZmhjYk1ZaXQ5T3Q0V0hyTjJEbWQ0STdnX0VOWEwyeTJxN2JLX1ZYR3ZzYjhOUlctSkVQSGlyamhBYlBOYmIta05CSVptdDJwRDNlcDF4S0Rxblo0XzJ2NmUzWmM2YmNDTng0VlBRdHNYUFdiWWdRMXZ3SkFHd1Etc1ZSUHJjc0JLUQ?oc=5",
-      "date": "2026-12-01T10:14:24+00:00",
-      "source": "商傳媒",
-      "sourceUrl": "https://sunmedia.tw",
-      "categories": [
-        "ai"
-      ]
-    },
-    {
-      "title": "2027 年起遺產稅免稅額調高到 1,492 萬元、贈與稅 273 萬元 - Business Insider Taiwan",
-      "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBoUkhGblEtVUJCRi1JSGx3bl8wWnd5MVRRQ1JJOEdIc2VEZ3Y0alpzQWhIRE5zME5iTWJfQ1NELXNIWXgwNndLaEJic2dpTmxnQ05sQnI5MA?oc=5",
-      "date": "2026-12-01T10:14:00+00:00",
-      "source": "Business Insider Taiwan",
-      "sourceUrl": "https://www.businessinsider.tw",
-      "categories": [
-        "tax"
-      ]
-    },
-    {
-      "title": "北分署辦產業趨勢高峰論壇 逾62家企業簽署AI智庫 - 中華新聞雲／中華日報",
-      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE8yYVZKMzdzUkU1OC1OZmNJWFNfRDktbEQ4WGVSbW5jZDBJQmdpdWg0WHBpam1ucmpOSndESUdnUllTaThkUjI0VXBwZnloaFpKZEE?oc=5",
-      "date": "2026-12-01T10:06:34+00:00",
-      "source": "中華新聞雲／中華日報",
-      "sourceUrl": "https://www.cdns.com.tw",
-      "categories": [
-        "ai"
-      ]
-    },
-    {
-      "title": "日本央行12月升息預期升溫，市場押注利率升至1.50% - 鉅亨網",
-      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1KX1N5dDBTempJVGpRSHgxWnRrZ3lsdVFvWklqbVNyajlZaGROZWhscWpxSnV5bEM0UC1RdFAzNGtQdmNqNkdfV2FSQ0NXZHc?oc=5",
-      "date": "2026-12-01T10:05:07+00:00",
-      "source": "鉅亨網",
-      "sourceUrl": "https://news.cnyes.com",
-      "categories": [
-        "finance"
-      ]
-    },
-    {
       "title": "AI與半導體擴廠點燃南科房市動能 北外環助攻安南、永康躍升科技族新熱區 - 好房網News",
       "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5RRURMQlpBM0Z5WW5jZDQyRi1yWU1JLVJoZmhsZ3RsSktZRWdvaWlTZGE4TUxNRFVSZDFDUXFKdF9tdFJCSklQMlFPQUMxakpLajhuRTd6V1JHd2Z3T2lad0tmOGJWUUZ4SFJrODNpUUbSAXBBVV95cUxOUUVETEJaQTNGeVluY2Q0MkYtcllNSS1SaGZobGd0bEpLWUVnb2lpU2RhOE1MTURVUmQxQ1FxSnRfbXRSQkpJUDJRT0FDMWpKS2o4bkU3eldSR3dmd09pWndLZjhiVlFGeEhSazgzaVFG?oc=5",
       "date": "2026-12-01T10:02:00+00:00",
@@ -1442,16 +1904,6 @@
       "sourceUrl": "https://news.housefun.com.tw",
       "categories": [
         "market"
-      ]
-    },
-    {
-      "title": "國銀LCR達120.61%好穩？別傻了！理財型貸款驚傳緊縮循環額度到期不續約恐斷金流- 生活新聞 - PChome Online 新聞",
-      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPMmtSVktLdE90SHhyZDEwRkpsYjJweVBkMkhIYnBfU09YTm9oMTBraFNRZUI5RWhkUE5MWDEwVEp5VldEdm1Uc3FfeXBLZHFtbHZheThEcUZhdDRQd2NfZmJfbnFKTGtybktJLXN2RE1JNVdxR0d1RHN5UjRYZUhYYkhFemYzTHRS?oc=5",
-      "date": "2026-12-01T10:01:58+00:00",
-      "source": "PChome Online 新聞",
-      "sourceUrl": "https://news.pchome.com.tw",
-      "categories": [
-        "loan"
       ]
     },
     {
@@ -1475,36 +1927,6 @@
       ]
     },
     {
-      "title": "減稅大禮包來了！明年遺產稅免稅額調高至1492萬元、贈與稅273萬元 - Yahoo股市",
-      "link": "https://news.google.com/rss/articles/CBMiqANBVV95cUxOUjBWc21RWjlmMXY1OHdUUDZYaE0wdDZHamhGQlQ1eGZQOXg1ek1qLUlWM3hhTUx2MXhPLWZCbmdDbk5DQ0hCa3VCYWo2NmJCSV84cWdzUFpKcC04Q0hyMFNXTGZURnZWVGZLemJZaXFlLVdMdWVXLWVsYUQzb1doX3lEY25JWGpBNTJyQXJhZXdYQ1lCTlJ6emtPajRnQ2FzcEVyZFAxRzg4R1VoSkl6a21meC1XS0hwSXRTWVpoV3pNalo2NzhLTkhUSjQ4VmljT1l5bWh4ZXQ3TzItTF9UR2tNMFlDTjRQWUVSRHpXNmVJRkZEenhFZXhGcnhjV25PTkNiVXNEc1dhMDBnNlpsQXk5WXJZTWtfWTJjb2gwdkxrSmVSaG9pMjVVblRGMXpsUzNzd2YyM3k5TDIzSUFqcV9lZ2lVcTdwRU5jRWQyaEZrbnF5RFM4MF9tWVM3ZlFWMHFCRnYzNnN1TzU1aTJIVWttWEpQSVlnZEZNREpSY3BnMDVjLXJ3ckFVV2NyUFBoa19LVHVmbVdaX3R2WG9Hc1dNb1ZPRXgz?oc=5",
-      "date": "2026-12-01T09:54:16+00:00",
-      "source": "Yahoo股市",
-      "sourceUrl": "https://tw.stock.yahoo.com",
-      "categories": [
-        "tax"
-      ]
-    },
-    {
-      "title": "減稅大禮包來了！明年遺產稅免稅額調高至1492萬元、贈與稅273萬元 - Yahoo",
-      "link": "https://news.google.com/rss/articles/CBMimgNBVV95cUxPZDdTWmxqWS1WZk1EdDFyYmY3R1dxWE0weXRKbkVmc1VwSmFEQ0E1ZDc4RWYxQ0FwWlVLRFhGMXVSN3h2RHhmb21KbTBuNklubkdlZi05OWhONEdKQ0pwa1E3aTVmUFlWV0tiU1Z5cVpLV2FJcUJhNXBxV2x0VndKYkhwcmFQN3JPTzBzYzNDTEFPVk1VWkFJY1h5aXRqcWJZWVlDVDhKbC1SWVRSWUdYLW42LXFNaHdMRWh0Y2NobG05MmxPcDR2d21nSEVLWUpWQkdlYjdPZG5XMnVaN0N1UTNnLUc4VmE4WnpScTNTallGYWRFSXByamtCTmdGbW1PaWNMTlhsUnlETU15bUlIZzlDZFRiY21HVWNLSVNJSVlCWGFJV3ZoWGpXTHdUam9oUS1VYVBWbl94UW83RFkwbWxnMDhEV3J5eFBoeS1jOEpIZ1Z6TXMtNFFWVXFVMUZSY19TUHU5c2x0RWhGMTduSnBTVWQ4czktVi0teHE4VWpxb2VLazlnRWhEdC1ON3IycVFPeHFuaFRQZw?oc=5",
-      "date": "2026-12-01T09:54:16+00:00",
-      "source": "Yahoo",
-      "sourceUrl": "https://tw.yahoo.com",
-      "categories": [
-        "tax"
-      ]
-    },
-    {
-      "title": "央行：台幣今年來走貶跟台美利差無關| 經濟日報 - LINE TODAY",
-      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9jakZJM0d2c0U1RGhhUU5MUGExa2xuTGRkTVNNZmZKSlR3TGlxVUFaUkxBenZBSFZwOW45WDZfRnRlTy1DYTlTdEFmQWhhVTBqVFYzSENR?oc=5",
-      "date": "2026-12-01T09:45:13+00:00",
-      "source": "LINE TODAY",
-      "sourceUrl": "https://today.line.me",
-      "categories": [
-        "finance"
-      ]
-    },
-    {
       "title": "信義雅祥公辦都更案1日簽約 新大樓預計於2033年完工 - 台灣好新聞",
       "link": "https://news.google.com/rss/articles/CBMi1AJBVV95cUxNWXVGbWRwWmluYXdOT2stM19LOTA3UXQ2ZEsxcWVXN3NzZGJyb2ZKRXFwUmJaQXlybnlsMmsxdWU4bUNPNnIxZG9vVHRtd3BRLVBjVTNTZU04TGJsZ2dtdDJTQjZ6YWloTzFDaHJhZE1abEJoV0Rpb1d3a3BtaVNLMXUzUEgwT3o1UnNEWHpHWDlSWXpEcFFQbTNwLXp5NlVNeHFsU1JheVl3ek5LUDF4WWMwODhuaEZSb1ZGMEpNdm5WTlNRUjdaNDRKd1Fob1NjeDFBa0JYWFFiRjRoTHJaTDJtcDdydl9iTTZRWmU2ZDZ4VElqMmRXblVLdzVZcUJpMGJ2OW5tVnh6N2l3bktyWklfdlUtbEhYcGdpOXBxX0dCMmw2OG8xWk40YXFqdWpMenB4TnJScWU2djNSVm03TU1lN3JGNlZpelVMOHprN3FzVEN2?oc=5",
       "date": "2026-12-01T09:44:11+00:00",
@@ -1525,213 +1947,11 @@
       ]
     },
     {
-      "title": "AI重塑企業競爭力！亞大經管系開拓智慧管理新格局 - 蕃新聞",
-      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5VYy1WTFQyNFdmM3BrbXp1aE85dkM4Q2lwdEZhN3cwWkFJYlEzSm9zeWJJejF4bTVlY21RWmtkNG15WmpxaDl5b0VLRnVFUm1kWWc?oc=5",
-      "date": "2026-12-01T09:39:43+00:00",
-      "source": "蕃新聞",
-      "sourceUrl": "https://n.yam.com",
-      "categories": [
-        "ai"
-      ]
-    },
-    {
       "title": "信義區逾900坪公辦都更簽約！統業豐投資31億 估2033年完工 | 太報 - LINE TODAY",
       "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE15YmtycEZwcEY5U0R4aWQwQ2VMY09Vbkd5cVdlTmVUZW53TjF6VTlwcl91QlNqM19CemxYUlU5QWxMUEFhdTQyM3NSNHBWaU5QZmlQRGFB?oc=5",
       "date": "2026-12-01T09:36:46+00:00",
       "source": "LINE TODAY",
       "sourceUrl": "https://today.line.me",
-      "categories": [
-        "land"
-      ]
-    },
-    {
-      "title": "祖產分割卡15年仍須報遺產稅！土地未過戶、清單查不到漏列應繼分恐遭補稅- 生活新聞 - PChome Online 新聞",
-      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNYUY0NHdMaGVWd1NfbHd1UVJoTWlTVXEyVWduQWhfRXVORlZlUFFRSDRXYUk1MVNOdGY3d3BreDYzVldRN2QzelZvdUd5MHhBUW5scUZUWkdEVDFZNkdzZGwycmRlWkdVanJOZkVkbmhNaWZSYjgySURuMnAwWmZ3c2hPVVBUVmxt?oc=5",
-      "date": "2026-12-01T09:34:52+00:00",
-      "source": "PChome Online 新聞",
-      "sourceUrl": "https://news.pchome.com.tw",
-      "categories": [
-        "law",
-        "tax"
-      ]
-    },
-    {
-      "title": "企業AI競爭邁入執行力時代SUPER 8 Studio 協助中部企業打造AI原生組織- 商情 - 工商時報",
-      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9STkx2VjFpLW00V3ZWenhPTnlJejhUYUZhQW9uYlZ2TnFoZ3Nnc1BlOTJOaHl3Nk9WZFZBOG9XSDJoMmVYVHMtczFuS2puUnF4NC1xRXRneW8zNVp2Nnlz?oc=5",
-      "date": "2026-12-01T09:34:00+00:00",
-      "source": "工商時報",
-      "sourceUrl": "https://www.ctee.com.tw",
-      "categories": [
-        "ai"
-      ]
-    },
-    {
-      "title": "減稅利多 財部：明年遺產稅免稅額升至1492萬元 - 經濟日報",
-      "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9XRTFzNk9ERXMxb2pYZWhfcmNEUjBTZ29mZ2k2QXJQX1FuMkZCb3pmNUZVcFk0a0lOSXdLUTZ6VXRzVXJuWHhNYTdGWnVIN05kSWlLbmZZVnpJOXhjRVpDSWV5alZHQWh5Ti1GdkRxRzNadXJ0MEJV0gFfQVVfeXFMTXRRVHBseGRGU0gtWEh2WExHbGdXUFVrWmtHdkV0MTNTUlEybXZvdVl6Wkt0U3JlVER5SEZabTN4TXU2eEg1TnpUbzlRTDdVa0todnkwd2F6ZFZIdUkzLWs?oc=5",
-      "date": "2026-12-01T09:33:06+00:00",
-      "source": "經濟日報",
-      "sourceUrl": "https://money.udn.com",
-      "categories": [
-        "tax"
-      ]
-    },
-    {
-      "title": "央行12月升息半碼機率估7成！房貸千萬月付恐增653元企業融資成本受關注- 生活新聞 - PChome Online 新聞",
-      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQZXpwTVkzWWNiVXhGaWx6UWRTdUx4LXlHeXR3WTB2OVpVSEdUMU9HMUxkaXZZektqdVJ0Wk9FeVNBYmplRTNKdXE0QWN1VjhNb3dFSXpQT1BVcEdOM0VVa2l5ZWhrdmJGUGdUWll3UDJSZ2RiODA2RlFVWXNYQl9fOXpLM19YcjNN?oc=5",
-      "date": "2026-12-01T09:31:05+00:00",
-      "source": "PChome Online 新聞",
-      "sourceUrl": "https://news.pchome.com.tw",
-      "categories": [
-        "finance",
-        "loan"
-      ]
-    },
-    {
-      "title": "React2Shell漏洞被用於AI協助的自動化攻擊，駭客竊得逾5萬組憑證 - iThome",
-      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE1sQmtCZUl3alFGRlBzQWhsdWo0V3BtN1E0d1Q3S3NOU2gwM0QtbEVHcDlVTEUwWV8xNkJkTDBzbTZ4eVhMangzVEY0NHhrQQ?oc=5",
-      "date": "2026-12-01T09:31:01+00:00",
-      "source": "iThome",
-      "sourceUrl": "https://www.ithome.com.tw",
-      "categories": [
-        "ai"
-      ]
-    },
-    {
-      "title": "空屋變自住 房屋稅不會跟著變！中市地稅局提醒優惠申請關鍵 - Yahoo股市",
-      "link": "https://news.google.com/rss/articles/CBMilgNBVV95cUxPZUpMOUE0djZyRkxzeVc0ZDVGQ0xhMFd1NzN4RWcydk9YT2Y2UElhYUxYX21neGw0am4yeGJtTWZvY1V5YVhLNE9zbmFlSjU3NkdNeHJTbmFXd1BfX0IzZVlyQi1wQi1LVTFRRXhkTjZ4bEQ1UG1QZ0o4SVkzWDg1YzJ1a0hDdU9maGFCWF8zVmVxQjBuekNKOF95ZWxsQXBaOUlSRk85cUZhTXVpOXJpcDE1VzFoOGxnd0I1NlZ1T05OaDN5VmdESkd3c05uTHB6UjVhZENTdFhvbEtmTlc0LTUybk1xSnNwS0FmS3VIakVBRXA1SVZXOGFVWEFVN3ctaDh3UHhzQjRkRjBQRjYzM2JDODBxWVdHTE9Rd0wwZnBsLWdTN1dXLUs3RWt4TTJSa3h1bzl2WWRXOEVFSVZvQndzdWZyOTdRSmdpRHd1QVJqbUh0ekRBZDNKcnhLRVlHRU95eVpBOFFfZmhEV1k2bDlTMWlCZ2JuNHRwZnFWZWlTM2JxTkFDaXEzcGVUMW5kSWVRcXp3?oc=5",
-      "date": "2026-12-01T09:30:44+00:00",
-      "source": "Yahoo股市",
-      "sourceUrl": "https://tw.stock.yahoo.com",
-      "categories": [
-        "tax"
-      ]
-    },
-    {
-      "title": "大繼承時代利多！明年遺產免稅額上修至1492萬元贈與免稅額調高至273萬元| 財經焦點 - 太報 TaiSounds",
-      "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1CaFJya3Z5ZnplNWxBR2I5T2VyMHFlV29ycG9vVlpyMWlxQi0xUEVBdy0yUkloYXZiU1RNQU1CYWk0cUw3VnlRWnlpN3gwRFV6NWRFRURqWHNDTFZj?oc=5",
-      "date": "2026-12-01T09:30:42+00:00",
-      "source": "太報 TaiSounds",
-      "sourceUrl": "https://www.taisounds.com",
-      "categories": [
-        "tax"
-      ]
-    },
-    {
-      "title": "大繼承時代利多！明年遺產免稅額上修至1492萬元 贈與免稅額調高至273萬元 - Yahoo新聞",
-      "link": "https://news.google.com/rss/articles/CBMiuwNBVV95cUxNWnl0bGJsUUREUlljTzRDX1VjVTI3UkgtcmxmN3NQbWxHaEd1M1JYME40SW8tLXlBazZSNWpfWlcyUy1vc0N5YjMzeHBwYzBsZEcyeGZsMTNtaHNxSEhJY2NGc3pTZlU3M3NGX1dpSlFGWFN1MWlGdWd6QmFkeTBzYUhVLTVrb3VqXy1RdnJHSXNmWS1Zd3pYN3UtX1Z4S0p4ZGhrdkFMa2hoRjc5TlZCR0dkMkZTYm9ZbDl4NlRpeTFqYnBVRnB3UTE4R2J6T3hGQlk5NEF5aFg5YjliYnUxeWRLZXVHalpXTU02bTE4RmdzRzQzUFZuNzJsQ0RtdkRSTENMWGJTWFZIemdTQkRNb0J6MHhQYkJuclMxM09lX3V1ZlUzQzlZeEsyc3lNM1VQbTRDazNXZExvSjFoWVRNVHBDSTRaWHRXMTlaZzYyMzUzdTRXSXE4Vno4ZS1PektDM3Z0ZFJiQndGaHdEbXJST1pMRE5GbDB0ZUdELXdfWGJzVFJrWkt2YmMxbmdZWFlJVkNURHkwYUh1WS1wQ1BOTFFLWGIxV3VFRmMyYmJiV01DUVM0M3lxT3NjYw?oc=5",
-      "date": "2026-12-01T09:30:42+00:00",
-      "source": "Yahoo新聞",
-      "sourceUrl": "https://tw.news.yahoo.com",
-      "categories": [
-        "tax"
-      ]
-    },
-    {
-      "title": "全球股市12月開局迎反彈 聚焦聯準會動向與AI題材 - 民視財經網",
-      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1DZF9FX01nOWxWajFjRUNJRWdBVDJ5eHlyR1c4OTFiZkNvZFlzeC1IUkVYaWNZUF9yTjBfamZJTmxBM3Fncy1tSW5Sam8xVWZYdXdmdEV4NmJaSnB6YTlyallld1NmZw?oc=5",
-      "date": "2026-12-01T09:30:30+00:00",
-      "source": "民視財經網",
-      "sourceUrl": "https://finance.ftvnews.com.tw",
-      "categories": [
-        "finance"
-      ]
-    },
-    {
-      "title": "信義區900坪公辦都更今簽約！信義雅祥31億蓋兩棟、距市府站7分鐘 - NOWnews今日新聞",
-      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5EZlVXZ1B2NWw0Q0Q1cFdQblZWQUx5ZTJFcWhodXpnMWJCRTg4OUdON3dwcEdXYjJXVlhkMWFnb2FvT09oQ3VlLVVHdjIwRGpWb2fSAVJBVV95cUxORGZVV2dQdjVsNENENXBXUG5WVkFMeWUyRXFoaHV6ZzFiQkU4ODlHTjd3cHBHV2IyV1ZYZDFhZ29hb09PaEN1ZS1VR3YyMERqVm9n?oc=5",
-      "date": "2026-12-01T09:29:04+00:00",
-      "source": "NOWnews今日新聞",
-      "sourceUrl": "https://www.nownews.com",
-      "categories": [
-        "land"
-      ]
-    },
-    {
-      "title": "台灣貿易順差1886億美元！新台幣卻貶逾4% 央行揭外資撤出與美元走強影響- 生活新聞 - PChome Online 新聞",
-      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNSU5YWHI4UVZGanV3R2FkaEowVzZWMHc3bFNjcjFudFF0a0JlajdibGdQcHZCNmtsZUExS2NFcVZmTi1HVUkwdS1icWNwbkxidUltZlJFbkdPcExVcmVXVE9jdkt2U2VPdG4tOUhiY3pJeDAtaXZnSHl0VzI1Ql9ocEFmOGd3RU8x?oc=5",
-      "date": "2026-12-01T09:28:44+00:00",
-      "source": "PChome Online 新聞",
-      "sourceUrl": "https://news.pchome.com.tw",
-      "categories": [
-        "finance"
-      ]
-    },
-    {
-      "title": "財政部公告2027年遺贈稅之免稅額「新規定」 - AN不動產新聞網",
-      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9SeE1yNWcxSFZYalk3Z2hkbFY2dXZaSy1uZGJyeEg3RXFYVS1QeEF2bzRXd1NydVF3LVlIVFRzdlBFN080Q3hTZ0lHc2xMU3VQNWVfeTAtNktRdjZzUVFIWm9XamNpRW9fYzlyb1hQYw?oc=5",
-      "date": "2026-12-01T09:28:25+00:00",
-      "source": "AN不動產新聞網",
-      "sourceUrl": "https://annewsmedia.com",
-      "categories": [
-        "tax"
-      ]
-    },
-    {
-      "title": "企業級 AI 規模化：MCP 之後的平台難題——Netflix 的 Utkarsh Shrivastava｜AI Engineer - BigGo 財經",
-      "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFAtYlZSdE9EbkhVRWl4WTd6a2stMUg3UTgyMDhFY00zRXJmN3pPck1Pamo5UUhJRExhd2JycEU4TlhwcG9xSzg4ZERtV1pUb0ZoWHZsYWd3aElTalRBNmU4MWJWSQ?oc=5",
-      "date": "2026-12-01T09:27:37+00:00",
-      "source": "BigGo 財經",
-      "sourceUrl": "https://finance.biggo.com.tw",
-      "categories": [
-        "ai"
-      ]
-    },
-    {
-      "title": "從AI賦能到價值蛻變 中山大學林豪傑：AI改寫競爭規則 企業不能只拚效率 - 墨新聞-MORE News",
-      "link": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE1Vbmc0Um5BZ216RzRkM3I2b0FPM2UyQzA3RGxqTWhKUjQ0S0oxbmZpZzZhNGc1bHFRamh1MlBlTHdqZw?oc=5",
-      "date": "2026-12-01T09:25:17+00:00",
-      "source": "墨新聞-MORE News",
-      "sourceUrl": "https://more-news.tw",
-      "categories": [
-        "ai"
-      ]
-    },
-    {
-      "title": "勞動部加碼助企業辦訓 AI、淨零課程加碼補助至最高80％ - 自由時報",
-      "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPalVRcFplLUtMWkh2THFDQzhCWmpBMUpJVWlhUnBwbzMtUkZKLXNnOGZDeGUxdXUxR29oUWt0SjRXYzZsamwwRTFkR0FkZ1YwdUk4dGpYZ1hiVUdsRFNUYUhJelpnRnFHQ3lDZVgtSUNEYnlSZTVKM2RWU0Z4SzNvempBd2Nvdw?oc=5",
-      "date": "2026-12-01T09:23:00+00:00",
-      "source": "自由時報",
-      "sourceUrl": "https://video.ltn.com.tw",
-      "categories": [
-        "ai"
-      ]
-    },
-    {
-      "title": "​肯定專業與誠信！黃偉哲表揚臺南優良不動產從業人員 聯手把關交易安全 - 今傳媒 JNEWS",
-      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE53NDcydGpkbEtvYmlKTENSM1F4UUttemw5OUJjMXVMX2h2cW9sQTJpWGVYNS04TGxlMjNyaE83S05WUHlYVm5JU2JVTzVqMEd1MnfSAVJBVV95cUxOdzQ3MnRqZGxLb2JpSkxDUjNReFFLbXpsOTlCYzF1TF9odnFvbEEyaVhlWDUtOExsZTIzcmhPN0tOVlB5WFZuSVNiVU81ajBHdTJ3?oc=5",
-      "date": "2026-12-01T09:22:18+00:00",
-      "source": "今傳媒 JNEWS",
-      "sourceUrl": "https://focusnews.com.tw",
-      "categories": [
-        "law"
-      ]
-    },
-    {
-      "title": "減稅利多 財部：明年遺產稅免稅額升至1492萬元 - 信吉衛視+",
-      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5CMDBaUkxHRnpYVHFndnc2LWdZU2FoczJfVzE4TFBjajFKM200MHJxMk1DS2Z3QnBCb1ZGb1lvdExfcWtocUF0V3ZkOW1KYmM1YUZfVXJGek02dDQ?oc=5",
-      "date": "2026-12-01T09:22:14+00:00",
-      "source": "信吉衛視+",
-      "sourceUrl": "https://www.sjtv.com.tw",
-      "categories": [
-        "tax"
-      ]
-    },
-    {
-      "title": "台灣利率比美國低2％ 便宜的錢卻消失了？ - 鉅亨網",
-      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9yeVFZWko4aEh0ODAxamE5YzMyaU9tV1RhRF9NdlJuVEpsd1FTZDJjWUd1d2E0WTEzU21qSXk1WGRhc0MyZkpEYjVsX0tjMEk?oc=5",
-      "date": "2026-12-01T09:21:18+00:00",
-      "source": "鉅亨網",
-      "sourceUrl": "https://news.cnyes.com",
-      "categories": [
-        "finance"
-      ]
-    },
-    {
-      "title": "信義雅祥公辦都更案1日簽約 新大樓預計於2033年完工 - 理財周刊",
-      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1nNHdDSVZfeGZ0R1lVMFpzQVpKWnQyYmN3VldRQzE4U3RNWnVOR29pbnUwdFBqWTQ3ZUdRbzZjZGItcDRydnI5M3RfaWVsQnJHeWdMVjVlYmZYMVBMNmpKLTdhVlFjRTQwaEViQXR4OA?oc=5",
-      "date": "2026-12-01T09:12:46+00:00",
-      "source": "理財周刊",
-      "sourceUrl": "https://www.moneyweekly.com.tw",
       "categories": [
         "land"
       ]
@@ -1757,26 +1977,6 @@
       ]
     },
     {
-      "title": "肯定攜手打造安心不動產交易環境 南市府表揚優良不動產從業人員 - 台灣好新聞",
-      "link": "https://news.google.com/rss/articles/CBMirwNBVV95cUxOY2JLN1hnUkRVSDc3bFlpVDZMMGhjN2RjZy1nY003S0NwZGpFQjU5QmtZSlFrZG0zaG1INlpOeHR0Tk56cE9ZWmRLSlVCU3N2WkN4bWhDazVVZ0dKUVItUmpmUVJqZDRFVDZsS1ZlTmlKUllfdHhlLXlGbVdSdlNKWUVDWWR1OG9kN1BSSXJpTllkSWxfMDhxaEV5bktkb0pWTFZnWTByR0hRTEZhTk5lOS1ZaXBDUm1zWUY5ZFR0YlVvSW9tRkRxMF9qb2RNVHZHUHJVTUk3NWRwbG9nNk9GZE43VlB4QWQwVGRHamJEanNodW5abld4Vk1tNmJpZVNvR2dCeXYzbmZndnNmalJUMDZNVG5qZkVjWUFQaU5kQ0Q0MEtnbjVZaks1VlhKNlB0ZlJYTVpuS3JVNGV5Ykt2RElfN1A3aEplUV9iTTJrNXhRdkNFWWhYRjYyN3ZvdDAwTko1alQ1UkpKNkM3aFdzbmQ0M1NzOXRuaGdlQ3BxYWJ1d19ZdDU2ZkFvajc5Zjh2NS1ZZHZXcGt0S0h5QzNwSUtNOENyQ2dpem9tajdpbw?oc=5",
-      "date": "2026-12-01T09:08:54+00:00",
-      "source": "台灣好新聞",
-      "sourceUrl": "https://www.taiwanhot.net",
-      "categories": [
-        "law"
-      ]
-    },
-    {
-      "title": "肯定攜手打造安心不動產交易環境 南市府表揚優良不動產從業人員 - LIFE 生活網",
-      "link": "https://news.google.com/rss/articles/CBMipANBVV95cUxOVGRtV2Z6SVdKUXFDTkZjNndBMHBMdS1EQjc3Ml9PenFnMDFnVm9tNkhEWkFMeEw0ZkJHcURRZURQeGdtVzAyclJJNXBDRGxYQVNIRzRhcmxPQWJFZ1ZZSE1Qdm9VQzlhY0NRRlZkdnRySnFQa1lKMHZiOUR1Q0w3X0VIRWVGcXlfRlhFRi0tTFpEelZNR29iVjhfVmI1VWx5MzhpWkpTSG8zeHh4Vl92dGZJcVcyXzhzdU5VWWxsYVZoR2NxVUo0LVBGSnlsZTJRNlV1Y0g5YlZVaW5Sb1ZJLXJjc0RqbFF5ekp6SjVtY2NUNnlueWJMWUVfOXBZWFZ6YWdMelJDaEFFZXNQblpvTU1Kc2kyVGotT2EzZUpnRF8zMmJpNklTaGc3OC1zVml5TkdPblRoTS1weWMzOVVHaXY0WlpsTE11VGw0M2l1UXMxZTJXdmt4X21MR3dCVmZhZk1XUUs4ZTZvZi1RZHlLeEVmOXR2eEJuV2pzSDQ2bFJRX3FvOGt0N0UyQkVTZ2U4N3NRVVdJSzlVY3lHOGRqampLZ24?oc=5",
-      "date": "2026-12-01T09:06:42+00:00",
-      "source": "LIFE 生活網",
-      "sourceUrl": "https://life.tw",
-      "categories": [
-        "law"
-      ]
-    },
-    {
       "title": "表揚13名優良不動產人員 黃偉哲重申遏止房價炒作 | 中華日報 - LINE TODAY",
       "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE4zTGU3aWNHM3RLLWM3VURtc21RZHk5NUFFMDVhSk52V05pUHgzOWlfRFFIbU1WTmU4dmg0dDNRR0FET3Z1NDhiOEpRZ0FqMElGYnZyUzF0eWMyYXNWQWJUUnZrNWZia2xSb1lCYzFPYnRpSkZEWHc?oc=5",
       "date": "2026-12-01T09:04:55+00:00",
@@ -1797,16 +1997,6 @@
       ]
     },
     {
-      "title": "從企業總部到AI產業聚落 臻鼎時代大廈上樑揭開桃園PCB產業新布局 - 報新聞 Mega News",
-      "link": "https://news.google.com/rss/articles/CBMi6gJBVV95cUxQVEFCLVprdERfMzhoWmNDUDRfMjVDaGpWOFQ3ajJYQjRRNVJPYkpSNkp4d1Vra3BCSmV3VUF6SVZfQnFCQVB5SFlaQVBPS2VldW1LR1FoQi13cVlUU3k5ZlBxZE1FNVJfaWt5UUg2Vi1Pdm1UTUJfOEJZeEw3ZzZJdHo4RDlDT0JDLVR4SkU2bEJGVnM2RlpIbl9Qb25HSWtkSmhPR0t0SEhBMlhjdWhZZmZ0bzYzWUNCU0tMdTl3WXB3LUxwOUpTTk45T1UxVlQydEJkamVwRGZRZjl1czU3YWVzdDdEdm5oOTNmZ3plU2hjVThHMVZ0cFd6cVR2YTFLSlZHVHR2RVJmcXNaeW1QQXhUVGJMaHhjTU9LZHJoTllzOGxPbng0OWw2WGVvQXd2YXlmSWlZSFc0OTI2OTlULTFnY1ZfbnI3OFk0LWhCMERoc0t6aERaVUVrVGVUNUsxeVE5N0w2VG03UQ?oc=5",
-      "date": "2026-12-01T09:03:02+00:00",
-      "source": "報新聞 Mega News",
-      "sourceUrl": "https://www.contentplatform.info",
-      "categories": [
-        "ai"
-      ]
-    },
-    {
       "title": "股災衝擊還沒算進去 新北、台南房市已寫同期新低 - ETtoday房產雲",
       "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9Xc1pobmRTWjhZNWdZZE5EU2w2a0JtNWNNYmJJdkpOSnA5ZjB3NGRyMk9ZcUpFRXFpUlVnZzJYa1BIMnZqYzJ4MF9BallTYjTSAU5BVV95cUxNYmVzR2MtazhYOHhLYll6S19SYTh5bWlYd3BLbmxocFhxS0VSNnVvMDczZEpBNS1iMzlVU18tbUNDNFdOVEpZekg0Y214NGc?oc=5",
       "date": "2026-12-01T09:03:00+00:00",
@@ -1817,46 +2007,6 @@
       ]
     },
     {
-      "title": "明年贈與免稅額升至273萬元 遺產稅免稅額增159萬元 | 稅務法規 | 金融 - 經濟日報",
-      "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5UaWNUVkRGWmRyaFUyTXJmUXp4NzlTVERlSHloRmRIdmtZQmFhSVEyRDhWZmt4N2pubVQ3S1FXZTBpbFRob1R3d0JDMmVJaDRfV3FKUWFxR3ZEb2Z3QlNUOEVpUWp6Sy00X2ctRmp2ZFhSLWxodXZz?oc=5",
-      "date": "2026-12-01T09:02:49+00:00",
-      "source": "經濟日報",
-      "sourceUrl": "https://money.udn.com",
-      "categories": [
-        "tax"
-      ]
-    },
-    {
-      "title": "明年贈與免稅額升至273萬元 遺產稅免稅額增159萬元 - 經濟日報",
-      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBRamNPTWU2MGxPTXZmaUtoaU5LQk1UR1o1c3ZDcmhIZlZGWDZaQXU3Y0M3TWlLb2hLTXhKZ1R5cnJwN2s0UURFTlJBb0FUN25aQ0tJVU5BcEVVUdIBX0FVX3lxTE82MUx4dXA1eW1naC1mazVXM003Vzl4cU52M0tCYzVlUUJGb2x3V2pzNjFXbTZlQ1VfRFBXTG5RRnFpUkpSRVhVZ3RJYWZqbERLY0RGZzg4cU1xNU5pUHJj?oc=5",
-      "date": "2026-12-01T09:02:49+00:00",
-      "source": "經濟日報",
-      "sourceUrl": "https://money.udn.com",
-      "categories": [
-        "tax"
-      ]
-    },
-    {
-      "title": "明年贈與免稅額升至273萬元 遺產稅免稅額增159萬元 - UDN",
-      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9peVZSa0JIWjZLMnloLUp4c2J3TEU1M1YwLXVzN2tPLXR5NGo3VXk5WmJDcl9pc3NkVFhISkRtdjZvLUR3Qk9rUW96c0FMTWxnWVNIb1JR0gFWQVVfeXFMT2l5VlJrQkhaNksyeWgtSnhzYndMRTUzVjAtdXM3a08tdHk0ajdVeTlaYkNyX2lzc2RUWEhKRG12Nm8tRHdCT2tRb3pzQUxNbGdZU0hvUlE?oc=5",
-      "date": "2026-12-01T09:02:48+00:00",
-      "source": "UDN",
-      "sourceUrl": "https://udn.com",
-      "categories": [
-        "tax"
-      ]
-    },
-    {
-      "title": "勞動部加碼助企業辦訓！AI、淨零課程「最高補助80％」 - CMoney",
-      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9jMV9hY251MTJNYk4yUFJSaUZhMlBVcGxIaGYzZlZ6dXU2SmxNOEZLQTJDTFpxdnZWNGw2STZiWlJHT3dzWWx3VWNnMS12SnJCUDMycjZXbHg?oc=5",
-      "date": "2026-12-01T09:01:10+00:00",
-      "source": "CMoney",
-      "sourceUrl": "https://www.cmoney.tw",
-      "categories": [
-        "ai"
-      ]
-    },
-    {
       "title": "選後房市能回溫？五都11月交易月減9% 12月央行決策成關鍵 - 自由時報",
       "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE10LWdlS1g3SlRka0w5V1NRWlFmeVdXUFJUV09wT25PTV9mb2RYb2xhLWNNM1UxYnRILThWZlZsZmpGWHQyQUNfSVY5RW96RFRl?oc=5",
       "date": "2026-12-01T09:01:00+00:00",
@@ -1864,156 +2014,6 @@
       "sourceUrl": "https://estate.ltn.com.tw",
       "categories": [
         "market"
-      ]
-    },
-    {
-      "title": "表揚13名優良不動產人員 黃偉哲重申遏止房價炒作 - Yahoo新聞",
-      "link": "https://news.google.com/rss/articles/CBMi0wJBVV95cUxNbnFaZjlXVG9iWHJINkx6UzZwdzF0eWVtMVJwU2xTWEItUy1pc0R1MGlUa25EVHFvRkZZb0FHbE0xcU82WVJFcUJtbGJhUFdaTVpQV2JpWXdhMTN5REVyYTFyaFd0MlBQYXQ5VTJPUDMzX0hqUms2bVFzVHlLS2Njb1hjVGRoNzM5UWhyN0ZTTmFYS2RTZm9LNFJadEFrM1FHYkF2d3RtRDllWUhOR2VaZlNnUHhrTFZDVEx2ZGFPdElvU3VyMi0yVi1ZZFNranZlQWMweHIwLUZGcXNKSktOWXMyY0NaNzNGZmFidUhIMUphRG45Zjc2NFJlOFJIU1NGRmpDeDlEcFUzQ2t6R2sxZUNDR3l2VWRWdmlMT182QnJ6Y09scjZsWWFOY0JDdUlTTEdQVUYyelpVMjZXbm10alhOXzZKbGVpRmVHbFp6NkRaSVk?oc=5",
-      "date": "2026-12-01T08:59:54+00:00",
-      "source": "Yahoo新聞",
-      "sourceUrl": "https://tw.news.yahoo.com",
-      "categories": [
-        "market"
-      ]
-    },
-    {
-      "title": "日本央行12月加息可能性較高，市場押注利率升至1.50% - 群益期貨",
-      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOc2RxbXdscGRHMldNRE5HMG9TTy01RUpESDV1aTFsLTZ5M0o2X1BjMV95MjRuNlc4aHU1OTFVc1JhcF9hTG9PQUlrcDE1RHRRc0NUNV9HTEduaXQtWHIyNUN6UWpqcGRMcW45TGlsbndoSlVERnVOQUxNbF9URGQ3aUtpTzVEZkpacHBkSkY5SHRCbUI4VWM5bVczR2QzVjNR?oc=5",
-      "date": "2026-12-01T08:59:03+00:00",
-      "source": "群益期貨",
-      "sourceUrl": "https://www.capitalfutures.com.tw",
-      "categories": [
-        "finance"
-      ]
-    },
-    {
-      "title": "學生租補領取率僅4成 卓榮泰：擬修定型化契約處置違規房東、土增稅可彈性討論 - 民眾新聞網",
-      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE54cU5IYWtmVUZhaVZ4N3Vtemdjc19xWFRNZzlXNVRJQVNSbW1nYWlYRkVKN3dWU09mVXRFN3FqWXhBc041QVJ1NlRYLVlRcTdYTFNUUHlpTHk?oc=5",
-      "date": "2026-12-01T08:53:23+00:00",
-      "source": "民眾新聞網",
-      "sourceUrl": "https://mypeoplevol.com",
-      "categories": [
-        "tax"
-      ]
-    },
-    {
-      "title": "11月買賣移轉棟數全面下跌！台南創16年同期新低、桃園新北重災區 - NOWnews今日新聞",
-      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9MYzN4Qm1HTC05VEhSVjRCRmJLYmp5Z2g0R1dmYlZva3dWN25QQ1V5d3NrUkhfMmFueENDTjMzRVVSTFFMQnZuSWNRSVhMejdHcnfSAVJBVV95cUxPTGMzeEJtR0wtOVRIUlY0QkZiS2JqeWdoNEdXZmJWb2t3VjduUENVeXdza1JIXzJhbnhDQ04zM0VVUkxRTEJ2bkljUUlYTHo3R3J3?oc=5",
-      "date": "2026-12-01T08:49:58+00:00",
-      "source": "NOWnews今日新聞",
-      "sourceUrl": "https://www.nownews.com",
-      "categories": [
-        "market"
-      ]
-    },
-    {
-      "title": "台供應鏈業者資安投資不足，安碁：韌性十足但也很任性 - TechNews 科技新報",
-      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9YeG82MThVYnJ4eGtoQ1FaaE52bEo4MmlPV0thYVVxWHhWUmVMLVRSVl9kVVZzdnlkZ1VXaWR6YWFrSFVnM19fa1p6NEd0eERNcG5GUFJnS2Rva091dXY1eFZITFBzUQ?oc=5",
-      "date": "2026-12-01T08:44:18+00:00",
-      "source": "TechNews 科技新報",
-      "sourceUrl": "https://finance.technews.tw",
-      "categories": [
-        "ai"
-      ]
-    },
-    {
-      "title": "〈貴金屬盤後〉Fed升息預期打壓 黃金11月跌逾6%月線連三黑 - 鉅亨網",
-      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFByQXlCTGtUUWxDcVg5QUdKWmlXWTJJaGxRS3BNYzEwR3kzMlpaSE9GY3RfdTdrSzEyRF9qczJlVmFwNzVOMy02ekVJUEhETnM?oc=5",
-      "date": "2026-12-01T08:41:54+00:00",
-      "source": "鉅亨網",
-      "sourceUrl": "https://news.cnyes.com",
-      "categories": [
-        "finance"
-      ]
-    },
-    {
-      "title": "信義區逾900坪公辦都更簽約！統業豐投資31億估2033年完工| 房市 - 太報 TaiSounds",
-      "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5zS1FjaG1saGs1LWFhMU5HMjZtdmhfSTZPUWc1S085eHpndmZxZ2pqQXlpaDNrcWRQbXh5ZHBaRWl3UkZXQ0cyNlRDOHpacUM1ZUd4RjNNMVJyTmVu?oc=5",
-      "date": "2026-12-01T08:39:27+00:00",
-      "source": "太報 TaiSounds",
-      "sourceUrl": "https://www.taisounds.com",
-      "categories": [
-        "land"
-      ]
-    },
-    {
-      "title": "《營建股》冠德獲高雄輕軌C34站土地開發案最優申請人 - 富聯網",
-      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNcm02c1RqNVRPUVNSVUNKTkVySnRTYVZZeGtlS0pzd055dkNtQk9EbGtlclJaVE5xQ0ZQREROZjJlb2FjYVYxaGhzSG9xVGRUbjFaZ3Q4Ukg1LXJhWm1FZDZkallKeEpfNkNaUXJZZ0dmQ045ZjhiTDVBOXZzSGVrM05BWDRRT1A0?oc=5",
-      "date": "2026-12-01T08:25:00+00:00",
-      "source": "富聯網",
-      "sourceUrl": "https://ww2.money-link.com.tw",
-      "categories": [
-        "land"
-      ]
-    },
-    {
-      "title": "2027年小籠包愛馬仕包房價「全都貴」！ 黃蔭基：台股上看53K、台積電目標價3150元 - Yahoo新聞",
-      "link": "https://news.google.com/rss/articles/CBMiqwNBVV95cUxNNkVwWnVKTUVzYmxDM1JtZ0xZQTVVMlNOUG9IQVpxcFdaanBIbjhUUWdvbzB3dy1STWVBd3dycXVYb3ZiSDF3MEIxaWd2dGRwMEk0ODFVcHBXaHBic1I4V1dKdjhZYnB1RnZzWWowXzNZMDRUY1dFUUwyNGJEQUNRcFYyZ2dpQ1liaFRWWmptdHVMYWRwbm5QWWhWbndCSjlPUFJOeVYyTTJOVDduWTE2N2VMZmRBM0N4Z2EtT2x4WVRhWjlna1dVaXZHSWdMd3lYYWxrbDhfemYwWVM5RV9tNG1EWDBnRmVZd0pWcTRtbUV6ME41VkwyeFhXRHZCQkxOdUxKY19HR3UxbjBxaFE0TmlqSDlfTkVWOFRwaUE4WC1pLS1zVWtWYmdTNUpmTDEtZ043TFVLVzhRQkVnQ0tkWnpSS2FiaEh2aWEycDdhTW15RVFObHpfV2hCOHdTX1V6OHFyaTR2UlpNRHROckxvM0U4cjZzdEpmX3dUSldJUUZUOU9mdzc3bjNBVWhCUUJsUVl4cXo2aWdUbEhUQVZ0Sk01WDlGb0NDd09F?oc=5",
-      "date": "2026-12-01T06:24:45+00:00",
-      "source": "Yahoo新聞",
-      "sourceUrl": "https://tw.news.yahoo.com",
-      "categories": [
-        "market"
-      ]
-    },
-    {
-      "title": "家族信託正夯跨國資產管理與傳承規劃信託公會開班教戰- 金融 - 工商時報",
-      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFA1VVMwbDlMRmZSd2VZWWhjLXFiSm81eHpJQ3lMMkhlYWdfQXpZdC02WVZ6QmlSNGg4RWVETzNUUUZkRUtDNXBBX2VXbDUzVWVlSnJMaHBkRmNoNUIxek5z?oc=5",
-      "date": "2026-12-01T03:52:00+00:00",
-      "source": "工商時報",
-      "sourceUrl": "https://www.ctee.com.tw",
-      "categories": [
-        "inherit"
-      ]
-    },
-    {
-      "title": "股房雙殺？桃園、台南11月買賣移轉雙雙下滑 台南寫新低 - 經濟日報",
-      "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQYm1HcGVVa0hnZ2U2MEhwRW9JRzZQQ1Fub1dqeFVDQW9zb1c3cGtSc3pnQnBIMTJpRlVIN1hIdVNYM0Rlbkw2UktOM3lrNEJYUGpZbnk4Qnd6VVdCZ3hGbTRmUzN2YmRkOUJYX2RnczE5MzBtdk5wMWdwR1lfTHRodtIBX0FVX3lxTE1qTHdFQVNVdW9KeEk2bnJUazhwa0RvekNzU2M3N1RXVFVoclZySHNIU2tLc3RYV1d6bkZOcV9zUDFhZ2VzOGhKekNLVWFXR3BYTk80OEkwZEVZMDNaMHlR?oc=5",
-      "date": "2026-12-01T03:35:49+00:00",
-      "source": "經濟日報",
-      "sourceUrl": "https://money.udn.com",
-      "categories": [
-        "market"
-      ]
-    },
-    {
-      "title": "百年信託是普惠金融一環 鎖定三大族群 金管會年底前完成配套 - UDN",
-      "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBtZmJwckkxVUhyLTI3NzBvd3M0OTkxTWRHa2ZqYVBnR3pRNmFtdHQ1dU14eXJPVTdteXpNSGVDanl4S0FwclhEazdVWmI1N05s0gFWQVVfeXFMT1NoMDZ4VWwyVm13bWRFcTY3RjFpdnZsX3NNbmgzXzBDTHkxN29vOW9COWQzWlJYaFdybE5RX09FY3ZzZmxhV1BvTzN1UEFnTEZJWWhqTVE?oc=5",
-      "date": "2026-12-01T03:28:07+00:00",
-      "source": "UDN",
-      "sourceUrl": "https://udn.com",
-      "categories": [
-        "inherit"
-      ]
-    },
-    {
-      "title": "百年信託是普惠金融一環 鎖定三大族群 金管會年底前完成配套 - 經濟日報",
-      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5WeEVMcS11Q2xYYlBGalJjY1M1RXJqZS0wUllUMGtXZTZlU2d0V200dWN0OUhFUVhURzVBemJNTU9ESnQwelFQR0ZaT2xYSmtKazhGSlBLV3RTcFpQOGZr0gFfQVVfeXFMTlZ4RUxxLXVDbFhiUEZqUmNjUzVFcmplLTBSWVQwa1dlNmVTZ3RXbTR1Y3Q5SEVRWFRHNUF6Yk1NT0RKdDB6UVBHRlpPbFhKa0prOEZKUEtXdFNwWlA4Zms?oc=5",
-      "date": "2026-12-01T03:28:03+00:00",
-      "source": "經濟日報",
-      "sourceUrl": "https://money.udn.com",
-      "categories": [
-        "inherit"
-      ]
-    },
-    {
-      "title": "台南房價續盤整 專家：告別全面齊漲、買方應鎖定「選對區位、看懂產品」 - 好房網News",
-      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1sZ1g4bnN6M1NMQ2FUbmJKeVpUR2J6NEl2eXl1dzFvQm9TTDBuM2tBVkdxSFFCOFhlbEZEQ2M5bm9PVUpZQ3B1bW9hSWRSdThsNmEyTF9UQnRaZEtnaHBiN1pDZVJxM0N5UHZ30gFwQVVfeXFMUGxwVTRXMHpNelFzeVZkLUttcjdtcjJndHcwbmJkYzVMLS1XMzNYWkJaNktyNTUwVkp3Qm10S3ZzQ2hmMm04ZjhzdzBJV29tXzBaeTNaMVZuT3JjWEhTNUlhT0locl9rUjVyUkpQdU5Iaw?oc=5",
-      "date": "2026-12-01T00:45:00+00:00",
-      "source": "好房網News",
-      "sourceUrl": "https://news.housefun.com.tw",
-      "categories": [
-        "market"
-      ]
-    },
-    {
-      "title": "個人理財：將IRA納入信託的利弊 - 大紀元",
-      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9VMzNOcEVJSWVXcERYb3VUbkgtVUZVSlptcXNMV1d6NnhaMTNYYXpLbFhwQV9QY09oRDNfZ3k5NVZwT1FMcHlBc1R5OTFEUTBIVTRTQjR0LWZKWmFkRUtoQlB5dFFieDTSAWdBVV95cUxPVTMzTnBFSUllV3BEWG91VG5ILVVGVUpabXFzTFdXejZ4WjEzWGF6S2xYcEFfUGNPaEQzX2d5OTVWcE9RTHB5QXNUeTkxRFEwSFU0U0I0dC1mSlphZEVLaEJQeXRRYng0?oc=5",
-      "date": "2026-11-30T20:27:00+00:00",
-      "source": "大紀元",
-      "sourceUrl": "https://www.epochtimes.com",
-      "categories": [
-        "inherit"
       ]
     }
   ]
