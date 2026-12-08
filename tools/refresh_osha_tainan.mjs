@@ -74,7 +74,13 @@ async function fetchPacs() {
   const byId = new Map();
   let total = 0;
   for (let page = 1; page <= 50; page++) {
-    const html = await (await get(`${base}/2875/dangerOcupationRootNew?Page=${page}&PageSize=40&TabType=tab1&Keyword=&County=${county}&Town=&Address=&EventDateStart=&EventDateEnd=&AgencyId=&Sort=eventDate&OrderBy=DESC`)).text();
+    const url = `${base}/2875/dangerOcupationRootNew?Page=${page}&PageSize=40&TabType=tab1&Keyword=&County=${county}&Town=&Address=&EventDateStart=&EventDateEnd=&AgencyId=&Sort=eventDate&OrderBy=DESC`;
+    let html = await (await get(url)).text();
+    // 網站偶爾回一頁沒有案件的畫面（2026-12-09 遇過），等一下再試
+    for (let retry = 1; retry <= 4 && !/caseDetailsStyle_\d+/.test(html) && (page === 1 || byId.size < total); retry++) {
+      await sleep(5000 * retry);
+      html = await (await get(url)).text();
+    }
     if (page === 1) total = +((html.match(/共\s*<[^>]*>\s*(\d+)/) || html.match(/共\s*(\d+)\s*筆/) || [])[1] || 0);
     const blocks = [...html.matchAll(/id="caseDetailsStyle_(\d+)"([\s\S]*?)去識別化職災報告/g)];
     for (const [, id, body] of blocks) {
@@ -118,6 +124,7 @@ async function fetchPacs() {
     if (/^(?:基隆|臺北|台北|新北|桃園|新竹|苗栗|臺中|台中|彰化|南投|雲林|嘉義|高雄|屏東|臺東|台東|花蓮|宜蘭|澎湖|金門|連江)[市縣]/.test(r.address)) r.outside = true; r.construction = /營造|營建|土木|建築|工程/.test(r.industry) || !!r.project; }
   if (total && rows.length < total * 0.9) throw new Error(`重大職災只抓到 ${rows.length}/${total} 筆`);
   if (rows.length < 50) throw new Error(`重大職災筆數異常：${rows.length}`);
+  if (located < rows.length * 0.5) throw new Error(`重大職災座標只取得 ${located}/${rows.length} 筆，網站可能不穩，這次不更新`);
   console.log(`重大職災：${rows.length} 筆（網站顯示 ${total}），有座標 ${located}`);
   return rows;
 }
