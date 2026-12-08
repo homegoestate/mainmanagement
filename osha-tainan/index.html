@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>台南職安地圖｜宏國地政 · 易丞地政</title>
+<!-- 2026-12-08 Claude（楊總要求）：台南重大職災與違反職安法公布，資料來自勞動部公開網站，由 tools/refresh_osha_tainan.mjs 每週更新 data.json。 -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<style>
+:root{--navy:#0f2742;--navy2:#1b3a5c;--gold:#c9a45c;--bg:#f3f5f8;--card:#fff;--line:#e3e7ee;--text:#1d2633;--muted:#667085;--dead:#d63a3b;--hurt:#257de0;--bar:#1b3a5c}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font:14px/1.5 "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}
+header{background:var(--navy);color:#fff;padding:12px 18px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+header h1{font-size:18px;margin:0;letter-spacing:.5px}
+header h1 span{color:var(--gold)}
+header .meta{font-size:12px;color:#c7d2e0}
+header .meta a{color:#e9d3a3}
+nav.tabs{display:flex;gap:4px;padding:0 14px;background:var(--navy2)}
+nav.tabs button{background:none;border:0;color:#c7d2e0;padding:10px 14px;font:inherit;cursor:pointer;border-bottom:3px solid transparent}
+nav.tabs button.on{color:#fff;border-bottom-color:var(--gold);font-weight:700}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 14px;background:var(--card);border-bottom:1px solid var(--line)}
+.filters input[type=search]{flex:1 1 260px;min-width:200px;padding:7px 10px;border:1px solid #cfd6e0;border-radius:8px;font:inherit}
+.filters select{padding:6px 8px;border:1px solid #cfd6e0;border-radius:8px;font:inherit;background:#fff}
+.filters label{display:flex;gap:4px;align-items:center;white-space:nowrap}
+.btn{border:1px solid #cfd6e0;background:#fff;border-radius:8px;padding:6px 10px;font:inherit;cursor:pointer;white-space:nowrap;color:var(--text);text-decoration:none;display:inline-block}
+.btn:hover{border-color:var(--navy2)}
+.btn.primary{background:var(--navy);color:#fff;border-color:var(--navy)}
+.summary{padding:8px 14px;background:#fffaf0;border-bottom:1px solid #f0e2c4;font-size:13px}
+.summary b{color:var(--navy)}
+.view{display:none}.view.on{display:block}
+#mapView.on{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(320px,1fr);height:calc(100vh - 190px);min-height:520px}
+#map{height:100%;min-height:420px}
+#side{overflow:auto;border-left:1px solid var(--line);background:var(--card)}
+.legend{display:flex;gap:12px;align-items:center;font-size:12px;color:var(--muted);padding:8px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #9aa4b2;vertical-align:-1px}
+.item{padding:10px 12px;border-bottom:1px solid var(--line);cursor:pointer}
+.item:hover,.item.sel{background:#f2f6fb}
+.item .t{font-weight:700}
+.item .s{color:var(--muted);font-size:12.5px}
+.tag{display:inline-block;font-size:11.5px;padding:0 6px;border-radius:10px;background:#eef1f5;color:#384252;margin-right:4px}
+.tag.dead{background:#fde8e8;color:#9b1c1c}.tag.hurt{background:#e6f0fd;color:#174a8b}.tag.c{background:#f6efe0;color:#7a5a17}
+.detail{padding:12px;border-bottom:3px solid var(--gold);background:#fcfdff}
+.detail h3{margin:0 0 6px;font-size:16px}
+.detail table{border-collapse:collapse;width:100%;font-size:13px}
+.detail td{padding:3px 4px;vertical-align:top;border-bottom:1px dashed #e6e9ef}
+.detail td:first-child{color:var(--muted);white-space:nowrap;width:5.5em}
+.detail .acts{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.gmap{width:100%;height:240px;border:0;border-radius:8px;margin-top:6px;background:#eef1f5}
+.near{padding:8px 12px;background:#eef6ee;border-bottom:1px solid #cfe3cf;font-size:13px}
+.wrap{padding:14px;max-width:1300px;margin:0 auto}
+table.grid{border-collapse:collapse;width:100%;background:#fff;font-size:13px}
+table.grid th{background:#eef1f5;text-align:left;padding:7px 8px;position:sticky;top:0;white-space:nowrap}
+table.grid td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+table.grid td.n{text-align:right;white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
+.card h3{margin:0 0 10px;font-size:15px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.tile .v{font-size:26px;font-weight:800;color:var(--navy)}
+.tile .l{color:var(--muted);font-size:12.5px}
+.bars .row{display:grid;grid-template-columns:7.5em 1fr 3.2em;gap:8px;align-items:center;padding:2px 0;border-radius:4px}
+.bars .row:hover{background:#f2f6fb}
+.bars .lab{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px}
+.bars .track{height:14px}
+.bars .fill{height:14px;background:var(--bar);border-radius:0 4px 4px 0;min-width:2px}
+.bars .val{text-align:right;font-variant-numeric:tabular-nums;font-size:12.5px}
+.bars.wide .row{grid-template-columns:15em 1fr 3.2em}
+.note{color:var(--muted);font-size:12.5px}
+.pager{display:flex;gap:6px;align-items:center;justify-content:flex-end;padding:8px 0}
+.empty{padding:20px;color:var(--muted);text-align:center}
+#loading{padding:40px;text-align:center;color:var(--muted)}
+@media (max-width:860px){#mapView.on{grid-template-columns:1fr;height:auto}#map{height:58vh}#side{border-left:0;max-height:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>台南職安地圖 <span>｜重大職災・違反職安法公布</span></h1>
+  <div class="meta" id="meta">資料載入中…</div>
+</header>
+<nav class="tabs" role="tablist">
+  <button class="on" data-view="mapView">地圖與案件</button>
+  <button data-view="violView">違反職安法公布</button>
+  <button data-view="statView">統計</button>
+  <button data-view="helpView">使用說明</button>
+</nav>
+<div class="filters">
+  <input type="search" id="q" placeholder="查建設公司、營造廠、建案名稱、路名（例：佳晟、永勝街、集合住宅）" autocomplete="off">
+  <select id="fDist"><option value="">全部行政區</option></select>
+  <select id="fYear"><option value="">全部年度</option></select>
+  <select id="fType"><option value="">全部災害類型</option></select>
+  <label><input type="checkbox" id="fCon"> 只看營建工程</label>
+  <button class="btn" id="btnReset">清除</button>
+  <button class="btn" id="btnKml" title="匯入 Google 我的地圖，做成公司共用的地圖">匯出 Google 我的地圖 (KML)</button>
+  <button class="btn" id="btnCsv">匯出 Excel (CSV)</button>
+</div>
+<div class="summary" id="summary"></div>
+<div id="loading">資料載入中…</div>
+
+<section id="mapView" class="view">
+  <div id="map"></div>
+  <div id="side">
+    <div class="legend">
+      <span><span class="dot" style="background:var(--dead)"></span> 營建工程</span>
+      <span><span class="dot" style="background:var(--hurt)"></span> 其他行業（工廠、物流等）</span>
+      <span>點地圖任一處：列出附近
+        <select id="radius"><option value="300">300 公尺</option><option value="500" selected>500 公尺</option><option value="1000">1 公里</option></select>
+        內的事故</span>
+    </div>
+    <div id="near"></div>
+    <div id="detail"></div>
+    <div id="list"></div>
+  </div>
+</section>
+
+<section id="violView" class="view"><div class="wrap">
+  <p class="note">勞動部「違反勞動法令事業單位（雇主）查詢」中，臺南市政府與南部科學園區管理局公布的<b>職業安全衛生法</b>處分。上方搜尋框與年度一樣適用（年度以處分日期計）。</p>
+  <div id="violTable"></div>
+</div></section>
+
+<section id="statView" class="view"><div class="wrap">
+  <div class="tiles" id="tiles"></div>
+  <div class="stats" id="stats"></div>
+  <p class="note">統計範圍＝目前篩選條件下的重大職災。「業主」多為建設公司、政府機關或廠商；部分個人業主已由官方去識別化（如 林OO）。</p>
+</div></section>
+
+<section id="helpView" class="view"><div class="wrap"><div class="card" style="max-width:860px">
+  <h3>這個頁面能做什麼</h3>
+  <ol>
+    <li><b>查建設公司／營造廠紀錄</b>：在搜尋框打公司名（例：佳晟），會同時列出它當原事業單位或業主的重大職災，以及違反職安法被公布的處分與罰鍰。</li>
+    <li><b>判斷標的附近有沒有發生過事故</b>：在地圖上點標的位置，右側會列出 300 公尺／500 公尺／1 公里內的重大職災。</li>
+    <li><b>Google 地圖</b>：每個案件都有「Google 地圖」「街景」按鈕，並在右側直接顯示 Google 地圖；沒有座標的案件會用地址或工程名稱查。</li>
+    <li><b>做成公司自己的 Google 地圖（記憶用）</b>：按「匯出 Google 我的地圖 (KML)」→ 到 <a href="https://www.google.com/maps/d/" target="_blank" rel="noopener">Google 我的地圖</a> 建立新地圖 → 「匯入」選剛下載的檔案。之後可以在那張地圖上加自己的註記、分享給同仁。</li>
+  </ol>
+  <h3>資料來源與限制</h3>
+  <ul>
+    <li>重大職災：<a href="https://pacs.osha.gov.tw/2875/" target="_blank" rel="noopener">職安署 重大職業災害公開網</a>（縣市＝臺南市，民國 107 年起）。座標由官方提供，少數案件官方沒有地址或座標，只出現在清單、不在地圖上。</li>
+    <li>違反職安法：<a href="https://announcement.mol.gov.tw/" target="_blank" rel="noopener">勞動部 違反勞動法令事業單位查詢</a>（臺南市政府、南部科學園區管理局）。</li>
+    <li>系統每週一自動更新一次；頁首顯示資料抓取時間。正式引用前請點「職安署原始資料」核對。</li>
+    <li>重大職災是指工作場所發生的勞工死亡或多人受傷事故，<b>不等於</b>不動產說明書上的「非自然死亡」事項，判斷時請另行查證。</li>
+  </ul>
+</div></div></section>
+
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const roc=d=>d?`${+d.slice(0,4)-1911}/${d.slice(5,7)}/${d.slice(8,10)}`:'';
+const PACS_NODE=id=>`https://pacs.osha.gov.tw/4361/3481/MapSearchIndex/?TabType=tab1&NodeId=${id}`;
+const gq=r=>r.lat?`${r.lat},${r.lng}`:(r.address||r.project||r.accidentPlace||'');
+const gLink=r=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(gq(r));
+const gStreet=r=>`https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${r.lat},${r.lng}`;
+const gEmbed=r=>'https://maps.google.com/maps?output=embed&z=17&q='+encodeURIComponent(gq(r));
+const norm=s=>String(s||'').toLowerCase().replace(/台/g,'臺').replace(/\s+/g,'');
+
+let D=null,map=null,layer=null,markers=new Map(),nearCircle=null,nearPoint=null,selected=null,acc=[],viol=[],violPage=1;
+
+async function load(){
+  try{
+    const r=await fetch('data.json',{cache:'no-cache'});if(!r.ok)throw Error(r.status);
+    D=await r.json();
+  }catch(e){$('loading').textContent='資料讀取失敗，請稍後重新整理。';return;}
+  $('loading').remove();
+  const t=new Date(D.generatedAt);
+  $('meta').innerHTML=`資料更新：${t.toLocaleString('zh-TW',{hour12:false})}｜來源：<a href="${esc(D.sources.pacs)}" target="_blank" rel="noopener">職安署重大職災公開網</a>、<a href="${esc(D.sources.mol)}" target="_blank" rel="noopener">勞動部違反勞動法令查詢</a>`;
+  const opts=(el,vals)=>vals.forEach(v=>el.insertAdjacentHTML('beforeend',`<option>${esc(v)}</option>`));
+  const cnt=k=>Object.entries(D.accidents.reduce((m,x)=>(x[k]&&(m[x[k]]=(m[x[k]]||0)+1),m),{})).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+  opts($('fDist'),[...new Set(D.accidents.map(x=>x.district).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'zh-Hant')));
+  const years=[...new Set([...D.accidents.map(x=>x.date.slice(0,4)),...D.violations.map(x=>(x.decisionDate||'').slice(0,4))].filter(Boolean))].sort().reverse();
+  years.forEach(y=>$('fYear').insertAdjacentHTML('beforeend',`<option value="${y}">${y-1911} 年（${y}）</option>`));
+  opts($('fType'),cnt('type'));
+  initMap();
+  ['q','fDist','fYear','fType','fCon'].forEach(id=>$(id).addEventListener(id==='q'?'input':'change',()=>{violPage=1;apply();}));
+  $('btnReset').onclick=()=>{$('q').value='';['fDist','fYear','fType'].forEach(id=>$(id).value='');$('fCon').checked=false;clearNear();violPage=1;apply();};
+  $('btnKml').onclick=exportKml;$('btnCsv').onclick=exportCsv;
+  $('radius').onchange=()=>{if(nearPoint)setNear(nearPoint);};
+  const p=new URLSearchParams(location.search);if(p.get('q'))$('q').value=p.get('q');
+  show('mapView');apply();
+}
+
+function initMap(){
+  map=L.map('map',{preferCanvas:false}).setView([23.06,120.27],11);
+  const emap=L.tileLayer('https://wmts.nlsc.gov.tw/wmts/EMAP/default/GoogleMapsCompatible/{z}/{y}/{x}',{maxZoom:19,attribution:'內政部國土測繪中心 電子地圖'});
+  const photo=L.tileLayer('https://wmts.nlsc.gov.tw/wmts/PHOTO2/default/GoogleMapsCompatible/{z}/{y}/{x}',{maxZoom:19,attribution:'內政部國土測繪中心 正射影像'});
+  const osm=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap'});
+  emap.addTo(map);
+  L.control.layers({'電子地圖':emap,'空照圖':photo,'OpenStreetMap':osm}).addTo(map);
+  layer=L.layerGroup().addTo(map);
+  map.on('click',e=>setNear(e.latlng));
+}
+
+function filtered(){
+  const q=norm($('q').value),dist=$('fDist').value,yr=$('fYear').value,type=$('fType').value,con=$('fCon').checked;
+  const terms=q?q.split(/[,，、]/).filter(Boolean):[];
+  const hitA=r=>!terms.length||terms.some(t=>norm([r.company,r.owner,r.project,r.address,r.industry,r.type,r.district].join('|')).includes(t));
+  acc=D.accidents.filter(r=>(!dist||r.district===dist)&&(!yr||r.date.startsWith(yr))&&(!type||r.type===type)&&(!con||r.construction)&&hitA(r));
+  const hitV=v=>!terms.length||terms.some(t=>norm([v.unit,v.content,v.accidentPlace,v.docNo,v.article].join('|')).includes(t));
+  viol=D.violations.filter(v=>(!dist||v.district===dist)&&(!yr||(v.decisionDate||'').startsWith(yr))&&hitV(v));
+}
+
+function apply(){
+  filtered();
+  const dead=acc.reduce((s,r)=>s+r.dead,0),hurt=acc.reduce((s,r)=>s+r.injured,0),fine=viol.reduce((s,v)=>s+v.fine,0);
+  const onMap=acc.filter(r=>r.lat).length;
+  $('summary').innerHTML=`重大職災 <b>${acc.length}</b> 件（死亡 <b>${dead}</b> 人${hurt?`、受傷 <b>${hurt}</b> 人`:''}；地圖上 ${onMap} 件）｜違反職安法公布 <b>${viol.length}</b> 件，罰鍰合計 <b>${fine.toLocaleString()}</b> 元`+
+    ($('q').value.trim()?`｜搜尋「${esc($('q').value.trim())}」`:'');
+  drawMarkers();renderList();renderViol();renderStats();
+  if(selected&&!acc.includes(selected)){selected=null;$('detail').innerHTML='';}
+  if(nearPoint)setNear(nearPoint,true);
+}
+
+function color(r){return r.construction?'#d63a3b':'#257de0';}
+function drawMarkers(){
+  layer.clearLayers();markers.clear();
+  const pts=[];
+  // 同一地點多件時，後畫（較新）的在上面
+  [...acc].reverse().forEach(r=>{
+    if(!r.lat)return;
+    const m=L.circleMarker([r.lat,r.lng],{radius:r.dead>1||r.injured>1?9:7,color:'#fff',weight:2,fillColor:color(r),fillOpacity:.92});
+    m.bindTooltip(`${esc(roc(r.date))} ${esc(r.type)}<br>${esc(r.project||r.company)}`,{direction:'top'});
+    m.on('click',e=>{L.DomEvent.stopPropagation(e);select(r,false);});
+    m.addTo(layer);markers.set(r.id,m);pts.push([r.lat,r.lng]);
+  });
+  if(pts.length&&($('q').value.trim()||$('fDist').value))map.fitBounds(pts,{padding:[30,30],maxZoom:16});
+}
+
+function itemHtml(r,extra=''){
+  return `<div class="item${selected===r?' sel':''}" data-id="${r.id}">
+    <div class="t">${esc(r.project||r.company)}</div>
+    <div class="s">${esc(roc(r.date))}｜${esc(r.district||'區別不詳')}｜${esc(r.type)} ${extra}</div>
+    <div class="s">${r.dead?`<span class="tag dead">${r.dead} 死</span>`:''}${r.injured?`<span class="tag hurt">${r.injured} 傷</span>`:''}${r.construction?'<span class="tag c">營建</span>':''}${r.owner?'業主：'+esc(r.owner):''}${r.lat?'':'<span class="tag">無座標</span>'}${r.outside?'<span class="tag">官方列台南，地址在外縣市</span>':''}</div>
+  </div>`;
+}
+function bindItems(root){root.querySelectorAll('.item').forEach(el=>el.onclick=()=>select(D.accidents.find(x=>x.id===+el.dataset.id),true));}
+function renderList(){
+  const el=$('list');
+  el.innerHTML=acc.length?`<div class="legend">案件清單（新到舊，${acc.length} 件）</div>`+acc.map(r=>itemHtml(r)).join(''):'<div class="empty">沒有符合條件的重大職災。</div>';
+  bindItems(el);
+}
+
+function select(r,fly){
+  if(!r)return;selected=r;
+  const related=D.violations.filter(v=>r.company&&r.company.length>=4&&norm(v.unit).startsWith(norm(r.company))||(v.accidentDate&&v.accidentDate===r.date&&r.address&&norm(v.accidentPlace).includes(norm(r.address).slice(-6))));
+  const row=(k,v)=>v?`<tr><td>${k}</td><td>${esc(v)}</td></tr>`:'';
+  $('detail').innerHTML=`<div class="detail">
+    <h3>${esc(r.project||r.company)}</h3>
+    <table>
+      ${row('發生日期',roc(r.date))}${row('災害類型',r.type)}${row('罹災人數',r.people)}
+      ${row('原事業單位',r.company)}${row('業主',r.owner)}${row('工程名稱',r.project)}${row('行業別',r.industry)}
+      ${row('地址',r.address||'（官方未提供）')}${row('停工／復工',[roc(r.stopDate),roc(r.resumeDate)].filter(Boolean).join(' → '))}${row('檢查機構',r.agency)}
+    </table>
+    <div class="acts">
+      <a class="btn primary" href="${esc(gLink(r))}" target="_blank" rel="noopener">Google 地圖</a>
+      ${r.lat?`<a class="btn" href="${esc(gStreet(r))}" target="_blank" rel="noopener">Google 街景</a>`:''}
+      <a class="btn" href="${esc(PACS_NODE(r.id))}" target="_blank" rel="noopener">職安署原始資料</a>
+      ${r.owner&&!/O|○|無/.test(r.owner)?`<button class="btn" data-q="${esc(r.owner)}">查業主其他紀錄</button>`:''}
+      ${r.company?`<button class="btn" data-q="${esc(r.company)}">查事業單位其他紀錄</button>`:''}
+    </div>
+    ${related.length?`<div class="note">相關違反職安法公布 ${related.length} 件：${related.slice(0,3).map(v=>`${esc(roc(v.decisionDate))} 罰 ${v.fine.toLocaleString()} 元`).join('；')}</div>`:''}
+    ${gq(r)?`<iframe class="gmap" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Google 地圖" src="${esc(gEmbed(r))}"></iframe>`:''}
+  </div>`;
+  $('detail').querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{$('q').value=b.dataset.q;['fDist','fYear','fType'].forEach(id=>$(id).value='');$('fCon').checked=false;clearNear();apply();});
+  document.querySelectorAll('#list .item').forEach(el=>el.classList.toggle('sel',+el.dataset.id===r.id));
+  $('side').scrollTop=0;
+  if(r.lat){if(fly)map.setView([r.lat,r.lng],Math.max(map.getZoom(),16));markers.get(r.id)?.openTooltip();}
+}
+
+function dist(a,b,c,d){const R=6371000,p=Math.PI/180,x=(d-b)*p*Math.cos((a+c)/2*p),y=(c-a)*p;return Math.sqrt(x*x+y*y)*R;}
+function setNear(pt,silent){
+  nearPoint=pt;const rad=+$('radius').value;
+  if(nearCircle)nearCircle.remove();
+  nearCircle=L.circle(pt,{radius:rad,color:'#c9a45c',weight:2,fillOpacity:.06,interactive:false}).addTo(map);
+  const hits=acc.filter(r=>r.lat).map(r=>[r,dist(pt.lat,pt.lng,r.lat,r.lng)]).filter(x=>x[1]<=rad).sort((a,b)=>a[1]-b[1]);
+  $('near').innerHTML=`<div class="near">📍 點選位置 ${pt.lat.toFixed(5)}, ${pt.lng.toFixed(5)}：${rad>=1000?rad/1000+' 公里':rad+' 公尺'}內有 <b>${hits.length}</b> 件重大職災
+    <a class="btn" style="margin-left:6px;padding:2px 8px" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${pt.lat},${pt.lng}">此處開 Google 地圖</a>
+    <button class="btn" style="padding:2px 8px" id="btnClearNear">取消</button></div>`+hits.map(([r,m])=>itemHtml(r,`｜距離 ${Math.round(m)} 公尺`)).join('');
+  $('btnClearNear').onclick=clearNear;bindItems($('near'));
+  if(!silent)$('side').scrollTop=0;
+}
+function clearNear(){nearPoint=null;if(nearCircle){nearCircle.remove();nearCircle=null;}$('near').innerHTML='';}
+
+function renderViol(){
+  const per=50,pages=Math.max(1,Math.ceil(viol.length/per));violPage=Math.min(violPage,pages);
+  const rows=viol.slice((violPage-1)*per,violPage*per);
+  const pager=`<div class="pager">共 ${viol.length} 件｜第 ${violPage}/${pages} 頁 <button class="btn" data-p="-1" ${violPage<=1?'disabled':''}>上一頁</button><button class="btn" data-p="1" ${violPage>=pages?'disabled':''}>下一頁</button></div>`;
+  $('violTable').innerHTML=viol.length?pager+`<table class="grid"><thead><tr><th>處分日期</th><th>公布機關</th><th>事業單位（負責人）</th><th>違反法條與內容</th><th>罰鍰</th><th>職災</th></tr></thead><tbody>`+
+    rows.map(v=>`<tr><td>${esc(roc(v.decisionDate))}<div class="note">${esc(v.docNo)}</div></td><td>${esc(v.source)}</td><td><b>${esc(v.unit)}</b></td>
+      <td><div>${esc(v.article)}</div><div class="note">${esc(v.content)}</div></td><td class="n">${v.fine?v.fine.toLocaleString():'-'}</td>
+      <td>${v.accidentDate?`${esc(roc(v.accidentDate))}<br>罹災 ${esc(v.victims)} 人<br>${esc(v.accidentPlace)}<br><a href="${esc(gLink(v))}" target="_blank" rel="noopener">Google 地圖</a>`:''}</td></tr>`).join('')+'</tbody></table>'+pager
+    :'<div class="empty">沒有符合條件的違反職安法公布。</div>';
+  $('violTable').querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{violPage+=+b.dataset.p;renderViol();window.scrollTo(0,0);});
+}
+
+function bars(title,entries,wide){
+  if(!entries.length)return `<div class="card"><h3>${title}</h3><div class="empty">無資料</div></div>`;
+  const max=Math.max(...entries.map(e=>e[1]));
+  return `<div class="card"><h3>${title}</h3><div class="bars${wide?' wide':''}">`+entries.map(([k,v,tip])=>
+    `<div class="row" title="${esc(tip||k+'：'+v+' 件')}"><div class="lab">${esc(k)}</div><div class="track"><div class="fill" style="width:${(v/max*100).toFixed(1)}%"></div></div><div class="val">${v}</div></div>`).join('')+'</div></div>';
+}
+function count(arr,f,n){const m=new Map();arr.forEach(x=>{const k=f(x);if(k)m.set(k,(m.get(k)||0)+1);});const e=[...m].sort((a,b)=>b[1]-a[1]);return n?e.slice(0,n):e;}
+function renderStats(){
+  const dead=acc.reduce((s,r)=>s+r.dead,0),con=acc.filter(r=>r.construction).length;
+  const fine=viol.reduce((s,v)=>s+v.fine,0);
+  $('tiles').innerHTML=[[acc.length,'重大職災（件）'],[dead,'死亡（人）'],[con,'其中營建工程（件）'],[viol.length,'違反職安法公布（件）'],[Math.round(fine/10000).toLocaleString(),'罰鍰合計（萬元）']]
+    .map(([v,l])=>`<div class="tile"><div class="v">${v}</div><div class="l">${l}</div></div>`).join('');
+  const byYear=count(acc,r=>r.date.slice(0,4)).sort((a,b)=>a[0].localeCompare(b[0])).map(([y,v])=>[`${y-1911} 年`,v]);
+  const topV=[...viol.reduce((m,v)=>{const k=v.unit.replace(/\(.*\)$/,'');const o=m.get(k)||{n:0,f:0};o.n++;o.f+=v.fine;m.set(k,o);return m;},new Map())]
+    .sort((a,b)=>b[1].n-a[1].n||b[1].f-a[1].f).slice(0,15).map(([k,o])=>[k,o.n,`${k}：${o.n} 件，罰鍰 ${o.f.toLocaleString()} 元`]);
+  $('stats').innerHTML=
+    bars('各年度重大職災',byYear)+
+    bars('各行政區重大職災（前 15）',count(acc,r=>r.district,15))+
+    bars('災害類型',count(acc,r=>r.type,10))+
+    bars('業主（建設公司／機關）出現次數（前 15）',count(acc,r=>/O|○|^無$/.test(r.owner)?'':r.owner,15),true)+
+    bars('原事業單位（營造廠等）出現次數（前 15）',count(acc,r=>/O|○/.test(r.company)?'':r.company,15),true)+
+    bars('違反職安法被公布次數（前 15）',topV,true);
+}
+
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);}
+const stamp=()=>new Date().toISOString().slice(0,10);
+function exportKml(){
+  const x=s=>esc(s);
+  const pm=acc.filter(r=>r.lat).map(r=>`<Placemark><name>${x(roc(r.date)+' '+(r.project||r.company))}</name><styleUrl>#${r.construction?'dead':'hurt'}</styleUrl>
+<description><![CDATA[${[['災害類型',r.type],['罹災',r.people],['原事業單位',r.company],['業主',r.owner],['工程名稱',r.project],['地址',r.address],['原始資料',PACS_NODE(r.id)]].filter(a=>a[1]).map(a=>a[0]+'：'+a[1]).join('<br>').replace(/]]>/g,'')}]]></description>
+<Point><coordinates>${r.lng},${r.lat},0</coordinates></Point></Placemark>`).join('\n');
+  download(`台南重大職災_${stamp()}.kml`,`<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>台南重大職災（${stamp()} 匯出）</name>
+<Style id="dead"><IconStyle><color>ff3b3ad6</color><Icon><href>https://maps.google.com/mapfiles/kml/paddle/red-circle.png</href></Icon></IconStyle></Style>
+<Style id="hurt"><IconStyle><color>ffe07d25</color><Icon><href>https://maps.google.com/mapfiles/kml/paddle/blu-circle.png</href></Icon></IconStyle></Style>
+${pm}
+</Document></kml>`,'application/vnd.google-earth.kml+xml');
+}
+function exportCsv(){
+  const c=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  const head=['發生日期','行政區','災害類型','死亡','受傷','原事業單位','業主','工程名稱','行業別','地址','緯度','經度','Google地圖','職安署原始資料'];
+  const lines=acc.map(r=>[roc(r.date),r.district,r.type,r.dead,r.injured,r.company,r.owner,r.project,r.industry,r.address,r.lat||'',r.lng||'',gLink(r),PACS_NODE(r.id)].map(c).join(','));
+  download(`台南重大職災_${stamp()}.csv`,'﻿'+[head.map(c).join(','),...lines].join('\r\n'),'text/csv;charset=utf-8');
+}
+
+function show(id){
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===id));
+  document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.view===id));
+  if(id==='mapView'&&map)setTimeout(()=>map.invalidateSize(),50);
+}
+document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>show(b.dataset.view));
+load();
+</script>
+</body>
+</html>

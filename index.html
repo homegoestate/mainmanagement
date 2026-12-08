@@ -358,7 +358,8 @@ const DASHBOARD_ITEMS = [
   { title: "問行情", desc: "實價登錄同棟、同路段比對，產生可轉傳回覆", icon: "fa-magnifying-glass-dollar", url: "https://homegoestate.github.io/market-ask/", module: "ai" },
   { title: "土地效益評估", desc: "土地、容積、效益試算", icon: "fa-chart-pie", url: "https://yangceo-taiwan.github.io/Land-efficiency-assessment/", module: "land" },
   { title: "遺產服務", desc: "繼承、文件、稅務節點", icon: "fa-hand-holding-heart", url: "https://homegoestate.github.io/inherit/", module: "inherit" },
-  { title: "分坪計算器", desc: "建物、車位、持分計算與原表核對", icon: "fa-table-cells", url: "https://homegoestate.github.io/mainmanagement/fenping/", module: "fenping" }
+  { title: "分坪計算器", desc: "建物、車位、持分計算與原表核對", icon: "fa-table-cells", url: "https://homegoestate.github.io/mainmanagement/fenping/", module: "fenping" },
+  { title: "台南職安地圖", desc: "台南重大職災、違反職安法公布、建設公司與工地紀錄，含 Google 地圖", icon: "fa-helmet-safety", url: "https://homegoestate.github.io/mainmanagement/osha-tainan/", module: "oshaTainan" }
 ];
 
 let currentSession = null;
@@ -803,7 +804,7 @@ function setActive(el) {
 function sessionParams(url) {
   const u = new URL(url, window.location.href);
   const s = currentSession || {};
-  if (["fenping","bankConditions"].includes(currentFrameItem?.module)) return new URL(currentFrameItem.url, location.href).href;
+  if (["fenping","bankConditions","oshaTainan"].includes(currentFrameItem?.module)) return new URL(currentFrameItem.url, location.href).href;
   const isEmployeeModule = currentFrameItem?.module === "employee";
   const moduleName = isEmployeeModule ? (s.loginAccount || s.legacyName || s.name || "") : (s.name || "");
   u.searchParams.set("name", moduleName);
@@ -991,7 +992,7 @@ window.addEventListener('message',async event=>{
 });
 
 function sendSessionToFrame() {
-  if(["fenping","bankConditions"].includes(currentFrameItem?.module)) return;
+  if(["fenping","bankConditions","oshaTainan"].includes(currentFrameItem?.module)) return;
   const frame = $("content-frame");
   if (!frame.contentWindow || !currentSession || !currentFrameItem) return;
   const sessionForModule = { ...currentSession };
@@ -1009,7 +1010,7 @@ window.loadPage = function(idx, el) {
   lockBankFrame();
   const isBank = DASHBOARD_ITEMS[idx]?.module === "bankConditions";
   $("btnOpenExternal").style.display = isBank ? "none" : "";
-  $("btnSendSession").style.display = isBank ? "none" : "";
+  $("btnSendSession").style.display = (isBank || DASHBOARD_ITEMS[idx]?.module === "oshaTainan") ? "none" : "";
   const navigationSequence = ++portalNavigationSequence;
   if (portalFrameSendTimer) { clearTimeout(portalFrameSendTimer); portalFrameSendTimer = null; }
   const frame = $("content-frame");

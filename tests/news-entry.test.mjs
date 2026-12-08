@@ -31,7 +31,7 @@ test('ticker full news fallback also navigates in the same tab',()=>{
 });
 test('preserve original styling and eight other system entries',()=>{
   const modules=html.slice(html.indexOf('const DASHBOARD_ITEMS = ['),html.indexOf('let currentSession = '));
-  assert.equal([...modules.matchAll(/module: "/g)].length,10);
+  assert.equal([...modules.matchAll(/module: "/g)].length,11); // 2026-12-08: + osha-tainan
   assert.match(html,/--navy:#0f2e46/);
   assert.match(html,/--gold:#c5a065/);
 });

@@ -1,0 +1,47 @@
+# 2026-12-08 Claude（楊總要求）：每週一 09:00（台灣時間）更新「台南職安地圖」的公開資料快照。
+# 只讀勞動部兩個公開網站，只提交 osha-tainan/data.json；抓取失敗或筆數異常時不覆寫舊資料。
+name: Tainan OSHA map data refresh
+on:
+  schedule:
+    - cron: '0 1 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: osha-tainan-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Fetch public data (pacs.osha.gov.tw, announcement.mol.gov.tw)
+        run: node tools/refresh_osha_tainan.mjs
+      - name: Check snapshot
+        run: node --test tests/osha-tainan.test.mjs
+      - name: Commit only the data snapshot
+        run: |
+          git config user.name 'HomeGo OSHA Map Automation'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git add osha-tainan/data.json
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -m 'osha-tainan: weekly public data snapshot'
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep 10
+          done
+          exit 1
+      - name: Request Pages build after automation commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds" || true

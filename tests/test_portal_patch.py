@@ -61,7 +61,8 @@ class PortalTests(unittest.TestCase):
   self.assertIn('./portal-news.mjs?v=20261020.1',self.s)
   self.assertNotIn('api.allorigins.win',self.s)
   self.assertNotIn('rss2json.com',self.s)
-  self.assertEqual(self.s[self.s.index('const DASHBOARD_ITEMS = ['):self.s.index('let currentSession =')].count('module: '),10)
+  # 2026-12-08 Claude: 10 -> 11 after the osha-tainan (台南職安地圖) module was added at 楊總's request.
+  self.assertEqual(self.s[self.s.index('const DASHBOARD_ITEMS = ['):self.s.index('let currentSession =')].count('module: '),11)
  def test_unknown_baseline_refused(self):
   with self.assertRaises(ValueError):
    p.patch_bytes(b'<html>unexpected</html>')
