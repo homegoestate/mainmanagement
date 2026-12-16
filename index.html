@@ -78,7 +78,7 @@
       <div id="login-help-hint" hidden style="margin:8px 0 0;font-size:13px;line-height:1.65;color:#475569">忘記密碼按「忘記密碼」；第一次使用或離職後回任，按「加入會員」。</div>
       <div class="auth-pair"><button type="button" id="btnOpenForgot" class="btn btn-light">忘記密碼</button><button type="button" id="btnOpenJoin" class="btn btn-light">加入會員</button></div>
       <div id="join-status" class="hg-feedback ok" role="status" hidden></div>
-      <div style="margin-top:12px"><a class="switch-link" href="./news.html">開啟新聞新知中心（不需先登入）</a></div>
+      <!-- 2026-12-16 Claude：新聞新知中心改為 ERP 成員限定，登入後從首頁開啟 -->
     </div>
 
     <div id="join-form" class="auth-box hidden">
@@ -356,7 +356,7 @@ const DASHBOARD_ITEMS = [
   { title: "收據系統", desc: "代辦費、規費、收據留痕", icon: "fa-file-invoice-dollar", url: "https://homegoestate.github.io/receipts/", module: "receipts" },
   { title: "報價系統", desc: "服務報價、折扣原因、版本紀錄", icon: "fa-calculator", url: "https://homegoestate.github.io/quotation/", module: "quotation" },
   { title: "問行情", desc: "實價登錄同棟、同路段比對，產生可轉傳回覆", icon: "fa-magnifying-glass-dollar", url: "https://homegoestate.github.io/market-ask/", module: "ai" },
-  { title: "土地效益評估", desc: "土地、容積、效益試算", icon: "fa-chart-pie", url: "https://yangceo-taiwan.github.io/Land-efficiency-assessment/", module: "land" },
+  { title: "土地效益評估", desc: "土地、容積、效益試算", icon: "fa-chart-pie", url: "https://homegoestate.github.io/mainmanagement/land/", module: "land" },
   { title: "遺產服務", desc: "繼承、文件、稅務節點", icon: "fa-hand-holding-heart", url: "https://homegoestate.github.io/inherit/", module: "inherit" },
   { title: "分坪計算器", desc: "建物、車位、持分計算與原表核對", icon: "fa-table-cells", url: "https://homegoestate.github.io/mainmanagement/fenping/", module: "fenping" },
   { title: "台南職安地圖", desc: "台南重大職災、違反職安法公布、建設公司與工地紀錄，含 Google 地圖", icon: "fa-helmet-safety", url: "https://homegoestate.github.io/mainmanagement/osha-tainan/", module: "oshaTainan" }

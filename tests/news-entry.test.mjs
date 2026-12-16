@@ -12,9 +12,11 @@ test('ERP primary news entry is native same-tab navigation, not a JS-dependent b
   assert.match(html, /id="btnOpenNewsInline"/);
   assert.match(html, /\$\("btnOpenNewsInline"\)\.addEventListener\("click", \(\) => fetchNews\(\{ force: true \}\)\)/);
 });
-test('full news remains reachable from login without a session',()=>{
-  assert.match(html, /href="\.\/news\.html">開啟新聞新知中心（不需先登入）/);
+// 2026-12-16 Claude（楊總要求：ERP 所有內容僅限成員）：新聞中心改為成員門禁，登入頁不再有免登入入口。
+test('news center is members-only and still linked inside the ERP',()=>{
+  assert.doesNotMatch(html, /開啟新聞新知中心（不需先登入）/);
   assert.match(html, /id="newsSourceLink" href="\.\/news\.html"/);
+  assert.match(newsHtml, /HG_MEMBER_GATE[\s\S]*src="\/mainmanagement\/member-gate\.js"/);
 });
 test('news center HTML and its feed reader and data paths are present',()=>{
   assert.ok(existsSync(new URL('../news.html',import.meta.url)));

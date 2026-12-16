@@ -20,7 +20,7 @@ const modules=[
 ["receipts","https://homegoestate.github.io/receipts/"],
 ["quotation","https://homegoestate.github.io/quotation/"],
 ["ai","https://homegoestate.github.io/market-ask/"],
-["land","https://yangceo-taiwan.github.io/Land-efficiency-assessment/"],
+["land","https://homegoestate.github.io/mainmanagement/land/"], // 2026-12-16 Claude：土地效益評估移入 ERP 網域，改為 ERP 成員門禁
 ["inherit","https://homegoestate.github.io/inherit/"],
 ["bankConditions","https://homegoestate.github.io/mainmanagement/bank-conditions/"],["fenping","https://homegoestate.github.io/mainmanagement/fenping/"],
 ["oshaTainan","https://homegoestate.github.io/mainmanagement/osha-tainan/"]];
