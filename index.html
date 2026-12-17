@@ -50,6 +50,49 @@
     .latest-news-link:hover{background:#eef6ff;text-decoration:none}.latest-news-link .idx{color:#0f5f99;font-weight:900;min-width:24px}.latest-news-link .date{font-size:12px;color:#64748b;font-weight:700;margin-top:3px}.news-divider{height:1px;background:#e5eaf0;margin:16px 0}.password-help{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:10px 12px;color:#475569;font-size:13px;line-height:1.6}.alias-note{font-size:11px;color:#64748b;margin-top:3px}
 
   </style>
+  <style id="hg-mobile-layout">
+    /* Keep portal controls outside the active subsystem, including short landscape screens. */
+    @media (max-width:768px), (max-height:520px) and (max-width:1024px) {
+      body, #dashboard-section, #auth-section { height:100dvh }
+      #auth-section { padding:16px; overscroll-behavior:contain }
+      .auth-box { min-width:0; padding:22px 18px }
+      .auth-brand h1 { font-size:18px }
+      .auth-brand .brand-logo { flex-shrink:0 }
+      .main-content { display:flex; flex-direction:column; min-height:0 }
+      #content-frame { flex:1 1 0; min-height:0; min-width:0; height:auto }
+      #iframeToolbar {
+        position:static; flex:0 0 auto; width:100%; max-width:none; z-index:auto;
+        align-items:center; justify-content:flex-start; gap:5px; flex-wrap:wrap;
+        padding:6px; border:0; border-bottom:1px solid #dbe5ef; border-radius:0;
+        box-shadow:none; background:#fff; backdrop-filter:none; overflow:visible;
+      }
+      #iframeToolbar .btn { min-height:40px; padding:6px 8px; gap:4px; white-space:nowrap; box-shadow:none }
+      #btnBackHome { order:-1 }
+      #groupTabs { order:1; flex:1 0 100%; min-width:0 }
+      #groupTabs .btn { flex:1 1 auto }
+      .news-ticker a, #sessionSummary { overflow-wrap:anywhere }
+      #sharedFields input { min-width:0; max-width:100%; font-size:16px }
+      #newsModal .modal-head, #newsModal .modal-foot { padding:10px 12px }
+      #newsModal .modal-head h3 { font-size:16px }
+      #newsModal .modal-body { padding:10px; min-height:0 }
+      #newsModal .modal-foot { flex-wrap:wrap; gap:6px }
+      #newsModal .modal-foot .btn { padding:8px 10px; min-height:40px }
+    }
+    @media (max-width:768px) {
+      .menu-toggle-btn { top:6px; left:6px; width:42px; height:40px; box-shadow:none }
+      #iframeToolbar { padding-left:54px }
+      #dashboard-grid-view, #admin-panel { padding:58px 14px 20px }
+      .topbar { padding-top:0 }
+      #dashboard-section .sidebar-header { padding-left:56px }
+      .quick-panel { grid-template-columns:minmax(0,1fr) }
+      #sharedNotice { overflow-wrap:anywhere }
+    }
+    @media (max-width:360px) {
+      #iframeToolbar .btn { padding-inline:6px; gap:3px }
+      #iframeToolbar .btn i { display:none }
+      #newsDontShowToday { display:none }
+    }
+  </style>
   <style id="hg-member-style">
     .hg-feedback{margin:12px 0 0;padding:11px 12px;border:1px solid #fbbf24;border-radius:12px;background:#fffbeb;color:#92400e;font-size:13px;line-height:1.65;white-space:pre-line}.hg-feedback.ok{border-color:#a7f3d0;background:#ecfdf5;color:#065f46}
     .auth-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
@@ -70,8 +113,8 @@
       <div class="auth-brand"><div class="brand-logo">宏</div><div><h1>宏國地政｜易丞地政</h1><p>內部 ERP 總控制管理</p></div></div>
       <h2><i class="fa-solid fa-shield-halved"></i> 員工安全登入</h2>
       <div class="alert-box">用姓名或英文帳號登入都可以。</div>
-      <div class="input-group"><label>使用者名稱</label><input type="text" id="login-user" autocomplete="username" placeholder="例如：楊翊晟"></div>
-      <div class="input-group"><label>密碼</label><input type="password" id="login-pass" autocomplete="current-password" placeholder="輸入密碼"></div>
+      <div class="input-group"><label for="login-user">使用者名稱</label><input type="text" id="login-user" autocomplete="username" placeholder="例如：楊翊晟"></div>
+      <div class="input-group"><label for="login-pass">密碼</label><input type="password" id="login-pass" autocomplete="current-password" placeholder="輸入密碼"></div>
       <div class="checkbox-group"><input type="checkbox" id="keep-login" checked><label for="keep-login">保持登入（固定裝置；共用裝置請取消）</label></div>
       <button id="btnLogin" class="btn btn-primary btn-block"><i class="fa-solid fa-right-to-bracket"></i> 登入系統</button>
       <div id="login-feedback" role="alert" hidden style="margin:12px 0 0;padding:11px 12px;border:1px solid #fbbf24;border-radius:12px;background:#fffbeb;color:#92400e;font-size:13px;line-height:1.65"></div>
@@ -124,7 +167,7 @@
   </section>
 
   <section id="dashboard-section">
-    <button class="menu-toggle-btn" onclick="toggleSidebar()"><i class="fa-solid fa-bars"></i></button>
+    <button type="button" aria-label="系統選單" class="menu-toggle-btn" onclick="toggleSidebar()"><i class="fa-solid fa-bars"></i></button>
     <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-header"><div class="sidebar-title"><i class="fa-solid fa-building-columns"></i> HomeGo ERP</div><div class="sidebar-sub">單一登入｜權限管理｜新聞新知｜模組入口</div></div>
@@ -1085,7 +1128,7 @@ window.loadPage = function(idx, el) {
   const isBank = DASHBOARD_ITEMS[idx]?.module === "bankConditions";
   $("btnOpenExternal").style.display = (isBank || DASHBOARD_ITEMS[idx]?.module === "loanEval") ? "none" : "";
   renderGroupTabs(idx);
-  $("btnSendSession").style.display = (isBank || DASHBOARD_ITEMS[idx]?.module === "oshaTainan") ? "none" : "";
+  $("btnSendSession").style.display = (isBank || ["loanEval","fenping","oshaTainan"].includes(DASHBOARD_ITEMS[idx]?.module)) ? "none" : "";
   const navigationSequence = ++portalNavigationSequence;
   if (portalFrameSendTimer) { clearTimeout(portalFrameSendTimer); portalFrameSendTimer = null; }
   const frame = $("content-frame");
