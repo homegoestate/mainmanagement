@@ -1,4 +1,5 @@
 import {test} from 'node:test';
+import vm from 'node:vm';
 import assert from 'node:assert/strict';
 import {readFileSync, existsSync} from 'node:fs';
 const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
@@ -36,4 +37,33 @@ test('preserve original styling and eight other system entries',()=>{
   assert.equal([...modules.matchAll(/module: "/g)].length,12); // 2026-12-08: + osha-tainan; 2026-12-17: + loanEval
   assert.match(html,/--navy:#0f2e46/);
   assert.match(html,/--gold:#c5a065/);
+});
+
+test('login and restore only refresh headlines, opening the reader requires an explicit click',async()=>{
+  const startup=html.slice(html.indexOf('function enterDashboard('),html.indexOf('function renderDashboardUI('));
+  assert.deepEqual(startup.match(/fetchNews\([^;]*\);/g),['fetchNews();']);
+  assert.doesNotMatch(html,/今天登入不再自動跳出|hg_news_seen_/);
+  const bridge=html.slice(html.indexOf('async function fetchNews('),html.indexOf('function escapeHtml('));
+  const opened=[];
+  const context={window:{},currentSession:{},portalNewsModule:{refresh:({open})=>opened.push(open)}};
+  vm.runInNewContext(bridge,context);
+  await context.fetchNews();
+  await context.fetchNews({auto:true});
+  await context.fetchNews({force:true});
+  context.currentSession=null;
+  await context.fetchNews({force:true});
+  assert.deepEqual(opened,[false,false,true,false]);
+  assert.match(html,/onclick="closeNewsModal\(\)">關閉新聞，返回 ERP/);
+});
+test('news CSP permits only the local feed and the member verification endpoints',()=>{
+  const sources=newsHtml.match(/\bconnect-src\s+([^;"]+)/)[1].trim().split(/\s+/);
+  assert.deepEqual(sources.sort(),[
+    "'self'",
+    "https://securetoken.googleapis.com/v1/token",
+    "https://homego-system-default-rtdb.firebaseio.com/access/",
+    "https://mainmanagement-1f3d2-default-rtdb.firebaseio.com/access/",
+    "https://mainmanagement-1f3d2-default-rtdb.firebaseio.com/employees/"
+  ].sort());
+  assert.match(newsHtml,/script-src 'self';/);
+  assert.match(newsHtml,/href="\.\/index\.html" target="_top"/);
 });

@@ -219,9 +219,9 @@
 
   <div class="modal" id="newsModal">
     <div class="modal-card">
-      <div class="modal-head"><h3><i class="fa-solid fa-newspaper"></i> 今日不動產／金融／地政新知</h3><button class="btn btn-light" onclick="closeNewsModal()"><i class="fa-solid fa-xmark"></i></button></div>
+      <div class="modal-head"><h3><i class="fa-solid fa-newspaper"></i> 今日不動產／金融／地政新知</h3><button class="btn btn-light" type="button" aria-label="關閉新聞" onclick="closeNewsModal()"><i class="fa-solid fa-xmark"></i></button></div>
       <div class="modal-body" id="newsModalBody"><div class="news-loading"><div class="spinner" style="margin:auto auto 12px"></div>正在整理新聞清單...</div></div>
-      <div class="modal-foot"><label class="checkbox-group" style="margin:0"><input type="checkbox" id="newsDontShowToday" checked><span>今天登入不再自動跳出</span></label><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn btn-light" id="newsSourceLink" href="./news.html" rel="noopener noreferrer" target="_blank"><i class="fa-solid fa-magnifying-glass"></i> 搜尋更多今日新聞</a><button class="btn btn-navy" onclick="closeNewsModal()">我知道了</button></div></div>
+      <div class="modal-foot"><span class="small-muted" id="newsDontShowToday">登入時只顯示快訊</span><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn btn-light" id="newsSourceLink" href="./news.html" rel="noopener noreferrer" target="_blank"><i class="fa-solid fa-magnifying-glass"></i> 搜尋更多今日新聞</a><button class="btn btn-navy" type="button" onclick="closeNewsModal()">關閉新聞，返回 ERP</button></div></div>
     </div>
   </div>
 
@@ -786,7 +786,7 @@ function enterDashboard(session, openAdmin = false) {
     $("admin-link").style.display = "none";
     loadPage(-1);
   }
-  fetchNews({ auto: true });
+  fetchNews();
   refreshMyAccount();
 }
 
@@ -1947,28 +1947,24 @@ async function changeMyPassword() {
 
 // HG_PUBLIC_NEWS_BRIDGE_20261020
 let portalNewsModule = null;
-function newsSeenKey() {
-  const date = new Intl.DateTimeFormat('sv-SE', {timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
-  return `hg_news_seen_${currentSession?.name || 'guest'}_${date}`;
-}
 function renderTickerPlaceholder() {
   const host = $("newsTickerInner"); host.replaceChildren();
   const link = document.createElement('a'); link.href='./news.html';link.target='_blank';link.rel='noopener noreferrer';link.textContent='新聞中心載入中；可在新分頁開啟';host.append(link);
 }
-async function fetchNews({auto=false,force=false}={}) {
-  let seen=false;try{seen=localStorage.getItem(newsSeenKey())==='1';}catch{}
+async function fetchNews({force=false}={}) {
   try {
     portalNewsModule ||= import('./portal-news.mjs?v=20261020.1');
     const ui=await portalNewsModule;
-    return ui.refresh({open:force||(auto&&!seen)});
+    return ui.refresh({open:force === true && !!currentSession});
   } catch(error) {
     portalNewsModule=null;renderTickerPlaceholder();
     window.__portalStartup?.notice('新聞介面未完成載入；可另開新聞中心。原登入與案件資料未變更。');
   }
 }
 window.closeNewsModal = function() {
-  if ($("newsDontShowToday")?.checked && currentSession) {try{localStorage.setItem(newsSeenKey(),'1');}catch{}}
   $("newsModal").classList.remove('show');
+  $("news-live-reader")?.remove();
+  $("btnOpenNewsInline")?.focus();
 };
 
 function escapeHtml(v) { return String(v ?? "").replace(/[&<>'"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;" }[ch])); }
