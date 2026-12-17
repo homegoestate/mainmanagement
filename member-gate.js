@@ -57,10 +57,12 @@
 
   function show(t, m, done) { running = !done; title.textContent = t; msg.textContent = m; spin.hidden = done; acts.hidden = !done; }
   function deny(t, m) {
+    if (!root.classList.contains('hg-locked')) return;
     show(t, m, true);
     try { acts.querySelector('a').focus(); } catch (e) {}
   }
   function allow(who) {
+    if (!root.classList.contains('hg-locked')) return;
     window.hgMember = who;
     root.classList.remove('hg-locked');
     box.remove();
@@ -128,8 +130,27 @@
     });
   }
 
+  // An embedded module can also use the portal's live server check when storage is unavailable.
+  function checkPortal() {
+    if (window.parent === window) return;
+    try {
+      var parent = window.parent;
+      if (parent.location.origin !== loc.origin || !/^\/mainmanagement\/(index\.html)?$/.test(parent.location.pathname)) return;
+      var id = crypto.randomUUID();
+      function confirmed(e) {
+        if (e.source !== parent || e.origin !== loc.origin || !e.data || e.data.type !== 'HG_MEMBER_CONFIRMED' || e.data.id !== id) return;
+        if (!/^\/mainmanagement\/(index\.html)?$/.test(parent.location.pathname)) return;
+        window.removeEventListener('message', confirmed);
+        if (root.classList.contains('hg-locked')) allow({ project: 'mainmanagement' });
+      }
+      window.addEventListener('message', confirmed);
+      setTimeout(function () { window.removeEventListener('message', confirmed); }, 15000);
+      parent.postMessage({type:'HG_MEMBER_CHECK', id:id},loc.origin);
+    } catch (e) { /* Standalone verification remains in force. */ }
+  }
   function run() {
     running = true;
+    checkPortal();
     idbUsers().then(function (idb) {
       var tries = [];
       CANDIDATES.forEach(function (c) {
