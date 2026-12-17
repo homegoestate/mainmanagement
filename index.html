@@ -101,7 +101,146 @@
     #people-inbox h4{margin:0 0 8px;color:#9a3412}.hg-inbox{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;border:1px solid #fed7aa;background:#fff7ed;border-radius:14px;padding:11px 14px;margin-bottom:8px;font-size:14px}.hg-inbox .row-actions .btn{padding:9px 14px;font-size:13px}
     .people-head{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}.people-head .row-actions .btn{padding:10px 14px;font-size:13px}
     #pm-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}#pm-fields .input-group{margin:0}#pm-fields .wide{grid-column:1/-1}#pm-fields .checkbox-group{margin:4px 0 0}#pm-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}#pm-actions:empty{display:none}#pm-actions .btn{padding:9px 13px;font-size:13px}
-    #email-banner{max-width:1260px;margin:0 auto 18px;display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}#email-banner[hidden],#my-email [hidden],#pm-fields [hidden],[hidden].btn{display:none!important}
+    /* 首頁把空間留給工作入口。額外資料由使用者展開。 */
+    body,.auth-container,#dashboard-section{height:100dvh}
+    .auth-container{background:radial-gradient(ellipse at 12% 0%,#23506a,transparent 64%),linear-gradient(125deg,#112f43,#071d2e)}
+    .auth-box{flex-shrink:0;max-width:min(100%,424px);overflow:visible}
+    .auth-box:before{height:0}
+    .auth-brand{margin-bottom:26px}
+    .brand-logo,.brand-stamp{flex:none;background:#12364c;color:#eed4a3;font-family:"PMingLiU",serif;box-shadow:inset 0 0 0 4px #12364c,inset 0 0 0 5px #c8ad78;border-radius:11px}
+    #login-form .auth-brand h1{font-size:clamp(16px,4.8vw,20px);letter-spacing:.025em}
+    #login-form .auth-brand p{letter-spacing:.08em;color:#54687b}
+    #login-form .input-group{margin:18px 0}
+    #login-form label{font-size:14px;color:#293f53}
+    #login-form input:not([type=checkbox]){padding:13px 14px;border-radius:10px}
+    #login-form .checkbox-group input{margin:0;accent-color:#106960;flex-shrink:0}
+    #login-form .checkbox-group span{font-size:13px;color:#5b6c7c;margin-left:10px}
+    #btnLogin{padding:14px;font-size:16px;border-radius:10px;background:#103e56;box-shadow:none;gap:12px}
+    #login-form .auth-pair{display:flex;align-items:center;justify-content:space-between;margin:10px -8px -8px}
+    #login-form .auth-pair .btn{background:none;color:#295974;font-size:14px;min-height:44px;padding:10px 8px}
+    #login-form .auth-pair .btn:hover{text-decoration:underline}
+    .icon{display:block;width:1.3em;height:1.3em;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    :where(button,a,summary):focus-visible{outline:3px solid #1273bb;outline-offset:2px}
+    .sidebar :focus-visible{outline-color:#f1cc88;outline-offset:-4px}
+    .sidebar{width:240px;flex-shrink:0;background:#102e43;box-shadow:none}
+    .sidebar-header{display:flex;gap:11px;align-items:center;justify-content:flex-start;padding:22px 20px;background:none;border:0}
+    .brand-stamp{width:40px;height:40px;display:grid;place-items:center;font-weight:800;font-size:21px}
+    .sidebar-sub{font-size:12px;margin-top:1px}
+    .session-pill{display:flex;align-items:baseline;justify-content:space-between;gap:6px;flex-wrap:wrap;margin:0 14px 8px;border:0;border-radius:9px;padding:12px 14px;background:#ffffff0e;overflow-wrap:anywhere}
+    .session-pill .name{font-size:15px}.session-pill .role{color:#e8c48a;margin:0;font-size:13px}
+    .nav-links{padding:6px 12px;scrollbar-width:thin}
+    .nav-links li a{border:0;border-radius:8px;min-height:40px;padding:9px 14px;margin-bottom:2px;color:#d7e4ed;font-weight:500}
+    .nav-links li a.active{color:white;background:#245069;font-weight:800}
+    .nav-links li a.active .icon{color:#f6d599}
+    .user-info{display:flex;padding:12px;gap:4px;background:none}
+    .user-info .btn{font-size:14px;min-height:44px;color:#e3eef6;background:none;box-shadow:none;padding:9px 12px;width:auto;flex:1 0 auto;margin:0}
+    .user-info .btn:hover{background:#ffffff16}
+    #dashboard-grid-view{display:none;height:100%;overflow-y:auto;padding:clamp(20px,3.4vw,54px);background:#f5f7fa}
+    .entry-head,.grid-container,#sharedNotice{max-width:1170px;margin-inline:auto}
+    .entry-head,.entry-actions,.entry-heading,.entry-tool{display:flex;align-items:center}
+    .entry-head{gap:6px;justify-content:space-between;margin-bottom:24px}
+    .entry-head h1{font-size:26px;letter-spacing:.04em;margin:0;color:#132f46}
+    .entry-heading{gap:12px}.entry-actions{gap:12px}
+    .entry-tool{gap:8px;color:#344f63;text-decoration:none;justify-content:center;font-size:14px;font-weight:700;padding:9px 14px;cursor:pointer;min-height:44px;background:white;border:1px solid #dce4ea;border-radius:10px}
+    .entry-tool:hover{background:#e8f0f6}
+    #entryAccount,.entry-menu{display:none}
+    .grid-container{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+    .dashboard-card{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:5px;cursor:pointer;position:relative;min-width:0;color:#153348;background:#fff;padding:21px;border-radius:16px;border:1px solid #dee6ed;box-shadow:0 3px 6px rgba(23,49,71,.025);transition:box-shadow .16s,border-color .16s}
+    .dashboard-card:hover,.dashboard-card:focus-visible{border-color:#80a5b6;box-shadow:0 5px 14px #293e5312}
+    .entry-symbol{width:46px;height:46px;margin-bottom:10px;border-radius:13px;background:var(--tint,#eaf1fa);color:var(--ink,#285685);display:grid;place-items:center;font-size:20px}
+    .entry-symbol .icon{stroke-width:1.7}
+    .entry-name{font-size:18px;line-height:1.45;font-weight:800}
+    .entry-desc{font-size:14px;line-height:1.5;color:#566b7d}
+    .entry-arrow{position:absolute;right:18px;top:20px;color:#899cad;font-size:14px}
+    .dashboard-card:hover .entry-arrow{color:#1a495e}
+    [data-app="employee"],[data-app="case"],[data-app="desk"]{--ink:#11665e;--tint:#e0f4ef}
+    [data-app="loanEval"],[data-app="land"],[data-app="fenping"]{--ink:#325ca4;--tint:#e8effd}
+    [data-app="receipts"],[data-app="quotation"]{--ink:#885200;--tint:#fcf0da}
+    [data-app="inherit"]{--ink:#765192;--tint:#f2ecfc}
+    [data-app="oshaTainan"]{--ink:#9b4a37;--tint:#feede8}
+    #sharedNotice{line-height:1.8;font-size:14px}
+    #sharedNotice .btn{padding:8px 12px;min-height:40px;margin:3px 0}
+    #sharedPass{max-width:100%;font-size:16px;padding:7px}
+    #sessionDetails,#newsHeadlines{margin:0 0 16px;border-radius:10px;background:#f2f6f9;color:#1b455c}
+    #sessionDetails summary,#newsHeadlines summary{cursor:pointer;font-size:14px;font-weight:700;padding:13px}
+    #sessionSummary{font-size:13px;white-space:pre-line;overflow-wrap:anywhere;user-select:text;color:#465869;padding:0 12px 8px}
+    #btnRefreshSession{margin:0 12px 12px;padding:10px}
+    #newsTickerInner{padding:0 12px 12px;overflow-wrap:anywhere}
+    #email-banner{margin:6px 0 0;display:flex;gap:12px;align-items:center}
+    #email-banner button{color:#225b76;padding:6px 0;background:none;border:0;font-size:13px;text-decoration:underline;cursor:pointer}
+    #email-banner[hidden],#my-email [hidden],#pm-fields [hidden],[hidden].btn{display:none!important}
+    #newsModal .modal-head h3,#passwordModal .modal-head h3{font-size:18px}
+    #newsModal .modal-foot{gap:8px}#newsModal .btn,#passwordModal .btn{padding:10px 12px}
+    .menu-toggle-btn{z-index:1300;box-shadow:none;cursor:pointer}
+    .sidebar-close{display:none}
+    @media(max-width:1150px){.grid-container{gap:14px;grid-template-columns:repeat(3,minmax(0,1fr))}.dashboard-card{padding:18px}}
+    @media(min-width:769px) and (max-width:950px){.sidebar{width:215px}.grid-container{grid-template-columns:repeat(2,minmax(0,1fr))}.sidebar-header{padding-inline:14px}}
+    @media(max-width:768px){
+      #dashboard-grid-view{padding:12px 16px 24px}
+      .entry-head{margin-bottom:15px}.entry-head h1{font-size:20px}.entry-heading{gap:8px}.entry-actions{gap:6px}
+      #entryAccount,.entry-menu,.sidebar-close{display:flex}
+      #grid-username{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:5em}
+      .entry-tool{padding:9px;gap:5px;border:0;background:transparent}
+      .entry-menu{background:#e7eef4;border-radius:12px;width:44px;font-size:16px}
+      .sidebar-close{margin-left:auto;justify-content:center;align-items:center;border:0;background:transparent;color:white;font-size:16px;width:42px;height:44px}
+      .sidebar-header{padding:12px}.sidebar{width:min(280px,89vw)}
+      .nav-links li a{min-height:44px}
+      .dashboard-card{padding:15px;gap:3px;border-radius:14px}
+      .entry-name{font-size:16px}.entry-desc{font-size:13px}
+      .entry-arrow{top:14px;right:12px;font-size:12px}
+      .entry-symbol{width:38px;height:38px;font-size:17px;border-radius:11px;margin-bottom:6px}
+      .grid-container{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+      .modal{padding:10px}.modal-card{max-height:94dvh}
+    }
+    @media(max-width:580px){
+      .auth-container{padding:16px}#login-form{padding:26px 22px}
+      .grid-container{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .entry-desc{font-size:clamp(12px,3.4vw,14px)}
+      .entry-symbol{margin-bottom:5px}
+      #newsModal .modal-head,#newsModal .modal-foot,#passwordModal .modal-head,#passwordModal .modal-foot{padding:12px}
+      #newsModal .modal-body,#passwordModal .modal-body{padding:14px}
+    }
+    @media(max-width:374px){
+      #dashboard-grid-view{padding-inline:10px}.grid-container{gap:9px}
+      .dashboard-card{padding:12px 9px}.entry-name{font-size:15px}.entry-head h1{font-size:18px}
+      .entry-tool{padding:8px}#grid-username{max-width:3em}
+      .entry-actions{gap:0}.auth-brand{gap:8px}#login-form{padding:20px 16px}
+      #login-form .brand-logo{width:41px;height:41px;font-size:21px}
+      #login-form .checkbox-group span{font-size:12px;margin-left:6px}
+      #newsModal .modal-foot .btn{padding:9px;font-size:12px}
+    }
+    @media(max-width:340px){#grid-username{display:none} .entry-actions .entry-tool{min-width:44px}}
+    @media(prefers-reduced-motion:reduce){.dashboard-card,.sidebar,#login-form .btn{transition:none}}
+    @media(max-width:768px){
+      #dashboard-section .sidebar-header{padding-left:12px}
+      #newsDontShowToday{display:inline}
+      .menu-toggle-btn{padding:9px 11px}
+    }
+    @media(max-height:450px){
+      .sidebar-header{padding-block:3px}.session-pill{display:none}
+      .user-info{padding-block:4px}.nav-links{padding-block:0}
+      #passwordModal .modal-head,#passwordModal .modal-foot,#newsModal .modal-head,#newsModal .modal-foot{padding-block:5px}
+      #passwordModal .modal-foot .small-muted{display:none}
+    }
+    .dashboard-card:after{display:none}.dashboard-card:hover{transform:none}
+    .dashboard-card{box-shadow:0 3px 6px rgba(23,49,71,.025);overflow:visible;min-height:0;justify-content:flex-start}
+    .menu-toggle-btn[hidden]{display:none}
+    .entry-news{max-width:1170px;margin:20px auto 0;display:flex;align-items:baseline;gap:12px;padding-top:8px;border-top:1px solid #dfe6ed;font-size:14px;line-height:1.5}
+    #newsHeadlines{flex:1;min-width:0;margin:0;background:none}
+    #newsHeadlines summary{display:flex;align-items:center;gap:10px;padding:12px 0;list-style:none}
+    #newsHeadlines summary::-webkit-details-marker{display:none}
+    #newsHeadlines summary:after{content:"";width:6px;height:6px;border-right:2px solid #688297;border-bottom:2px solid #688297;transform:rotate(45deg);flex:none;margin:0 6px 3px 0}
+    #newsHeadlines[open] summary:after{transform:rotate(225deg);margin-block:4px 0}
+    #newsDontShowToday{color:#11665e;flex:none}
+    #headlineText{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#516579;font-weight:500;flex:1}
+    #newsTickerInner{padding:4px 0 16px}
+    #btnOpenNews{color:#225b76;font-weight:700;text-decoration:none;padding:11px 0;flex:none}
+    #btnOpenNews:hover{text-decoration:underline}
+    @media(max-width:768px){
+      .entry-news{margin:12px auto 0;padding-top:0;gap:8px}
+      #newsHeadlines summary,#btnOpenNews{font-size:13px}
+      #newsHeadlines summary{gap:6px}
+    }
     @media(max-width:768px){.hg-person{grid-template-columns:1fr auto}.hg-person .sys{grid-column:1/-1;order:3}.hg-person .btn{grid-column:1/-1;order:4}#pm-fields{grid-template-columns:1fr}#admin-panel .admin-title{padding-top:46px}}
   </style>
 </head>
@@ -110,13 +249,11 @@
 
   <section id="auth-section" class="auth-container" style="overflow-y:auto;align-items:safe center">
     <div id="login-form" class="auth-box">
-      <div class="auth-brand"><div class="brand-logo">宏</div><div><h1>宏國地政｜易丞地政</h1><p>內部 ERP 總控制管理</p></div></div>
-      <h2><i class="fa-solid fa-shield-halved"></i> 員工安全登入</h2>
-      <div class="alert-box">用姓名或英文帳號登入都可以。</div>
-      <div class="input-group"><label for="login-user">使用者名稱</label><input type="text" id="login-user" autocomplete="username" placeholder="例如：楊翊晟"></div>
+      <div class="auth-brand"><div class="brand-logo" aria-hidden="true">宏</div><div><h1>宏國地政｜易丞地政</h1><p>同仁登入</p></div></div>
+      <div class="input-group"><label for="login-user">姓名或英文帳號</label><input type="text" id="login-user" autocomplete="username" placeholder="輸入姓名或帳號"></div>
       <div class="input-group"><label for="login-pass">密碼</label><input type="password" id="login-pass" autocomplete="current-password" placeholder="輸入密碼"></div>
-      <div class="checkbox-group"><input type="checkbox" id="keep-login" checked><label for="keep-login">保持登入（固定裝置；共用裝置請取消）</label></div>
-      <button id="btnLogin" class="btn btn-primary btn-block"><i class="fa-solid fa-right-to-bracket"></i> 登入系統</button>
+      <div class="checkbox-group"><input type="checkbox" id="keep-login" checked><label for="keep-login">保持登入<span>共用裝置請取消勾選</span></label></div>
+      <button id="btnLogin" class="btn btn-primary btn-block">登入<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
       <div id="login-feedback" role="alert" hidden style="margin:12px 0 0;padding:11px 12px;border:1px solid #fbbf24;border-radius:12px;background:#fffbeb;color:#92400e;font-size:13px;line-height:1.65"></div>
       <div id="login-help-hint" hidden style="margin:8px 0 0;font-size:13px;line-height:1.65;color:#475569">忘記密碼按「忘記密碼」；第一次使用或離職後回任，按「加入會員」。</div>
       <div class="auth-pair"><button type="button" id="btnOpenForgot" class="btn btn-light">忘記密碼</button><button type="button" id="btnOpenJoin" class="btn btn-light">加入會員</button></div>
@@ -167,17 +304,24 @@
   </section>
 
   <section id="dashboard-section">
-    <button type="button" aria-label="系統選單" class="menu-toggle-btn" onclick="toggleSidebar()"><i class="fa-solid fa-bars"></i></button>
+    <button class="menu-toggle-btn" type="button" aria-label="系統選單" aria-controls="sidebar" aria-expanded="false" onclick="toggleSidebar()" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
     <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
     <aside class="sidebar" id="sidebar">
-      <div class="sidebar-header"><div class="sidebar-title"><i class="fa-solid fa-building-columns"></i> HomeGo ERP</div><div class="sidebar-sub">單一登入｜權限管理｜新聞新知｜模組入口</div></div>
+      <div class="sidebar-header"><span class="brand-stamp" aria-hidden="true">宏</span><div><div class="sidebar-title">HomeGo ERP</div><div class="sidebar-sub">宏國地政｜易丞地政</div></div><button class="sidebar-close" type="button" aria-label="關閉選單" onclick="toggleSidebar()"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
       <div class="session-pill"><div class="name" id="display-username">User</div><div class="role" id="display-role">Role</div></div>
       <ul class="nav-links" id="sidebar-nav-links"></ul>
-      <div class="user-info"><button class="btn btn-light btn-block" id="btnOpenChangePassword" type="button"><i class="fa-solid fa-user-gear"></i> 我的帳號</button><button class="btn btn-red btn-block" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> 登出</button></div>
+      <div class="user-info"><button class="btn btn-light btn-block" id="btnOpenChangePassword" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21a8 6.5 0 0 1 16 0"/></svg> 我的帳號</button><button class="btn btn-red btn-block" onclick="logout()"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H4v16h6M9 12h12m-5-5 5 5-5 5"/></svg> 登出</button></div>
     </aside>
 
     <main class="main-content">
       <div id="dashboard-grid-view">
+        <header class="entry-head">
+          <div class="entry-heading"><button class="entry-menu entry-tool" type="button" aria-label="系統選單" aria-controls="sidebar" aria-expanded="false" onclick="toggleSidebar()"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><h1>工作入口</h1></div>
+          <div class="entry-actions">
+            <button class="entry-tool" id="btnOpenNewsInline" type="button" aria-haspopup="dialog" aria-controls="newsModal"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 7h3v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3h14v16a2 2 0 0 0 2 2M6.5 7h7M6.5 11h7M6.5 15h4"/></svg>新聞</button>
+            <button class="entry-tool" id="entryAccount" type="button" aria-haspopup="dialog" aria-controls="passwordModal" aria-label="我的帳號"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21a8 6.5 0 0 1 16 0"/></svg><span id="grid-username"></span></button>
+          </div>
+        </header>
         <div id="sharedNotice" hidden style="padding:14px;margin-bottom:16px;background:#fff6df;color:#493812;border-radius:12px">
           <form id="sharedRepair" autocomplete="off">
             員工、案件、收據與報價的共用登入未連接。
@@ -187,20 +331,18 @@
             <span id="sharedStatus" role="status"></span>
           </form>
         </div>
-        <div class="topbar">
-          <div class="welcome-banner"><h2>早安，<span id="grid-username">夥伴</span>！</h2><p>今天也請依照 SOP 留痕作業，重要異動以系統紀錄為準。</p></div>
-          <div class="top-actions"><a class="btn btn-gold" id="btnOpenNews" href="./news.html?source=portal" style="text-decoration:none" title="直接開啟完整新聞中心"><i class="fa-solid fa-newspaper"></i> 今日新聞新知</a><button class="btn btn-light" id="btnOpenNewsInline" type="button" title="在總管理內閱讀新聞"><i class="fa-solid fa-book-open"></i> 站內閱讀</button><button class="btn btn-light" id="btnRefreshSession"><i class="fa-solid fa-arrows-rotate"></i> 更新登入身份</button></div>
-        </div>
-        <div id="email-banner" class="alert-box warning-box" hidden><span>登記 Email，以後忘記密碼可以自己重設，不用等人處理。</span><span style="display:flex;gap:8px"><button type="button" class="btn btn-primary" id="btnBannerEmail" style="padding:9px 14px">現在登記</button><button type="button" class="btn btn-light" id="btnBannerLater" style="padding:9px 14px">稍後</button></span></div>
-        <div class="quick-panel">
-          <div class="panel-card"><h3><i class="fa-solid fa-bullhorn"></i> 今日不動產新知快訊</h3><div class="news-ticker"><div class="news-ticker-inner" id="newsTickerInner">登入後自動載入每日新聞...</div></div></div>
-          <div class="panel-card"><h3><i class="fa-solid fa-id-badge"></i> 目前登入身份</h3><div id="sessionSummary" class="small-muted"></div></div>
-        </div>
         <div class="grid-container" id="grid-cards-container"></div>
+        <section class="entry-news" aria-label="不動產新聞">
+          <details id="newsHeadlines">
+            <summary><span id="newsDontShowToday">快訊</span><span id="headlineText">載入中…</span></summary>
+            <div class="news-ticker" id="newsTickerInner"></div>
+          </details>
+          <a id="btnOpenNews" href="./news.html?source=portal" title="開啟完整新聞中心">新聞中心</a>
+        </section>
       </div>
 
       <div class="iframe-toolbar" id="iframeToolbar"><button class="btn btn-light" id="btnSendSession"><i class="fa-solid fa-link"></i> 重新綁定身份</button><button class="btn btn-light" id="btnBackHome"><i class="fa-solid fa-house"></i> 回首頁</button><button class="btn btn-light" id="btnOpenExternal"><i class="fa-solid fa-up-right-from-square"></i> 新視窗</button></div>
-      <iframe id="content-frame" src=""></iframe>
+      <iframe id="content-frame" src="" title="工作系統"></iframe>
 
       <section id="admin-panel">
         <div class="admin-wrap">
@@ -260,11 +402,13 @@
     </main>
   </section>
 
-  <div class="modal" id="newsModal">
+  <div class="modal" id="newsModal" role="dialog" aria-modal="true" aria-labelledby="newsHeading">
     <div class="modal-card">
-      <div class="modal-head"><h3><i class="fa-solid fa-newspaper"></i> 今日不動產／金融／地政新知</h3><button class="btn btn-light" type="button" aria-label="關閉新聞" onclick="closeNewsModal()"><i class="fa-solid fa-xmark"></i></button></div>
-      <div class="modal-body" id="newsModalBody"><div class="news-loading"><div class="spinner" style="margin:auto auto 12px"></div>正在整理新聞清單...</div></div>
-      <div class="modal-foot"><span class="small-muted" id="newsDontShowToday">登入時只顯示快訊</span><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn btn-light" id="newsSourceLink" href="./news.html" rel="noopener noreferrer" target="_blank"><i class="fa-solid fa-magnifying-glass"></i> 搜尋更多今日新聞</a><button class="btn btn-navy" type="button" onclick="closeNewsModal()">關閉新聞，返回 ERP</button></div></div>
+      <div class="modal-head"><h3 id="newsHeading">新聞新知</h3><button type="button" class="btn btn-light" id="closeNews" aria-label="關閉新聞" onclick="closeNewsModal()"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+      <div class="modal-body">
+        <div id="newsModalBody" role="status">正在載入新聞…</div>
+      </div>
+      <div class="modal-foot"><a class="btn btn-light" id="newsSourceLink" href="./news.html" rel="noopener noreferrer" target="_blank">在新分頁開啟新聞中心</a><button class="btn btn-navy" type="button" onclick="closeNewsModal()">關閉新聞，返回 ERP</button></div>
     </div>
   </div>
 
@@ -293,13 +437,18 @@
     </div>
   </div>
 
-  <div class="modal" id="passwordModal">
+  <div class="modal" id="passwordModal" role="dialog" aria-modal="true" aria-labelledby="accountHeading">
     <div class="modal-card" style="width:min(440px,96vw)">
-      <div class="modal-head"><h3><i class="fa-solid fa-user-gear"></i> 我的帳號</h3><button class="btn btn-light" type="button" id="btnClosePasswordModal"><i class="fa-solid fa-xmark"></i></button></div>
+      <div class="modal-head"><h3 id="accountHeading">我的帳號</h3><button class="btn btn-light" type="button" id="btnClosePasswordModal" aria-label="關閉我的帳號"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
       <div class="modal-body">
+        <details id="sessionDetails"><summary>登入資訊與權限</summary>
+          <div id="sessionSummary" class="small-muted"></div>
+          <button type="button" class="btn btn-light" id="btnRefreshSession">更新登入身份</button>
+        </details>
         <div id="my-email" hidden style="border-bottom:1px solid #e5eaf0;margin-bottom:14px;padding-bottom:14px">
-          <div style="font-weight:800;color:#0f2e46">Email（忘記密碼時收驗證碼）</div>
+          <div style="font-weight:800;color:#0f2e46">備援 Email（選填）</div>
           <div id="my-email-state" class="small-muted" style="margin:4px 0 8px"></div>
+          <div id="email-banner" hidden><button type="button" id="btnBannerEmail">填寫 Email</button><button type="button" id="btnBannerLater">七天內不再提醒</button></div>
           <div style="display:flex;gap:8px"><input type="email" id="my-email-input" aria-label="Email" autocomplete="email" maxlength="120" style="flex:1;min-width:0;padding:11px 12px;border:1px solid #d1d5db;border-radius:12px;font-size:16px"><button type="button" class="btn btn-primary" id="btnMyEmailSend" style="white-space:nowrap">寄驗證碼</button></div>
           <div id="my-email-code" hidden style="margin-top:8px"><div style="display:flex;gap:8px"><input type="text" id="my-email-code-input" aria-label="8 位數驗證碼" inputmode="numeric" autocomplete="one-time-code" maxlength="9" placeholder="8 位數驗證碼" style="flex:1;min-width:0;padding:11px 12px;border:1px solid #d1d5db;border-radius:12px;font-size:16px"><button type="button" class="btn btn-green" id="btnMyEmailConfirm">確認</button></div></div>
           <div id="my-email-feedback" class="hg-feedback" role="alert" hidden></div>
@@ -307,9 +456,9 @@
         </div>
         <div style="font-weight:800;color:#0f2e46;margin-bottom:6px">修改密碼</div>
         <div class="alert-box">新密碼會同時套用到總管理與員工系統。</div>
-        <div class="input-group"><label>目前密碼</label><input type="password" id="pw-current" autocomplete="current-password"></div>
-        <div class="input-group"><label>新密碼（至少 8 碼）</label><input type="password" id="pw-new" autocomplete="new-password"></div>
-        <div class="input-group"><label>再次輸入新密碼</label><input type="password" id="pw-new2" autocomplete="new-password"></div>
+        <div class="input-group"><label for="pw-current">目前密碼</label><input type="password" id="pw-current" autocomplete="current-password"></div>
+        <div class="input-group"><label for="pw-new">新密碼（至少 8 碼）</label><input type="password" id="pw-new" autocomplete="new-password"></div>
+        <div class="input-group"><label for="pw-new2">再次輸入新密碼</label><input type="password" id="pw-new2" autocomplete="new-password"></div>
         <div id="pw-feedback" role="alert" hidden style="margin-top:8px;padding:10px 12px;border-radius:12px;font-size:13px;line-height:1.6"></div>
       </div>
       <div class="modal-foot"><span class="small-muted">忘記目前密碼：登出後按「忘記密碼」。</span><button class="btn btn-primary" type="button" id="btnChangePassword"><i class="fa-solid fa-floppy-disk"></i> 更新密碼</button></div>
@@ -815,12 +964,12 @@ function enterDashboard(session, openAdmin = false) {
   $("auth-section").style.display = "none";
   $("dashboard-section").style.display = "flex";
   $("display-username").innerText = session.name;
-  $("display-role").innerText = `${session.role}｜${session.isCEO ? "最高權限" : "一般權限"}`;
+  $("display-role").innerText = session.role;
   $("grid-username").innerText = session.name;
   renderDashboardUI();
   checkSharedLogin(session);
   updateSessionSummary();
-  renderTickerPlaceholder();
+  if ($("portal-startup-notice").textContent === "上次登入無法恢復，請重新輸入帳號密碼。") $("portal-startup-notice").hidden = true;
   subscribeAdminData();
   if (openAdmin || session.isCEO) {
     $("admin-link").style.display = "block";
@@ -834,26 +983,68 @@ function enterDashboard(session, openAdmin = false) {
 }
 
 function renderDashboardUI() {
+  // Static icons and captions. DASHBOARD_ITEMS controls access.
+  const entryIcons = {
+  "menu": "M3 6h18M3 12h18M3 18h18",
+  "close": "M6 6l12 12M18 6 6 18",
+  "account": "M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21a8 6.5 0 0 1 16 0",
+  "news": "M18 7h3v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3h14v16a2 2 0 0 0 2 2M6.5 7h7M6.5 11h7M6.5 15h4",
+  "next": "M9 6l6 6-6 6",
+  "arrow": "M4 12h16m-6-6 6 6-6 6",
+  "logout": "M10 4H4v16h6M9 12h12m-5-5 5 5-5 5",
+  "home": "M3 10 12 3l9 7v11h-6v-7H9v7H3z",
+  "admin": "M12 2 3 6v6c0 4 4 8 9 10 5-2 9-6 9-10V6zM8 12l3 3 5-6",
+  "employee": "M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM3 21a8.5 7 0 0 1 10-6.9M15 18l2.3 2.3L22 15",
+  "case": "M3 7V5a1 1 0 0 1 1-1h6l2 3h8a1 1 0 0 1 1 1v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7h9M8 12h8",
+  "loanEval": "M3 21V10l9-7 9 7v11zM7 17l4-4 3 2 3-4M14 11h3v3",
+  "desk": "M11 21H5V3h11v4M8 8h5m-5 4h3m2 5 7-7 2 2-7 7-3 1z",
+  "receipts": "M5 3h14v18l-3.5-2-3.5 2-3.5-2L5 21zM9 7h6m-6 4h6m-6 4h3",
+  "quotation": "M6 2.5h12a1 1 0 0 1 1 1v17a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-17a1 1 0 0 1 1-1ZM8 7h8m-8 4h.1m3.9 0h.1m3.9 0h.1M8 14.5h.1m3.9 0h.1m3.9 0V18M8 18h.1m3.9 0h.1",
+  "land": "M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5",
+  "inherit": "M12 12 6 6.5A3.3 3.3 0 0 1 12 4a3.3 3.3 0 0 1 6 2.5ZM2 14h3v7H2zM5 15h6l2 2h3m-3 0 6-3q3-1 3 2l-9 5-8-2",
+  "fenping": "M3 3h18v18H3zM10 3v18m0-8h11M3 9h7m5 4v8",
+  "oshaTainan": "M4 14a8 8 0 0 1 5-7.5M15 6.5a8 8 0 0 1 5 7.5M9 11V5h6v6M2 15h20v4H2z"
+};
+const entryHints = {
+  "employee": "打卡、請假、補登",
+  "case": "承辦、進度、結案",
+  "loanEval": "查行情、試算貸款",
+  "desk": "申請書、公契",
+  "receipts": "開立與查詢收據",
+  "quotation": "服務報價、折扣",
+  "land": "土地、容積試算",
+  "inherit": "繼承文件、稅務",
+  "fenping": "建物、車位、持分",
+  "oshaTainan": "職災、工地紀錄"
+};
+function entryIcon(key) {
+  return '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="' + (entryIcons[key] || entryIcons.home) + '"/></svg>';
+}
+
   const nav = $("sidebar-nav-links");
   const grid = $("grid-cards-container");
-  nav.innerHTML = `<li><a href="#" onclick="loadPage(-1,this)" id="home-link"><i class="fa-solid fa-table-cells-large"></i> 首頁總覽</a></li>`;
+  nav.innerHTML = `<li><a href="#" onclick="loadPage(-1,this)" id="home-link"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 3l9 7v11h-6v-7H9v7H3z"/></svg> 首頁總覽</a></li>`;
   grid.innerHTML = "";
   DASHBOARD_ITEMS.forEach((item, idx) => {
     if (item.inMenu === false || !canOpenItem(item)) return;
-    nav.insertAdjacentHTML("beforeend", `<li><a href="#" data-idx="${idx}" onclick="loadPage(${idx},this)"><i class="fa-solid ${item.icon}"></i> ${item.title}</a></li>`);
-    grid.insertAdjacentHTML("beforeend", `<div class="dashboard-card" onclick="loadPage(${idx})"><div class="card-icon-wrapper"><i class="fa-solid ${item.icon}"></i></div><h3>${item.title}</h3><p>${item.desc}</p></div>`);
+    nav.insertAdjacentHTML("beforeend", `<li><a href="#" data-idx="${idx}" onclick="loadPage(${idx},this)">${entryIcon(item.module)} ${item.title}</a></li>`);
+    grid.insertAdjacentHTML("beforeend", `<button type="button" class="dashboard-card" data-app="${item.module}" onclick="loadPage(${idx})" title="${escapeHtml(item.desc)}">
+      <span class="entry-symbol">${entryIcon(item.module)}</span><span class="entry-arrow">${entryIcon('next')}</span>
+      <span class="entry-name">${escapeHtml(item.title)}</span>
+      <span class="entry-desc">${escapeHtml(entryHints[item.module] || item.desc)}</span>
+    </button>`);
   });
-  nav.insertAdjacentHTML("beforeend", `<li id="admin-link" style="display:none;border-top:1px solid rgba(255,255,255,.12);margin-top:8px"><a href="#" onclick="showAdminPanel(this)" style="color:#facc15"><i class="fa-solid fa-crown"></i> CEO 人員管理</a></li>`);
+  nav.insertAdjacentHTML("beforeend", `<li id="admin-link" style="display:none;border-top:1px solid rgba(255,255,255,.12);margin-top:8px"><a href="#" onclick="showAdminPanel(this)" style="color:#facc15"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6c0 4 4 8 9 10 5-2 9-6 9-10V6zM8 12l3 3 5-6"/></svg> CEO 人員管理</a></li>`);
 }
 
 function updateSessionSummary() {
   if (!currentSession) return;
-  $("sessionSummary").innerHTML = `
-    <b>${currentSession.name}</b>｜${currentSession.role}<br>
-    裝置：${myDeviceId}<br>
-    權限：${currentSession.permissions?.join("、") || "-"}<br>
-    登入時間：${new Date(currentSession.loginAt).toLocaleString("zh-TW", { hour12: false })}
-  `;
+  $("sessionSummary").textContent = [
+    `${currentSession.name}｜${currentSession.role}｜${currentSession.isCEO ? "最高權限" : "一般權限"}`,
+    `裝置：${myDeviceId}`,
+    `權限：${currentSession.permissions?.join("、") || "-"}`,
+    `登入時間：${new Date(currentSession.loginAt).toLocaleString("zh-TW", { hour12: false })}`
+  ].join("\n");
 }
 
 function setActive(el) {
@@ -1135,6 +1326,8 @@ window.loadPage = function(idx, el) {
   frame.onload = null;
   const grid = $("dashboard-grid-view");
   const toolbar = $("iframeToolbar");
+  const menuButton = document.querySelector(".menu-toggle-btn");
+  if (menuButton) menuButton.hidden = idx === -1;
   if (idx === -1) {
     currentFrameItem = null;
     frame.style.display = "none";
@@ -1187,6 +1380,8 @@ window.showAdminPanel = function(el) {
   $("dashboard-grid-view").style.display = "none";
   $("iframeToolbar").style.display = "none";
   $("admin-panel").style.display = "block";
+  document.querySelector(".menu-toggle-btn").hidden = false;
+  if (window.innerWidth <= 768 && $("sidebar").classList.contains("active")) toggleSidebar();
   setActive(el || document.querySelector("#admin-link a"));
   loadAccounts();
 };
@@ -1948,9 +2143,10 @@ function openPasswordModal() {
   ["pw-current", "pw-new", "pw-new2"].forEach(id => { $(id).value = ""; });
   pwFeedback("");
   hgFeedback("my-email-feedback", ""); $("my-email-code").hidden = true; $("my-email-input").value = ""; renderMyEmail();
-  $("passwordModal").classList.add("show");
+  $("sessionDetails").open = false;
+  showEntryDialog("passwordModal", "btnClosePasswordModal");
 }
-function closePasswordModal() { $("passwordModal").classList.remove("show"); }
+function closePasswordModal() { hideEntryDialog("passwordModal"); }
 async function changeMyPassword() {
   const current = $("pw-current").value, next = $("pw-new").value, next2 = $("pw-new2").value;
   if (!current || !next) return pwFeedback("請輸入目前密碼與新密碼。");
@@ -1990,23 +2186,67 @@ async function changeMyPassword() {
 
 // HG_PUBLIC_NEWS_BRIDGE_20261020
 let portalNewsModule = null;
-function renderTickerPlaceholder() {
-  const host = $("newsTickerInner"); host.replaceChildren();
-  const link = document.createElement('a'); link.href='./news.html';link.target='_blank';link.rel='noopener noreferrer';link.textContent='新聞中心載入中；可在新分頁開啟';host.append(link);
+let entryDialogTrigger = null;
+function showEntryDialog(id, closeId) {
+  entryDialogTrigger = document.activeElement;
+  $("dashboard-section").inert = true;
+  $(id).classList.add("show");
+  $(id).querySelector(".modal-body").scrollTop = 0;
+  $(closeId).focus();
 }
+function hideEntryDialog(id) {
+  if (!$(id).classList.contains("show")) return;
+  $(id).classList.remove("show");
+  $("dashboard-section").inert = false;
+  entryDialogTrigger?.focus();
+  entryDialogTrigger = null;
+}
+document.addEventListener("keydown", event => {
+  if (event.key !== "Escape") return;
+  if ($("newsModal").classList.contains("show")) closeNewsModal();
+  else if ($("passwordModal").classList.contains("show")) closePasswordModal();
+  else if ($("sidebar").classList.contains("active") && !document.querySelector(".modal.show")) toggleSidebar();
+});
+function updateHeadline() {
+  const host = $("newsTickerInner");
+  const first = host.querySelector('a[target="_blank"]');
+  $("headlineText").textContent = first?.textContent.split("｜").slice(1).join("｜") || first?.textContent ||
+    (host.querySelector("div")?.textContent.startsWith("近72小時 0 則") ? "近期沒有新快訊" : "可前往新聞中心查看");
+}
+new MutationObserver(updateHeadline).observe($("newsTickerInner"), {childList:true});
+function renderTickerPlaceholder() {
+  $("newsTickerInner").textContent = "目前無法載入快訊，仍可開啟新聞中心。";
+}
+// A slow import must not reopen the reader after the user closes it.
+let newsOpenSequence = 0;
+window.__portalNewsDialog = {
+  begin() {
+    if (!$("news-live-reader")) $("newsModalBody").textContent = "正在載入新聞…";
+    showEntryDialog("newsModal", "closeNews");
+    return ++newsOpenSequence;
+  },
+  active(seq) { return seq === newsOpenSequence; },
+  failed(seq) {
+    renderTickerPlaceholder();
+    if (seq === newsOpenSequence) $("newsModalBody").textContent = "暫時無法載入，請使用下方連結開啟新聞中心。";
+  }
+};
 async function fetchNews({force=false}={}) {
+  const open = force === true && !!currentSession;
+  const seq = open ? window.__portalNewsDialog?.begin() : null;
   try {
     portalNewsModule ||= import('./portal-news.mjs?v=20261020.1');
-    const ui=await portalNewsModule;
-    return ui.refresh({open:force === true && !!currentSession});
-  } catch(error) {
-    portalNewsModule=null;renderTickerPlaceholder();
-    window.__portalStartup?.notice('新聞介面未完成載入；可另開新聞中心。原登入與案件資料未變更。');
+    const ui = await portalNewsModule;
+    return await ui.refresh({open:open && !!currentSession && (window.__portalNewsDialog?.active(seq) ?? true)});
+  } catch {
+    portalNewsModule = null;
+    window.__portalNewsDialog?.failed(seq);
   }
 }
 window.closeNewsModal = function() {
-  $("newsModal").classList.remove('show');
+  ++newsOpenSequence;
   $("news-live-reader")?.remove();
+  hideEntryDialog("newsModal");
   $("btnOpenNewsInline")?.focus();
 };
 
@@ -2033,7 +2273,25 @@ async function logout() {
   location.reload();
 }
 window.logout = logout;
-window.toggleSidebar = () => { $("sidebar").classList.toggle("active"); document.querySelector(".sidebar-overlay").classList.toggle("active"); };
+const mobileMenu = window.matchMedia("(max-width:768px)");
+function syncEntryMenu() {
+  const mobile = mobileMenu.matches;
+  const shown = mobile && $("sidebar").classList.contains("active");
+  $("sidebar").classList.toggle("active", shown);
+  $("sidebar").inert = mobile && !shown;
+  document.querySelector(".sidebar-overlay").classList.toggle("active", shown);
+  document.querySelector(".main-content").inert = shown;
+  document.querySelectorAll('[aria-controls="sidebar"]').forEach(button => button.setAttribute("aria-expanded", String(shown)));
+}
+window.toggleSidebar = () => {
+  $("sidebar").classList.toggle("active");
+  syncEntryMenu();
+  if ($("sidebar").classList.contains("active")) document.querySelector(".sidebar-close").focus();
+  else document.querySelector(document.querySelector(".menu-toggle-btn").hidden ? ".entry-menu" : ".menu-toggle-btn").focus({preventScroll:true});
+};
+mobileMenu.addEventListener("change", syncEntryMenu);
+syncEntryMenu();
+
 
 async function restoreSession() {
   const user = await authReady;
@@ -2073,7 +2331,7 @@ $("forgot-account").addEventListener("keydown", (e) => { if (e.key === "Enter") 
 $("btnForgotHave").addEventListener("click", () => { $("help-account").value = $("forgot-account").value.trim(); showForgotStep(true); });
 $("btnForgotAgain").addEventListener("click", () => { $("forgot-account").value = $("help-account").value.trim(); showForgotStep(false); });
 $("btnHelpRedeem").addEventListener("click", redeemLoginCode);
-$("btnBannerEmail").addEventListener("click", openPasswordModal);
+$("btnBannerEmail").addEventListener("click", () => $("my-email-input").focus());
 $("btnBannerLater").addEventListener("click", () => { erpStorageWrite(localStorage, "hg_email_later", String(Date.now() + 7 * 86400000)); $("email-banner").hidden = true; });
 $("btnMyEmailSend").addEventListener("click", () => myEmailAction("send"));
 $("btnMyEmailConfirm").addEventListener("click", () => myEmailAction("confirm"));
@@ -2087,6 +2345,7 @@ $("pm-actions").addEventListener("click", (e) => { const a = e.target.closest("[
 $("pm-fields").addEventListener("change", (e) => { if (e.target.id === "pm-home") syncPersonHome(); });
 $("help-pass2").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); redeemLoginCode(); } });
 $("btnOpenChangePassword").addEventListener("click", openPasswordModal);
+$("entryAccount").addEventListener("click", openPasswordModal);
 $("btnClosePasswordModal").addEventListener("click", closePasswordModal);
 $("btnChangePassword").addEventListener("click", changeMyPassword);
 $("btnReloadAccounts").addEventListener("click", loadAccounts);
