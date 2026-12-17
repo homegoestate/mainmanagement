@@ -41,7 +41,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: node --check login-check.mjs && node --check portal-news.mjs && node --test tests/news.test.mjs tests/news-entry.test.mjs tests/portal-runtime.test.mjs tests/original-full-feature.test.mjs tests/session-quota.test.mjs tests/device-identity-idb.test.mjs
+      - run: node --check login-check.mjs && node --check portal-news.mjs && node --test tests/news.test.mjs tests/news-entry.test.mjs tests/portal-runtime.test.mjs tests/original-full-feature.test.mjs tests/session-quota.test.mjs tests/device-identity-idb.test.mjs tests/roles-loan-eval.test.mjs
       - run: python tests/test_refresh_news.py
       - run: python tests/test_portal_patch.py && python tools/integrate_portal.py --check
   # 2026-11-17 Claude（楊總要求修復每日新聞）：新聞更新只依新聞自己的檢查，不再被 11/12 換登入後

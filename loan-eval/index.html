@@ -1,0 +1,307 @@
+<!DOCTYPE html><html lang="zh-TW"><head><meta charset="UTF-8">
+<!-- HG_MEMBER_GATE 2026-12-16：ERP 成員才能使用（/mainmanagement/member-gate.js）。請保留在 head 最前面。 -->
+<script>document.documentElement.classList.add('hg-locked')</script>
+<style>html.hg-locked body,html.hg-gate-error body{visibility:hidden!important}html.hg-gate-error::after{content:"無法載入 ERP 成員驗證，請重新整理，或回 ERP 重新開啟本頁。";position:fixed;inset:0;display:grid;place-items:center;padding:24px;background:#0f2942;color:#fff;font:16px/1.7 "Microsoft JhengHei","PingFang TC",sans-serif;text-align:center}</style>
+<script src="/mainmanagement/member-gate.js" onerror="document.documentElement.classList.add('hg-gate-error')"></script>
+<!-- /HG_MEMBER_GATE -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>行情與貸款評估｜宏國地政｜易丞地政</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5f8;color:#1b2b3a;font:16px/1.65 "Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:22px 18px 40px}
+.hd{background:linear-gradient(135deg,#0f2942,#1d3d5c);color:#fff;border-radius:14px;padding:20px 24px;border-bottom:3px solid #c99a3b}
+.kicker{font-size:13px;letter-spacing:.08em;color:#e7c784;font-weight:700}
+.hd h1{margin:4px 0 2px;font-size:24px}.hd p{margin:0;color:#d6e0ea;font-size:15px}
+.card{background:#fff;border:1px solid #dfe5ec;border-radius:12px;padding:18px;margin-top:16px}
+.card h2{margin:0 0 10px;font-size:18px;color:#0f2942}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:#4a5a6a;font-weight:600}
+input,select{font:inherit;color:#1b2b3a;padding:9px 10px;border:1px solid #c9d3de;border-radius:8px;background:#fff;font-weight:400}
+input:focus,select:focus,button:focus-visible{outline:3px solid #c99a3b55;outline-offset:1px;border-color:#c99a3b}
+.wide{grid-column:span 2}@media(max-width:620px){.wide{grid-column:auto}}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+button{font:inherit;font-weight:700;border-radius:9px;padding:10px 18px;cursor:pointer;border:1px solid #c7d2de;background:#fff;color:#0f2942}
+button.primary{background:#0f2942;color:#fff;border-color:#0f2942}
+button:disabled{opacity:.55;cursor:default}
+.muted{color:#5f6f7f;font-size:14px}
+.warn{background:#fff7e8;border:1px solid #f0d49b;color:#6b4a0c;border-radius:9px;padding:10px 12px;font-size:14px;margin-top:10px}
+.err{background:#fdeeee;border:1px solid #efb8b8;color:#7a1f1f;border-radius:9px;padding:10px 12px;font-size:14px;margin-top:10px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.kpi{border:1px solid #e3e8ee;border-radius:11px;padding:14px;background:#fbfcfd}
+.kpi span{display:block;font-size:13px;color:#5f6f7f;font-weight:700}
+.kpi b{display:block;font-size:24px;color:#0f2942;margin:2px 0}
+.kpi small{color:#5f6f7f;font-size:13px}
+.kpi.gold{border-color:#e6cf9c;background:#fffaf0}.kpi.gold b{color:#8a6416}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px 8px;border-bottom:1px solid #e8edf2;text-align:left;vertical-align:top}
+th{background:#f4f6f9;color:#334657;font-weight:700;white-space:nowrap}
+td.n,th.n{text-align:right;white-space:nowrap}
+tr.off td{color:#8795a3}
+.tag{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:700;background:#e9eef4;color:#334657;white-space:nowrap}
+.tag.ok{background:#e5f3ec;color:#1d6b43}.tag.no{background:#f6e7e7;color:#8a2b2b}.tag.best{background:#fbf0d8;color:#7a5610}
+.scroll{overflow-x:auto}
+.copy{white-space:pre-wrap;background:#f7f9fb;border:1px dashed #c9d3de;border-radius:9px;padding:12px;font-size:14px;margin:10px 0 0}
+.foot{margin-top:18px;font-size:13px;color:#6a7988}
+</style>
+</head>
+<body>
+<main>
+  <header class="hd">
+    <div class="kicker">宏國地政｜易丞地政 ERP</div>
+    <h1>行情與貸款評估</h1>
+    <p>輸入地址，系統帶出實價登錄行情，再套入各銀行條件，算出可貸金額與月付。</p>
+  </header>
+
+  <form id="form" class="card" novalidate>
+    <h2>物件資料</h2>
+    <div class="grid">
+      <label class="wide">地址、路名或社區附近門牌<input id="addr" autocomplete="off" placeholder="例如：東區崇明路，或 東區崇明路 100 號" required></label>
+      <label>行政區<select id="dist"><option value="">依地址自動判斷</option></select></label>
+      <label>物件類型<select id="type">
+        <option value="tower">大樓（11 樓以上）</option><option value="mid">華廈（10 樓以下有電梯）</option>
+        <option value="apt">公寓（無電梯）</option><option value="house">透天</option>
+        <option value="shop">店面</option><option value="suite">套房</option><option value="any">不限</option></select></label>
+      <label>建物坪數（不含車位）<input id="ping" inputmode="decimal" placeholder="例如：32.5"></label>
+      <label>車位價（萬，可空白）<input id="park" inputmode="decimal" placeholder="例如：150"></label>
+      <label>屋齡<select id="age"><option value="">不限</option><option value="5">5 年內</option><option value="10">10 年內</option><option value="20">20 年內</option><option value="30">30 年內</option><option value="31">30 年以上</option></select></label>
+      <label>成交期間<select id="years"><option value="1">近 1 年</option><option value="2">近 2 年</option><option value="3" selected>近 3 年</option><option value="5">近 5 年</option></select></label>
+      <label>貸款身分<select id="who"><option value="first">首購</option><option value="nonFirst">非首購（名下第一戶）</option><option value="second">第二戶</option><option value="third">第三戶以上</option></select></label>
+      <label>銀行未答成數時用<select id="ltvDef"><option value="0.8">8 成</option><option value="0.75">7.5 成</option><option value="0.7">7 成</option><option value="0.6">6 成</option><option value="0.5">5 成</option><option value="0.4">4 成</option><option value="0.3">3 成</option></select></label>
+      <label>希望年限<select id="term"><option value="20">20 年</option><option value="30" selected>30 年</option><option value="40">40 年</option></select></label>
+    </div>
+    <div class="actions"><button class="primary" id="go" type="submit">開始評估</button><span class="muted" id="status" role="status" aria-live="polite">正在讀取行情索引…</span></div>
+  </form>
+
+  <section id="out" aria-live="polite"></section>
+  <p class="foot">行情資料：台南房產地圖 V5 實價登錄（只採地圖列為可比較的交易）。銀行條件：ERP「銀行條件」已核對的窗口答覆與更正。本頁結果為初估，實際以銀行鑑價、徵審與核貸為準，不可當作承諾對客戶報價。</p>
+</main>
+
+<script type="module">
+import { MARKET_REF_BASE, districtIn, doorMatch, extractRoad, dateInt, completionYear, fetchDistrictFile, fetchMarketIndex, normText } from "/market-ask/market-ref.js";
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const TYPES = {
+  tower: { label: "大樓", re: /住宅大樓/ }, mid: { label: "華廈", re: /華廈/ }, apt: { label: "公寓", re: /公寓/ },
+  house: { label: "透天", re: /透天/ }, shop: { label: "店面", re: /店面|店鋪/ }, suite: { label: "套房", re: /套房/ }, any: { label: "不限類型", re: /./ }
+};
+const WHO = { first: { label: "首購", keys: ["first"] }, nonFirst: { label: "非首購", keys: ["nonFirst", "owned"] }, second: { label: "第二戶", keys: ["second", "secondPlus"] }, third: { label: "第三戶以上", keys: ["third", "secondPlus"] } };
+const NO_DEAL = /不承作|暫不承作|不做|不受理|停止承作/;
+// 銀行沒答成數時的預設值（可改）：首購 8 成；名下第一戶非首購 7 成；央行 2024/9 選擇性信用管制：自然人第二戶 5 成、第三戶以上 3 成。
+const LTV_DEFAULT = { first: "0.8", nonFirst: "0.7", second: "0.5", third: "0.3" };
+
+let index = null, banks = null, bankState = "loading";
+const rowsCache = new Map();
+
+// ---------- 行情 ----------
+function districtRows(d) {
+  if (!rowsCache.has(d)) rowsCache.set(d, fetchDistrictFile(index, d).then(b => b.rows).catch(e => { rowsCache.delete(d); throw e; }));
+  return rowsCache.get(d);
+}
+function doorNumber(text, road) {
+  const s = normText(text), r = normText(road);
+  const i = r ? s.indexOf(r) : -1;
+  if (i < 0) return "";
+  const m = s.slice(i + r.length).match(/^(\d+(?:之\d+)?)號?/);
+  return m ? m[1] + "號" : "";
+}
+function quantile(sorted, p) {
+  if (!sorted.length) return null;
+  const x = (sorted.length - 1) * p, lo = Math.floor(x), hi = Math.ceil(x);
+  return sorted[lo] + (sorted[hi] - sorted[lo]) * (x - lo);
+}
+function pickComparables(rows, opt) {
+  const asOf = dateInt(index?.asOf || "") || 0, from = asOf - opt.years * 10000, nowY = Math.floor(asOf / 10000);
+  const typeRe = TYPES[opt.type]?.re || /./;
+  const ageOk = r => {
+    if (!opt.age) return true;
+    const y = completionYear(r.buildingCompletionDate);
+    if (!y) return false;
+    const a = nowY - y;
+    return opt.age === 31 ? a > 30 : a <= opt.age;
+  };
+  const base = rows.filter(r => r && r.eligible !== false && Number.isFinite(r.unitWan) && r.unitWan > 0 && typeRe.test(r.buildingType || "") && (dateInt(r.date) || 0) >= from && ageOk(r));
+  const tiers = [];
+  if (opt.road && opt.no) tiers.push({ label: "同門牌（同棟）", rows: base.filter(r => doorMatch(r.address, opt.road, opt.no)) });
+  if (opt.road) tiers.push({ label: "同路段", rows: base.filter(r => normText(extractRoad(r.address)) === normText(opt.road)) });
+  tiers.push({ label: "同行政區", rows: base });
+  const pick = tiers.find(t => t.rows.length >= 3) || tiers.find(t => t.rows.length) || { label: "", rows: [] };
+  const units = pick.rows.map(r => r.unitWan).sort((a, b) => a - b);
+  return { label: pick.label, rows: pick.rows.slice().sort((a, b) => (dateInt(b.date) || 0) - (dateInt(a.date) || 0)), count: units.length,
+    p25: quantile(units, .25), median: quantile(units, .5), p75: quantile(units, .75) };
+}
+
+// ---------- 銀行 ----------
+function readBanks() {
+  return new Promise(resolve => {
+    if (window.parent === window) return resolve({ ok: false, why: "notInErp" });
+    const id = crypto.randomUUID();
+    const done = r => { clearTimeout(timer); removeEventListener("message", onMsg); resolve(r); };
+    const timer = setTimeout(() => done({ ok: false, why: "timeout" }), 15000);
+    function onMsg(e) {
+      const m = e.data;
+      if (e.source !== window.parent || e.origin !== location.origin || m?.type !== "LOAN_EVAL_RESULT" || m.id !== id) return;
+      done(m);
+    }
+    addEventListener("message", onMsg);
+    window.parent.postMessage({ type: "LOAN_EVAL_READ", id }, location.origin);
+  });
+}
+const fieldOf = (w, k) => (w.fields || []).find(f => f && f.key === k);
+const numIn = (re, s) => { const m = String(s ?? "").match(re); return m ? Number(m[1]) : null; };
+function bankTerms(w, who, type, termWanted, ltvDefault = 0) {
+  const out = { bank: w.bank || "", branch: w.branch || "", notes: [] };
+  const rateField = WHO[who].keys.map(k => fieldOf(w, k)).find(Boolean);
+  out.rateText = rateField?.value || "";
+  if (rateField && NO_DEAL.test(rateField.value)) out.blocked = WHO[who].label + "：" + rateField.value;
+  const rate = rateField ? numIn(/(\d+(?:\.\d+)?)\s*[%％]/, rateField.value) : null;
+  out.rate = rate && rate > 0 && rate < 20 ? rate : null;
+  const ltvText = fieldOf(w, "maxLtv")?.value || "";
+  let ltv = numIn(/(\d+(?:\.\d+)?)\s*成/, ltvText);
+  ltv = ltv != null ? ltv / 10 : (numIn(/(\d+(?:\.\d+)?)\s*[%％]/, ltvText) ?? null);
+  if (ltv != null && ltv > 1) ltv = ltv / 100;
+  out.ltv = ltv && ltv >= .3 && ltv <= 1 ? ltv : null; out.ltvText = ltvText;
+  if (out.ltv == null && ltvDefault) { out.ltv = ltvDefault; out.ltvDefaulted = true; }
+  const yrs = numIn(/(\d+)\s*年/, fieldOf(w, "loanYears")?.value);
+  out.years = yrs ? Math.min(yrs, termWanted) : termWanted; out.yearsCapped = !!(yrs && yrs < termWanted);
+  const graceText = fieldOf(w, "graceYears")?.value || "";
+  out.grace = /無|不提供|不承作/.test(graceText) ? 0 : (numIn(/(\d+)\s*年/, graceText) ?? null);
+  const intake = fieldOf(w, "intake")?.value || "";
+  if (/暫停|停止|不收|僅收|只收|只承作|優先收/.test(intake)) out.limited = intake;
+  else if (intake) out.notes.push("收件：" + intake);
+  const queue = fieldOf(w, "queue")?.value || ""; if (queue) out.notes.push("排撥：" + queue);
+  const timing = fieldOf(w, "timing")?.value || ""; if (timing) out.notes.push("時間：" + timing);
+  if (type === "shop") { const shop = fieldOf(w, "shop")?.value || ""; if (NO_DEAL.test(shop)) out.blocked = "店面：" + shop; else if (shop) out.notes.push("店面：" + shop); }
+  const debt = fieldOf(w, "debtRatio")?.value; if (debt) out.notes.push("收支比：" + debt);
+  if (w.fields?.some(f => f.corrected)) out.notes.push("含 ERP 已核更正");
+  return out;
+}
+function monthly(principalWan, ratePct, years) {
+  const p = principalWan * 10000, n = years * 12, i = ratePct / 100 / 12;
+  return i > 0 ? p * i / (1 - Math.pow(1 + i, -n)) : p / n;
+}
+
+// ---------- 畫面 ----------
+const wan = n => n == null ? "—" : (Math.round(n * 10) / 10).toLocaleString("zh-TW") + " 萬";
+const wan0 = n => n == null ? "—" : Math.round(n).toLocaleString("zh-TW") + " 萬";
+const yuan = n => n == null ? "—" : Math.round(n).toLocaleString("zh-TW") + " 元";
+const ymd = n => { const s = String(n || ""); return s.length === 8 ? s.slice(0, 4) + "/" + s.slice(4, 6) + "/" + s.slice(6) : "—"; };
+function setStatus(s) { $("status").textContent = s; }
+
+async function evaluate(ev) {
+  ev?.preventDefault();
+  const out = $("out"), addr = $("addr").value.trim();
+  if (!index) { out.innerHTML = `<div class="card err">行情索引還沒讀到，請稍後再按一次。</div>`; return; }
+  const dist = $("dist").value || districtIn(addr, index.districts.map(d => d.district));
+  if (!dist) { out.innerHTML = `<div class="card err">看不出行政區。請在地址前加上行政區（例如「東區崇明路」），或從「行政區」選一個。</div>`; return; }
+  const ping = Number($("ping").value), park = Number($("park").value) || 0;
+  const opt = { type: $("type").value, years: Number($("years").value), age: Number($("age").value) || 0 };
+  opt.road = extractRoad(addr.replace(dist, "")) || ""; opt.no = opt.road ? doorNumber(addr, opt.road) : "";
+  $("go").disabled = true; setStatus("讀取 " + dist + " 的實價資料…");
+  let comps;
+  try { comps = pickComparables(await districtRows(dist), opt); }
+  catch (e) { out.innerHTML = `<div class="card err">行情資料讀取失敗：${esc(e.message)}。請按「開始評估」重試。</div>`; $("go").disabled = false; setStatus(""); return; }
+  if (bankState !== "ok") { setStatus("讀取銀行條件…"); await loadBanks(); }
+  $("go").disabled = false; setStatus("");
+
+  const hasArea = Number.isFinite(ping) && ping > 0;
+  const lowVal = hasArea && comps.p25 != null ? comps.p25 * ping + park : null;
+  const midVal = hasArea && comps.median != null ? comps.median * ping + park : null;
+  const highVal = hasArea && comps.p75 != null ? comps.p75 * ping + park : null;
+  const who = $("who").value, term = Number($("term").value);
+
+  let html = `<div class="card"><h2>一、實價行情（${esc(dist)}${opt.road ? "・" + esc(opt.road) + (opt.no ? esc(opt.no) : "") : ""}・${esc(TYPES[opt.type].label)}）</h2>`;
+  if (!comps.count) html += `<div class="err">近 ${opt.years} 年找不到符合條件的可比較成交。可放寬成交期間、屋齡或物件類型再試。</div>`;
+  else {
+    html += `<div class="kpis">
+      <div class="kpi"><span>可比較成交</span><b>${comps.count} 筆</b><small>${esc(comps.label)}・近 ${opt.years} 年</small></div>
+      <div class="kpi"><span>單價區間（萬／坪）</span><b>${(comps.p25).toFixed(1)}～${(comps.p75).toFixed(1)}</b><small>中位數 ${(comps.median).toFixed(1)}</small></div>
+      <div class="kpi gold"><span>估值（保守～中位）</span><b>${hasArea ? wan0(lowVal) + "～" + wan0(midVal) : "請填坪數"}</b><small>${hasArea ? "以 " + ping + " 坪計" + (park ? "，含車位 " + wan0(park) : "") + "；高標 " + wan0(highVal) : "填建物坪數後可算估值與可貸金額"}</small></div>
+    </div>`;
+    if (comps.count < 3) html += `<div class="warn">可比較成交少於 3 筆，行情參考性低。</div>`;
+    if (comps.label === "同行政區" && opt.road) html += `<div class="warn">「${esc(opt.road)}」近 ${opt.years} 年同類型成交不足 3 筆，改用整個${esc(dist)}的行情，誤差可能較大。</div>`;
+    html += `<details style="margin-top:12px"><summary>最近成交明細（${Math.min(comps.rows.length, 12)} 筆）</summary><div class="scroll"><table><thead><tr><th>日期</th><th>地址</th><th>類型</th><th class="n">總價</th><th class="n">單價（萬／坪）</th><th class="n">坪數</th><th>車位</th></tr></thead><tbody>` +
+      comps.rows.slice(0, 12).map(r => `<tr><td>${ymd(dateInt(r.date))}</td><td>${esc(r.address)}</td><td>${esc(String(r.buildingType || "").replace(/\(.*\)/, ""))}</td><td class="n">${wan(r.priceWan)}</td><td class="n">${Number(r.unitWan).toFixed(1)}</td><td class="n">${r.areaPing != null ? Number(r.areaPing).toFixed(1) : "—"}</td><td>${esc(r.park || "")}</td></tr>`).join("") +
+      `</tbody></table></div></details>`;
+  }
+  html += `</div>`;
+
+  html += `<div class="card"><h2>二、各銀行可貸試算（${esc(WHO[who].label)}・希望 ${term} 年）</h2>`;
+  let summary = null;
+  if (bankState !== "ok") html += `<div class="err">${bankState === "notInErp" ? "銀行條件只在 ERP 內提供。請從 ERP 左側「行情與貸款評估」開啟本頁。" : bankState === "empty" ? "銀行條件目前沒有資料。" : "銀行條件暫時讀不到，請稍後再按「開始評估」。"}</div>`;
+  else {
+    const rows = banks.windows.map(w => {
+      const t = bankTerms(w, who, opt.type, term, Number($("ltvDef").value));
+      t.loan = lowVal != null && t.ltv != null ? Math.floor(lowVal * t.ltv) : null;
+      t.pay = t.loan != null && t.rate != null ? monthly(t.loan, t.rate, t.years) : null;
+      t.payGrace = t.loan != null && t.rate != null && t.grace ? t.loan * 10000 * t.rate / 100 / 12 : null;
+      t.usable = !t.blocked && t.rate != null;
+      return t;
+    }).sort((a, b) => (b.usable - a.usable) || ((b.loan ?? -1) - (a.loan ?? -1)) || ((a.rate ?? 99) - (b.rate ?? 99)));
+    const usable = rows.filter(r => r.usable);
+    const maxLoan = usable.filter(r => r.loan != null).sort((a, b) => b.loan - a.loan || (a.rate ?? 99) - (b.rate ?? 99))[0];
+    const anyDefault = usable.some(r => r.ltvDefaulted);
+    const lowRate = usable.filter(r => r.rate != null).sort((a, b) => a.rate - b.rate)[0];
+    summary = { maxLoan, lowRate };
+    if (anyDefault) html += `<div class="warn">部分銀行沒有回答可貸成數，這些列用「銀行未答成數時用」的 ${Math.round(Number($("ltvDef").value) * 100) / 10} 成估算，送件前請向銀行確認。</div>`;
+    if (!banks.currentVerified) html += `<div class="warn">銀行條件目前標示為「歷史快照」，不是本輪最新報價，送件前請再確認。</div>`;
+    html += `<div class="kpis" style="margin-bottom:12px">
+      <div class="kpi gold"><span>最高可貸（以保守估值計）</span><b>${maxLoan ? wan0(maxLoan.loan) : "—"}</b><small>${maxLoan ? esc(maxLoan.bank) + "・" + Math.round(maxLoan.ltv * 100) / 10 + " 成" + (maxLoan.pay ? "・月付約 " + yuan(maxLoan.pay) : "") : hasArea ? "沒有可用的成數資料" : "請填坪數"}</small></div>
+      <div class="kpi"><span>最低利率（${esc(WHO[who].label)}）</span><b>${lowRate ? lowRate.rate + "%" : "—"}</b><small>${lowRate ? esc(lowRate.bank) + "・" + esc(lowRate.rateText) : "銀行未提供此身分的利率"}</small></div>
+      <div class="kpi"><span>有此身分報價的窗口</span><b>${usable.length} ／ ${rows.length}</b><small>資料截至 ${esc((banks.sourceAsOf || banks.generatedAt || "").slice(0, 10) || "未載")}</small></div>
+    </div>`;
+    const tableHead = `<div class="scroll"><table><thead><tr><th>銀行・窗口</th><th>狀態</th><th class="n">成數</th><th class="n">可貸</th><th class="n">利率</th><th class="n">年限</th><th class="n">月付（本息）</th><th class="n">寬限期月付</th><th>備註</th></tr></thead><tbody>`;
+    const rowHtml = r => `<tr class="${r.usable ? "" : "off"}"><td><b>${esc(r.bank)}</b><div class="muted">${esc(r.branch)}</div></td>
+        <td>${r.blocked ? `<span class="tag no">不承作</span><div class="muted">${esc(r.blocked)}</div>` : r.rate == null ? `<span class="tag">未答此身分</span>` : r === lowRate ? `<span class="tag best">利率最低</span>` : `<span class="tag ok">有報價</span>`}${r.limited ? `<div><span class="tag no" style="margin-top:4px">收件有限制</span></div><div class="muted">${esc(r.limited)}</div>` : ""}</td>
+        <td class="n">${r.ltv != null ? Math.round(r.ltv * 100) / 10 + " 成" + (r.ltvDefaulted ? `<div class="muted">銀行未答，用預設</div>` : "") : `<span class="muted">${esc(r.ltvText || "未提供")}</span>`}</td>
+        <td class="n">${r.loan != null ? wan0(r.loan) : "—"}</td>
+        <td class="n">${r.rate != null ? r.rate + "%" : `<span class="muted">${esc(r.rateText || "未提供")}</span>`}</td>
+        <td class="n">${r.years} 年${r.yearsCapped ? `<div class="muted">銀行上限</div>` : ""}</td>
+        <td class="n">${yuan(r.pay)}</td>
+        <td class="n">${r.payGrace != null ? yuan(r.payGrace) + `<div class="muted">${r.grace} 年</div>` : "—"}</td>
+        <td class="muted">${r.notes.map(esc).join("<br>")}</td></tr>`;
+    const rest = rows.filter(r => !r.usable);
+    html += usable.length ? tableHead + usable.map(rowHtml).join("") + `</tbody></table></div>` : `<div class="warn">目前沒有銀行回答「${esc(WHO[who].label)}」的利率。</div>`;
+    if (rest.length) html += `<details style="margin-top:12px"><summary>沒有此身分報價或不承作的窗口（${rest.length}）</summary>` + tableHead + rest.map(rowHtml).join("") + `</tbody></table></div></details>`;
+  }
+  html += `</div>`;
+
+  if (comps.count) {
+    const lines = [`【行情與貸款初估】${dist}${opt.road}${opt.no}｜${TYPES[opt.type].label}${hasArea ? "｜" + ping + " 坪" : ""}`,
+      `行情：近 ${opt.years} 年${comps.label} ${comps.count} 筆，單價 ${comps.p25.toFixed(1)}～${comps.p75.toFixed(1)} 萬／坪（中位 ${comps.median.toFixed(1)}）`];
+    if (hasArea) lines.push(`估值：約 ${wan0(lowVal)}～${wan0(midVal)}（保守以 ${wan0(lowVal)} 計）`);
+    if (summary?.maxLoan) lines.push(`可貸：最高約 ${wan0(summary.maxLoan.loan)}（${Math.round(summary.maxLoan.ltv * 100) / 10} 成）${summary.maxLoan.pay ? "，" + summary.maxLoan.years + " 年月付約 " + yuan(summary.maxLoan.pay) : ""}`);
+    if (summary?.lowRate) lines.push(`利率：${WHO[who].label}最低約 ${summary.lowRate.rate}%`);
+    lines.push("※ 以上為初估，實際以銀行鑑價、徵審與核貸結果為準。", "宏國地政｜易丞地政");
+    html += `<div class="card"><h2>三、可轉傳摘要</h2><div class="copy" id="copyText">${esc(lines.join("\n"))}</div><div class="actions"><button type="button" id="copyBtn">複製摘要</button><span class="muted">摘要不列銀行名稱，方便轉給客戶。</span></div></div>`;
+  }
+  out.innerHTML = html;
+  $("copyBtn")?.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText($("copyText").textContent); $("copyBtn").textContent = "已複製"; }
+    catch { const r = document.createRange(); r.selectNodeContents($("copyText")); getSelection().removeAllRanges(); getSelection().addRange(r); $("copyBtn").textContent = "請按 Ctrl+C"; }
+  });
+}
+
+async function loadBanks() {
+  const r = await readBanks();
+  if (r.ok && r.data && Array.isArray(r.data.windows)) { banks = r.data; bankState = "ok"; }
+  else if (r.ok && !r.data) bankState = "empty";
+  else bankState = r.why === "notInErp" ? "notInErp" : "failed";
+}
+
+$("form").addEventListener("submit", evaluate);
+$("who").addEventListener("change", () => { $("ltvDef").value = LTV_DEFAULT[$("who").value] || "0.7"; });
+(async () => {
+  loadBanks();
+  try {
+    index = await fetchMarketIndex(MARKET_REF_BASE);
+    const sel = $("dist");
+    for (const d of index.districts.map(x => x.district).sort((a, b) => a.localeCompare(b, "zh-Hant"))) sel.insertAdjacentHTML("beforeend", `<option>${esc(d)}</option>`);
+    setStatus("行情資料基準日 " + index.asOf + "，共 " + Number(index.transactionCount).toLocaleString("zh-TW") + " 筆。");
+  } catch (e) { setStatus("行情索引讀取失敗，請重新整理。"); }
+})();
+window.__loanEval = { pickComparables, bankTerms, monthly };
+</script>
+</body></html>

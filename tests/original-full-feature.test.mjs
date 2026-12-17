@@ -43,7 +43,7 @@ test("keep every current module address (re-baselined 2026-12-08 after osha-tain
  const start=s.indexOf("const DASHBOARD_ITEMS = ["),end=s.indexOf("];",start);
  assert.ok(start>=0&&end>start);
  const body=s.slice(start,end);
- assert.equal([...body.matchAll(/module: "/g)].length,11);
+ assert.equal([...body.matchAll(/module: "/g)].length,12); // 2026-12-17: + loanEval（行情與貸款評估）
  for(const [name,url] of modules){assert.ok(body.includes('module: "'+name+'"'));assert.ok(body.includes(url),"Missing "+url);}
 });
 test("preserve staff and CEO management controls (Firebase Authentication era)",()=>{

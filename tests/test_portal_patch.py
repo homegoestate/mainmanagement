@@ -16,7 +16,9 @@ class PortalTests(unittest.TestCase):
   # same mainmanagement project config, plus getAuth, a localhost-only emulator switch, authReady and currentAccess;
   # role metadata, default employees and alias map unchanged.
   frag=self.s[self.s.index('const firebaseConfig = {'):self.s.index('const DASHBOARD_ITEMS = [')]
-  self.assertEqual(hashlib.sha256(frag.encode()).hexdigest(),'6b5a680a057918a308b394b47552c4404475f5094a0e6afab49c59eb8e2d7e2f')
+  # Re-baselined 2026-12-17 (Claude, 楊總指示): departed 呂蕙蓁 removed from default employees and alias map;
+  # CASE_ROLES/canOpenItem added for role-based menus. Firebase config and role metadata unchanged.
+  self.assertEqual(hashlib.sha256(frag.encode()).hexdigest(),'88949705fdec4cf04cabfacd58b24eff5f4d58215201c3cc571c6b1e0d2b69a0')
   self.assertIn('projectId: "mainmanagement-1f3d2"',frag)
   self.assertIn('["localhost", "127.0.0.1"].includes(location.hostname)',frag)
  def test_existing_brand_styling_exact(self):
@@ -62,7 +64,7 @@ class PortalTests(unittest.TestCase):
   self.assertNotIn('api.allorigins.win',self.s)
   self.assertNotIn('rss2json.com',self.s)
   # 2026-12-08 Claude: 10 -> 11 after the osha-tainan (台南職安地圖) module was added at 楊總's request.
-  self.assertEqual(self.s[self.s.index('const DASHBOARD_ITEMS = ['):self.s.index('let currentSession =')].count('module: '),11)
+  self.assertEqual(self.s[self.s.index('const DASHBOARD_ITEMS = ['):self.s.index('let currentSession =')].count('module: '),12)  # 2026-12-17: + loanEval
  def test_unknown_baseline_refused(self):
   with self.assertRaises(ValueError):
    p.patch_bytes(b'<html>unexpected</html>')

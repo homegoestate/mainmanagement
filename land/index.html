@@ -819,17 +819,24 @@ const mark=id=>'<button aria-label="收藏'+land[id].name+'" aria-pressed="'+sav
 function toggle(id){saved=saved.includes(id)?saved.filter(i=>i!==id):[...saved,id];try{localStorage.setItem('hg-land-v1',JSON.stringify(saved))}catch{}render();if($('drawer').open)show(id)}
 const norm=s=>String(s).normalize('NFKC').replace(/台/g,'臺').replace(/\s/g,'').replace(/倉庫|物流倉|電商倉/g,'倉儲').replace(/冷藏|冷凍/g,'冷鏈').replace(/長照/g,'社福').replace(/蓋房子|蓋房/g,'住宅')
 function match(l,v){if(!v)return true;let t=norm(v);return (t==='農地'?[4,19].includes(l.id):norm([l.name,l.zone,l.uses,l.cond,alias[l.id],l.basis].join(' ')).includes(t))}
+// 2026-12-17 楊總：坪效試算、我的試算、完整評估報告只給執行長、主管、地政士／資深助理。職位由 ERP 告知；不在 ERP 內開啟時不開放。
+const Y_PAGES=[8,9,10],Y_ROLES=['CEO','MANAGER','SENIOR'];let hgRole=null,hgRoleCEO=false;
+function yieldAllowed(){return hgRoleCEO||Y_ROLES.includes(hgRole)}
+function yLocked(){return '<section class="panel card"><h2>'+(hgRole===null?'確認職位中…':'此功能限主管以上使用')+'</h2><p>'+(hgRole===null?'正在向 ERP 確認您的職位。':'坪效試算、我的試算與完整評估報告只開放執行長、主管、地政士／資深助理。土地用途查詢、問答與法規都可以照常使用。')+'</p>'+(hgRole===''?'<p class="sm">若您有權限，請從 ERP 左側選單開啟「土地效益評估」。</p>':'')+'</div></section>'}
+(function(){if(window.parent===window){hgRole='';return}const id=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2));
+addEventListener('message',e=>{const m=e.data;if(e.source!==window.parent||e.origin!==location.origin||m?.type!=='HG_ROLE_RESULT'||m.id!==id)return;hgRole=typeof m.roleCode==='string'?m.roleCode:'';hgRoleCEO=m.isCEO===true;try{render()}catch{}});
+const ask=()=>{try{window.parent.postMessage({type:'HG_ROLE_READ',id},location.origin)}catch{}};ask();setTimeout(()=>{if(hgRole===null)ask()},1500);setTimeout(()=>{if(hgRole===null){hgRole='';try{render()}catch{}}},6000)})();
 function go(i){ix=i;history.replaceState(null,'',i===8?'#yield':i===9?'#cases':i===10?'#report':location.pathname);tab=0;q='';$('side').classList.remove('open');$('drawer').close();render();window.scrollTo(0,0)}
 function render(){
-$('side').innerHTML='<div class="logo"><div class="brand">'+ic('brand',26)+'HomeGo ERP</div><div class="corp">宏國地政｜易丞地政</div></div><nav>'+[0,1,2,8,10,9,3,4,5,6,7].map(i=>{let [n,k]=pages[i];return (i===0?'<small>土地工作台</small>':i===3?'<small>法規研究</small>':i===5?'<small>知識管理</small>':'')+btn(n,'go('+i+')',k,i===ix?'active':'')}).join('')+'</nav><div style="margin-top:28px"></div><a target="_top" href="https://homegoestate.github.io/mainmanagement/">'+ic('grid')+'ERP 總管理</a><div class="foot"><span class="avatar">'+ic('lock',17)+'</span><div>公司內部<span style="display:block;color:#b7cadd" class="sm">限授權成員</span></div><a target="_top" aria-label="回 ERP 登出" href="https://homegoestate.github.io/mainmanagement/">'+ic('exit')+'</a></div>'
+$('side').innerHTML='<div class="logo"><div class="brand">'+ic('brand',26)+'HomeGo ERP</div><div class="corp">宏國地政｜易丞地政</div></div><nav>'+[0,1,2,8,10,9,3,4,5,6,7].filter(i=>!Y_PAGES.includes(i)||yieldAllowed()).map(i=>{let [n,k]=pages[i];return (i===0?'<small>土地工作台</small>':i===3?'<small>法規研究</small>':i===5?'<small>知識管理</small>':'')+btn(n,'go('+i+')',k,i===ix?'active':'')}).join('')+'</nav><div style="margin-top:28px"></div><a target="_top" href="https://homegoestate.github.io/mainmanagement/">'+ic('grid')+'ERP 總管理</a><div class="foot"><span class="avatar">'+ic('lock',17)+'</span><div>公司內部<span style="display:block;color:#b7cadd" class="sm">限授權成員</span></div><a target="_top" aria-label="回 ERP 登出" href="https://homegoestate.github.io/mainmanagement/">'+ic('exit')+'</a></div>'
 $('hdr').innerHTML=btn('','menu(event)','menu','mobile')+'<span class="hide">HomeGo ERP　 /　 土地工作台　 /</span><b>'+pages[ix][0]+'</b><div class="sp"></div><span class="live">'+ic('lock',15)+'成員限定</span>'+btn('直接提問','go(5)','ask','primary mini')
-$('main').innerHTML=(ix===0?'':'<h1>'+pages[ix][0]+'</h1>')+[index,reverse,compare,transfer,lawpage,askpage,historypage,favorites,yPage,yHistory,rPage][ix]()+'<footer>臺南市適用 · 用途初判須比對個別計畫、核准範圍、建築與營業許可。資料基準 '+asof+'</footer>'
+$('main').innerHTML=(ix===0?'':'<h1>'+pages[ix][0]+'</h1>')+(Y_PAGES.includes(ix)&&!yieldAllowed()?yLocked():[index,reverse,compare,transfer,lawpage,askpage,historypage,favorites,yPage,yHistory,rPage][ix]())+'<footer>臺南市適用 · 用途初判須比對個別計畫、核准範圍、建築與營業許可。資料基準 '+asof+'</footer>'
 showNotice();if(ix===0||ix===7)results()
 if(ix===5)$('question').value=pending
 if(ix===6)historyLoad()
-if(ix===8){yUpdate();$('yDownload').hidden=!isGuideOwner}
-if(ix===9)yLoad()
-if(ix===10)rAfter()
+if(Y_PAGES.includes(ix)&&!yieldAllowed()){}else if(ix===8){yUpdate();$('yDownload').hidden=!isGuideOwner}
+else if(ix===9)yLoad()
+else if(ix===10)rAfter()
 }
 function menu(e){e.stopPropagation();$('side').classList.toggle('open')}
 document.addEventListener('click',e=>{if(!e.target.closest('aside'))$('side').classList.remove('open')})
