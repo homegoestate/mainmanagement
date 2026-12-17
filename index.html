@@ -135,6 +135,15 @@
 
     <main class="main-content">
       <div id="dashboard-grid-view">
+        <div id="sharedNotice" hidden style="padding:14px;margin-bottom:16px;background:#fff6df;color:#493812;border-radius:12px">
+          <form id="sharedRepair" autocomplete="off">
+            員工、案件、收據與報價的共用登入未連接。
+            <button type="button" id="sharedOpen" class="btn btn-gold">重新連接子系統</button>
+            <span id="sharedFields" hidden><label>目前帳號的員工系統密碼 <input type="password" autocomplete="current-password" id="sharedPass"></label>
+            <button type="submit" id="sharedSubmit" class="btn btn-navy">連接</button></span>
+            <span id="sharedStatus" role="status"></span>
+          </form>
+        </div>
         <div class="topbar">
           <div class="welcome-banner"><h2>早安，<span id="grid-username">夥伴</span>！</h2><p>今天也請依照 SOP 留痕作業，重要異動以系統紀錄為準。</p></div>
           <div class="top-actions"><a class="btn btn-gold" id="btnOpenNews" href="./news.html?source=portal" style="text-decoration:none" title="直接開啟完整新聞中心"><i class="fa-solid fa-newspaper"></i> 今日新聞新知</a><button class="btn btn-light" id="btnOpenNewsInline" type="button" title="在總管理內閱讀新聞"><i class="fa-solid fa-book-open"></i> 站內閱讀</button><button class="btn btn-light" id="btnRefreshSession"><i class="fa-solid fa-arrows-rotate"></i> 更新登入身份</button></div>
@@ -766,6 +775,7 @@ function enterDashboard(session, openAdmin = false) {
   $("display-role").innerText = `${session.role}｜${session.isCEO ? "最高權限" : "一般權限"}`;
   $("grid-username").innerText = session.name;
   renderDashboardUI();
+  checkSharedLogin(session);
   updateSessionSummary();
   renderTickerPlaceholder();
   subscribeAdminData();
@@ -1790,12 +1800,94 @@ function sharedEmployeeAuth() {
   if (EMULATOR_MODE && !sharedAuth.emulatorConfig) connectAuthEmulator(sharedAuth, "http://127.0.0.1:9099", { disableWarnings: true });
   return sharedAuth;
 }
+// Recheck the shared Firebase sign-in on both restored and manual portal sessions.
+
+function sameAccount(a,b) {
+  return !!a?.email && !!b?.email && a.email.toLowerCase() === b.email.toLowerCase();
+}
+async function checkSharedLogin(session) {
+  try {
+    const shared = sharedEmployeeAuth();
+    await shared.authStateReady();
+    const u = shared.currentUser;
+    if (!sameAccount(auth.currentUser,u)) throw Error("missing");
+    await u.getIdToken();
+    if (session !== currentSession || u !== shared.currentUser) return;
+    $("sharedNotice").hidden = true;
+  } catch {
+    if (session === currentSession) $("sharedNotice").hidden = false;
+  }
+}
+async function repairShared(e) {
+  e.preventDefault();
+  const field = $("sharedPass"), status = $("sharedStatus"), btn = $("sharedSubmit");
+  const u = auth.currentUser, session = currentSession;
+  const secret = field.value;
+  field.value = "";
+  if (!u?.email || !session || !secret || btn.disabled) return;
+  btn.disabled = true;
+  status.textContent = "正在連接子系統…";
+  try {
+    const a = await loadAccess(u);
+    if (session !== currentSession || u !== auth.currentUser || a.account !== currentAccess?.account) throw Error();
+    const shared = sharedEmployeeAuth();
+    await setPersistence(shared, erpStorageRead(localStorage,"hg_cloud_session") ? browserLocalPersistence : browserSessionPersistence);
+    if (session !== currentSession || u !== auth.currentUser) throw Error();
+    const signed = await signInWithEmailAndPassword(shared,u.email,secret);
+    if (session !== currentSession || u !== auth.currentUser || !sameAccount(u,signed.user)) {
+      if (shared.currentUser === signed.user) await signOut(shared);
+      throw Error();
+    }
+    $("sharedNotice").hidden = false;
+    $("sharedOpen").hidden = true;
+    $("sharedRepair").firstChild.textContent = "";
+    status.textContent = "子系統已重新登入，請從選單開啟。";
+    $("sharedFields").hidden = true;
+  } catch(err) {
+    status.textContent = err?.code ? friendlyAuthError(err) : "連接失敗，請確認主站登入與子系統帳號狀態。";
+  } finally { btn.disabled = false; }
+}
+$("sharedRepair").addEventListener("submit",repairShared);
+$("sharedOpen").addEventListener("click",()=>{
+  $("sharedFields").hidden = false;
+  $("sharedStatus").textContent = "";
+  $("sharedPass").focus();
+});
+
+// Only an active, expected module frame may request a live main ERP membership check.
+// This message carries no credentials, roles or session data.
+window.addEventListener("message", async event => {
+  const m = event.data;
+  if (event.origin !== location.origin || m?.type !== "HG_MEMBER_CHECK" || typeof m.id !== "string" || m.id.length > 80) return;
+  const item = currentFrameItem, session = currentSession, user = auth.currentUser, nav = portalNavigationSequence;
+  if (!session || !user || !["land","loanEval","inherit","oshaTainan"].includes(item?.module)) return;
+  const path = new URL(item.url,location.href).pathname;
+  const valid = () => session === currentSession && user === auth.currentUser && nav === portalNavigationSequence &&
+    item === currentFrameItem && canOpenItem(item) && erpFrameIs(event.source,item.module,[path,path+"index.html"]);
+  if (!valid()) return;
+  try {
+    const token = await user.getIdToken();
+    const read = async path => {
+      const url = new URL(path+".json",firebaseConfig.databaseURL);
+      url.searchParams.set("auth",token);
+      const r = await fetch(url,{cache:"no-store",credentials:"omit",redirect:"error",referrerPolicy:"no-referrer",signal:AbortSignal.timeout(7000)});
+      if (!r.ok) throw Error();
+      return r.json();
+    };
+    const a = await read("access/"+encodeURIComponent(user.uid));
+    if (!a || a.active !== true || !a.account || a.account !== currentAccess?.account) return;
+    const emp = a.employee || session.employeeName;
+    if (!emp || emp !== session.employeeName || await read("employees/"+encodeURIComponent(emp)+"/isActive") !== true) return;
+    if (valid()) event.source.postMessage({type:"HG_MEMBER_CONFIRMED",id:m.id},location.origin);
+  } catch { /* Keep the module's own verification and retry screen. */ }
+});
 async function signInEmployeeSystem(email, password, keep) {
   try {
     const sharedAuth = sharedEmployeeAuth();
     await setPersistence(sharedAuth, keep ? browserLocalPersistence : browserSessionPersistence);
     await signInWithEmailAndPassword(sharedAuth, email, password);
   } catch (err) {
+    try { const shared = sharedEmployeeAuth(); if (shared.currentUser && !sameAccount({email},shared.currentUser)) await signOut(shared); } catch {}
     // Not fatal: 員工系統 will simply ask for the password once.
     console.warn("employee system single sign-on skipped", err?.code || err);
   }
