@@ -243,7 +243,19 @@
     }
     @media(max-width:768px){.hg-person{grid-template-columns:1fr auto}.hg-person .sys{grid-column:1/-1;order:3}.hg-person .btn{grid-column:1/-1;order:4}#pm-fields{grid-template-columns:1fr}#admin-panel .admin-title{padding-top:46px}}
   </style>
-</head>
+<style id="erp-terms9">
+.dh8{border:1px solid #ccdedf;border-radius:16px;background:#fff;padding:17px 20px;margin:18px 0;text-align:left;max-width:100%;min-width:0;color:#193952;box-sizing:border-box;box-shadow:0 4px 10px #102e4607}.dh8[hidden],#due-bell[hidden]{display:none!important}.dh8-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.dh8-head h2{margin:4px 0 0;font-size:19px;font-weight:700;color:#143750}.dh8-head h2 b{display:inline-block;min-width:22px;text-align:center;border-radius:7px;padding:2px 6px;background:#ffe5d5;color:#943e19;font-size:16px}.dh8-head small{font-size:13px;color:#31665e}.dh8 button{cursor:pointer;font-family:inherit}.dh8-head button{border:1px solid #ccdedf;background:#fff;color:#16665c;font-weight:600;border-radius:7px;padding:8px;font-size:14px}.dh8 #due-note{font-size:14px;color:#476477;line-height:1.6;margin:8px 0 0}.dh8 #due-list{max-height:320px;overflow:auto}.dh8 .dh8-row{width:100%;border:0;border-top:1px solid #e4ebec;text-align:left;padding:12px 3px;display:grid;grid-template-columns:105px 1fr auto;gap:12px;align-items:center;background:#fff;margin-top:5px;font-size:14px;line-height:1.5;color:#1d3b52;overflow-wrap:anywhere}.dh8 .dh8-row:hover{background:#eff8f5}.dh8 .dh8-row span{display:block;font-size:13px;color:#4e6976}.dh8 .dh8-row em{font-style:normal;font-size:13px;color:#145e57;padding:4px 7px;background:#e4f3ec;border-radius:7px;max-width:145px}.dh8 .dh8-row.review em,.dh8 .dh8-row.soon em{color:#894209;background:#fff1d2}.dh8 .dh8-row.late em,.dh8 .dh8-row.today em{color:#942b1e;background:#ffebe5}#due-bell{white-space:nowrap;font-size:14px}#due-bell.active{background:#fddbbd;color:#673514;border-color:#fddbbd}
+@media(max-width:560px){.dh8{padding:13px}.dh8 .dh8-row{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}.dh8 .dh8-row time{grid-column:1/-1;color:#0a6658;font-weight:700}.dh8-head h2{font-size:17px}.dh8-head button{font-size:13px}.pilot-nav strong{font-size:12px}#due-bell{font-size:12px;padding:6px!important}}
+
+#due-home{width:100%;max-width:1280px;margin:14px auto 19px}
+#due-tabs{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+#due-tabs button{border-radius:9px;border:1px solid #d5e4e3;background:#f5f9fa;color:#275166;font-weight:600;padding:8px 12px;font-size:14px}
+#due-tabs button[aria-pressed=true]{color:white;background:#11665e;border-color:#11665e}
+#due-list{max-height:min(250px,35vh)!important;overscroll-behavior:contain}
+#due-home button:focus-visible{outline:3px solid #3e86b7;outline-offset:-3px}
+#due-retry[hidden],#due-count:empty{display:none!important}
+@media(max-width:560px){#due-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#due-tabs button{padding:9px 2px;font-size:13px}#due-home .dh8-row{padding:10px 4px}#due-home h2 b{font-size:13px}}
+</style></head>
 <body>
   <div id="loading-overlay"><div class="spinner"></div><div id="loadingText">連線雲端資料庫中...</div></div>
 
@@ -331,6 +343,10 @@
             <span id="sharedStatus" role="status"></span>
           </form>
         </div>
+<section id="due-home" class="dh8" hidden>
+<div class="dh8-head"><div><small>我的在辦案件　／　台北時間</small><h2>申報與登記提醒 <b id="due-count"></b></h2></div><button type="button" id="due-retry" hidden>重新連線</button></div>
+<div id="due-tabs" role="group" aria-label="選擇期限清單"></div>
+<p id="due-note" role="status" aria-live="polite"></p><div id="due-list"></div></section>
         <div class="grid-container" id="grid-cards-container"></div>
         <section class="entry-news" aria-label="不動產新聞">
           <details id="newsHeadlines">
@@ -566,7 +582,9 @@ const DASHBOARD_ITEMS = [
   { title: "土地效益評估", desc: "土地、容積、效益試算", icon: "fa-chart-pie", url: "https://homegoestate.github.io/mainmanagement/land/", module: "land" },
   { title: "遺產服務", desc: "繼承、文件、稅務節點", icon: "fa-hand-holding-heart", url: "https://homegoestate.github.io/inherit/", module: "inherit" },
   { title: "分坪計算器", desc: "建物、車位、持分計算與原表核對", icon: "fa-table-cells", url: "https://homegoestate.github.io/mainmanagement/fenping/", module: "fenping" },
-  { title: "台南職安地圖", desc: "台南重大職災、違反職安法公布、建設公司與工地紀錄，含 Google 地圖", icon: "fa-helmet-safety", url: "https://homegoestate.github.io/mainmanagement/osha-tainan/", module: "oshaTainan" }
+  { title: "台南職安地圖", desc: "台南重大職災、違反職安法公布、建設公司與工地紀錄，含 Google 地圖", icon: "fa-helmet-safety", url: "https://homegoestate.github.io/mainmanagement/osha-tainan/", module: "oshaTainan" },
+  { title:"辦案助手", desc:"六類文件、稅務、法規與實務查詢", icon:"fa-clipboard-list", url:"https://homegoestate.github.io/case/index.html?hgTool9=guide", module:"officeGuide" },
+  { title:"在辦案件日期盤點", desc:"帶入、缺漏、到期與承辦分派統計", icon:"fa-clipboard-list", url:"https://homegoestate.github.io/case/index.html?hgTool9=summary", module:"caseSummary",roles:["CEO","MANAGER"] }
 ];
 
 let currentSession = null;
@@ -959,8 +977,95 @@ async function login() {
   } finally { showLoading(false); }
 }
 
+// HG-ERP-TERM9-20261219
+let jump9=null,frame9=null,identity9=null,deadlineTimer9=0,view9='',rows9=null,clock9='',last9=0;
+const caseIdx9=DASHBOARD_ITEMS.findIndex(t=>t.module==='case');
+const eligible9=()=>!!currentSession&&!!auth.currentUser&&canOpenItem(DASHBOARD_ITEMS[caseIdx9]);
+function stopFeed9(){
+ clearTimeout(deadlineTimer9);frame9?.remove();frame9=null;identity9=null;last9=0;rows9=null;view9='';jump9=null;
+ $('due-list').replaceChildren();$('due-tabs').replaceChildren();$('due-home').hidden=true;$('due-count').textContent='';$('due-note').textContent='';
+}
+function issue9(){
+ stopFeed9();if(!eligible9())return;
+ $('due-home').hidden=false;$('due-note').textContent='暫時無法核對案件，請確認子系統連線。';$('due-retry').hidden=false;
+}
+function startFeed9(){
+ stopFeed9();if(!eligible9())return;
+ const s=currentSession,u=auth.currentUser;
+ identity9={s,u};$('due-home').hidden=false;$('due-retry').hidden=true;$('due-note').textContent='正在核對承辦與在辦案件…';
+ const f=document.createElement('iframe');frame9=f;f.hidden=true;f.title='核對本人的在辦案件';f.setAttribute('aria-hidden','true');f.style.display='none';
+ f.src=new URL('/case/index.html?hgTool9=feed',location.origin).href;
+ deadlineTimer9=setTimeout(()=>{if(frame9===f&&!rows9)issue9()},42000);document.body.appendChild(f)
+}
+function refresh9(){
+ if(!eligible9()){stopFeed9();return}
+ if(!frame9)return;
+ if(identity9?.s!==currentSession||identity9.u!==auth.currentUser){stopFeed9();return}
+ if(rows9&&Date.now()-last9>240000){startFeed9();return}
+ frame9.contentWindow?.postMessage('hg-refresh-9',location.origin)
+}
+function taipei9(){return new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}
+function paint9(){
+ if(!eligible9()||identity9?.s!==currentSession||identity9.u!==auth.currentUser){stopFeed9();return}
+ if(!rows9)return;
+ clock9=taipei9();
+ const dates=rows9.filter(x=>x.section==='dates').map(x=>{
+   const n=(Date.parse(x.due)-Date.parse(clock9))/86400000,ahead=n>7&&x.prior&&x.prior<=clock9;
+   return {...x,alert:n<=7||ahead,state:n<0?'late':n===0?'today':n<=3||ahead?'soon':'week',
+    label:n<0?'逾期 '+(-n)+' 天':n===0?'今天到期':n===1?'明天到期':ahead?'連假前請先辦':'剩 '+n+' 天'}
+ });
+ const urgent=dates.filter(x=>x.alert),missing=rows9.filter(x=>x.section==='missing'),type=rows9.filter(x=>x.section==='type');
+ const groups={urgent,missing,type,dates};
+ const names={urgent:'近期到期',missing:'補日期／核對',type:'確認案型與資料',dates:'全部期限'};
+ const tabs=$('due-tabs'),list=$('due-list'),note=$('due-note');
+ if(!view9)view9=urgent.length?'urgent':missing.length?'missing':type.length?'type':'urgent';
+ $('due-count').textContent=urgent.length+' 項待辦';
+ tabs.replaceChildren();
+ for(const [k,items] of Object.entries(groups)){
+   const a=document.createElement('button');a.type='button';a.dataset.dueTab=k;a.textContent=names[k]+' '+items.length+(k==='type'||k==='missing'?' 案':' 項');
+   a.setAttribute('aria-pressed',String(view9===k));a.onclick=()=>{view9=k;paint9();list.scrollTop=0;$('due-tabs').querySelector('[aria-pressed=true]')?.focus({preventScroll:true})};tabs.appendChild(a)
+ }
+ const rows=groups[view9],late=urgent.filter(x=>x.state==='late').length,soon=urgent.filter(x=>x.state==='today'||x.state==='soon').length;
+ const desc={urgent:'逾期 '+late+' 項，3 天內或連假前 '+soon+' 項。',missing:'開啟案件核對原件，補上事件日或註明不適用，再儲存期限。',type:'請先核對案型或修正資料，才能帶入日期。',dates:'已排定且尚未辦妥的項目。點選可查看計算依據。'};
+ note.textContent=clock9+'　'+(rows.length?desc[view9]:view9==='urgent'?'近期沒有已排定的到期項目。到期前 7 天起提醒。':view9==='dates'?'目前沒有已排定的期限。':'目前沒有待核對案件。');
+ const top=list.scrollTop;list.replaceChildren();
+ for(const x of rows){
+   const b=document.createElement('button');b.type='button';b.className='dh8-row '+x.state;b.dataset.dueOpen=x.id;b.dataset.dueTask=x.key;
+   const d=document.createElement('time'),title=document.createElement('div'),name=document.createElement('span'),flag=document.createElement('em');
+   d.textContent=x.due||(view9==='type'?'待確認':'核對原件');title.textContent=x.title;name.textContent=x.name;flag.textContent=x.label+' ›';
+   title.appendChild(name);b.append(d,title,flag);b.onclick=()=>{if(eligible9()){jump9={id:x.id,key:x.key};window.loadPage(caseIdx9,null)}};list.appendChild(b)
+ }
+ list.scrollTop=top
+}
+$('due-retry').onclick=startFeed9;
+window.addEventListener('message',e=>{
+ if(!e.source||e.origin!==location.origin||!currentSession)return;
+ const data=e.data,content=$('content-frame'),embedded=content?.contentWindow===e.source&&content.style.display!=='none';
+ if(data?.kind==='hg-helper-exit-9'&&embedded&&currentFrameItem?.module==='officeGuide'){window.loadPage(-1);return}
+ if(!eligible9())return;
+ const feed=!!frame9&&frame9.contentWindow===e.source&&identity9?.s===currentSession&&identity9.u===auth.currentUser;
+ const board=embedded&&currentFrameItem?.module==='case';
+ if(!feed&&!board)return;
+ try{if(!/^\/case\/(?:index\.html)?$/.test(e.source.location.pathname))return}catch{return}
+ if(data?.kind==='hg-terms-locked-9'){issue9();return}
+ if(data?.kind!=='hg-terms-9'||!Array.isArray(data.items))return;
+ if(board){
+   if(jump9){const want=jump9;jump9=null;e.source.postMessage({kind:'hg-open-9',...want},location.origin)}
+   return
+ }
+ if(data.staff!==currentSession.employeeName){issue9();return}
+ clearTimeout(deadlineTimer9);last9=Date.now();
+ if(rows9&&JSON.stringify(rows9)===JSON.stringify(data.items)&&clock9===taipei9())return;
+ rows9=data.items;paint9()
+});
+onAuthStateChanged(auth,user=>{if(identity9&&identity9.u!==user)stopFeed9()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh9()});
+setInterval(()=>{if(!document.hidden&&frame9){if(clock9!==taipei9()&&rows9)paint9();if(last9&&Date.now()-last9>240000)refresh9()}},60000);
+
+
 function enterDashboard(session, openAdmin = false) {
   currentSession = session;
+  startFeed9();
   $("auth-section").style.display = "none";
   $("dashboard-section").style.display = "flex";
   $("display-username").innerText = session.name;
@@ -985,6 +1090,7 @@ function enterDashboard(session, openAdmin = false) {
 function renderDashboardUI() {
   // Static icons and captions. DASHBOARD_ITEMS controls access.
   const entryIcons = {
+  "officeGuide":"M6 4H4v17h16V4h-2M9 3h6v4H9zM8 12h8M8 16h6",
   "menu": "M3 6h18M3 12h18M3 18h18",
   "close": "M6 6l12 12M18 6 6 18",
   "account": "M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21a8 6.5 0 0 1 16 0",
@@ -1053,6 +1159,9 @@ function setActive(el) {
 }
 
 function sessionParams(url) {
+  if(currentFrameItem?.module==='caseSummary')return new URL('/case/index.html?hgTool9=summary',location.origin).href;
+  if(currentFrameItem?.module==='officeGuide')return new URL('/case/index.html?hgTool9=guide',location.origin).href;
+  if(currentFrameItem?.module==='case')return new URL(jump9?'/case/index.html?progress=1':'/case/',location.origin).href;
   const u = new URL(url, window.location.href);
   const s = currentSession || {};
   if (["fenping","bankConditions","oshaTainan"].includes(currentFrameItem?.module)) return new URL(currentFrameItem.url, location.href).href;
@@ -1298,6 +1407,7 @@ window.addEventListener('message',async event=>{
 });
 
 function sendSessionToFrame() {
+  if(['officeGuide','caseSummary'].includes(currentFrameItem?.module))return;
   if(["fenping","bankConditions","oshaTainan"].includes(currentFrameItem?.module)) return;
   if(currentFrameItem?.module === "loanEval") return;
   const frame = $("content-frame");
@@ -1313,13 +1423,14 @@ function sendSessionToFrame() {
 }
 
 window.loadPage = function(idx, el) {
+  if(idx!==caseIdx9)jump9=null;
   if (idx !== -1 && !canOpenItem(DASHBOARD_ITEMS[idx])) { alert("您的職位沒有開啟這個系統的權限，如需使用請聯絡楊翊晟。"); return; }
   $("admin-panel").style.display = "none";
   lockBankFrame();
   const isBank = DASHBOARD_ITEMS[idx]?.module === "bankConditions";
   $("btnOpenExternal").style.display = (isBank || DASHBOARD_ITEMS[idx]?.module === "loanEval") ? "none" : "";
   renderGroupTabs(idx);
-  $("btnSendSession").style.display = (isBank || ["loanEval","fenping","oshaTainan"].includes(DASHBOARD_ITEMS[idx]?.module)) ? "none" : "";
+  $("btnSendSession").style.display = (isBank || ["loanEval","fenping","oshaTainan","officeGuide","caseSummary"].includes(DASHBOARD_ITEMS[idx]?.module)) ? "none" : "";
   const navigationSequence = ++portalNavigationSequence;
   if (portalFrameSendTimer) { clearTimeout(portalFrameSendTimer); portalFrameSendTimer = null; }
   const frame = $("content-frame");
@@ -1330,6 +1441,7 @@ window.loadPage = function(idx, el) {
   if (menuButton) menuButton.hidden = idx === -1;
   if (idx === -1) {
     currentFrameItem = null;
+    if(rows9)refresh9();
     frame.style.display = "none";
     toolbar.style.display = "none";
     grid.style.display = "block";
@@ -2080,6 +2192,7 @@ async function repairShared(e) {
     $("sharedOpen").hidden = true;
     $("sharedRepair").firstChild.textContent = "";
     status.textContent = "子系統已重新登入，請從選單開啟。";
+    startFeed9();
     $("sharedFields").hidden = true;
   } catch(err) {
     status.textContent = err?.code ? friendlyAuthError(err) : "連接失敗，請確認主站登入與子系統帳號狀態。";
@@ -2265,6 +2378,7 @@ async function logout() {
   for (const store of [localStorage, sessionStorage]) {
     for (const key of keys) if (!erpStorageRemove(store, key)) cleared = false;
   }
+  stopFeed9();
   currentSession = null;
   if (!cleared) {
     alert("登入資料無法完整清除，請關閉此視窗並檢查瀏覽器網站儲存權限；不要清除其他系統資料。");
