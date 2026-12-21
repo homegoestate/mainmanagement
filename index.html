@@ -247,6 +247,18 @@
 .dh8{border:1px solid #ccdedf;border-radius:16px;background:#fff;padding:17px 20px;margin:18px 0;text-align:left;max-width:100%;min-width:0;color:#193952;box-sizing:border-box;box-shadow:0 4px 10px #102e4607}.dh8[hidden],#due-bell[hidden]{display:none!important}.dh8-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.dh8-head h2{margin:4px 0 0;font-size:19px;font-weight:700;color:#143750}.dh8-head h2 b{display:inline-block;min-width:22px;text-align:center;border-radius:7px;padding:2px 6px;background:#ffe5d5;color:#943e19;font-size:16px}.dh8-head small{font-size:13px;color:#31665e}.dh8 button{cursor:pointer;font-family:inherit}.dh8-head button{border:1px solid #ccdedf;background:#fff;color:#16665c;font-weight:600;border-radius:7px;padding:8px;font-size:14px}.dh8 #due-note{font-size:14px;color:#476477;line-height:1.6;margin:8px 0 0}.dh8 #due-list{max-height:320px;overflow:auto}.dh8 .dh8-row{width:100%;border:0;border-top:1px solid #e4ebec;text-align:left;padding:12px 3px;display:grid;grid-template-columns:105px 1fr auto;gap:12px;align-items:center;background:#fff;margin-top:5px;font-size:14px;line-height:1.5;color:#1d3b52;overflow-wrap:anywhere}.dh8 .dh8-row:hover{background:#eff8f5}.dh8 .dh8-row span{display:block;font-size:13px;color:#4e6976}.dh8 .dh8-row em{font-style:normal;font-size:13px;color:#145e57;padding:4px 7px;background:#e4f3ec;border-radius:7px;max-width:145px}.dh8 .dh8-row.review em,.dh8 .dh8-row.soon em{color:#894209;background:#fff1d2}.dh8 .dh8-row.late em,.dh8 .dh8-row.today em{color:#942b1e;background:#ffebe5}#due-bell{white-space:nowrap;font-size:14px}#due-bell.active{background:#fddbbd;color:#673514;border-color:#fddbbd}
 @media(max-width:560px){.dh8{padding:13px}.dh8 .dh8-row{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}.dh8 .dh8-row time{grid-column:1/-1;color:#0a6658;font-weight:700}.dh8-head h2{font-size:17px}.dh8-head button{font-size:13px}.pilot-nav strong{font-size:12px}#due-bell{font-size:12px;padding:6px!important}}
 
+#hg-review6[hidden]{display:none!important}
+#hg-review6{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:#fff;border:1px solid #d6e2e3;border-radius:17px;width:100%;max-width:1280px;margin:0 auto 20px;box-shadow:0 3px 10px #12364d05;padding:18px 23px;box-sizing:border-box;color:#1c364c}
+#hg-review6 h2{font-size:19px;font-weight:700;letter-spacing:.02em;margin:0 0 8px}
+#hg-review6 small,#hg-review6-info{font-weight:400;font-size:14px;color:#526b7b}
+#hg-review6-info{margin:7px 0 0;line-height:1.55}
+#hg-review6-count{display:flex;align-items:center;gap:7px 13px;font-weight:600;flex-wrap:wrap;font-size:15px}
+#hg-review6-count b{border-radius:7px;background:#fce8e6;color:#a33422;padding:4px 10px}
+#hg-review6-count b+b{background:#fff1cf;color:#865005}
+#hg-review6-open{background:#136b60;color:white;border:1px solid #126458;font-weight:600;font-family:inherit;font-size:15px;cursor:pointer;border-radius:10px;padding:11px 16px}
+#hg-review6-open:hover{background:#10584f}
+#hg-review6-open:focus-visible{outline:3px solid #467db4;outline-offset:3px}
+@media(max-width:600px){#hg-review6{padding:14px;gap:10px}#hg-review6-open{width:100%}}
 #due-home{width:100%;max-width:1280px;margin:14px auto 19px}
 #due-tabs{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
 #due-tabs button{border-radius:9px;border:1px solid #d5e4e3;background:#f5f9fa;color:#275166;font-weight:600;padding:8px 12px;font-size:14px}
@@ -347,6 +359,12 @@
 <div class="dh8-head"><div><small>我的在辦案件　／　台北時間</small><h2>申報與登記提醒 <b id="due-count"></b></h2></div><button type="button" id="due-retry" hidden>重新連線</button></div>
 <div id="due-tabs" role="group" aria-label="選擇期限清單"></div>
 <p id="due-note" role="status" aria-live="polite"></p><div id="due-list"></div></section>
+<section id="hg-review6" aria-label="案件管理黃紅案覆核" hidden>
+ <div><h2>黃紅案覆核 <small id="hg-review6-scope"></small></h2>
+ <div id="hg-review6-count" role="status" aria-live="polite"></div>
+ <p id="hg-review6-info"></p></div>
+ <button id="hg-review6-open" type="button">進入案件覆核　→</button>
+</section>
         <div class="grid-container" id="grid-cards-container"></div>
         <section class="entry-news" aria-label="不動產新聞">
           <details id="newsHeadlines">
@@ -1075,7 +1093,7 @@ function setActive(el) {
 function sessionParams(url) {
   if(currentFrameItem?.module==='caseSummary')return new URL('/case/index.html?hgTool9=summary',location.origin).href;
   if(currentFrameItem?.module==='officeGuide')return new URL('/case/index.html?hgTool9=guide',location.origin).href;
-  if(currentFrameItem?.module==='case')return new URL(jump9?'/case/index.html?progress=1':'/case/',location.origin).href;
+  if(currentFrameItem?.module==='case')return new URL(openQueue6?'/case/index.html?progress=1&queue=review6':jump9?'/case/index.html?progress=1':'/case/',location.origin).href;
   const u = new URL(url, window.location.href);
   const s = currentSession || {};
   if (["fenping","bankConditions","oshaTainan"].includes(currentFrameItem?.module)) return new URL(currentFrameItem.url, location.href).href;
@@ -2399,17 +2417,42 @@ if ("serviceWorker" in navigator) {
 let jump9=null,frame9=null,identity9=null,deadlineTimer9=0,view9='',rows9=null,clock9='',last9=0;
 const caseIdx9=DASHBOARD_ITEMS.findIndex(t=>t.module==='case');
 const eligible9=()=>!!currentSession&&!!auth.currentUser&&canOpenItem(DASHBOARD_ITEMS[caseIdx9]);
+// 與案件管理共用導覽、權限與原有的身分核對。只接收個人範圍或管理範圍的彙總數。
+let openQueue6=false;
+function renderQueue6(data,note=''){
+ const section=$('hg-review6'),out=$('hg-review6-count'),info=$('hg-review6-info'),scope=$('hg-review6-scope');
+ section.hidden=!eligible9();out.replaceChildren();info.textContent='';scope.textContent='';
+ if(section.hidden)return;
+ const counts=data?.counts;
+ if(!counts||typeof data.team!=='boolean'||!['red','yellow','pending','unseen','review','unrated','archived','blocked'].every(k=>Number.isSafeInteger(counts[k])&&counts[k]>=0)){
+  info.textContent=note||'尚未收到覆核件數，請進入案件管理核對。';return
+ }
+ scope.textContent=data.team?'／ 全部在辦':'／ 我的在辦';
+ for(const [label,key] of [['紅案','red'],['黃案','yellow'],['待執行長決定','pending'],['執行長未閱','unseen'],['待主管覆核','review']]){
+  const node=document.createElement(key==='red'||key==='yellow'?'b':'span');
+  node.textContent=label+' '+counts[key];out.appendChild(node)
+ }
+ info.textContent='按已登錄案件統計，尚未核對 '+counts.unrated+' 件'+(counts.blocked?' · 資料待修正 '+counts.blocked+' 件':'')+(counts.archived?' · 另有結案或封存標記 '+counts.archived+' 件':'')+'。'
+}
+$('hg-review6-open').onclick=()=>{
+ if(!eligible9())return;
+ jump9=null;openQueue6=true;
+ try{window.loadPage(caseIdx9,null)}finally{openQueue6=false}
+};
 function stopFeed9(){
+ $('hg-review6').hidden=true;$('hg-review6-count').replaceChildren();$('hg-review6-info').textContent='';$('hg-review6-scope').textContent='';
  clearTimeout(deadlineTimer9);frame9?.remove();frame9=null;identity9=null;last9=0;rows9=null;view9='';jump9=null;
  $('due-list').replaceChildren();$('due-tabs').replaceChildren();$('due-home').hidden=true;$('due-count').textContent='';$('due-note').textContent='';
 }
 function issue9(){
  stopFeed9();if(!eligible9())return;
+ renderQueue6(null,'案件連線待確認，未提供件數。可重新連線或進入案件核對。');
  $('due-home').hidden=false;$('due-note').textContent='暫時無法核對案件，請確認子系統連線。';$('due-retry').hidden=false;
 }
 function startFeed9(){
  stopFeed9();if(!eligible9())return;
  const s=currentSession,u=auth.currentUser;
+ renderQueue6(null,'正在核對案件與可見範圍…');
  identity9={s,u};$('due-home').hidden=false;$('due-retry').hidden=true;$('due-note').textContent='正在核對承辦與在辦案件…';
  const f=document.createElement('iframe');frame9=f;f.hidden=true;f.title='核對本人的在辦案件';f.setAttribute('aria-hidden','true');f.style.display='none';
  f.src=new URL('/case/index.html?hgTool9=feed',location.origin).href;
@@ -2472,6 +2515,7 @@ window.addEventListener('message',e=>{
    return
  }
  if(data.staff!==currentSession.employeeName){issue9();return}
+ renderQueue6(data.review6);
  clearTimeout(deadlineTimer9);last9=Date.now();
  if(rows9&&JSON.stringify(rows9)===JSON.stringify(data.items)&&clock9===taipei9())return;
  rows9=data.items;paint9()
