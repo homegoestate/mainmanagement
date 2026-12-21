@@ -1135,7 +1135,7 @@ function setActive(el) {
 function sessionParams(url) {
   if(currentFrameItem?.module==='caseSummary')return new URL('/case/index.html?hgTool9=summary',location.origin).href;
   if(currentFrameItem?.module==='officeGuide')return new URL('/case/index.html?hgTool9=guide',location.origin).href;
-  if(currentFrameItem?.module==='case')return new URL(openQueue6?'/case/index.html?progress=1&queue=review6&rv=1c213d07':jump9?'/case/index.html?progress=1':'/case/',location.origin).href;
+  if(currentFrameItem?.module==='case')return new URL(openQueue6?'/case/index.html?progress=1&queue=review6&rv=20261222s7':jump9?'/case/index.html?progress=1':'/case/',location.origin).href;
   const u = new URL(url, window.location.href);
   const s = currentSession || {};
   if (["fenping","bankConditions","oshaTainan"].includes(currentFrameItem?.module)) return new URL(currentFrameItem.url, location.href).href;
@@ -2481,7 +2481,11 @@ function renderQueue6(data,note=''){
   const node=document.createElement(key==='red'||key==='yellow'?'b':'span');
   node.textContent=label+' '+counts[key];out.appendChild(node)
  }
- info.textContent='按已登錄案件統計，尚未核對 '+counts.unrated+' 件'+(counts.blocked?' · 資料待修正 '+counts.blocked+' 件':'')+(counts.archived?' · 另有結案或封存標記 '+counts.archived+' 件':'')+'。'
+ const a=data.acc;
+ const tracked=counts.red+counts.yellow;
+ if(a&&['total','attention','follow','past','repair','soon','quiet','need','near','emptyClose'].every(k=>Number.isSafeInteger(a[k])&&a[k]>=0)&&a.total===a.attention+a.follow+a.past+a.repair+a.soon+a.quiet&&a.attention===tracked&&a.need<=a.total&&a.near<=a.total){
+  info.textContent='已初篩 '+a.total+' 件 · 待確認 '+a.need+' 件 · 七日內有約定或期限 '+a.near+' 件（可重疊） · 暫無近期提示 '+a.quiet+' 件。'+(a.emptyClose?'含結案欄僅空白 '+a.emptyClose+' 件，待核實。':'')+(counts.archived?'另有結案或封存標記 '+counts.archived+' 件。':'');
+ }else info.textContent='按已登錄案件統計，未完成初篩，請進入案件覆核查看。';
 }
 $('hg-review6-open').onclick=()=>{
  if(!eligible9())return;
@@ -2504,7 +2508,7 @@ function startFeed9(){
  renderQueue6(null,'正在核對案件與可見範圍…');
  identity9={s,u};$('due-home').hidden=false;$('due-retry').hidden=true;$('due-note').textContent='正在核對承辦與在辦案件…';
  const f=document.createElement('iframe');frame9=f;f.hidden=true;f.title='核對本人的在辦案件';f.setAttribute('aria-hidden','true');f.style.display='none';
- f.src=new URL('/case/index.html?hgTool9=feed',location.origin).href;
+ f.src=new URL('/case/index.html?hgTool9=feed&rv=20261222s7',location.origin).href;
  deadlineTimer9=setTimeout(()=>{if(frame9===f&&!rows9)issue9()},42000);document.body.appendChild(f)
 }
 function refresh9(){
