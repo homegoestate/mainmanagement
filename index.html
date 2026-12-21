@@ -153,7 +153,7 @@
     .entry-desc{font-size:14px;line-height:1.5;color:#566b7d}
     .entry-arrow{position:absolute;right:18px;top:20px;color:#899cad;font-size:14px}
     .dashboard-card:hover .entry-arrow{color:#1a495e}
-    [data-app="employee"],[data-app="case"],[data-app="desk"]{--ink:#11665e;--tint:#e0f4ef}
+    [data-app="employee"],[data-app="case"],[data-app="desk"],[data-app="hgStudio"]{--ink:#11665e;--tint:#e0f4ef}
     [data-app="loanEval"],[data-app="land"],[data-app="fenping"]{--ink:#325ca4;--tint:#e8effd}
     [data-app="receipts"],[data-app="quotation"]{--ink:#885200;--tint:#fcf0da}
     [data-app="inherit"]{--ink:#765192;--tint:#f2ecfc}
@@ -549,6 +549,39 @@ if (EMULATOR_MODE) {
 // Resolves once Firebase has restored (or not) the previous sign-in.
 const authReady = new Promise(resolve => { const stop = onAuthStateChanged(auth, user => { stop(); resolve(user); }); });
 let currentAccess = null;
+// The private studio uses its own sign-in. Keep this binding out of ERP session payloads.
+let studioBinding = null;
+function clearStudioBinding() {
+  const prior = studioBinding;
+  studioBinding = null;
+  if (prior) {
+    for (const stop of prior.stop) stop();
+    document.querySelectorAll('[data-app="hgStudio"], #sidebar-nav-links [data-studio]').forEach(node => node.remove());
+  }
+}
+function studioEligible(session) {
+  return session?.roleCode === "CEO" && session.isCEO === true && session.isAdmin === true &&
+    currentAccess?.active === true && currentAccess.admin === true && !!currentAccess.account &&
+    isCEOName(session.employeeName);
+}
+function bindStudio(user, session) {
+  clearStudioBinding();
+  if (!studioEligible(session) || !user?.uid || auth.currentUser?.uid !== user.uid) return;
+  const binding = studioBinding = { uid:user.uid, account:currentAccess.account, session, stop:[] };
+  const revoke = () => { if (studioBinding === binding) clearStudioBinding(); };
+  const watch = (path, ok) => {
+    const off = onValue(ref(db, path), snap => { if (!ok(snap.val())) revoke(); }, revoke);
+    if (studioBinding === binding) binding.stop.push(off); else off();
+  };
+  try {
+    watch("access/" + user.uid, a => a?.active === true && a.admin === true &&
+      a.account === binding.account && (!a.employee || a.employee === session.employeeName));
+    watch("employees/" + safeKey(session.employeeName), e => e?.isActive === true && e.roleCode === "CEO");
+  } catch { revoke(); }
+}
+onAuthStateChanged(auth, user => {
+  if (studioBinding && user?.uid !== studioBinding.uid) clearStudioBinding();
+});
 
 const ERP_SESSION_KEY = "HG_ERP_SESSION_V1";
 const NEWS_API_URL = "https://script.google.com/macros/s/AKfycbw7VdBwWni0KY_G99u7qS-vBSTXTdKAkbf_bfG-yUAVWvDFfvzLliUAJKJDZPLqciPqYA/exec";
@@ -585,6 +618,11 @@ const EMPLOYEE_ALIAS_MAP = {
 const CASE_ROLES = ["CEO", "MANAGER", "SENIOR", "ACCOUNTING", "OPS"];
 function canOpenItem(item, session = currentSession) {
   if (!item) return false;
+  if (item.module === "hgStudio") {
+    return !!studioBinding && session === currentSession && session === studioBinding.session &&
+      studioBinding.uid === auth.currentUser?.uid && studioBinding.account === currentAccess?.account &&
+      studioEligible(session);
+  }
   if (!item.roles) return true;
   return !!session && (session.isCEO === true || item.roles.includes(session.roleCode));
 }
@@ -602,7 +640,8 @@ const DASHBOARD_ITEMS = [
   { title: "分坪計算器", desc: "建物、車位、持分計算與原表核對", icon: "fa-table-cells", url: "https://homegoestate.github.io/mainmanagement/fenping/", module: "fenping" },
   { title: "台南職安地圖", desc: "台南重大職災、違反職安法公布、建設公司與工地紀錄，含 Google 地圖", icon: "fa-helmet-safety", url: "https://homegoestate.github.io/mainmanagement/osha-tainan/", module: "oshaTainan" },
   { title:"辦案助手", desc:"六類文件、稅務、法規與實務查詢", icon:"fa-clipboard-list", url:"https://homegoestate.github.io/case/index.html?hgTool9=guide", module:"officeGuide" },
-  { title:"在辦案件日期盤點", desc:"帶入、缺漏、到期與承辦分派統計", icon:"fa-clipboard-list", url:"https://homegoestate.github.io/case/index.html?hgTool9=summary", module:"caseSummary",roles:["CEO","MANAGER"] }
+  { title:"在辦案件日期盤點", desc:"帶入、缺漏、到期與承辦分派統計", icon:"fa-clipboard-list", url:"https://homegoestate.github.io/case/index.html?hgTool9=summary", module:"caseSummary",roles:["CEO","MANAGER"] },
+  { title:"宏國剪輯", desc:"執行長專用，另開私人工作台", icon:"fa-clapperboard", url:"https://hongguo-studio-m8c72.yang-ceo.chatgpt.site/", module:"hgStudio", roles:["CEO"] }
 ];
 
 let currentSession = null;
@@ -951,6 +990,7 @@ async function completeSignedInSession(user, source, keepUser) {
     await update(ref(db, "users/" + safeKey(account)), { lastDeviceType: getDeviceType(), lastLoginAt: new Date().toISOString(), employeeName: emp.name });
   } catch (auditError) { console.warn("login audit write failed", auditError); }
   const session = sessionFromEmployee(emp, source, account);
+  bindStudio(user, session);
   storeSession(session, keepUser);
   enterDashboard(session, false);
 }
@@ -1022,6 +1062,7 @@ function enterDashboard(session, openAdmin = false) {
 function renderDashboardUI() {
   // Static icons and captions. DASHBOARD_ITEMS controls access.
   const entryIcons = {
+  "hgStudio": "M3 9h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2ZM3 9l-1-4 18-3 1 4-18 3ZM7 4.2l3 3.5M14 3l3 3.5M10 12l5 3-5 3Z",
   "officeGuide":"M6 4H4v17h16V4h-2M9 3h6v4H9zM8 12h8M8 16h6",
   "menu": "M3 6h18M3 12h18M3 18h18",
   "close": "M6 6l12 12M18 6 6 18",
@@ -1044,6 +1085,7 @@ function renderDashboardUI() {
   "oshaTainan": "M4 14a8 8 0 0 1 5-7.5M15 6.5a8 8 0 0 1 5 7.5M9 11V5h6v6M2 15h20v4H2z"
 };
 const entryHints = {
+  "hgStudio": "上傳原片、查看進度",
   "employee": "打卡、請假、補登",
   "case": "承辦、進度、結案",
   "loanEval": "查行情、試算貸款",
@@ -1065,7 +1107,7 @@ function entryIcon(key) {
   grid.innerHTML = "";
   DASHBOARD_ITEMS.forEach((item, idx) => {
     if (item.inMenu === false || !canOpenItem(item)) return;
-    nav.insertAdjacentHTML("beforeend", `<li><a href="#" data-idx="${idx}" onclick="loadPage(${idx},this)">${entryIcon(item.module)} ${item.title}</a></li>`);
+    nav.insertAdjacentHTML("beforeend", `<li${item.module === "hgStudio" ? " data-studio" : ""}><a href="#" data-idx="${idx}" onclick="loadPage(${idx},this)">${entryIcon(item.module)} ${item.title}</a></li>`);
     grid.insertAdjacentHTML("beforeend", `<button type="button" class="dashboard-card" data-app="${item.module}" onclick="loadPage(${idx})" title="${escapeHtml(item.desc)}">
       <span class="entry-symbol">${entryIcon(item.module)}</span><span class="entry-arrow">${entryIcon('next')}</span>
       <span class="entry-name">${escapeHtml(item.title)}</span>
@@ -1355,8 +1397,14 @@ function sendSessionToFrame() {
 }
 
 window.loadPage = function(idx, el) {
-  if(idx!==caseIdx9)jump9=null;
   if (idx !== -1 && !canOpenItem(DASHBOARD_ITEMS[idx])) { alert("您的職位沒有開啟這個系統的權限，如需使用請聯絡楊翊晟。"); return; }
+  if (DASHBOARD_ITEMS[idx]?.module === "hgStudio") {
+    // Private Sites must open top-level. Do not pass ERP identity, tokens or referrer.
+    window.open(DASHBOARD_ITEMS[idx].url, "_blank", "noopener,noreferrer");
+    if (window.innerWidth <= 768 && $("sidebar").classList.contains("active")) toggleSidebar();
+    return;
+  }
+  if(idx!==caseIdx9)jump9=null;
   $("admin-panel").style.display = "none";
   lockBankFrame();
   const isBank = DASHBOARD_ITEMS[idx]?.module === "bankConditions";
@@ -2301,6 +2349,7 @@ function escapeAttr(v) { return escapeHtml(v).replace(/\n/g, ""); }
 async function logout() {
   lockAllocationFrame();
   if (!confirm("確定登出？")) return;
+  clearStudioBinding();
   lockBankFrame();
   try { await signOut(auth); } catch (err) { console.warn("signOut failed", err); }
   await signOutEmployeeSystem();
