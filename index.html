@@ -1135,7 +1135,7 @@ function setActive(el) {
 function sessionParams(url) {
   if(currentFrameItem?.module==='caseSummary')return new URL('/case/index.html?hgTool9=summary',location.origin).href;
   if(currentFrameItem?.module==='officeGuide')return new URL('/case/index.html?hgTool9=guide',location.origin).href;
-  if(currentFrameItem?.module==='case')return new URL(openQueue6?'/case/index.html?progress=1&queue=review6':jump9?'/case/index.html?progress=1':'/case/',location.origin).href;
+  if(currentFrameItem?.module==='case')return new URL(openQueue6?'/case/index.html?progress=1&queue=review6&rv=1c213d07':jump9?'/case/index.html?progress=1':'/case/',location.origin).href;
   const u = new URL(url, window.location.href);
   const s = currentSession || {};
   if (["fenping","bankConditions","oshaTainan"].includes(currentFrameItem?.module)) return new URL(currentFrameItem.url, location.href).href;
