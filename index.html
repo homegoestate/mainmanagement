@@ -267,7 +267,40 @@
 #due-home button:focus-visible{outline:3px solid #3e86b7;outline-offset:-3px}
 #due-retry[hidden],#due-count:empty{display:none!important}
 @media(max-width:560px){#due-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#due-tabs button{padding:9px 2px;font-size:13px}#due-home .dh8-row{padding:10px 4px}#due-home h2 b{font-size:13px}}
-</style></head>
+</style><style id="s23-ui">.s23-strip,#s23-intro{font:15px/1.5 system-ui,sans-serif;color:#18374c;background:#edf6f5;border:1px solid #c8e3df;border-radius:12px;margin:0 0 14px;padding:10px 14px;display:flex;justify-content:flex-end;align-items:center}
+.s23-strip>span,#s23-intro>div{margin-right:auto}
+.s23-strip>span{font-weight:650}
+.s23-strip button,#s23-intro button{padding:7px 12px;font-size:14px}
+.s23-strip.s23-helpbar{border-radius:0;margin:0;padding:6px 12px;border:0;border-bottom:1px solid #c8e3df;flex:none}
+#s23-intro b{font-size:16px}
+#s23-intro span{font-size:14px;color:#436170;display:block;margin-top:2px}
+#s23-side{width:100%;background:transparent;border:0;text-align:left;color:#f6db9a;display:flex;gap:12px;align-items:center;padding:11px 16px}
+#s23-side:hover{background:#ffffff15}
+#s23-companion{position:fixed;inset:0;background:white;color:#18374c;padding:0;width:min(1400px,97vw);height:95vh;height:95dvh;margin:auto;max-width:100vw;max-height:100dvh;border:none;border-radius:14px;overflow:hidden}
+#s23-companion[open]{display:flex;flex-direction:column}
+#s23-companion>div{display:flex;justify-content:space-between;align-items:center;gap:10px;flex:none;padding:8px 16px;border-bottom:1px solid #d7e2ea}
+#s23-companion>iframe{width:100%;min-width:0;min-height:0;flex:1;display:block;border:0}
+@media(max-width:580px){
+#s23-coach,#s23-companion{border-radius:0;width:100vw;height:100vh;height:100dvh;max-width:100vw;max-height:100dvh}
+#s23-coach .s-body{padding:16px;gap:12px;flex:1;align-content:start}
+#s23-coach .s-bar,#s23-coach .s-foot{padding:10px 14px}
+#s23-coach .s-foot{padding-bottom:max(10px,env(safe-area-inset-bottom))}
+#s23-coach .s-grid{grid-template-columns:1fr;gap:8px}
+#s23-coach .s-grid button{padding:10px 13px;font-size:16px}
+#s23-coach button,#s23-coach select{padding:8px 10px}
+#s23-coach select{font-size:16px}
+#s23-intro{justify-content:flex-start;gap:6px;padding:10px 12px}
+#s23-intro>div{width:100%}
+#s23-intro button,.s23-strip button{flex:1 0 auto}
+.s23-strip{padding:8px;gap:6px}
+.s23-strip>span{display:none}
+#s23-companion>div{padding:8px}
+#s23-companion .btn{padding:6px;font-size:14px}
+}
+@media print{.s23-strip,#s23-coach,#s23-intro,#s23-side{display:none!important}}
+
+#s23-intro{display:flex;align-items:center;gap:10px;flex-wrap:wrap}#s23-intro button{cursor:pointer;min-height:42px;border-radius:9px;color:#14574f;border:1px solid #b0cdc8;background:white;font-weight:700}#s23-intro .s-main{color:white;background:#09665d;border-color:#09665d}#s23-side{cursor:pointer;font-weight:650}#s23-companion::backdrop{background:#1028429e}</style>
+</head>
 <body>
   <div id="loading-overlay"><div class="spinner"></div><div id="loadingText">連線雲端資料庫中...</div></div>
 
@@ -355,6 +388,7 @@
             <span id="sharedStatus" role="status"></span>
           </form>
         </div>
+<div id="s23-intro"><div><b>第一次辦案？</b><span>用練習案走一次，從查重到存檔。</span></div><button type="button" id="s23-home" class="s-main">練習新增案件　→</button><button type="button" id="s23-rights">工作權限</button><button type="button" id="s23-help">回報問題</button></div>
 <section id="due-home" class="dh8" hidden>
 <div class="dh8-head"><div><small>我的在辦案件　／　台北時間</small><h2>申報與登記提醒 <b id="due-count"></b></h2></div><button type="button" id="due-retry" hidden>重新連線</button></div>
 <div id="due-tabs" role="group" aria-label="選擇期限清單"></div>
@@ -553,6 +587,7 @@ let currentAccess = null;
 let studioBinding = null;
 function clearStudioBinding() {
   window.HGBudget22?.clear();
+    if(typeof ownerLand23!=="undefined")ownerLand23.clear();
   const prior = studioBinding;
   studioBinding = null;
   if (prior) {
@@ -619,7 +654,8 @@ const EMPLOYEE_ALIAS_MAP = {
 const CASE_ROLES = ["CEO", "MANAGER", "SENIOR", "ACCOUNTING", "OPS"];
 function canOpenItem(item, session = currentSession) {
   if (!item) return false;
-  if (item.module === "hgStudio") {
+  if(item.module==="fenping")return !!session&&["CEO","MANAGER","SENIOR"].includes(session.roleCode)&&currentAccess?.active===true;
+  if (item.module === "hgStudio" || item.module === "land") {
     return !!studioBinding && session === currentSession && session === studioBinding.session &&
       studioBinding.uid === auth.currentUser?.uid && studioBinding.account === currentAccess?.account &&
       studioEligible(session);
@@ -637,11 +673,11 @@ const DASHBOARD_ITEMS = [
   { title: "報價系統", desc: "服務報價、折扣原因、版本紀錄", icon: "fa-calculator", url: "https://homegoestate.github.io/quotation/", module: "quotation" },
   { title: "問行情", desc: "實價登錄同棟、同路段比對，產生可轉傳回覆", icon: "fa-magnifying-glass-dollar", url: "https://homegoestate.github.io/market-ask/", module: "ai", group: "loan", tab: "問行情", inMenu: false },
   { title: "土地效益評估", desc: "土地、容積、效益試算", icon: "fa-chart-pie", url: "https://homegoestate.github.io/mainmanagement/land/", module: "land" },
-  { title: "遺產服務", desc: "繼承、文件、稅務節點", icon: "fa-hand-holding-heart", url: "https://homegoestate.github.io/inherit/", module: "inherit" },
+  { title: "遺產服務", desc: "繼承、文件、稅務節點", icon: "fa-hand-holding-heart", url: "https://homegoestate.github.io/inherit/", module: "inherit", inMenu:false },
   { title: "分坪計算器", desc: "建物、車位、持分計算與原表核對", icon: "fa-table-cells", url: "https://homegoestate.github.io/mainmanagement/fenping/", module: "fenping" },
   { title: "台南職安地圖", desc: "台南重大職災、違反職安法公布、建設公司與工地紀錄，含 Google 地圖", icon: "fa-helmet-safety", url: "https://homegoestate.github.io/mainmanagement/osha-tainan/", module: "oshaTainan" },
-  { title:"辦案助手", desc:"六類文件、稅務、法規與實務查詢", icon:"fa-clipboard-list", url:"https://homegoestate.github.io/case/index.html?hgTool9=guide", module:"officeGuide" },
-  { title:"在辦案件日期盤點", desc:"帶入、缺漏、到期與承辦分派統計", icon:"fa-clipboard-list", url:"https://homegoestate.github.io/case/index.html?hgTool9=summary", module:"caseSummary",roles:["CEO","MANAGER"] },
+  { title:"辦案助手", desc:"新手教學、應備文件、審查及遺產服務", icon:"fa-clipboard-list", url:"https://homegoestate.github.io/case/index.html?hgTool9=guide", module:"officeGuide" },
+  { title:"在辦案件日期盤點", desc:"帶入、缺漏、到期與承辦分派統計", icon:"fa-clipboard-list", url:"https://homegoestate.github.io/case/index.html?hgTool9=summary", module:"caseSummary",inMenu:false,roles:["CEO","MANAGER"] },
   { title:"宏國剪輯", desc:"執行長專用，另開私人工作台", icon:"fa-clapperboard", url:"https://hongguo-studio-m8c72.yang-ceo.chatgpt.site/", module:"hgStudio", roles:["CEO"] }
 ];
 
@@ -1088,14 +1124,15 @@ function renderDashboardUI() {
 const entryHints = {
   "hgStudio": "上傳原片、查看進度",
   "employee": "打卡、請假、補登",
-  "case": "承辦、進度、結案",
+  "case": canOpenItem(DASHBOARD_ITEMS.find(x=>x.module==="caseSummary"))?"新建、進度、日期盤點":"新建、進度、辦案 SOP",
+  "officeGuide":"備件、繼承、遺產稅試算",
   "loanEval": "查行情、試算貸款",
   "desk": "申請書、公契",
   "receipts": "開立與查詢收據",
   "quotation": "服務報價、折扣",
-  "land": "土地、容積試算",
+  "land": "執行長專用 · 在指定電腦開啟",
   "inherit": "繼承文件、稅務",
-  "fenping": "建物、車位、持分",
+  "fenping": "正式分坪 · 建物、車位、持分",
   "oshaTainan": "職災、工地紀錄"
 };
 function entryIcon(key) {
@@ -1107,7 +1144,21 @@ function entryIcon(key) {
   nav.innerHTML = `<li><a href="#" onclick="loadPage(-1,this)" id="home-link"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 3l9 7v11h-6v-7H9v7H3z"/></svg> 首頁總覽</a></li>`;
   grid.innerHTML = "";
   DASHBOARD_ITEMS.forEach((item, idx) => {
-    if (item.inMenu === false || !canOpenItem(item)) return;
+    if (item.inMenu === false) return;
+    if(!canOpenItem(item)){
+      if(!['fenping','land'].includes(item.module))return;
+      const mode=item.module==='fenping'?'allocation':'rights';
+      const title=item.module==='fenping'?'分坪練習':'土地效益評估';
+      const note=mode==='allocation'?'正式作業需地政士／資深助理以上':'執行長專用 · 看權限';
+      const btn=document.createElement('button');btn.type='button';btn.className='dashboard-card';
+      btn.dataset.locked=item.module;btn.title=note;
+      btn.innerHTML='<span class="entry-symbol">'+entryIcon(item.module)+'</span><span class="entry-arrow" aria-hidden="true">🔒</span><span class="entry-name">'+title+'</span><span class="entry-desc">'+note+'</span>';
+      btn.onclick=()=>sopPortal23.enter(mode);grid.append(btn);
+      const li=document.createElement('li'),a=document.createElement('a');a.href='#';a.title=note;
+      a.innerHTML=entryIcon(item.module)+' '+title+' · '+(mode==='allocation'?'練習用':'限執行長');
+      a.onclick=e=>{e.preventDefault();btn.click()};li.append(a);nav.append(li);
+      return;
+    }
     nav.insertAdjacentHTML("beforeend", `<li${item.module === "hgStudio" ? " data-studio" : ""}><a href="#" data-idx="${idx}" onclick="loadPage(${idx},this)">${entryIcon(item.module)} ${item.title}</a></li>`);
     grid.insertAdjacentHTML("beforeend", `<button type="button" class="dashboard-card" data-app="${item.module}" onclick="loadPage(${idx})" title="${escapeHtml(item.desc)}">
       <span class="entry-symbol">${entryIcon(item.module)}</span><span class="entry-arrow">${entryIcon('next')}</span>
@@ -1115,6 +1166,10 @@ function entryIcon(key) {
       <span class="entry-desc">${escapeHtml(entryHints[item.module] || item.desc)}</span>
     </button>`);
   });
+  const line=document.createElement('li'),start=document.createElement('button');
+  start.id='s23-side';start.type='button';start.innerHTML=entryIcon('officeGuide')+'新手教學與 SOP';
+  start.onclick=()=>sopPortal23.enter('home');line.append(start);
+  nav.querySelector('li')?.after(line);
   nav.insertAdjacentHTML("beforeend", `<li id="admin-link" style="display:none;border-top:1px solid rgba(255,255,255,.12);margin-top:8px"><a href="#" onclick="showAdminPanel(this)" style="color:#facc15"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6c0 4 4 8 9 10 5-2 9-6 9-10V6zM8 12l3 3 5-6"/></svg> CEO 人員管理</a></li>`);
 }
 
@@ -1133,9 +1188,75 @@ function setActive(el) {
   if (el) el.classList.add("active");
 }
 
+const sopPortal23=(function linkedViews23(){
+  const byModule=key=>DASHBOARD_ITEMS.findIndex(x=>x.module===key);
+  const mode={case:'caseSummary',officeGuide:'inherit'};
+  let active=null,focus='';
+  function close(){
+    if(!active)return;
+    const saved=active;active=null;
+    saved.d.close();saved.d.remove();saved.frame.remove();
+    saved.trigger?.focus({preventScroll:true});
+  }
+  function isLive(a){
+    return !!(a&&a===active&&a.d.open&&a.d.isConnected&&auth.currentUser===a.user&&currentSession===a.session&&a.seq===portalNavigationSequence&&currentFrameItem===a.base&&canOpenItem(a.base)&&canOpenItem(a.item)&&mode[a.base.module]===a.item.module&&$('content-frame').style.display!=='none')
+  }
+  function member(source){
+    const a=active;
+    if(!isLive(a)||a.item.module!=='inherit'||source!==a.frame.contentWindow)return false;
+    try{return source.location.origin===location.origin&&/^\/inherit\/(?:index\.html)?$/.test(source.location.pathname)}catch{return false}
+  }
+  function open(trigger){
+    const base=currentFrameItem,item=DASHBOARD_ITEMS[byModule(mode[base?.module])];
+    if(!item||!canOpenItem(item)||!canOpenItem(base)||!currentSession||!auth.currentUser||active)return;
+    const d=document.createElement('dialog'),frame=document.createElement('iframe'),nav=document.createElement('div');
+    d.id='s23-companion';d.setAttribute('aria-label',item.title);
+    const label=document.createElement('strong');label.textContent=item.title;
+    const done=document.createElement('button');done.type='button';done.className='btn btn-navy';done.textContent='回'+base.title+' ×';done.onclick=close;
+    nav.append(label,done);frame.title=item.title;frame.referrerPolicy='no-referrer';
+    d.append(nav,frame);d.addEventListener('cancel',e=>{e.preventDefault();close()});
+    document.body.append(d);
+    active={user:auth.currentUser,session:currentSession,seq:portalNavigationSequence,trigger,base,item,d,frame};
+    d.showModal();
+    frame.src=item.module==='inherit'?'/inherit/':'/case/index.html?hgTool9=summary';
+    done.focus();
+  }
+  function tabs(item,bar){
+    if(!mode[item?.module])return false;
+    const link=DASHBOARD_ITEMS[byModule(mode[item.module])];bar.replaceChildren();
+    if(!canOpenItem(link)){bar.style.display='none';return true}
+    bar.setAttribute('role','group');bar.setAttribute('aria-label',item.title+'延伸工具');
+    const b=document.createElement('button');b.type='button';b.className='btn btn-navy';b.setAttribute('aria-haspopup','dialog');
+    b.id='s23-related';b.textContent=item.module==='case'?'在辦案件日期盤點':'遺產服務與稅務試算';
+    b.onclick=()=>open(b);bar.append(b);bar.style.display='flex';return true;
+  }
+  function enter(which){
+    if(!currentSession||!auth.currentUser)return;
+    focus=which;
+    try{window.loadPage(byModule('officeGuide'))}finally{focus=''}
+  }
+  $('s23-home').onclick=()=>enter('start');
+  $('s23-rights').onclick=()=>enter('rights');
+  $('s23-help').onclick=()=>enter('report');
+  onAuthStateChanged(auth,()=>{if(active&&!isLive(active))close()});
+  window.addEventListener('pagehide',close);
+  window.addEventListener('message',event=>{
+    if(event.origin!==location.origin||!currentSession||!auth.currentUser||!event.source)return;
+    if(event.data?.kind==='s23-back'&&isLive(active)&&active.item.module==='caseSummary'&&event.source===active.frame.contentWindow){
+      close();return
+    }
+    if(event.data?.kind==='s23-inherit'&&erpFrameIs(event.source,'officeGuide',['/case/index.html'])&&!active){open($('s23-related'));return}
+    if(event.data?.kind!=='s23-case'||currentFrameItem?.module!=='officeGuide'||active||
+       !erpFrameIs(event.source,'officeGuide',['/case/index.html'])||!canOpenItem(DASHBOARD_ITEMS[byModule('case')]))return;
+    if(new URLSearchParams(event.source.location.search).get('hgTool9')!=='guide')return;
+    window.loadPage(byModule('case'));
+  });
+  return {close,member,tabs,enter,hash:()=>focus?'#s23-'+focus:''}
+})();
 function sessionParams(url) {
   if(currentFrameItem?.module==='caseSummary')return new URL('/case/index.html?hgTool9=summary',location.origin).href;
-  if(currentFrameItem?.module==='officeGuide')return new URL('/case/index.html?hgTool9=guide',location.origin).href;
+  if(currentFrameItem?.module==='officeGuide')return new URL('/case/index.html?hgTool9=guide'+(sopPortal23.hash()?'&open='+portalNavigationSequence+sopPortal23.hash():''),location.origin).href;
+  if(currentFrameItem?.module==='inherit')return new URL('/inherit/',location.origin).href;
   if(currentFrameItem?.module==='case')return new URL(openQueue6?'/case/index.html?progress=1&queue=review6&rv=20261222s7':jump9?'/case/index.html?progress=1':'/case/',location.origin).href;
   const u = new URL(url, window.location.href);
   const s = currentSession || {};
@@ -1359,6 +1480,57 @@ window.HGBudget22=(function mountOwnerLink(erp,publicKey){
  }
  return Object.freeze({scope,show,clear:()=>stop?.()});
 })(caller=>{if(!erpFrameIs(caller,"employee",["/Employee-management/","/Employee-management/index.html"])||!studioBinding||!studioEligible(currentSession)||studioBinding.session!==currentSession||!auth.currentUser||studioBinding.uid!==auth.currentUser.uid||studioBinding.account!==currentAccess?.account||!sameAccount(auth.currentUser,sharedEmployeeAuth().currentUser))return null;return auth.currentUser},"MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEApU94ZKx+2oA54McDd/CLJr8FrUitmbzXU5MzDXIyKmGg1xJfYjofWX6Bki5gIqwr0oqZy0S8fvJC8TZ5Rvh6W4k03faiOcOysKpystqGCVdLRDSH8UyPHnHpMDL/f578etOvkmvSOLSbqgguhU7ywcChyyGv8RtVC2ZkOQjqf7KXtVmCy6KWkUAZUFVXUL7Ifs7Nb8/fOISkYvBYjIa8qri9GfRF8cOt5nS1Nyra7GGWesPl6vnhvfYkJSK0bJMx1PNCe90MPR1z3rI8WrBjfnHeg65POmbvWFv74KNx+a8K/+Xny2QApDKQe7JKgxDh1pwbV7wCCMtQ704QAYKfYxO17mxYVIWXQBb5I0tUW6OVQIYjgJiI5qw9Xxw0uPAihxeLbWU1ebPlIztliuXM2dn5PVGvS02WXe2BR9/QVz2RDYDG0HJiXhp5iyUIACQuaic6ZhoVuXIfxMyjVu8ESzssRoSX82XiOZ4uT0yuQnNeIP54PrlVAHSNJjrS0vnJAgMBAAE=");
+const ownerLand23=(function mountOwnerLink(erp,publicKey){
+ const service='http://127.0.0.1:18743', b64=a=>btoa(String.fromCharCode(...new Uint8Array(a)));
+ const scope=(caller,emp)=>{
+   try{
+     const v=erp(caller),h=emp?.();
+     return !!(v&&h&&v.email&&v.email.toLowerCase()===h.email?.toLowerCase()&&h.uid&&v.uid)
+   }catch{return false}
+ };
+ let stop=null;
+ async function seal(data){
+   const api=crypto.subtle, enc=new TextEncoder(),iv=crypto.getRandomValues(new Uint8Array(12));
+   const pub=await api.importKey('spki',Uint8Array.from(atob(publicKey),v=>v.charCodeAt(0)),{name:'RSA-OAEP',hash:'SHA-256'},false,['encrypt']);
+   const key=await api.generateKey({name:'AES-GCM',length:256},true,['encrypt']);
+   const bytes=await api.encrypt({name:'AES-GCM',iv},key,enc.encode(JSON.stringify(data)));
+   const sealed=await api.encrypt({name:'RSA-OAEP'},pub,await api.exportKey('raw',key));
+   return {iv:b64(iv),key:b64(sealed),box:b64(bytes)};
+ }
+ function show(caller,emp,status){
+   if(!scope(caller,emp))return false;
+   const u=erp(caller), v=emp();stop?.();
+   const pop=window.open(service+'/open','_blank');
+   if(!pop){status('請允許這次開啟新視窗。');return false}
+   const binding=()=>scope(caller,emp)&&erp(caller)===u&&emp()===v;
+   let done=false,attempt=false,connected=false;
+   function send(kind,data={}){if(!pop.closed)pop.postMessage({kind,...data},service)}
+   function end(){
+      if(done)return;done=true;clearInterval(tick);clearTimeout(timeout);
+      window.removeEventListener('message',respond);window.removeEventListener('pagehide',end);
+      try{send('lock');pop.close()}catch{}
+      if(stop===end)stop=null
+   }
+   async function respond(e){
+      if(e.origin!==service||e.source!==pop||done||!binding())return;
+      const m=e.data;
+      if(m?.kind==='opened'){connected=true;clearTimeout(timeout);status('已在本機專用視窗開啟。離開 ERP 或登出會關閉試算。');return}
+      if(m?.kind==='denied'){status('未通過本機驗證。請從 ERP 重新登入並確認執行長權限。');end();return}
+      if(m?.kind!=='verify'||attempt||typeof m.challenge!=='string'||!/^[a-f0-9]{64}$/.test(m.challenge))return;
+      attempt=true;
+      try{
+        const [main,hr]=await Promise.all([u.getIdToken(),v.getIdToken()]);
+        const sealed=await seal({challenge:m.challenge,ts:Date.now(),main,hr});
+        if(!done&&binding())send('proof',{sealed});else end()
+      }catch{status('驗證失敗，請重新從工作入口登入。');end()}finally{attempt=false}
+   }
+   const tick=setInterval(()=>{if(pop.closed||!binding())return end();send('ping')},1800);
+   const timeout=setTimeout(()=>{if(!connected){status('找不到這台電腦的私人工具，請由執行長電腦啟動「執行長土地評估」後重試。');end()}},16000);
+   window.addEventListener('message',respond);window.addEventListener('pagehide',end);
+   stop=end;status('正在核對執行長身分與指定電腦…');return true
+ }
+ return Object.freeze({scope,show,clear:()=>stop?.()});
+})(caller=>caller===window&&canOpenItem(DASHBOARD_ITEMS.find(x=>x.module==="land"))?auth.currentUser:null,"MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAm9g4L451VbPa+5x/v5xWlluF44ewuIWcucX6+jykYQsiBh6sZVMMY4czHt8V+yJ6QmmyIJN6mP4tfuQwHHJleoKy/KFZt6iWw0eerXDLhb6YITRrWn63t/m/SEk6nWnFehRrg4S+ViMm9GW3xibG8fjyw2Fn+l7ZvsCL9Frry+As1lMz8myaJYic1zKKs6rlyH/FNIVw/dzlIzx2FEFfuIFHjK96yx4WeDLmRMkM1BGcYC0VKzR2scIg8Uek17ni0Kh6Nnb0Wh8wsqOHNnYFWaSSU2ItK5c6vlGW27uaOrJ0hmcPjK3OvazOKo5snl07U5jSA7DbJBuaVdpurZyeevCuWCZeZ/YEekT6PvXW5Qgq1nFNocfKYriV5/mBeBGDkCAWYN53Eba3cjc1FRcY16+Ynn8oAEzje8XTx28xvh3JrToYKYTDGxkeYl/4w+ZZUJ6MCk94MR8nOCUF+V5fKfG+0+QMTbr+fx7lwmiEeqX7g+ov3EEWhw1JbOn14QXdAgMBAAE=");
 const LAND_PATHS = ['/mainmanagement/land/', '/mainmanagement/land/index.html'];
 const LOAN_EVAL_PATHS = ['/mainmanagement/loan-eval/', '/mainmanagement/loan-eval/index.html'];
 window.addEventListener('message', event => {
@@ -1427,13 +1599,13 @@ window.addEventListener('message',async event=>{
   let token=null;
   try{if(user)token=await user.getIdToken();} catch{}
   if(!allocationFrameIsCurrent(event.source))return;
-  if(auth.currentUser!==user)token=null;
+  if(auth.currentUser!==user||!canOpenItem(currentFrameItem))token=null;
   event.source.postMessage({type:'FENPING_AUTH_RESPONSE',requestId:event.data.requestId,
     token,uid:token?user.uid:null},location.origin);
 });
 
 function sendSessionToFrame() {
-  if(['officeGuide','caseSummary'].includes(currentFrameItem?.module))return;
+  if(['officeGuide','caseSummary','inherit'].includes(currentFrameItem?.module))return;
   if(["fenping","bankConditions","oshaTainan"].includes(currentFrameItem?.module)) return;
   if(currentFrameItem?.module === "loanEval") return;
   const frame = $("content-frame");
@@ -1450,12 +1622,24 @@ function sendSessionToFrame() {
 
 window.loadPage = function(idx, el) {
   if (idx !== -1 && !canOpenItem(DASHBOARD_ITEMS[idx])) { alert("您的職位沒有開啟這個系統的權限，如需使用請聯絡楊翊晟。"); return; }
+  if(DASHBOARD_ITEMS[idx]?.module==='land'){
+    const show=msg=>{
+      let n=document.getElementById('land23-status');
+      if(!n){n=document.createElement('div');n.setAttribute('role','status');n.id='land23-status';n.style.cssText='position:fixed;inset:auto 4vw 5vh;z-index:2147483647;background:#102e43;color:white;padding:14px;border-radius:12px;font:16px/1.6 system-ui';document.body.append(n)}
+      n.textContent=msg+'　';const close=document.createElement('button');close.type='button';close.textContent='關閉提示';close.style.cssText='padding:5px 10px;color:#123641;background:white;border-radius:6px;border:0';close.onclick=()=>n.remove();n.append(close);
+      clearTimeout(n.timeout);n.timeout=setTimeout(()=>n.remove(),12000);
+    };
+    if(!ownerLand23.scope(window,()=>sharedEmployeeAuth().currentUser))show('請從 ERP 重新登入，同時核對員工身分。');
+    else ownerLand23.show(window,()=>sharedEmployeeAuth().currentUser,show);
+    if(window.innerWidth<=768&&$('sidebar').classList.contains('active'))toggleSidebar();return;
+  }
   if (DASHBOARD_ITEMS[idx]?.module === "hgStudio") {
     // Private Sites must open top-level. Do not pass ERP identity, tokens or referrer.
     window.open(DASHBOARD_ITEMS[idx].url, "_blank", "noopener,noreferrer");
     if (window.innerWidth <= 768 && $("sidebar").classList.contains("active")) toggleSidebar();
     return;
   }
+  sopPortal23.close();
   if(idx!==caseIdx9)jump9=null;
   $("admin-panel").style.display = "none";
   lockBankFrame();
@@ -1511,6 +1695,8 @@ function renderGroupTabs(idx) {
     $("iframeToolbar").prepend(bar);
   }
   const item = DASHBOARD_ITEMS[idx];
+  if(sopPortal23.tabs(item,bar))return;
+  bar.setAttribute('role','tablist');bar.removeAttribute('aria-label');
   if (!item || !item.group) { bar.style.display = "none"; bar.innerHTML = ""; return; }
   bar.innerHTML = DASHBOARD_ITEMS.map((x, i) => x.group === item.group && canOpenItem(x)
     ? `<button type="button" role="tab" aria-selected="${i === idx}" class="btn ${i === idx ? "btn-navy" : "btn-light"}" onclick="loadPage(${i})">${escapeHtml(x.tab || x.title)}</button>` : "").join("");
@@ -1520,6 +1706,7 @@ function renderGroupTabs(idx) {
 window.showAdminPanel = function(el) {
   if (!currentSession?.isCEO && !currentSession?.systemAdmin) return alert("只有楊翊晟可進入人員管理。 ");
   lockBankFrame();
+  sopPortal23.close();
   $("content-frame").style.display = "none";
   $("dashboard-grid-view").style.display = "none";
   $("iframeToolbar").style.display = "none";
@@ -2243,10 +2430,11 @@ window.addEventListener("message", async event => {
   const m = event.data;
   if (event.origin !== location.origin || m?.type !== "HG_MEMBER_CHECK" || typeof m.id !== "string" || m.id.length > 80) return;
   const item = currentFrameItem, session = currentSession, user = auth.currentUser, nav = portalNavigationSequence;
-  if (!session || !user || !["land","loanEval","inherit","oshaTainan"].includes(item?.module)) return;
+  const companion=sopPortal23.member(event.source);
+  if (!session || !user || (!companion&&!["land","loanEval","inherit","oshaTainan"].includes(item?.module))) return;
   const path = new URL(item.url,location.href).pathname;
   const valid = () => session === currentSession && user === auth.currentUser && nav === portalNavigationSequence &&
-    item === currentFrameItem && canOpenItem(item) && erpFrameIs(event.source,item.module,[path,path+"index.html"]);
+    item === currentFrameItem && canOpenItem(item) && (companion?sopPortal23.member(event.source):erpFrameIs(event.source,item.module,[path,path+"index.html"]));
   if (!valid()) return;
   try {
     const token = await user.getIdToken();
@@ -2401,6 +2589,7 @@ function escapeAttr(v) { return escapeHtml(v).replace(/\n/g, ""); }
 async function logout() {
   lockAllocationFrame();
   if (!confirm("確定登出？")) return;
+  sopPortal23.close();
   clearStudioBinding();
   lockBankFrame();
   try { await signOut(auth); } catch (err) { console.warn("signOut failed", err); }

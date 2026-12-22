@@ -448,8 +448,8 @@ const embedded=parent!==window;
 const pending=new Map();
 let auth=null, authUid=null, epoch=0, inflight=null, active=null, reader=null, bootTimer=null, hiddenForCheck=false;
 const notices={
-  login:'請先登入公司 ERP，再從選單開啟分坪計算器。',
-  denied:'目前帳號沒有分坪工具使用權限。請回 ERP 確認登入的公司帳號。',
+  login:'請先登入 ERP。正式分坪限執行長、主管、地政士／資深助理，其他同仁可在「新手教學與 SOP」練習。',
+  denied:'正式分坪限執行長、主管、地政士／資深助理。請回 ERP → 新手教學與 SOP → 分坪練習。若職級相符，請重新登入並核對權限。',
   offline:'目前無法連線核對 ERP 會員權限。恢復連線後可重新開啟。',
   release:'目前無法載入分坪工具。請稍後重新確認。',
   checking:'正在確認 ERP 會員權限…',
