@@ -410,7 +410,7 @@
       </div>
 
       <div class="iframe-toolbar" id="iframeToolbar"><button class="btn btn-light" id="btnSendSession"><i class="fa-solid fa-link"></i> 重新綁定身份</button><button class="btn btn-light" id="btnBackHome"><i class="fa-solid fa-house"></i> 回首頁</button><button class="btn btn-light" id="btnOpenExternal"><i class="fa-solid fa-up-right-from-square"></i> 新視窗</button></div>
-      <iframe id="content-frame" src="" title="工作系統"></iframe>
+      <iframe id="content-frame" src="" referrerpolicy="no-referrer" title="工作系統"></iframe>
 
       <section id="admin-panel">
         <div class="admin-wrap">
@@ -1188,13 +1188,43 @@ function setActive(el) {
   if (el) el.classList.add("active");
 }
 
+function frameHealth23(frame,label,current,retry,leave){
+ let bar,timer,dead=false;
+ const hide=()=>{clearTimeout(timer);bar?.remove();bar=null};
+ function show(note){
+   if(dead||!current())return;
+   hide();
+   bar=document.createElement('section');bar.className='hg23-recover';bar.setAttribute('role','status');
+   bar.style.cssText='position:absolute;top:14%;right:4%;max-width:min(430px,92%);z-index:3400;color:#16394a;background:white;padding:16px;border:1px solid #aacacb;box-shadow:0 10px 50px #10293e25;border-radius:14px;font:15px/1.65 system-ui;overflow-wrap:anywhere';
+   const title=document.createElement('strong'),desc=document.createElement('p');title.textContent=label+'　'+note;
+   desc.textContent='先保留未存內容。可繼續等，或只重開這個工具。若持續異常，從首頁「回報問題」留下紀錄。';
+   desc.style.margin='7px 0 12px';bar.append(title,desc);
+   const button=(text,fn)=>{const b=document.createElement('button');b.type='button';b.className='btn btn-light';b.style.cssText='margin:4px;min-height:40px';b.textContent=text;b.onclick=()=>{if(!dead&&current())fn()};bar.append(b)};
+   button('繼續等',hide);button('重開此工具',()=>{if(confirm('尚未儲存的變更可能遺失。確定只重開「'+label+'」？')){hide();retry()}});button('返回',leave);
+   frame.parentNode?.append(bar);
+ }
+ const bad=()=>show('目前無法開啟');
+ const loaded=()=>{
+   if(dead||!current())return;
+   try{
+    const u=new URL(frame.contentWindow.location.href),v=new URL(frame.src);
+    if(u.href==='about:blank')return;
+    if(u.origin!==v.origin||v.origin!==location.origin||/^(Page not found|Site not found|404\b)/i.test(frame.contentDocument?.title||''))return bad();
+    hide()
+   }catch{bad()}
+ };
+ frame.addEventListener('error',bad);frame.addEventListener('load',loaded);
+ timer=setTimeout(()=>show('仍在載入'),15000);
+ return ()=>{dead=true;hide();frame.removeEventListener('error',bad);frame.removeEventListener('load',loaded)}
+}
+let stopHealth23=null;
 const sopPortal23=(function linkedViews23(){
   const byModule=key=>DASHBOARD_ITEMS.findIndex(x=>x.module===key);
   const mode={case:'caseSummary',officeGuide:'inherit'};
   let active=null,focus='';
   function close(){
     if(!active)return;
-    const saved=active;active=null;
+    const saved=active;active=null;saved.stop?.();
     saved.d.close();saved.d.remove();saved.frame.remove();
     saved.trigger?.focus({preventScroll:true});
   }
@@ -1218,7 +1248,14 @@ const sopPortal23=(function linkedViews23(){
     document.body.append(d);
     active={user:auth.currentUser,session:currentSession,seq:portalNavigationSequence,trigger,base,item,d,frame};
     d.showModal();
-    frame.src=item.module==='inherit'?'/inherit/':'/case/index.html?hgTool9=summary';
+    const pair=active;
+    const mount=()=>{
+      if(!isLive(pair))return;
+      pair.stop?.();
+      pair.stop=frameHealth23(frame,item.title,()=>isLive(pair),mount,close);
+      frame.src=item.module==='inherit'?'/inherit/':'/case/index.html?hgTool9=summary';
+    };
+    mount();
     done.focus();
   }
   function tabs(item,bar){
@@ -1259,22 +1296,9 @@ function sessionParams(url) {
   if(currentFrameItem?.module==='inherit')return new URL('/inherit/',location.origin).href;
   if(currentFrameItem?.module==='case')return new URL(openQueue6?'/case/index.html?progress=1&queue=review6&rv=20261222s7':jump9?'/case/index.html?progress=1':'/case/',location.origin).href;
   const u = new URL(url, window.location.href);
-  const s = currentSession || {};
-  if (["fenping","bankConditions","oshaTainan"].includes(currentFrameItem?.module)) return new URL(currentFrameItem.url, location.href).href;
-  if (currentFrameItem?.module === "loanEval") return new URL(currentFrameItem.url, location.href).href;
-  const isEmployeeModule = currentFrameItem?.module === "employee";
-  const moduleName = isEmployeeModule ? (s.loginAccount || s.legacyName || s.name || "") : (s.name || "");
-  u.searchParams.set("name", moduleName);
-  u.searchParams.set("displayName", s.name || "");
-  u.searchParams.set("employeeName", s.name || "");
-  u.searchParams.set("alias", s.loginAccount || s.legacyName || "");
-  u.searchParams.set("legacyName", s.loginAccount || s.legacyName || "");
-  u.searchParams.set("role", s.role || "");
-  u.searchParams.set("roleCode", s.roleCode || "");
-  u.searchParams.set("operator", s.name || "");
-  u.searchParams.set("hg_session", s.sessionId || "");
-  u.searchParams.set("session", encodeURIComponent(JSON.stringify(s)));
-  return u.toString();
+  if(u.origin!=='https://homegoestate.github.io'||u.username||u.password||url!==currentFrameItem?.url)throw Error('請從工作入口重開此工具。');
+  for(const k of ['name','displayName','employeeName','alias','legacyName','role','roleCode','operator','hg_session','session'])u.searchParams.delete(k);
+  return new URL(location.origin+u.pathname+u.search+u.hash).href;
 }
 
 // Only the exact allocation launcher loaded in the current ERP content frame
@@ -1610,12 +1634,12 @@ function sendSessionToFrame() {
   if(currentFrameItem?.module === "loanEval") return;
   const frame = $("content-frame");
   if (!frame.contentWindow || !currentSession || !currentFrameItem) return;
-  const sessionForModule = { ...currentSession };
-  if (currentFrameItem?.module === "employee") {
-    sessionForModule.name = currentSession.loginAccount || currentSession.legacyName || currentSession.name;
-    sessionForModule.displayName = currentSession.name;
-    sessionForModule.employeeName = currentSession.name;
-  }
+  const key=currentFrameItem.module;
+  if(!canOpenItem(currentFrameItem)||!auth.currentUser||!['case','ai','receipts','quotation'].includes(key))return;
+  const route=new URL(currentFrameItem.url,location.href).pathname;
+  if(!erpFrameIs(frame.contentWindow,key,[route,route+'index.html']))return;
+  if(key==='case'&&new URLSearchParams(frame.contentWindow.location.search).has('hgTool9'))return;
+  const sessionForModule=key==='case'?{name:currentSession.name,role:currentSession.role}:key==='ai'?{name:currentSession.name}:{};
   const payload = { type: "HG_ERP_SESSION", session: sessionForModule };
   try { frame.contentWindow.postMessage(payload, new URL(currentFrameItem.url, location.href).origin); } catch (err) { console.warn("postMessage failed", err); }
 }
@@ -1651,6 +1675,7 @@ window.loadPage = function(idx, el) {
   if (portalFrameSendTimer) { clearTimeout(portalFrameSendTimer); portalFrameSendTimer = null; }
   const frame = $("content-frame");
   frame.onload = null;
+  stopHealth23?.();stopHealth23=null;
   const grid = $("dashboard-grid-view");
   const toolbar = $("iframeToolbar");
   const menuButton = document.querySelector(".menu-toggle-btn");
@@ -1676,6 +1701,10 @@ window.loadPage = function(idx, el) {
         if (navigationSequence === portalNavigationSequence && currentFrameItem === expectedItem && frame.src === expectedSrc) sendSessionToFrame();
       }, 250);
     };
+    frame.title=expectedItem.title;
+    stopHealth23=frameHealth23(frame,expectedItem.title,
+      ()=>navigationSequence===portalNavigationSequence&&currentFrameItem===expectedItem&&frame.style.display!=='none'&&frame.src===expectedSrc&&!!auth.currentUser&&!!currentSession&&canOpenItem(expectedItem),
+      ()=>window.loadPage(idx),()=>window.loadPage(-1));
     frame.src = expectedSrc;
     const navIdx = expectedItem.inMenu === false ? DASHBOARD_ITEMS.findIndex(x => x.group === expectedItem.group && x.inMenu !== false) : idx;
     if (!el || expectedItem.inMenu === false) el = document.querySelector(`#sidebar-nav-links a[data-idx="${navIdx}"]`);
@@ -1706,7 +1735,7 @@ function renderGroupTabs(idx) {
 window.showAdminPanel = function(el) {
   if (!currentSession?.isCEO && !currentSession?.systemAdmin) return alert("只有楊翊晟可進入人員管理。 ");
   lockBankFrame();
-  sopPortal23.close();
+  sopPortal23.close();stopHealth23?.();stopHealth23=null;
   $("content-frame").style.display = "none";
   $("dashboard-grid-view").style.display = "none";
   $("iframeToolbar").style.display = "none";
@@ -2589,7 +2618,7 @@ function escapeAttr(v) { return escapeHtml(v).replace(/\n/g, ""); }
 async function logout() {
   lockAllocationFrame();
   if (!confirm("確定登出？")) return;
-  sopPortal23.close();
+  sopPortal23.close();stopHealth23?.();stopHealth23=null;
   clearStudioBinding();
   lockBankFrame();
   try { await signOut(auth); } catch (err) { console.warn("signOut failed", err); }
@@ -2695,7 +2724,7 @@ $("btnRefreshSession").addEventListener("click", () => {
 });
 $("btnSendSession").addEventListener("click", sendSessionToFrame);
 $("btnBackHome").addEventListener("click", () => loadPage(-1));
-$("btnOpenExternal").addEventListener("click", () => { if (currentFrameItem) window.open(sessionParams(currentFrameItem.url), "_blank"); });
+$("btnOpenExternal").addEventListener("click", () => { if (currentFrameItem) if(canOpenItem(currentFrameItem)&&auth.currentUser&&currentSession)window.open(sessionParams(currentFrameItem.url), "_blank", "noopener,noreferrer"); });
 
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("./service-worker.js").then(reg => {

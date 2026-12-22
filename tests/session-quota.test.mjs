@@ -100,6 +100,7 @@ function firebaseStubs({data,calls,fields={}}){
     setPersistence:async()=>{},
     signInWithEmailAndPassword:async(a,e,p)=>{if(p!=='right-password')throw Object.assign(Error('bad'),{code:'auth/invalid-credential'});return {user:{uid:'uid-yating'}};},
     signOut:async()=>{calls.signOut++;},signInEmployeeSystem:async()=>{},signOutEmployeeSystem:async()=>{},
+    bindStudio:(user,session)=>{(calls.bindings??=[]).push([user.uid,session.loginAccount]);},
     getDeviceType:()=>'desktop',sessionFromEmployee:(emp,source,acct)=>({...subject,name:emp.name,loginAccount:acct}),
     showLoading:()=>{},enterDashboard:()=>{calls.enters++;},alert:()=>{},currentAccess:null
   };
@@ -114,6 +115,7 @@ test('restore uses the Firebase-verified account, never an obsolete stored name'
   Object.assign(ctx,firebaseStubs({data:yatingData(),calls}),{authReady:Promise.resolve({uid:'uid-yating'})});
   vm.runInContext(loginSrc,ctx);vm.runInContext(restoreSrc,ctx);
   await ctx.restoreSession();
+  assert.deepEqual(calls.bindings,[['uid-yating','YATING']]);
   assert.equal(calls.enters,1);assert.ok(calls.gets.includes('employees/YATING'));
   assert.ok(!calls.gets.some(p=>p.includes('舊同仁')));
   assert.equal(local.getItem('hg_cloud_session'),'YATING');
@@ -125,6 +127,7 @@ test('restore failure signs out and asks for a fresh login',async()=>{
   Object.assign(ctx,firebaseStubs({data:yatingData({active:false,account:'YATING'}),calls}),{authReady:Promise.resolve({uid:'uid-yating'})});
   vm.runInContext(loginSrc,ctx);vm.runInContext(restoreSrc,ctx);
   await ctx.restoreSession();
+  assert.deepEqual(calls.bindings??[],[]);
   assert.equal(calls.enters,0);assert.equal(calls.signOut,1);
   assert.ok(notes.some(s=>s.includes('上次登入無法恢復')));
 });
@@ -134,10 +137,19 @@ test('logout signs out of both systems and removes only ERP identity keys, prese
     'hg_current_operator':'楊雅婷','hg_current_role':'ACCOUNTING'});
   const tab=new StorageFixture({[KEY]:JSON.stringify(subject),'hg_cloud_session':'YATING'});
   let reloads=0,signedOut=0,ssoOut=0;
+  const closed=[];
   const {ctx}=fixture({local,tab,extra:{confirm:()=>true,alert:()=>{},location:{reload:()=>reloads++},
-    auth:{},signOut:async()=>{signedOut++;},signOutEmployeeSystem:async()=>{ssoOut++;},lockAllocationFrame:()=>{},lockBankFrame:()=>{}}});
+    auth:{},signOut:async()=>{signedOut++;},signOutEmployeeSystem:async()=>{ssoOut++;},
+    currentSession:subject,lockAllocationFrame:()=>closed.push('fenping'),lockBankFrame:()=>closed.push('bank'),
+    sopPortal23:{close:()=>closed.push('companion')},clearStudioBinding:()=>closed.push('owner'),
+    stopHealth23:()=>closed.push('health'),stopFeed9:()=>closed.push('feed')}});
   vm.runInContext(logoutSrc,ctx);
   await ctx.logout();
+  const expected=['bank','companion','feed','fenping','owner'];
+  if(source.includes('let stopHealth23')){expected.push('health');assert.equal(ctx.stopHealth23,null);}
+  assert.deepEqual(closed.sort(),expected.sort());
+  assert.equal(ctx.currentSession,null);
+  for(const k of [KEY,'hg_cloud_session','hg_current_operator','hg_current_role'])assert.equal(tab.getItem(k),null);
   assert.equal(reloads,1);assert.equal(signedOut,1);assert.equal(ssoOut,1);
   for(const k of [KEY,'hg_cloud_session','hg_current_operator','hg_current_role'])assert.equal(local.getItem(k),null);
   assert.equal(tab.getItem(KEY),null);
@@ -153,21 +165,24 @@ async function mockLogin({correct=true,accessActive=true,storageQuota=600}={}){
  vm.runInContext(loginSrc,ctx);
  await ctx.login();
  const fb=fields['login-feedback'];
- return {enters:calls.enters,writes:calls.writes,signOut:calls.signOut,msg:fb.hidden?'':fb.textContent,local,tab,notes};
+ return {bindings:calls.bindings??[],enters:calls.enters,writes:calls.writes,signOut:calls.signOut,msg:fb.hidden?'':fb.textContent,local,tab,notes};
 }
 test('real portal login function: correct Firebase credentials enter dashboard when storage quota is exhausted',async()=>{
  const v=await mockLogin();
+ assert.deepEqual(v.bindings,[['uid-yating','YATING']]);
  assert.equal(v.enters,1);assert.equal(v.writes,1);assert.equal(v.msg,'');
  assert.equal(v.local.getItem('CASE_DATA'),'x'.repeat(580));
  assert.equal(JSON.parse(v.tab.getItem(KEY)).name,'楊雅婷');
 });
 test('real portal login function: wrong password never enters dashboard',async()=>{
  const v=await mockLogin({correct:false});
+ assert.deepEqual(v.bindings,[]);
  assert.equal(v.enters,0);assert.equal(v.writes,0);
  assert.match(v.msg,/密碼/);
 });
 test('real portal login function: switched-off access remains denied despite quota fallback',async()=>{
  const v=await mockLogin({accessActive:false});
+ assert.deepEqual(v.bindings,[]);
  assert.equal(v.enters,0);assert.equal(v.writes,0);assert.equal(v.signOut,1);
  assert.equal(v.tab.getItem(KEY),null);
 });

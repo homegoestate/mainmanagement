@@ -35,7 +35,7 @@ test('existing staff lookup does not write or replace id',async()=>{
 const LOGIN_SRC=fragment('async function getEmployee(name) {','function enterDashboard(');
 async function firebaseLogin({account='YATING',password='right-password',knownAccount=true,
   access={active:true,account:'YATING'},employee={name:'楊雅婷',isActive:true},auditDenied=false,keep=true}={}){
- const calls={order:[],signIn:[],signOut:0,ssoIn:[],ssoOut:0,persistence:[],updates:[],stored:[],enters:0};
+ const calls={order:[],signIn:[],signOut:0,ssoIn:[],ssoOut:0,persistence:[],updates:[],stored:[],bindings:[],enters:0};
  const fields={'login-user':{value:account},'login-pass':{value:password},'keep-login':{checked:keep},'login-feedback':{hidden:true,textContent:''}};
  const data={'loginIndex/yating':knownAccount?'yating@example.test':null,'access/uid-yating':access,
    'employees/YATING':employee,'users/YATING':{lastLoginAt:'earlier'}};
@@ -58,7 +58,9 @@ async function firebaseLogin({account='YATING',password='right-password',knownAc
   signInEmployeeSystem:async(email,pass,k)=>{calls.ssoIn.push([email,k]);},
   signOutEmployeeSystem:async()=>{calls.ssoOut++;},
   getDeviceType:()=>'desktop',sessionFromEmployee:(emp,source,acct)=>({name:emp.name,loginAccount:acct,source}),
-  storeSession:(s,k)=>{calls.stored.push([s,k]);},enterDashboard:()=>{calls.enters++;},
+  bindStudio:(user,session)=>{calls.order.push("bind");calls.bindings.push([user.uid,session]);},
+  storeSession:(s,k)=>{calls.order.push("store");calls.stored.push([s,k]);},
+  enterDashboard:()=>{calls.order.push("dashboard");calls.enters++;},
   showLoading:()=>{},alert:m=>{calls.alert=m;},currentAccess:null,console:{warn:()=>{}}
  });
  await ctx.login();
@@ -67,7 +69,11 @@ async function firebaseLogin({account='YATING',password='right-password',knownAc
 test('Firebase login: valid account, password, access and active employee enter once',async()=>{
  const v=await firebaseLogin();
  assert.deepEqual(v.signIn,['yating@example.test']);assert.equal(v.enters,1);assert.equal(v.stored.length,1);
- assert.equal(v.stored[0][1],true);assert.deepEqual(v.persistence,['local']);assert.equal(v.passField,'');
+ assert.equal(v.stored[0][1],true);
+ assert.deepEqual(v.order.slice(-3),['bind','store','dashboard']);
+ assert.equal(v.bindings.length,1);assert.equal(v.bindings[0][0],'uid-yating');
+ assert.equal(v.bindings[0][1],v.stored[0][0]);
+ assert.deepEqual(v.persistence,['local']);assert.equal(v.passField,'');
  assert.equal(v.feedback.hidden,true);assert.deepEqual(v.ssoIn,[['yating@example.test',true]]);assert.equal(v.signOut,0);
 });
 test('Firebase login: unknown account never reaches Firebase sign-in',async()=>{
@@ -82,6 +88,7 @@ test('Firebase login: wrong password gives the same generic message and writes n
 });
 test('Firebase login: missing access record signs out of both systems before any dashboard',async()=>{
  const v=await firebaseLogin({access:null});
+ assert.deepEqual(v.bindings,[]);
  assert.equal(v.enters,0);assert.equal(v.stored.length,0);assert.equal(v.signOut,1);assert.equal(v.ssoOut,1);
  assert.match(v.feedback.textContent,/沒有系統使用權限/);
 });
@@ -140,4 +147,37 @@ test('employee updates use merge semantics preserving original numeric ids',asyn
   });
   await ctx.saveEmployee();assert.equal(updates.length,1);
   assert.equal({...record,...updates[0].value}.id,321);
+});
+
+test('ERP links preserve workflow routes without putting employee or login fields in the URL',()=>{
+ const origin='https://homegoestate.github.io';
+ const ctx=sandbox(fragment('function sessionParams(url)','// Only the exact allocation launcher'),{
+   currentFrameItem:null,currentSession:{name:'synthetic',role:'synthetic-role',sessionId:'synthetic-session'},
+   URL,location:{origin},window:{location:{href:origin+'/mainmanagement/'}},sopPortal23:{hash:()=>''},jump9:true,openQueue6:false
+ });
+ for(const [module,p] of Object.entries({employee:'/Employee-management/',desk:'/case/desk.html',receipts:'/receipts/',quotation:'/quotation/',ai:'/market-ask/',fenping:'/mainmanagement/fenping/',loanEval:'/mainmanagement/loan-eval/'})){
+   const url=origin+p;ctx.currentFrameItem={module,url};
+   assert.equal(ctx.sessionParams(url),url);
+   assert.throws(()=>ctx.sessionParams('https://example.invalid/'));
+ }
+ ctx.currentFrameItem={module:'case'};assert.equal(ctx.sessionParams(''),origin+'/case/index.html?progress=1');
+ ctx.currentFrameItem={module:'officeGuide'};assert.equal(ctx.sessionParams(''),origin+'/case/index.html?hgTool9=guide');
+ ctx.currentFrameItem={module:'inherit'};assert.equal(ctx.sessionParams(''),origin+'/inherit/');
+});
+test('role or session payload is bound to the active allowed module and route',()=>{
+ const origin='https://homegoestate.github.io',sent=[];
+ const frame={contentWindow:{location:{search:''},postMessage(m,url){sent.push([JSON.parse(JSON.stringify(m.session)),url])}}};
+ const ctx=sandbox(fragment('function sendSessionToFrame()','window.loadPage = function'),{
+  currentFrameItem:null,currentSession:{name:'sample',role:'role',account:'hidden',sessionId:'private'},auth:{currentUser:{}},
+  $:()=>frame,canOpenItem:()=>true,erpFrameIs:()=>true,location:{origin,href:origin+'/'},URL,URLSearchParams
+ });
+ for(const [key,expected] of Object.entries({employee:null,desk:null,inherit:null,case:{name:'sample',role:'role'},ai:{name:'sample'},receipts:{},quotation:{},fenping:null,officeGuide:null})){
+  ctx.currentFrameItem={module:key,url:origin+'/module/'};
+  ctx.sendSessionToFrame();assert.deepEqual(sent.splice(0),expected?[[expected,origin]]:[]);
+ }
+ ctx.currentFrameItem={module:'case',url:origin+'/case/'};
+ frame.contentWindow.location.search='?hgTool9=feed';ctx.sendSessionToFrame();
+ frame.contentWindow.location.search='';ctx.erpFrameIs=()=>false;ctx.sendSessionToFrame();
+ ctx.erpFrameIs=()=>true;ctx.canOpenItem=()=>false;ctx.sendSessionToFrame();
+ assert.equal(sent.length,0);
 });
