@@ -552,6 +552,7 @@ let currentAccess = null;
 // The private studio uses its own sign-in. Keep this binding out of ERP session payloads.
 let studioBinding = null;
 function clearStudioBinding() {
+  window.HGBudget22?.clear();
   const prior = studioBinding;
   studioBinding = null;
   if (prior) {
@@ -1307,6 +1308,57 @@ function erpFrameIs(source, module, paths) {
   if (!source || !currentSession || currentFrameItem?.module !== module || frame?.contentWindow !== source || frame.style.display === 'none') return false;
   try { return source.location.origin === location.origin && paths.includes(source.location.pathname); } catch { return false; }
 }
+window.HGBudget22=(function mountOwnerLink(erp,publicKey){
+ const service='http://127.0.0.1:18742', b64=a=>btoa(String.fromCharCode(...new Uint8Array(a)));
+ const scope=(caller,emp)=>{
+   try{
+     const v=erp(caller),h=emp?.();
+     return !!(v&&h&&v.email&&v.email.toLowerCase()===h.email?.toLowerCase()&&h.uid&&v.uid)
+   }catch{return false}
+ };
+ let stop=null;
+ async function seal(data){
+   const api=crypto.subtle, enc=new TextEncoder(),iv=crypto.getRandomValues(new Uint8Array(12));
+   const pub=await api.importKey('spki',Uint8Array.from(atob(publicKey),v=>v.charCodeAt(0)),{name:'RSA-OAEP',hash:'SHA-256'},false,['encrypt']);
+   const key=await api.generateKey({name:'AES-GCM',length:256},true,['encrypt']);
+   const bytes=await api.encrypt({name:'AES-GCM',iv},key,enc.encode(JSON.stringify(data)));
+   const sealed=await api.encrypt({name:'RSA-OAEP'},pub,await api.exportKey('raw',key));
+   return {iv:b64(iv),key:b64(sealed),box:b64(bytes)};
+ }
+ function show(caller,emp,status){
+   if(!scope(caller,emp))return false;
+   const u=erp(caller), v=emp();stop?.();
+   const pop=window.open(service+'/open','_blank');
+   if(!pop){status('請允許這次開啟新視窗。');return false}
+   const binding=()=>scope(caller,emp)&&erp(caller)===u&&emp()===v;
+   let done=false,attempt=false,connected=false;
+   function send(kind,data={}){if(!pop.closed)pop.postMessage({kind,...data},service)}
+   function end(){
+      if(done)return;done=true;clearInterval(tick);clearTimeout(timeout);
+      window.removeEventListener('message',respond);window.removeEventListener('pagehide',end);
+      try{send('lock');pop.close()}catch{}
+      if(stop===end)stop=null
+   }
+   async function respond(e){
+      if(e.origin!==service||e.source!==pop||done||!binding())return;
+      const m=e.data;
+      if(m?.kind==='opened'){connected=true;clearTimeout(timeout);status('已在本機專用視窗開啟。離開管理後台會關閉試算。');return}
+      if(m?.kind==='denied'){status('未通過本機驗證。請從 ERP 重新登入並確認執行長權限。');end();return}
+      if(m?.kind!=='verify'||attempt||typeof m.challenge!=='string'||!/^[a-f0-9]{64}$/.test(m.challenge))return;
+      attempt=true;
+      try{
+        const [main,hr]=await Promise.all([u.getIdToken(),v.getIdToken()]);
+        const sealed=await seal({challenge:m.challenge,ts:Date.now(),main,hr});
+        if(!done&&binding())send('proof',{sealed});else end()
+      }catch{status('驗證失敗，請重新從工作入口登入。');end()}finally{attempt=false}
+   }
+   const tick=setInterval(()=>{if(pop.closed||!binding())return end();send('ping')},1800);
+   const timeout=setTimeout(()=>{if(!connected){status('找不到這台電腦的私人工具，請由執行長電腦啟動「本機損益」後重試。');end()}},16000);
+   window.addEventListener('message',respond);window.addEventListener('pagehide',end);
+   stop=end;status('正在核對兩個登入身分與這台電腦…');return true
+ }
+ return Object.freeze({scope,show,clear:()=>stop?.()});
+})(caller=>{if(!erpFrameIs(caller,"employee",["/Employee-management/","/Employee-management/index.html"])||!studioBinding||!studioEligible(currentSession)||studioBinding.session!==currentSession||!auth.currentUser||studioBinding.uid!==auth.currentUser.uid||studioBinding.account!==currentAccess?.account||!sameAccount(auth.currentUser,sharedEmployeeAuth().currentUser))return null;return auth.currentUser},"MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEApU94ZKx+2oA54McDd/CLJr8FrUitmbzXU5MzDXIyKmGg1xJfYjofWX6Bki5gIqwr0oqZy0S8fvJC8TZ5Rvh6W4k03faiOcOysKpystqGCVdLRDSH8UyPHnHpMDL/f578etOvkmvSOLSbqgguhU7ywcChyyGv8RtVC2ZkOQjqf7KXtVmCy6KWkUAZUFVXUL7Ifs7Nb8/fOISkYvBYjIa8qri9GfRF8cOt5nS1Nyra7GGWesPl6vnhvfYkJSK0bJMx1PNCe90MPR1z3rI8WrBjfnHeg65POmbvWFv74KNx+a8K/+Xny2QApDKQe7JKgxDh1pwbV7wCCMtQ704QAYKfYxO17mxYVIWXQBb5I0tUW6OVQIYjgJiI5qw9Xxw0uPAihxeLbWU1ebPlIztliuXM2dn5PVGvS02WXe2BR9/QVz2RDYDG0HJiXhp5iyUIACQuaic6ZhoVuXIfxMyjVu8ESzssRoSX82XiOZ4uT0yuQnNeIP54PrlVAHSNJjrS0vnJAgMBAAE=");
 const LAND_PATHS = ['/mainmanagement/land/', '/mainmanagement/land/index.html'];
 const LOAN_EVAL_PATHS = ['/mainmanagement/loan-eval/', '/mainmanagement/loan-eval/index.html'];
 window.addEventListener('message', event => {
