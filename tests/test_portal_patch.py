@@ -18,7 +18,14 @@ class PortalTests(unittest.TestCase):
   frag=self.s[self.s.index('const firebaseConfig = {'):self.s.index('const DASHBOARD_ITEMS = [')]
   # Re-baselined 2026-12-17 (Claude, 楊總指示): departed 呂蕙蓁 removed from default employees and alias map;
   # CASE_ROLES/canOpenItem added for role-based menus. Firebase config and role metadata unchanged.
-  self.assertEqual(hashlib.sha256(frag.encode()).hexdigest(),'88949705fdec4cf04cabfacd58b24eff5f4d58215201c3cc571c6b1e0d2b69a0')
+  # Preserve the original digest and separately pin the reviewed owner bindings and allocation gate.
+  start, stop = frag.index('// The private studio'), frag.index('const ERP_SESSION_KEY')
+  guard, end = frag.index('  if(item.module==="fenping")'), frag.index('  if (!item.roles)')
+  self.assertTrue(start < stop < guard < end)
+  access = frag[start:stop] + frag[guard:end]
+  self.assertEqual(hashlib.sha256(access.encode()).hexdigest(),'a14d9f311bda4e1851daec9a491fe2d445a21ce19ceab2fe68a3a309f47a0df4')
+  original = frag[:start] + '\n' + frag[stop:guard] + frag[end:]
+  self.assertEqual(hashlib.sha256(original.encode()).hexdigest(),'88949705fdec4cf04cabfacd58b24eff5f4d58215201c3cc571c6b1e0d2b69a0')
   self.assertIn('projectId: "mainmanagement-1f3d2"',frag)
   self.assertIn('["localhost", "127.0.0.1"].includes(location.hostname)',frag)
  def test_existing_brand_styling_exact(self):
