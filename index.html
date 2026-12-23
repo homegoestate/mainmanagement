@@ -388,7 +388,8 @@
             <span id="sharedStatus" role="status"></span>
           </form>
         </div>
-<div id="s23-intro"><div><b>第一次辦案？</b><span>用練習案走一次，從查重到存檔。</span></div><button type="button" id="s23-home" class="s-main">練習新增案件　→</button><button type="button" id="s23-rights">工作權限</button><button type="button" id="s23-help">回報問題</button></div>
+<style>#s23-intro>div{display:grid;gap:3px}#s23-intro b{color:#17455a}#s23-intro span{font-size:14px}#s23-intro button{padding:8px 13px}@media(max-width:560px){#s23-intro{display:grid;grid-template-columns:1fr 1fr;gap:7px}#s23-intro>div{grid-column:1/-1}#s23-intro button{font-size:14px;padding:8px 4px;min-height:44px}}</style>
+<div id="s23-intro"><div><b>第一天上班，先練一件小事</b><span>把散頁放回資料夾。用練習資料，做錯可以重來。</span></div><button type="button" id="s23-home" class="s-main">跟著做　→</button><button type="button" id="daily-list24">選日常練習</button><button type="button" id="s23-rights">工作權限</button><button type="button" id="s23-help">回報問題</button></div>
 <section id="due-home" class="dh8" hidden>
 <div class="dh8-head"><div><small>我的在辦案件　／　台北時間</small><h2>申報與登記提醒 <b id="due-count"></b></h2></div><button type="button" id="due-retry" hidden>重新連線</button></div>
 <div id="due-tabs" role="group" aria-label="選擇期限清單"></div>
@@ -1364,7 +1365,8 @@ const sopPortal23=(function linkedViews23(){
     focus=which;
     try{window.loadPage(byModule('officeGuide'))}finally{focus=''}
   }
-  $('s23-home').onclick=()=>enter('start');
+  $('s23-home').onclick=()=>enter('daily');
+  $('daily-list24').onclick=()=>enter('home');
   $('s23-rights').onclick=()=>enter('rights');
   $('s23-help').onclick=()=>enter('report');
   onAuthStateChanged(auth,()=>{if(active&&!isLive(active))close()});
