@@ -1,32 +1,44 @@
 {
   "schemaVersion": 2,
-  "fetchedAt": "2026-12-23T10:10:42.550154+00:00",
-  "status": "partial",
-  "feedsSucceeded": 9,
+  "fetchedAt": "2026-12-23T10:16:26.916957+00:00",
+  "status": "ok",
+  "feedsSucceeded": 26,
   "feedsChecked": 26,
-  "errors": [
-    "land: HTTPError HTTP Error 503: Service Unavailable",
-    "law: HTTPError HTTP Error 503: Service Unavailable",
-    "law: HTTPError HTTP Error 503: Service Unavailable",
-    "law: HTTPError HTTP Error 503: Service Unavailable",
-    "loan: HTTPError HTTP Error 503: Service Unavailable",
-    "loan: HTTPError HTTP Error 503: Service Unavailable",
-    "loan: HTTPError HTTP Error 503: Service Unavailable",
-    "market: HTTPError HTTP Error 503: Service Unavailable",
-    "market: HTTPError HTTP Error 503: Service Unavailable",
-    "tax: HTTPError HTTP Error 503: Service Unavailable",
-    "tax: HTTPError HTTP Error 503: Service Unavailable",
-    "tax: HTTPError HTTP Error 503: Service Unavailable",
-    "tax: HTTPError HTTP Error 503: Service Unavailable",
-    "tax: HTTPError HTTP Error 503: Service Unavailable",
-    "tax: HTTPError HTTP Error 503: Service Unavailable",
-    "tax: HTTPError HTTP Error 503: Service Unavailable",
-    "tax: HTTPError HTTP Error 503: Service Unavailable"
-  ],
+  "errors": [],
   "fetchedItems": 200,
   "total": 200,
-  "latestPublishedAt": "2026-12-23T09:54:41+00:00",
+  "latestPublishedAt": "2026-12-23T10:09:00+00:00",
   "items": [
+    {
+      "title": "創茂生技獲選經濟部「2026 AI 轉型百強」 - 東森新聞",
+      "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5JMzhCWVFfRnktbDZmU19tRUxqZDJYY3VITmg0ZUVINlRzMkxBaVhkbWlBNnBRTWZQOTBCRXpSNU0zWWp4eDg4UVA5dFlpLTN5MjhjcA?oc=5",
+      "date": "2026-12-23T10:09:00+00:00",
+      "source": "東森新聞",
+      "sourceUrl": "https://news.ebc.net.tw",
+      "categories": [
+        "ai"
+      ]
+    },
+    {
+      "title": "台南不動產防詐再升級！推雙地政士制度 稅籍、地籍異動通知一次申辦 - 蕃新聞",
+      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5abE51dGp5V1d5YVR5ckwwX3FLMUtNRzRwZC1KX2NHU05FaWwwZW9RUE9FZGhHRjdxOG9xVzlaaElqSFlxSi1iLU1WYkVUaWt0eVE?oc=5",
+      "date": "2026-12-23T10:00:16+00:00",
+      "source": "蕃新聞",
+      "sourceUrl": "https://n.yam.com",
+      "categories": [
+        "law"
+      ]
+    },
+    {
+      "title": "台南不動產防詐再升級！推雙地政士制度 稅籍、地籍異動通知一次申辦 - LIFE 生活網",
+      "link": "https://news.google.com/rss/articles/CBMijwNBVV95cUxQcjNQdnZzZ2xET2kxRHloQzhjRkhLS2RYQWprUFoyd3FXYWFmcnBaSXBVdVNndWtHTE1TQUJhQzFSc2NDZ1J6UXZFZlRidWtsQUx5eUl5OTAzQk8zY01hVmFvb1FzRmw2QWp3ODlWNjVNVklBb1pCNENqZS1ZWTlLTmFYWGRUdTBta2s5ZjZlTExzWS1DSm93dlhEbm1ObTQ5eEdyVE5BYlNVb0RkVWFpUjB2eFllLUp4OU9EMzhqeFBMcUY2TnV5TVdmYnhhRUVjcUdoNXVudVhaYTRMQ0ROYlpMbWRhY0NmN0J3NzloWS1sM1BwOUZ1Sk9fMHJmSjVqbHFWWjk5eFZoUFE1WEZ3Y3JQVXFBZjMyTl9LM0RTZ2h1ZjFmUXBKS1BIMHFPMlZrWk84UUxEd2htV2ZRblR6aGN3NmtDMm9VQVFCR3dwZHRhZF93ZDNYa3ZWUHp0a1A1TW9kNjY5U002Y2FTVUVybHhoOVRvdTNMUGdNQlpaT19Bd2RDN3RsWnFQalBxa1E?oc=5",
+      "date": "2026-12-23T10:00:16+00:00",
+      "source": "LIFE 生活網",
+      "sourceUrl": "https://life.tw",
+      "categories": [
+        "law"
+      ]
+    },
     {
       "title": "土銀深耕信託成果亮眼 專業實力再度獲獎肯定 - 土地銀行",
       "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNVVJyRUJCY3BoWWMxYTRvM0R0LS1QWkFKVFlrY3hQQkFCU3lwVUVuZnZSSldPa3VjQ0NuTUcwa0ZWNmhEMTdCRjZJWHVybDRiMm5DRU5XXzdvQ09YR0dVWG9pVktYZGF3S3dsZHpXbk9CUjNQdVdTZEp3TW11TkxLQk83NnV1aDQ?oc=5",
@@ -1905,36 +1917,6 @@
       "date": "2026-12-22T11:37:24+00:00",
       "source": "FXStreet",
       "sourceUrl": "https://www.fxstreet.hk",
-      "categories": [
-        "finance"
-      ]
-    },
-    {
-      "title": "遭質疑壓抑匯率、不贊同主權基金央行駁：與事實不符| 產經 - 中央社 CNA",
-      "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1kTEd3QXhlNFhTeklsRTl5Nl9aT21PV2dNS1pLNVBBNDFUSVJWX0htQWJOUHZ5NFYzclhfRlREYVJGZldhMDdaS1BmaERCVkVGV3ktaWR4U2h2TzNiUWc?oc=5",
-      "date": "2026-12-22T11:31:00+00:00",
-      "source": "中央社 CNA",
-      "sourceUrl": "https://www.cna.com.tw",
-      "categories": [
-        "finance"
-      ]
-    },
-    {
-      "title": "「青安2.0末班車」開走了11月新增房貸金額驟降- 金融 - 工商時報",
-      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5KejZtNVRld0h6Wnc3UDVKTEIzSFBXT3ZnZEg4OWNQaWJ2MVdncWtCbldkZjZpMGg2Ui0tNGJ5MWxKRTV0dC1yX19yaUF2X1BZM3ZLWWdqZkpPRmlaYjlN?oc=5",
-      "date": "2026-12-22T11:30:00+00:00",
-      "source": "工商時報",
-      "sourceUrl": "https://www.ctee.com.tw",
-      "categories": [
-        "loan"
-      ]
-    },
-    {
-      "title": "學者批匯率釀「台灣病」 央行搬出25年數據反駁：兩項指控均與事實不符 - BigGo 財經",
-      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBmeW54TjdWSVozWk45MDhPcmdDWmdlTFpFRzhTVXlvV1M4aVYyYWR6b1RiU2t5Mnd4bVhpRXFNTzFIWXVsZHZwcUh6WmlvaGgxRnlYOTZmZGZER2dTWVQtUDVzOE84WkxJNHQzM01aNnhFd1JpMU15SktB?oc=5",
-      "date": "2026-12-22T11:25:00+00:00",
-      "source": "BigGo 財經",
-      "sourceUrl": "https://finance.biggo.com.tw",
       "categories": [
         "finance"
       ]
