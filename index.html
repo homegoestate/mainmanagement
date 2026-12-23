@@ -1365,6 +1365,29 @@ const sopPortal23=(function linkedViews23(){
     focus=which;
     try{window.loadPage(byModule('officeGuide'))}finally{focus=''}
   }
+  (function focusPractice(){
+   const frame=document.getElementById('content-frame');
+   let observer;
+   frame.addEventListener('load',()=>{
+     observer?.disconnect();
+     observer=null;
+     try{
+       const doc=frame.contentDocument;
+       const related=document.getElementById('s23-related');
+       if(!doc?.body||currentFrameItem?.module!=='officeGuide'||!related||doc.location.origin!==location.origin||doc.location.pathname!=='/case/index.html')return;
+       const bar=related.parentElement;
+       const reset=()=>{observer?.disconnect();if(related.isConnected)bar.style.display='flex'};
+       const check=()=>{
+         if(!related.isConnected||currentFrameItem?.module!=='officeGuide'||frame.contentDocument!==doc)return;
+         const study=!!doc.querySelector('#s23-coach[open]');
+         bar.style.display=study?'none':'flex'
+       };
+       observer=new MutationObserver(check);
+       observer.observe(doc.body,{subtree:true,childList:true,attributes:true,attributeFilter:['open']});
+       doc.defaultView.addEventListener('pagehide',reset,{once:true});check();
+     }catch{observer?.disconnect()}
+   });
+})();
   $('s23-home').onclick=()=>enter('daily');
   $('daily-list24').onclick=()=>enter('home');
   $('s23-rights').onclick=()=>enter('rights');
