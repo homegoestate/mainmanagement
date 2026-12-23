@@ -1367,6 +1367,7 @@ const sopPortal23=(function linkedViews23(){
   }
   (function focusPractice(){
    const frame=document.getElementById('content-frame');
+   if(typeof frame?.addEventListener!=='function'||typeof MutationObserver!=='function')return;
    let observer;
    frame.addEventListener('load',()=>{
      observer?.disconnect();
