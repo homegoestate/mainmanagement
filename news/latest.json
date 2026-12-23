@@ -1,14 +1,42 @@
 {
   "schemaVersion": 2,
-  "fetchedAt": "2026-12-23T10:03:12.253129+00:00",
-  "status": "ok",
-  "feedsSucceeded": 26,
+  "fetchedAt": "2026-12-23T10:10:42.550154+00:00",
+  "status": "partial",
+  "feedsSucceeded": 9,
   "feedsChecked": 26,
-  "errors": [],
+  "errors": [
+    "land: HTTPError HTTP Error 503: Service Unavailable",
+    "law: HTTPError HTTP Error 503: Service Unavailable",
+    "law: HTTPError HTTP Error 503: Service Unavailable",
+    "law: HTTPError HTTP Error 503: Service Unavailable",
+    "loan: HTTPError HTTP Error 503: Service Unavailable",
+    "loan: HTTPError HTTP Error 503: Service Unavailable",
+    "loan: HTTPError HTTP Error 503: Service Unavailable",
+    "market: HTTPError HTTP Error 503: Service Unavailable",
+    "market: HTTPError HTTP Error 503: Service Unavailable",
+    "tax: HTTPError HTTP Error 503: Service Unavailable",
+    "tax: HTTPError HTTP Error 503: Service Unavailable",
+    "tax: HTTPError HTTP Error 503: Service Unavailable",
+    "tax: HTTPError HTTP Error 503: Service Unavailable",
+    "tax: HTTPError HTTP Error 503: Service Unavailable",
+    "tax: HTTPError HTTP Error 503: Service Unavailable",
+    "tax: HTTPError HTTP Error 503: Service Unavailable",
+    "tax: HTTPError HTTP Error 503: Service Unavailable"
+  ],
   "fetchedItems": 200,
   "total": 200,
-  "latestPublishedAt": "2026-12-23T09:48:03+00:00",
+  "latestPublishedAt": "2026-12-23T09:54:41+00:00",
   "items": [
+    {
+      "title": "土銀深耕信託成果亮眼 專業實力再度獲獎肯定 - 土地銀行",
+      "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNVVJyRUJCY3BoWWMxYTRvM0R0LS1QWkFKVFlrY3hQQkFCU3lwVUVuZnZSSldPa3VjQ0NuTUcwa0ZWNmhEMTdCRjZJWHVybDRiMm5DRU5XXzdvQ09YR0dVWG9pVktYZGF3S3dsZHpXbk9CUjNQdVdTZEp3TW11TkxLQk83NnV1aDQ?oc=5",
+      "date": "2026-12-23T09:54:41+00:00",
+      "source": "土地銀行",
+      "sourceUrl": "https://www.landbank.com.tw",
+      "categories": [
+        "inherit"
+      ]
+    },
     {
       "title": "AI攻擊工具幾分鐘奪權限 資安專家：速度極快但未創新手法 - 商傳媒 - SUN MEDIA",
       "link": "https://news.google.com/rss/articles/CBMilgNBVV95cUxPUzgxZ3VHVkhiY2J3ZUFfcE51WndVX1NNM1o1N01RUnlvQWtWWTVzY2RCaFZwSFh1VHN2TFlVRHVac3FNR0tnNTdnY2NIWHk1S3BrYTZwQWswbmpHRnVVQy12R3dWcHZYX1RTR2kwS2FaalB3Q2psTDIxTzFYM1U1bmdyOWx0M3pWN2hCbUw0SUk3U2FNYWpzUE9FZmRYMlF4bEotRkNzMk9LeTVJcVdUV3FmUkZub3pHODktc1B2Y2l2R1EzVVlhM2pRTERmWExrZS1xZVc5eFdxUU5PdVpVUk1nRGMxRzhGZnBua0dzcXFlbTdhUmJzanY0N2dKZ29uczBJSzB0YnhvSW9relpndnJjZ3BxQnpJVXo4S2JzaWlSclhnV0RjMU9RQ25mLWw0MnBHOEpjcGlZcEJ1SGdMejU3ek9MTWVJQlpvcUNLYUxFQTMxOWg0aWRUVWFHUEFSWGZYUWU3MDhDaDJFME83S0FwdUpIWWVfWFpqSzNoQmpFcWU4WjdYNGlTNllvTVluX21CdlVB?oc=5",
@@ -87,6 +115,16 @@
       "sourceUrl": "https://newsdaily.tw",
       "categories": [
         "law"
+      ]
+    },
+    {
+      "title": "名律師淪受刑人！幫「台版地面師」詐孤老遺產1.4億元蔡鴻燊判25年定讞| 太報 - LINE TODAY",
+      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5odklUYS1IVmtUTWs1OEJFdWZ4QkpWQnVyOXpDek5IZEpIdWhsSWJGdTE1ZDM0SmdmR1dzQy05MHc5ZEZKVVhmd3ZZQzVYTlBkMDZBeE1R?oc=5",
+      "date": "2026-12-23T09:16:52+00:00",
+      "source": "LINE TODAY",
+      "sourceUrl": "https://today.line.me",
+      "categories": [
+        "inherit"
       ]
     },
     {
@@ -177,16 +215,6 @@
       "sourceUrl": "https://news.pchome.com.tw",
       "categories": [
         "loan"
-      ]
-    },
-    {
-      "title": "名律師淪受刑人！幫「台版地面師」詐孤老遺產1.4億元蔡鴻燊判25年定讞| 太報 - LINE TODAY",
-      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5odklUYS1IVmtUTWs1OEJFdWZ4QkpWQnVyOXpDek5IZEpIdWhsSWJGdTE1ZDM0SmdmR1dzQy05MHc5ZEZKVVhmd3ZZQzVYTlBkMDZBeE1R?oc=5",
-      "date": "2026-12-23T08:59:46+00:00",
-      "source": "LINE TODAY",
-      "sourceUrl": "https://today.line.me",
-      "categories": [
-        "inherit"
       ]
     },
     {
@@ -287,6 +315,16 @@
       "sourceUrl": "https://news.pchome.com.tw",
       "categories": [
         "loan"
+      ]
+    },
+    {
+      "title": "「台版地面師」盜領1.4億獨居者遺產律師蔡鴻燊判關25年定讞| 法律前線| 社會 - UDN",
+      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5kRzhJa1h6ZkZuQTJvVTU5OVd5dWJMR01hZmx5aHFQd3BUc0xzS1A2TU43NHlEeXFJU2hTdkhRaTloS1NIYnQwZTNjbVlZSnREMVRjXzJkYjI3VlRXdDk5Tmk0dkI5d2h5ZDhaM2l1RnpOTU5o?oc=5",
+      "date": "2026-12-23T08:08:39+00:00",
+      "source": "UDN",
+      "sourceUrl": "https://udn.com",
+      "categories": [
+        "inherit"
       ]
     },
     {
@@ -1892,33 +1930,13 @@
       ]
     },
     {
-      "title": "學者批匯率政策釀「台灣病」 央行火速反擊：說法與事實不符 - BigGo 財經",
+      "title": "學者批匯率釀「台灣病」 央行搬出25年數據反駁：兩項指控均與事實不符 - BigGo 財經",
       "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBmeW54TjdWSVozWk45MDhPcmdDWmdlTFpFRzhTVXlvV1M4aVYyYWR6b1RiU2t5Mnd4bVhpRXFNTzFIWXVsZHZwcUh6WmlvaGgxRnlYOTZmZGZER2dTWVQtUDVzOE84WkxJNHQzM01aNnhFd1JpMU15SktB?oc=5",
       "date": "2026-12-22T11:25:00+00:00",
       "source": "BigGo 財經",
       "sourceUrl": "https://finance.biggo.com.tw",
       "categories": [
         "finance"
-      ]
-    },
-    {
-      "title": "青安2.0撥款潮落幕 11月新增房貸量縮、利率近18年新高 - 經濟日報",
-      "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxON3JxNUdsU0otOFluTEhhZGNuM0ZUSTM0bjdxT3VGbFRBaGwwaVp2VjdHQ0ZNY1NMOVpaeDV2RWNLcW01OG40Y3NqQXhZaUJaenFqSWRkSFE1WXNrMmZlR2Z5QWpuSko4NnEzZExsdnNsUDM3Rkw4dzE0Nm1RVS13StIBX0FVX3lxTE1XUlBoeFowMHhMUnZMS1RBZTlCMUo3Wm01Y09Xdk14bm1nRloyUlVyUVpkX19TakxKWU1LZHRMUmRCQlFsdTE0eDhhSDZzUnd2UExjbzgxUGd5QU56eDh3?oc=5",
-      "date": "2026-12-22T11:18:30+00:00",
-      "source": "經濟日報",
-      "sourceUrl": "https://money.udn.com",
-      "categories": [
-        "loan"
-      ]
-    },
-    {
-      "title": "新青安占比降 5大銀行新承作房貸利率創近18年新高 - Yahoo新聞",
-      "link": "https://news.google.com/rss/articles/CBMi1AJBVV95cUxOZnRFeW8zT3VPZ3hKbDVHLXNCRDhkVi1qU0kwZzFrbWt3WS02X0ZoQlhwQ2pLdDFNc0FsRHZaNlExYU1WaXNlb0xtd1c3b2d4enRyQk9yaDFEYXJDbThiZE5CY0lNbXN5ZUN0enNraWw0dnd4clliajBoWFFsOUM0dWk1OXFrY19CRmtCREd4QUlCcGdoTEFKcWk4cmlFWURMOHZPSXZqOWg3SlQ4dWZCNmU1N2E4ZVBMWGc3MnpKYnNvaW83U0RSTkJ6eUxYNHpUVUNpWXd5Z05RR25KTWZjUXBlLUdJOU5DMmUyVl8ybW5tSVFpRE9WczEybmNaWWl4S3dnUHlRQV9uejNPZnF4NDlUUWVEazVxWnAzbWppRkZYeG9nMWY5MWdnR0ozRzVRamZKWTVHWVFjczR2Vk50bFRraXRMYzhmb2dEd3FwWm52TGFJ?oc=5",
-      "date": "2026-12-22T11:18:01+00:00",
-      "source": "Yahoo新聞",
-      "sourceUrl": "https://tw.news.yahoo.com",
-      "categories": [
-        "loan"
       ]
     },
     {
