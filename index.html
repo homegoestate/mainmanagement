@@ -695,7 +695,8 @@ let currentSession = null;
 
 // CEO field desk. Static Pages contains no office plan, price, media or application body.
 const officeField23 = (() => {
-  const folder='officeDesignERP/v1/studio171/', digest='b8cb70125bac902ea0016f423c81ff5f0fcf563881fac02cc2d53fdffa6f1c6c', deep='#office-design';
+  const folder='officeDesignERP/v1/studio20/', digest='6205c385bbeb97de494ab030cf6142fe380617a010973ee71226882df3516955', pics='officeDesignERP/v1/studioPics/', deep='#office-design';
+  const tool={folder:'officeDesignERP/v1/studio171/',digest:'b8cb70125bac902ea0016f423c81ff5f0fcf563881fac02cc2d53fdffa6f1c6c'};
   let gate=null,active=null;
 
   const sessionOK=b=>!!b&&studioBinding===b&&auth.currentUser?.uid===b.uid&&b.session===currentSession&&
@@ -717,7 +718,7 @@ const officeField23 = (() => {
     li.dataset.officeField='';a.href=deep;a.innerHTML=symbol+' 裝修工作室';a.onclick=e=>{e.preventDefault();open()};li.append(a);
     nav.insertBefore(li,nav.querySelector('#admin-link'));
     const card=document.createElement('button');card.type='button';card.dataset.app='officeDesign';card.className='dashboard-card';
-    card.innerHTML='<span class="entry-symbol">'+symbol+'</span><span class="entry-arrow"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span><span class="entry-name">裝修工作室</span><span class="entry-desc">拍照、錄影、尺寸與預算</span>';
+    card.innerHTML='<span class="entry-symbol">'+symbol+'</span><span class="entry-arrow"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span><span class="entry-name">裝修工作室</span><span class="entry-desc">3D 效果圖、預算與補量</span>';
     card.onclick=open;grid.append(card)
   }
   function watch(){
@@ -763,20 +764,38 @@ const officeField23 = (() => {
     document.body.append(shell);document.body.style.overflow='hidden';
     const close=shell.querySelector('button');close.onclick=()=>{if(!x.frame||x.frame.hidden){if(!x.frame||confirm('離開會清除本次暫存，確定返回 ERP？'))leave();return}x.frame.contentWindow.postMessage({kind:'HG_OFFICE_CLOSE_1'},'*')};close.focus();
     x.timer=setTimeout(()=>{if(active===x&&!x.frame)x.status.textContent='暫時無法載入。請確認網路，返回 ERP 重試。'},18000);
+    await load(x,g,folder,digest);
+  }
+  async function load(x,g,from,sum){
     try{
-      const data=(await get(ref(db,folder+'app'))).val();
+      const data=(await get(ref(db,from+'app'))).val();
       if(typeof data!=='string'||data.length>5000000)throw Error();
       const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(data));
       if(active!==x||gate!==g||!ok())return;
-      if(Array.from(new Uint8Array(bytes),n=>n.toString(16).padStart(2,'0')).join('')!==digest||!g.live)throw Error();
+      if(Array.from(new Uint8Array(bytes),n=>n.toString(16).padStart(2,'0')).join('')!==sum||!g.live)throw Error();
       const iframe=x.frame=document.createElement('iframe');iframe.title='裝修現勘與預算';
       iframe.setAttribute('sandbox','allow-scripts allow-modals allow-downloads allow-popups allow-popups-to-escape-sandbox');
       iframe.referrerPolicy='no-referrer';iframe.style.cssText='width:100%;min-height:0;flex:1;display:block;border:none;background:#f5f4ee';
-      iframe.srcdoc=data;shell.append(iframe);x.status.hidden=true;clearTimeout(x.timer);
+      iframe.srcdoc=data;x.shell.append(iframe);x.status.hidden=true;clearTimeout(x.timer);
     }catch{if(active===x)x.status.textContent='未能取得已驗證的工作室。請返回 ERP，確認登入與網路後重試。'}
   }
   window.addEventListener('message',ev=>{if(!active?.frame||ev.source!==active.frame.contentWindow||ev.origin!=='null'||ev.data?.kind!=='HG_OFFICE_LEAVE_1')return;
     if(!ev.data.changed||confirm('尚未另存的修改與暫看影像會清除。確定回到 ERP？'))leave()});
+  // The isolated page may only ask for its own images, one small saved note on this device, or the earlier field tool.
+  window.addEventListener('message',async ev=>{
+    const x=active,g=gate,m=ev.data;if(!x?.frame||x.tool||ev.source!==x.frame.contentWindow||ev.origin!=='null'||!ok())return;
+    const say=v=>{if(active===x&&!x.tool&&ok())x.frame.contentWindow.postMessage(v,'*')},key='hgOfficeStudio:'+g.binding.uid;
+    if(m?.kind==='HG_OFFICE_ASSET_1'&&/^[a-z0-9_]{2,24}$/.test(m.name)){
+      let data=null;try{data=(await get(ref(db,pics+m.name))).val()}catch{}
+      say({kind:m.kind,name:m.name,data:typeof data==='string'?data:null});
+    }else if(m?.kind==='HG_OFFICE_LOAD_1'){
+      let data=null;try{data=localStorage.getItem(key)}catch{}say({kind:m.kind,data});
+    }else if(m?.kind==='HG_OFFICE_SAVE_1'){
+      let done=false;if(typeof m.data==='string'&&m.data.length<=300000)try{localStorage.setItem(key,m.data);done=true}catch{}say({kind:m.kind,ok:done});
+    }else if(m?.kind==='HG_OFFICE_TOOL_1'){
+      x.tool=true;x.frame.remove();x.frame=null;x.status.hidden=false;x.status.textContent='正在開啟現場工具…';await load(x,g,tool.folder,tool.digest);
+    }
+  });
   window.addEventListener('hashchange',()=>{if(location.hash===deep&&ok())open()});
   window.addEventListener('pagehide',()=>reset());
   window.addEventListener('pageshow',e=>{if(e.persisted&&studioBinding)watch()});
