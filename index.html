@@ -3253,7 +3253,12 @@ window.landMobile26=(()=>{
      }catch{}
     }
     open.sort((x,y)=>y.at-x.at);for(const v of open.splice(KEEP))await drop(v.id).catch(()=>{});
-    return {seed,open,drop,
+    // The web edition of December 16 to 22 kept its cases in this browser, under this same address. No other screen can show them any more.
+    const mark=await read(own+'old'), passed=new Set(mark?await unseal(mark,own+'old').catch(()=>[]):[]);
+    const left=(k,id)=>{let all=[];try{all=rows(localStorage.getItem(k))}catch{}const have=new Set(rows(seed[k]).map(v=>v[id]));return all.filter(v=>typeof v[id]==='string'&&!have.has(v[id])&&!passed.has(v[id]))};
+    const old={cases:left('hg-yield-cases-v1','id'),questions:left('hg-land-questions-v1','asked')};
+    return {seed,open,drop,old,
+     pass:async ids=>{for(const x of ids)passed.add(x);const r=await seal([...passed],own+'old');await io('readwrite',s=>s.put(r,own+'old'))},
      hold:(id,until)=>navigator.locks?.request('hgMobileLand26/'+forms+id,{ifAvailable:true},()=>until)?.catch(()=>{}),
      save:v=>alone(async()=>{const all=join(await saved(),v);if(!valid(all))throw Error();const r=await seal(all,uid);await io('readwrite',s=>s.put(r,own+'draft'))}),
      put:async(id,y)=>{const r=await seal({at:Date.now(),y},forms+id);await io('readwrite',s=>s.put({id,...r},forms+id))},
@@ -3279,6 +3284,10 @@ window.landMobile26=(()=>{
    if(d.flush){send();p.postMessage({flushed:true})}
    if(d.away){send();spot=field()||spot}
    if(d.back)for(const ms of [0,60,200,500,1000])setTimeout(()=>{if(spot?.isConnected&&document.activeElement===document.body)spot.focus({preventScroll:true})},ms);
+   if(d.old)(async()=>{   // through the tool's own backup import, which checks and recalculates every case
+    go(9);await hgImport({files:[new File([d.old],'old.json')]});if(!/^新增/.test(document.getElementById('hgBackupMsg')?.textContent||''))throw 0;
+    p.postMessage({brought:[...hgRead(hgKeys.cases).map(v=>v.id),...hgRead(hgKeys.questions).map(v=>v.asked)]});
+   })().catch(()=>p.postMessage({oldFailed:true}));
    if(d.put)try{send();yDirty=false;ySwap(d.put,'已接回上次還沒存檔的試算，請記得儲存。');p.postMessage({took:d.id});yDirty=true;last='';send()}catch{p.postMessage({failed:d.id})}
   };
   parent.postMessage({kind:'HG_PORT27'},home,[c.port2]);
@@ -3373,7 +3382,16 @@ window.landMobile26=(()=>{
     }).catch(()=>{a.busy=false;say('自動暫存失敗，離開前請先儲存或匯出。')});
    };
    const offer=()=>{
-    const d=local.open[0];if(!d||!a.port)return note('');
+    if(!a.port)return note('');
+    const {cases,questions}=local.old;
+    if(!a.later&&cases.length+questions.length){
+     const days=[...cases.map(v=>v.saved),...questions.map(v=>v.asked)].map(s=>new Date(s)).filter(d=>+d).sort((x,y)=>x-y).map(d=>d.toLocaleDateString('zh-TW',{month:'numeric',day:'numeric'})),first=days[0],last=days.at(-1);
+     note('這個瀏覽器還留著以前網頁版的 '+[cases.length&&cases.length+' 筆試算',questions.length&&questions.length+' 筆提問'].filter(Boolean).join('、')+(first?'（'+(first===last?first:first+' 到 '+last)+'）':'')+'。'+(cases.length?'帶進來後會照現在的算法重算，請再核一次銷坪和損益。':''),
+      ['帶進來',()=>{note('');a.port.postMessage({old:JSON.stringify({type:'homego-land-backup',version:1,cases,questions})})},true],
+      ['下次再說',()=>{a.later=true;offer()}]);
+     a.offering=true;return;
+    }
+    const d=local.open[0];if(!d)return note('');
     const name=String(d.y.title||d.y.lot25||'').trim().slice(0,24)||'未命名',at=new Date(d.at).toLocaleString('zh-TW',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false});
     note('上次有一份還沒存檔的試算「'+name+'」（'+at+'）',
      ['接續填寫',()=>{note('');a.port.postMessage({put:d.y,id:d.id})},true],
@@ -3384,6 +3402,11 @@ window.landMobile26=(()=>{
     const d=e.data||{};if(!live(a)||a.ended)return;
     if(d.touched)a.touched=true;
     if(d.took){a.sid=d.took;a.hold(d.took);local.open=local.open.filter(v=>v.id!==d.took)}
+    if(d.brought){
+     const have=new Set(d.brought),{cases,questions}=local.old,out=[...cases.map(v=>v.id),...questions.map(v=>v.asked)].filter(x=>!have.has(x));local.old={cases:[],questions:[]};
+     if(out.length){pending=pending.then(()=>local.pass(out)).catch(()=>{});note('其中 '+out.length+' 筆沒有帶入（欄位和現在不合，或已滿 100 筆），原資料仍留在這個瀏覽器。',['知道了',()=>offer()])}else offer();
+    }
+    if(d.oldFailed){a.later=true;note('暫時帶不進來，原資料仍留在這個瀏覽器，下次開啟會再問一次。',['知道了',()=>offer()])}
     if(d.failed)note('這份試算暫時接不回來，內容仍加密保留。',['知道了',()=>note('')]);
     if(d.form===null)keep(null);
     else if(typeof d.form==='string'){let y;try{y=JSON.parse(d.form)}catch{}if(isForm(y)){a.touched=true;if(a.offering)note('');keep(y)}}
