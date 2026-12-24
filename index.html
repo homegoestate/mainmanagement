@@ -1262,7 +1262,7 @@ const entryHints = {
   "desk": "申請書、公契",
   "receipts": "開立與查詢收據",
   "quotation": "服務報價、折扣",
-  "land": "執行長專用 · 在指定電腦開啟",
+  "land": "執行長專用 · 電腦手機都能開",
   "inherit": "繼承文件、稅務",
   "fenping": "正式分坪 · 建物、車位、持分",
   "oshaTainan": "職災、工地紀錄"
@@ -1691,7 +1691,7 @@ const ownerLand23=(function mountOwnerLink(erp,publicKey){
    let done=false,attempt=false,connected=false;
    function send(kind,data={}){if(!pop.closed)pop.postMessage({kind,...data},service)}
    function end(){
-      if(done)return;done=true;clearInterval(tick);clearTimeout(timeout);
+      if(done)return;done=true;clearInterval(tick);clearTimeout(timeout);pulse?.terminate();if(url)URL.revokeObjectURL(url);
       window.removeEventListener('message',respond);window.removeEventListener('pagehide',end);
       try{send('lock');pop.close()}catch{}
       if(stop===end)stop=null
@@ -1699,18 +1699,20 @@ const ownerLand23=(function mountOwnerLink(erp,publicKey){
    async function respond(e){
       if(e.origin!==service||e.source!==pop||done||!binding())return;
       const m=e.data;
-      if(m?.kind==='opened'){connected=true;clearTimeout(timeout);status('已在本機專用視窗開啟。離開 ERP 或登出會關閉試算。');return}
+      if(m?.kind==='opened'){clearTimeout(timeout);if(!connected){connected=true;status('已在本機專用視窗開啟。離開 ERP 或登出會關閉試算。')}return}
       if(m?.kind==='denied'){status('未通過本機驗證。請從 ERP 重新登入並確認執行長權限。');end();return}
       if(m?.kind!=='verify'||attempt||typeof m.challenge!=='string'||!/^[a-f0-9]{64}$/.test(m.challenge))return;
-      attempt=true;
+      attempt=true;clearTimeout(timeout);if(!connected)timeout=setTimeout(()=>{status('電腦版驗證逾時，請再按一次，或直接使用目前的畫面。');end()},20000);
       try{
         const [main,hr]=await Promise.all([u.getIdToken(),v.getIdToken()]);
         const sealed=await seal({challenge:m.challenge,ts:Date.now(),main,hr});
         if(!done&&binding())send('proof',{sealed});else end()
       }catch{status('驗證失敗，請重新從工作入口登入。');end()}finally{attempt=false}
    }
-   const tick=setInterval(()=>{if(pop.closed||!binding())return end();send('ping')},1800);
-   const timeout=setTimeout(()=>{if(!connected){status('找不到這台電腦的私人工具，請由執行長電腦啟動「執行長土地評估」後重試。');end()}},16000);
+   // Chrome slows the timers of a hidden window until the pop-up gives up on it. A worker keeps the beat.
+   const beat=()=>{if(done)return;if(pop.closed||!binding())return end();send('ping')},tick=setInterval(beat,1800);
+   let pulse,url;try{url=URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),1800)'],{type:'text/javascript'}));pulse=new Worker(url);pulse.onmessage=beat}catch{}
+   let timeout=setTimeout(()=>{status('電腦版沒有啟動。目前這個畫面就能完整試算；要用電腦版，請先在指定電腦按兩下「啟動執行長土地評估」，黑色視窗保持開著，再按一次。');end()},6000);
    window.addEventListener('message',respond);window.addEventListener('pagehide',end);
    stop=end;status('正在核對執行長身分與指定電腦…');return true
  }
@@ -1808,23 +1810,9 @@ function sendSessionToFrame() {
 window.loadPage = function(idx, el) {
   if (idx !== -1 && !canOpenItem(DASHBOARD_ITEMS[idx])) { alert("您的職位沒有開啟這個系統的權限，如需使用請聯絡楊翊晟。"); return; }
   if(DASHBOARD_ITEMS[idx]?.module==='land'){
-    const mobile=typeof navigator!=='undefined'&&(/(iPhone|iPad|iPod|Android|Mobile)/i.test(navigator.userAgent) ||
-      (/Mac/i.test(navigator.platform)&&navigator.maxTouchPoints>1) ||
-      window.matchMedia?.('(pointer:coarse)').matches || !/Windows NT/i.test(navigator.userAgent));
-    if(mobile){
-      if(window.innerWidth<=768&&$('sidebar').classList.contains('active'))toggleSidebar();
-      return window.landMobile26.open();
-    }
-    const show=msg=>{
-      let n=document.getElementById('land23-status');
-      if(!n){n=document.createElement('div');n.setAttribute('role','status');n.id='land23-status';n.style.cssText='position:fixed;inset:auto 4vw 5vh;z-index:2147483647;background:#102e43;color:white;padding:14px;border-radius:12px;font:16px/1.6 system-ui';document.body.append(n)}
-      n.textContent=msg+'　';const close=document.createElement('button');close.type='button';close.textContent='關閉提示';close.style.cssText='padding:5px 10px;color:#123641;background:white;border-radius:6px;border:0';close.onclick=()=>n.remove();
-      const here=document.createElement('button');here.type='button';here.textContent='改在 ERP 內開啟';here.style.cssText=close.style.cssText+';margin:4px 9px;min-height:44px';here.onclick=()=>{n.remove();window.landMobile26.open()};n.append(here,close);
-      clearTimeout(n.timeout);n.timeout=setTimeout(()=>n.remove(),12000);
-    };
-    if(!ownerLand23.scope(window,()=>sharedEmployeeAuth().currentUser))show('請從 ERP 重新登入，同時核對員工身分。');
-    else ownerLand23.show(window,()=>sharedEmployeeAuth().currentUser,show);
-    if(window.innerWidth<=768&&$('sidebar').classList.contains('active'))toggleSidebar();return;
+    // Every device opens the tool inside the ERP. The separate window on the office computer is a button in its header.
+    if(window.innerWidth<=768&&$('sidebar').classList.contains('active'))toggleSidebar();
+    return window.landMobile26.open();
   }
   if (DASHBOARD_ITEMS[idx]?.module === "hgStudio") {
     // Private Sites must open top-level. Do not pass ERP identity, tokens or referrer.
@@ -3200,19 +3188,28 @@ setInterval(()=>{if(!document.hidden&&frame9){if(clock9!==taipei9()&&rows9)paint
 
 
 
-// Mobile client and practice directory. No restricted models or case data in this file.
+// Land evaluation runs inside the ERP on phones and computers alike. No restricted models or case data in this file.
 window.landMobile26=(()=>{
  'use strict';
  const ver={"sha256":"774088931261e3a362fd431e680068ef49a4df0c3093fad7a2509e97f6379f60","path":"landMobileERP/v26/r774088931261e/"}, item=DASHBOARD_ITEMS.find(x=>x.module==='land');
+ const gate='landMobileERP/v26/release/', OFFLINE=10000, AWAY=120000, KEEP=10;
  const allowed=()=>!!auth.currentUser&&!!currentSession&&currentAccess?.active===true&&canOpenItem(item);
  const keys=['hg-land-v1','hg-yield-cases-v1','hg-land-questions-v1'];
  const valid=v=>v&&typeof v==='object'&&!Array.isArray(v)&&Object.entries(v).every(([k,s])=>keys.includes(k)&&typeof s==='string')&&JSON.stringify(v).length<=4000000;
- const bytes=s=>new TextEncoder().encode(s);
+ const isForm=v=>!!v&&typeof v==='object'&&!Array.isArray(v)&&Object.values(v).every(x=>typeof x==='string'||Number.isSafeInteger(x))&&JSON.stringify(v).length<=60000;
+ const rows=s=>{try{const v=JSON.parse(s||'[]');return Array.isArray(v)?v.filter(x=>x&&typeof x==='object'):[]}catch{return []}};
+ const bytes=s=>new TextEncoder().encode(s), sleep=ms=>new Promise(r=>setTimeout(r,ms));
  let active=null, pending=Promise.resolve();
  function close(){
    const a=active;if(!a)return;active=null;
-   a.stops.forEach(off=>off());a.frame.remove();a.dialog.close();a.dialog.remove();document.documentElement.style.overflow=a.scroll;
+   a.stops.forEach(off=>off());a.port?.close();a.frame.remove();a.dialog.close();a.dialog.remove();document.documentElement.style.overflow=a.scroll;
    if(a.oldFocus?.isConnected)a.oldFocus.focus({preventScroll:true});
+ }
+ // Leaving on purpose: collect the last keystrokes first, then close.
+ async function leave(){
+   const a=active;if(!a||a.leaving)return;
+   if(a.touched&&a.port&&!a.ended){a.leaving=true;await Promise.race([new Promise(r=>{a.flushed=r;a.port.postMessage({flush:true})}),sleep(400)])}
+   if(active===a)close();
  }
  function live(a){return active===a&&a.user===auth.currentUser&&a.session===currentSession&&allowed()}
  async function storage(uid){
@@ -3220,75 +3217,204 @@ window.landMobile26=(()=>{
      const r=indexedDB.open('hgMobileLand26',1);r.onupgradeneeded=()=>r.result.createObjectStore('vault');
      r.onsuccess=()=>res(r.result);r.onerror=r.onblocked=()=>rej(Error());
    });
-   const io=(k,v,add=false)=>new Promise((res,rej)=>{
-     const tx=vault.transaction('vault',v===undefined?'readonly':'readwrite'),s=tx.objectStore('vault');
-     const key=uid+'/'+k;const r=v===undefined?s.get(key):add?s.add(v,key):s.put(v,key);
-     tx.oncomplete=()=>res(r.result);tx.onabort=tx.onerror=()=>rej(Error());
-   });
+   const io=(mode,fn)=>new Promise((res,rej)=>{const tx=vault.transaction('vault',mode),r=fn(tx.objectStore('vault'));tx.oncomplete=()=>res(r.result);tx.onabort=tx.onerror=()=>rej(Error())});
+   const read=k=>io('readonly',s=>s.get(k)), own=uid+'/', forms=own+'form/';
    try{
-    let key=await io('key');
+    let key=await read(own+'key');
     if(!key){
-     if(await io('draft'))throw Error();
+     if(await read(own+'draft'))throw Error();
      key=await crypto.subtle.generateKey({name:'AES-GCM',length:256},false,['encrypt','decrypt']);
-     try{await io('key',key,true)}catch{key=await io('key');if(!key)throw Error()}
+     try{await io('readwrite',s=>s.add(key,own+'key'))}catch{key=await read(own+'key');if(!key)throw Error()}
     }
-    const params=iv=>({name:'AES-GCM',iv,additionalData:bytes(uid)});
-    const draft=await io('draft');
-    const seed=draft?JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt(params(draft.iv),key,draft.body))):{};
-    if(!valid(seed))throw Error();
-    return {seed,save:async v=>{const iv=crypto.getRandomValues(new Uint8Array(12)),body=await crypto.subtle.encrypt(params(iv),key,bytes(JSON.stringify(v)));await io('draft',{iv,body})},end:()=>vault.close()};
+    // Each record is sealed together with its own name, so one can never stand in for another.
+    const params=(iv,name)=>({name:'AES-GCM',iv,additionalData:bytes(name)});
+    const seal=async(v,name)=>{const iv=crypto.getRandomValues(new Uint8Array(12));return {iv,body:await crypto.subtle.encrypt(params(iv,name),key,bytes(JSON.stringify(v)))}};
+    const unseal=async(r,name)=>JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt(params(r.iv,name),key,r.body)));
+    const saved=async()=>{const r=await read(own+'draft'),v=r?await unseal(r,uid):{};if(!valid(v))throw Error();return v};
+    const alone=fn=>navigator.locks?navigator.locks.request('hgMobileLand26/'+uid,fn):fn();
+    // Another ERP window may have saved since this one opened: add to its cases, never replace them.
+    const join=(old,now)=>{
+     const out={...now};
+     for(const [k,id] of [['hg-yield-cases-v1','id'],['hg-land-questions-v1','asked']]){
+      const mine=rows(now[k]),have=new Set(mine.map(v=>v[id])),more=rows(old[k]).filter(v=>!have.has(v[id]));
+      if(more.length)out[k]=JSON.stringify([...mine,...more].sort((x,y)=>String(y.saved||y.asked).localeCompare(String(x.saved||x.asked))).slice(0,100));
+     }
+     return out;
+    };
+    const drop=id=>io('readwrite',s=>s.delete(forms+id));
+    const busy=new Set(((await navigator.locks?.query?.())?.held||[]).map(l=>l.name));   // forms being edited in another ERP window right now
+    const seed=await saved(), done=new Set(rows(seed['hg-yield-cases-v1']).map(v=>JSON.stringify(v.inputs))), open=[];
+    for(const r of await io('readonly',s=>s.getAll(IDBKeyRange.bound(forms,forms+'\uffff')))){
+     if(busy.has('hgMobileLand26/'+forms+r.id))continue;
+     try{
+      const v=await unseal(r,forms+r.id);
+      if(!isForm(v.y)||!Number.isFinite(v.at))continue;
+      if(done.has(JSON.stringify(v.y)))await drop(r.id);else open.push({id:r.id,at:v.at,y:v.y});
+     }catch{}
+    }
+    open.sort((x,y)=>y.at-x.at);for(const v of open.splice(KEEP))await drop(v.id).catch(()=>{});
+    return {seed,open,drop,
+     hold:(id,until)=>navigator.locks?.request('hgMobileLand26/'+forms+id,{ifAvailable:true},()=>until)?.catch(()=>{}),
+     save:v=>alone(async()=>{const all=join(await saved(),v);if(!valid(all))throw Error();const r=await seal(all,uid);await io('readwrite',s=>s.put(r,own+'draft'))}),
+     put:async(id,y)=>{const r=await seal({at:Date.now(),y},forms+id);await io('readwrite',s=>s.put({id,...r},forms+id))},
+     end:()=>vault.close()};
    }catch(e){vault.close();throw e}
+ }
+ // Runs inside the sandboxed tool. It hands the unsaved form to this page, puts it back on request, and keeps the cursor in its field.
+ function bridge(home){
+  const c=new MessageChannel(),p=c.port1;let last='',had=false,touched=false,timer,spot;
+  const now=()=>{try{return yDirty&&y?JSON.stringify(y):''}catch{return ''}};
+  const field=()=>{const e=document.activeElement;return /^(INPUT|TEXTAREA|SELECT)$/.test(e?.tagName)?e:null};
+  const send=()=>{
+   const s=now();
+   if(s){clearTimeout(timer);timer=0;if(s!==last){last=s;had=true;p.postMessage({form:s})}}
+   else if(had&&!timer)timer=setTimeout(()=>{timer=0;if(!now()){had=false;last='';p.postMessage({form:null})}},300);
+  };
+  for(const k of ['input','change','click','keyup'])addEventListener(k,()=>{if(!touched&&k==='input'){touched=true;p.postMessage({touched})}setTimeout(send)},true);
+  addEventListener('click',e=>{const l=e.target.closest?.('a[href]');if(l&&l.target!=='_blank'&&l.href.startsWith(home+'/mainmanagement/')){e.preventDefault();e.stopPropagation();p.postMessage({leave:true})}},true);   // its own ERP link means: back to the ERP around it
+  for(const k of ['focusin','click','keyup'])addEventListener(k,()=>{spot=field()},true);   // the browser can drop the cursor before 'away' arrives
+  setInterval(send,1500);
+  p.onmessage=e=>{
+   const d=e.data;
+   if(d.flush){send();p.postMessage({flushed:true})}
+   if(d.away){send();spot=field()||spot}
+   if(d.back)for(const ms of [0,60,200,500,1000])setTimeout(()=>{if(spot?.isConnected&&document.activeElement===document.body)spot.focus({preventScroll:true})},ms);
+   if(d.put)try{send();yDirty=false;ySwap(d.put,'已接回上次還沒存檔的試算，請記得儲存。');p.postMessage({took:d.id});yDirty=true;last='';send()}catch{p.postMessage({failed:d.id})}
+  };
+  parent.postMessage({kind:'HG_PORT27'},home,[c.port2]);
  }
  async function open(){
   if(!allowed())return;close();
   const dialog=document.createElement('dialog');dialog.id='land-mobile26';dialog.setAttribute('aria-label','土地效益評估');
   dialog.style.cssText='position:fixed;inset:0;margin:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;border:0;padding:0;display:flex;flex-direction:column;background:#f3f7fa;overflow:hidden;color:#193649;box-sizing:border-box';
-  dialog.innerHTML='<div style="background:#123549;padding:calc(7px + env(safe-area-inset-top)) 12px 7px;color:white;display:flex;align-items:center;gap:8px;font:14px/1.45 system-ui"><div style="flex:1;min-width:0"><b>土地效益評估</b><div role="status" style="font-size:12px;color:#fbf5ce">正在核對使用資格與版本…</div></div><button hidden type="button" style="color:white;border:1px solid #84acab;border-radius:8px;min-height:44px;padding:10px;background:#204757">重試</button><button type="button" style="font-weight:600;background:white;color:#143947;min-height:44px;padding:10px 14px;border-radius:8px;border:none">回 ERP</button></div>';
-  const [retry,back]=dialog.querySelectorAll('button'),msg=dialog.querySelector('[role=status]'),frame=document.createElement('iframe');
-  const a=active={user:auth.currentUser,session:currentSession,stops:[],dialog,frame,scroll:document.documentElement.style.overflow,oldFocus:document.activeElement};
+  const quiet='color:white;border:1px solid #84acab;border-radius:8px;min-height:44px;padding:10px;background:#204757';
+  dialog.innerHTML='<div style="background:#123549;padding:calc(7px + env(safe-area-inset-top)) 12px 7px;color:white;display:flex;align-items:center;gap:8px;font:14px/1.45 system-ui"><div style="flex:1;min-width:0"><b>土地效益評估</b><div role="status" style="font-size:12px;color:#fbf5ce">正在核對使用資格與版本…</div></div><button hidden type="button" style="'+quiet+'">重試</button><button hidden type="button" title="在指定電腦另開視窗，行情每天更新" style="'+quiet+'">改用電腦版</button><button type="button" style="font-weight:600;background:white;color:#143947;min-height:44px;padding:10px 14px;border-radius:8px;border:none">回 ERP</button></div>'+
+   '<div data-bar style="display:none;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 12px;background:#fff6dc;color:#3d3212;border-bottom:1px solid #e6d59b;font:15px/1.5 system-ui"></div>'+
+   '<div data-stage style="position:relative;flex:1 1 0;min-height:0;display:flex"><div data-cover style="position:absolute;inset:0;z-index:1;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;background:#f3f7fa;color:#193649;font:17px/1.8 system-ui"></div></div>';
+  const [retry,pc,back]=dialog.querySelectorAll('button'),msg=dialog.querySelector('[role=status]'),bar=dialog.querySelector('[data-bar]'),stage=dialog.querySelector('[data-stage]'),cover=dialog.querySelector('[data-cover]'),frame=document.createElement('iframe');
+  const a=active={user:auth.currentUser,session:currentSession,stops:[],dialog,frame,scroll:document.documentElement.style.overflow,oldFocus:document.activeElement,sid:crypto.randomUUID(),next:new Map(),veil:'正在開啟土地效益評估…',turn:0};
   const listen=(t,k,f)=>{t.addEventListener(k,f);a.stops.push(()=>t.removeEventListener(k,f))};
-  document.body.append(dialog);document.documentElement.style.overflow='hidden';dialog.showModal();back.onclick=close;retry.onclick=open;
-  dialog.oncancel=e=>{e.preventDefault();close()};
-  function fail(s){
-   if(active!==a)return;frame.remove();a.ended=true;msg.textContent=s;retry.hidden=false;
+  const say=s=>{if(active===a)msg.textContent=s};
+  const paint=()=>{
+   const off=!!a.veil||document.hidden,was=frame.style.visibility==='hidden';
+   if(off&&!was){a.typing=document.activeElement===frame;a.port?.postMessage({away:true})}
+   cover.textContent=a.veil;cover.style.display=a.veil?'flex':'none';frame.style.visibility=off?'hidden':'visible';
+   if(!off&&was&&a.typing){frame.focus({preventScroll:true});a.port?.postMessage({back:true})}
+  };
+  const veil=s=>{if(active===a){a.veil=s;paint()}};
+  // One line under the header, for an unsaved form or for the separate computer window.
+  const note=(text,...acts)=>{
+   if(active!==a)return;a.offering=false;bar.replaceChildren();bar.style.display=text?'flex':'none';if(!text)return;
+   const s=document.createElement('span');s.style.cssText='flex:1 1 240px;min-width:0';s.textContent=text;const g=document.createElement('span');g.style.cssText='display:flex;flex-wrap:wrap;gap:8px';bar.append(s,g);
+   for(const [label,fn,main] of acts){const b=document.createElement('button');b.type='button';b.textContent=label;b.style.cssText='min-height:44px;padding:10px 14px;border-radius:8px;font:inherit;'+(main?'border:0;background:#123549;color:white;font-weight:600':'border:1px solid #8aa4b3;background:white;color:#143947');b.onclick=fn;g.append(b)}
+  };
+  document.body.append(dialog);document.documentElement.style.overflow='hidden';paint();dialog.showModal();back.onclick=leave;retry.onclick=open;
+  dialog.oncancel=e=>{e.preventDefault();leave()};dialog.onclose=()=>{if(active===a)close()};
+  function fail(s,network=false){
+   if(active!==a||a.ended)return;a.ended=true;a.again=network&&!a.on;a.port?.close();frame.remove();note('');say(s);veil(s+(a.again?'連上後會自動重新開啟。':''));retry.hidden=false;pc.hidden=true;
   }
-  let timer=setTimeout(()=>fail('網路逾時，請重新連線後再試。'),25000);a.stops.push(()=>clearTimeout(timer));
+  const timer=setTimeout(()=>fail('網路逾時，請重新連線後再試。',true),25000);a.stops.push(()=>clearTimeout(timer));
   const check=()=>{if(active===a&&!live(a))close()};
   const guard=setInterval(check,1200);a.stops.push(()=>clearInterval(guard));
+  // One fresh answer from the server proves that login, permission and release are still good. Until then the tool stays covered, not closed.
+  const recheck=async()=>{
+   const turn=++a.turn,mine=()=>active===a&&!a.ended&&turn===a.turn&&a.on;
+   while(mine()){
+    let ok=false;
+    try{ok=await Promise.race([get(ref(db,gate+'sha256')).then(()=>true),sleep(8000)])}
+    catch(e){if(mine()&&/denied/i.test(e?.message))return fail('讀取中斷，請確認登入狀態與權限。')}
+    if(!mine())return;
+    if(ok===true&&a.enabled&&live(a)){veil('');say('內容都還在，可以繼續。');return}
+    await sleep(2500);
+   }
+  };
   try{
    listen(window,'pagehide',close);
-   let hiddenAt=0;listen(document,'visibilitychange',()=>{if(document.hidden){hiddenAt=Date.now();frame.style.visibility='hidden'}else{if(hiddenAt&&Date.now()-hiddenAt>120000)return close();check();frame.style.visibility='visible'}});
-   let connected=false,enabled=false;
+   listen(document,'visibilitychange',()=>{
+    if(document.hidden)a.away=Date.now();
+    else{check();if(active!==a)return;if(a.shown&&!a.ended&&Date.now()-a.away>AWAY){veil('正在重新核對登入，馬上回到原畫面…');recheck()}}
+    paint();
+   });
    const watch=(path,fn)=>{const off=onValue(ref(db,path),s=>{if(active===a)fn(s.val())},()=>{if(active===a)fail('讀取中斷，請確認登入狀態與權限。')});if(active===a)a.stops.push(off);else off()};
-   watch('.info/connected',v=>{if(!v&&connected)fail('網路已中斷，請連線後再開啟。');if(v===true)connected=true});
-   watch('landMobileERP/v26/release/enabled',v=>{enabled=v===true;if(v!==true)fail('此版本已停用，請回 ERP。')});
-   const src=await get(ref(db,ver.path+'app')).then(s=>s.val());if(!live(a)||a.ended)return;
-   for(let i=0;i<80&&(!connected||!enabled);i++){await new Promise(r=>setTimeout(r,80));if(!live(a)||a.ended)return}
-   if(!enabled||!connected)throw Error();
+   watch('.info/connected',v=>{
+    const was=a.on;a.on=v===true;clearTimeout(a.lost);
+    if(a.on){if(a.ended&&a.again)open();else if(a.shown&&was===false)recheck()}
+    else if(a.shown&&was&&!a.ended){say('網路不穩，正在重新連線…');a.lost=setTimeout(()=>{if(!a.on&&!a.ended)veil('網路中斷，正在重新連線。剛才填的內容都還在，連上後會自動回到原畫面。')},OFFLINE)}
+   });
+   a.stops.push(()=>clearTimeout(a.lost));
+   watch(gate+'enabled',v=>{a.enabled=v===true;if(v!==true)fail('此版本已停用，請回 ERP。')});
+   const ok=()=>live(a)&&!a.ended;let src;
+   for(;;){
+    try{src=(await get(ref(db,ver.path+'app'))).val();break}
+    catch(e){if(!ok())return;if(/denied/i.test(e?.message))throw e;say('網路連線較慢，正在重試…');await sleep(1500)}
+    if(!ok())return;
+   }
+   while(ok()&&!(a.on&&a.enabled))await sleep(80);
+   if(!ok())return;
    if(typeof src!=='string'||src.length>2000000)throw Error();
    const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes(src))),x=>x.toString(16).padStart(2,'0')).join('');
    if(digest!==ver.sha256)throw Error('integrity');
    await pending.catch(()=>{});let local;
    try{local=await storage(a.user.uid)}catch{}
-   if(!live(a)||a.ended){local?.end();return}
-   if(local)a.stops.push(()=>pending.finally(local.end).catch(()=>{}));
-   msg.textContent=local?'存檔僅限本機此瀏覽器，與電腦分開。':'本機儲存不可用，僅供暫時計算，離開後不保留。';
+   if(!ok()){local?.end();return}
+   if(local){a.stops.push(()=>pending.finally(local.end).catch(()=>{}));const until=new Promise(r=>a.stops.push(r));a.hold=id=>local.hold(id,until);a.hold(a.sid)}
+   a.calm='內容會自動暫存；存檔只在這個瀏覽器。';say(local?a.calm:'本機儲存不可用，僅供暫時計算，離開後不保留。');
    frame.title='土地開發、坪效與試算報告';frame.setAttribute('sandbox','allow-scripts allow-downloads allow-popups allow-popups-to-escape-sandbox allow-modals');
-   frame.referrerPolicy='no-referrer';frame.style.cssText='display:block;position:static;flex:1 1 0;width:100%;min-height:0;border:0;padding-bottom:env(safe-area-inset-bottom);box-sizing:border-box;background:white';
+   frame.referrerPolicy='no-referrer';frame.style.cssText='display:block;position:static;flex:1 1 0;width:100%;height:100%;min-height:0;border:0;padding-bottom:env(safe-area-inset-bottom);box-sizing:border-box;background:white';
+   // Unsaved input: one sealed record per sitting, so a new form never overwrites an older one that is still waiting.
+   const keep=y=>{
+    a.next.set(a.sid,y);if(a.busy)return;a.busy=true;
+    pending=pending.then(async()=>{
+     while(a.next.size){
+      const [id,v]=a.next.entries().next().value;a.next.delete(id);a.kept=!!v&&!a.filed?.has(JSON.stringify(v));   // a message that arrives after its own save is not unsaved
+      if(a.kept)await local.put(id,v);else if(!a.unsaved)await local.drop(id);
+     }
+     a.busy=false;if(a.kept)say('還沒存檔的內容已自動暫存 '+new Date().toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit',hour12:false}));else if(!a.unsaved)say(a.calm);
+    }).catch(()=>{a.busy=false;say('自動暫存失敗，離開前請先儲存或匯出。')});
+   };
+   const offer=()=>{
+    const d=local.open[0];if(!d||!a.port)return note('');
+    const name=String(d.y.title||d.y.lot25||'').trim().slice(0,24)||'未命名',at=new Date(d.at).toLocaleString('zh-TW',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false});
+    note('上次有一份還沒存檔的試算「'+name+'」（'+at+'）',
+     ['接續填寫',()=>{note('');a.port.postMessage({put:d.y,id:d.id})},true],
+     ['刪掉這份',()=>{local.open.shift();pending=pending.then(()=>local.drop(d.id)).catch(()=>{});offer()}]);
+    a.offering=true;
+   };
+   const onPort=e=>{
+    const d=e.data||{};if(!live(a)||a.ended)return;
+    if(d.touched)a.touched=true;
+    if(d.took){a.sid=d.took;a.hold(d.took);local.open=local.open.filter(v=>v.id!==d.took)}
+    if(d.failed)note('這份試算暫時接不回來，內容仍加密保留。',['知道了',()=>note('')]);
+    if(d.form===null)keep(null);
+    else if(typeof d.form==='string'){let y;try{y=JSON.parse(d.form)}catch{}if(isForm(y)){a.touched=true;if(a.offering)note('');keep(y)}}
+    if(d.flushed)a.flushed?.();
+    if(d.leave)leave();
+   };
    listen(window,'message',async e=>{
     if(!live(a)||a.ended||e.source!==frame.contentWindow||e.origin!=='null')return;
     const {kind,n,k,body}=e.data||{};
-    if(kind==='HG_GEO26'&&Number.isSafeInteger(n)&&typeof k==='string'&&/^[a-zA-Z0-9_]{1,96}$/.test(k)){
+    if(kind==='HG_PORT27'){
+      if(!a.port&&local&&e.ports[0]){a.port=e.ports[0];a.port.onmessage=onPort;offer()}
+    }else if(kind==='HG_GEO26'&&Number.isSafeInteger(n)&&typeof k==='string'&&/^[a-zA-Z0-9_]{1,96}$/.test(k)){
       let v=null;try{v=(await get(ref(db,ver.path+'geo/'+k))).val()}catch{}
       if(live(a)&&!a.ended)frame.contentWindow?.postMessage({kind:'HG_REPLY26',n,v:typeof v==='string'?v:null},'*');
     }else if(kind==='cache23'){
-      if(!valid(body)||!local){msg.textContent='未能儲存。請先匯出或列印，再關閉。';return}
-      msg.textContent='正在儲存至本機…';
-      pending=pending.then(()=>local.save(body)).then(()=>{if(live(a)&&!a.ended)msg.textContent='已加密保存在此瀏覽器，與電腦分開。'},()=>{if(live(a)&&!a.ended)msg.textContent='本機儲存失敗，請先匯出或列印。'});
+      if(!valid(body)||!local){say('未能儲存。請先匯出或列印，再關閉。');return}
+      say('正在儲存至本機…');
+      pending=pending.then(()=>local.save(body)).then(()=>{a.unsaved=false;a.filed=new Set(rows(body['hg-yield-cases-v1']).map(v=>JSON.stringify(v.inputs)));a.calm='已加密保存在這個瀏覽器，不會同步到其他裝置。';navigator.storage?.persist?.().catch(()=>{});if(!a.ended)say(a.calm)},()=>{a.unsaved=true;if(!a.ended)say('本機儲存失敗，請先匯出或列印。')});
     }
    });
-   frame.srcdoc=src.replace('__HOME_CACHE23__',()=>JSON.stringify(local?.seed||{}).replaceAll('<','\\u003c'));
-   dialog.append(frame);clearTimeout(timer);
+   const html=src.replace('__HOME_CACHE23__',()=>JSON.stringify(local?.seed||{}).replaceAll('<','\\u003c')),cut=html.lastIndexOf('</body>');
+   frame.srcdoc=cut<0?html:html.slice(0,cut)+'<script>('+bridge+')('+JSON.stringify(location.origin)+')<\/script>'+html.slice(cut);
+   stage.append(frame);a.shown=true;veil('');frame.focus({preventScroll:true});clearTimeout(timer);
+   // The separate window on the office computer refreshes prices daily and still holds its own older cases.
+   if(/Windows NT/i.test(navigator.userAgent)&&!window.matchMedia?.('(pointer:coarse)').matches){
+    pc.hidden=false;
+    pc.onclick=()=>{
+     const staff=()=>sharedEmployeeAuth().currentUser,tell=s=>note(s,['知道了',()=>note('')]);
+     if(ownerLand23.scope(window,staff))ownerLand23.show(window,staff,tell);else tell('要用電腦版，請先登出再重新登入 ERP，同時核對員工身分。目前這個畫面不受影響。');
+    };
+   }
   }catch(e){clearTimeout(timer);fail(e.message==='integrity'?'版本檢查失敗，請重新整理 ERP。':'無法載入。請檢查網路，並確認以有權限的帳號登入。')}
  }
  return Object.freeze({open,close});

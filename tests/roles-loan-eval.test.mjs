@@ -101,7 +101,7 @@ test('職位與銀行條件只回給 ERP 內容框裡指定路徑的本站頁面
 });
 
 test('土地效益評估與剪輯只允許完成身分綁定的執行長，舊網址不載入試算', () => {
-  assert.match(land, /限執行長本人從指定電腦登入 ERP 後開啟/);
+  assert.match(land, /限執行長本人登入 ERP 後/);
   assert.match(land, /href="\/mainmanagement\/"/);
   assert.doesNotMatch(land, /<script\b|<iframe\b|<form\b|http-equiv\s*=\s*["']?refresh|Y_PAGES|yieldAllowed|localStorage|indexedDB/i);
   for (const role of ['STAFF', 'OPS', 'ACCOUNTING', 'SENIOR', 'MANAGER']) {
@@ -132,11 +132,18 @@ test('土地效益評估與剪輯只允許完成身分綁定的執行長，舊�
   assert.match(grid.innerHTML, /data-app="land"/);
   assert.match(grid.innerHTML, /data-app="hgStudio"/);
   assert.equal(ctx.landGate.scope({}, () => ctx.employee.currentUser), false, 'other window');
+  // 2026-12-24：電腦也直接在 ERP 內開啟，不再等本機服務；電腦版改成試算畫面右上角的按鈕。
+  let inside = 0;
+  ctx.window.landMobile26 = { open() { inside++; }, close() {} };
+  ctx.window.loadPage(ctx.index('land'));
+  assert.equal(inside, 1, 'opens inside the ERP');
+  assert.deepEqual(ctx.opens, [], 'no pop-up to the local service');
+  const staff = () => ctx.employee.currentUser;
   ctx.employee.currentUser.email = 'different@example.invalid';
-  ctx.window.loadPage(ctx.index('land'));
-  assert.deepEqual(ctx.opens, [], 'different employee login');
+  assert.equal(ctx.landGate.show(ctx.window, staff, () => {}), false, 'different employee login');
+  assert.deepEqual(ctx.opens, []);
   ctx.employee.currentUser.email = 'SAMPLE@example.invalid';
-  ctx.window.loadPage(ctx.index('land'));
+  assert.equal(ctx.landGate.show(ctx.window, staff, () => {}), true);
   assert.deepEqual(ctx.opens, ['http://127.0.0.1:18743/open']);
   ctx.watched.get('employees/synthetic-owner')({ val: () => ({ isActive: false, roleCode: 'CEO' }) });
   assert.equal(ctx.allowed('land'), false);
