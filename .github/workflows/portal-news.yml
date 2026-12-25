@@ -19,6 +19,12 @@ on:
       - 'tests/session-quota.test.mjs'
       - 'tests/device-identity-idb.test.mjs'
       - 'tests/original-full-feature.test.mjs'
+      - 'tests/roles-loan-eval.test.mjs'
+      - 'tests/mobile-erp.test.mjs'
+      - 'tests/member-gate.test.mjs'
+      - 'tests/osha-tainan.test.mjs'
+      - 'member-gate.js'
+      - 'land/index.html'
       - '.github/workflows/portal-news.yml'
   pull_request:
   workflow_dispatch:
@@ -41,7 +47,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: node --check login-check.mjs && node --check portal-news.mjs && node --test tests/news.test.mjs tests/news-entry.test.mjs tests/portal-runtime.test.mjs tests/original-full-feature.test.mjs tests/session-quota.test.mjs tests/device-identity-idb.test.mjs tests/roles-loan-eval.test.mjs
+      - run: node --check login-check.mjs && node --check portal-news.mjs && node --test tests/news.test.mjs tests/news-entry.test.mjs tests/portal-runtime.test.mjs tests/original-full-feature.test.mjs tests/session-quota.test.mjs tests/device-identity-idb.test.mjs tests/roles-loan-eval.test.mjs tests/mobile-erp.test.mjs tests/member-gate.test.mjs tests/osha-tainan.test.mjs
       - run: python tests/test_refresh_news.py
       - run: python tests/test_portal_patch.py && python tools/integrate_portal.py --check
   # 2026-11-17 Claude（楊總要求修復每日新聞）：新聞更新只依新聞自己的檢查，不再被 11/12 換登入後

@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>宏國地政｜易丞地政｜內部 ERP 總控制管理</title>
   <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" href="./icon-48.png">
+  <link rel="apple-touch-icon" href="./icon-192.png">
   <meta name="theme-color" content="#0f2e46">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
@@ -317,7 +319,7 @@
       <div class="checkbox-group"><input type="checkbox" id="keep-login" checked><label for="keep-login">保持登入<span>共用裝置請取消勾選</span></label></div>
       <button id="btnLogin" class="btn btn-primary btn-block">登入<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
       <div id="login-feedback" role="alert" hidden style="margin:12px 0 0;padding:11px 12px;border:1px solid #fbbf24;border-radius:12px;background:#fffbeb;color:#92400e;font-size:13px;line-height:1.65"></div>
-      <div id="login-help-hint" hidden style="margin:8px 0 0;font-size:13px;line-height:1.65;color:#475569">忘記密碼按「忘記密碼」；第一次使用或離職後回任，按「加入會員」。</div>
+      <div id="login-help-hint" hidden style="margin:8px 0 0;font-size:13px;line-height:1.65;color:#475569">忘記密碼，或手上有 8 位數開通碼，按「忘記密碼」。還沒有帳號，或離職後回任，按「加入會員」。</div>
       <div class="auth-pair"><button type="button" id="btnOpenForgot" class="btn btn-light">忘記密碼</button><button type="button" id="btnOpenJoin" class="btn btn-light">加入會員</button></div>
       <div id="join-status" class="hg-feedback ok" role="status" hidden></div>
       <!-- 2026-12-16 Claude：新聞新知中心改為 ERP 成員限定，登入後從首頁開啟 -->
@@ -397,6 +399,8 @@
 <div id="s23-intro"><div><b>第一天上班，先練一件小事</b><span>把散頁放回資料夾。用練習資料，做錯可以重來。</span></div><button type="button" id="s23-home" class="s-main">跟著做　→</button><button type="button" id="daily-list24">選日常練習</button><button type="button" id="how26">各系統怎麼用</button><button type="button" id="s23-rights">工作權限</button><button type="button" id="s23-help">回報問題</button></div>
 <section id="due-home" class="dh8" hidden>
 <div class="dh8-head"><div><small>我的在辦案件　／　台北時間</small><h2>申報與登記提醒 <b id="due-count"></b></h2></div><button type="button" id="due-retry" hidden>重新連線</button></div>
+<style>#due-state27{margin:10px 0 0;padding:10px 13px;border-radius:10px;background:#fff6df;color:#5b3f0e;font-size:15px;line-height:1.6;overflow-wrap:anywhere}#due-state27[hidden]{display:none}#due-state27 p{margin:0}#due-state27 p+p{margin-top:3px}#due-state27 button{margin-top:8px}</style>
+<div id="due-state27" role="status" aria-live="polite" hidden></div>
 <div id="due-tabs" role="group" aria-label="選擇期限清單"></div>
 <p id="due-note" role="status" aria-live="polite"></p><div id="due-list"></div></section>
 <section id="hg-review6" aria-label="案件管理黃紅案覆核" hidden>
@@ -425,10 +429,25 @@
             <div class="people-head"><h3 style="border:0;padding:0;margin:0"><i class="fa-solid fa-users-gear"></i> 人員與帳號</h3><div class="row-actions"><button type="button" class="btn btn-green" id="btnAddPerson"><i class="fa-solid fa-user-plus"></i> 新增同仁</button><button type="button" class="btn btn-light" id="btnReloadPeople"><i class="fa-solid fa-arrows-rotate"></i> 重新整理</button></div></div>
             <p class="small-muted" style="margin:6px 0 12px">同仁可以自己在登入頁「加入會員」，您按核准；也可以由您直接新增。密碼都由本人設定，您不會看到。</p>
             <div id="people-inbox"></div>
+            <style>
+            #rights27{padding:0;border:0;width:min(640px,96vw);max-height:min(860px,92dvh);color:#17344a}#rights27::backdrop{background:rgba(2,6,23,.62)}
+            #rights27 .modal-head h3{font-size:19px}#rights27 .modal-body{padding:16px 18px 20px;overscroll-behavior:contain}
+            .r27-who{font-weight:800;font-size:16px}.r27-data{margin:8px 0 4px;padding:9px 12px;border-radius:10px;background:#eef6f4;font-size:15px;line-height:1.6}.r27-data.warn{background:#fff6df;color:#5b3f0e}
+            .r27-group{margin:16px 0 4px;font-size:15px;color:#0f6b5f}.r27-group.view{color:#1e4f8a}.r27-group.no{color:#64748b}
+            .r27-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:10px 2px;border-top:1px solid #e5edf1}.r27-row b{font-size:16px}.r27-row span{grid-column:1;font-size:14.5px;line-height:1.6;color:#43596a}
+            .r27-row button{grid-column:2;grid-row:1/span 2;min-height:44px;padding:8px 13px;font-size:14px}.r27-row.here{background:#fff8e6;border-radius:10px;padding-inline:10px;margin-inline:-8px}
+            .r27-ask{margin-top:16px;padding-top:14px;border-top:1px solid #dbe5ea;font-size:15px;line-height:1.7}.r27-ask .row-actions{margin-top:10px}.r27-ask .btn{min-height:44px;font-size:14px;padding:9px 14px}
+            #rights27-check:empty{display:none}#rights27-check h4{margin:14px 0 8px;color:#9a3412}#rights27-check details{margin:8px 0;font-size:14px}#rights27-check summary{cursor:pointer;padding:6px 0;color:#475569;font-weight:700}
+            #rights27-box summary{cursor:pointer;font-size:18px;font-weight:800;color:var(--navy)}#rights27-box p{font-size:14px;line-height:1.7;color:#475569;margin:10px 0}#rights27-box table{min-width:760px}#rights27-box td,#rights27-box th{padding:9px 10px;text-align:center;white-space:nowrap}#rights27-box td:first-child,#rights27-box th:first-child{text-align:left;position:sticky;left:0;background:#fff;z-index:1}#rights27-box th:first-child{background:#f1f5f9}
+            .r27-use{color:#0f6b5f;font-weight:800}.r27-view{color:#1e4f8a;font-weight:800}.r27-try{color:#8a5a00;font-weight:700}.r27-no{color:#94a3b8}
+            #pm-rights27{margin:12px 0 0;font-size:14px;line-height:1.7}#pm-rights27[hidden]{display:none}#pm-rights27 div+div{margin-top:3px}
+            </style>
+            <div id="rights27-check"></div>
             <div id="people-status" class="small-muted" style="margin:8px 0"></div>
             <div id="people-list"></div>
           </div>
 
+          <details class="admin-section" id="rights27-box"><summary>各角色能用什麼</summary><div id="rights27-table"></div></details>
           <div id="legacy-people">
           <div class="admin-section">
             <h3><i class="fa-solid fa-user-plus"></i> 新增 / 修改人員</h3>
@@ -486,12 +505,14 @@
     </div>
   </div>
 
+<style>.hg27-list{margin:6px 0 8px;padding:0;list-style:none;font-size:14px;line-height:1.65}.hg27-list li{padding:3px 0;overflow-wrap:anywhere}.hg27-list b{display:inline-block;min-width:4.2em;color:#0f5c55}.hg27-list li:last-child b{color:#9a3412}</style>
   <div class="modal" id="personModal">
     <div class="modal-card" style="width:min(600px,96vw)">
       <div class="modal-head"><h3 id="pm-title"></h3><button class="btn btn-light" type="button" id="btnPmClose" aria-label="關閉"><i class="fa-solid fa-xmark"></i></button></div>
       <div class="modal-body">
         <div class="alert-box" id="pm-note"></div>
         <div id="pm-fields"></div>
+        <div id="pm-rights27" class="alert-box" role="status" aria-label="這個角色能用的功能" hidden></div>
         <section id="pm-chair26" class="alert-box" style="margin:12px 0 0" aria-label="董事長權限" hidden></section>
         <div id="pm-feedback" class="hg-feedback" role="alert" hidden></div>
         <div id="pm-actions"></div>
@@ -520,6 +541,8 @@
           <div id="sessionSummary" class="small-muted"></div>
           <button type="button" class="btn btn-light" id="btnRefreshSession">更新登入身份</button>
         </details>
+        <style>#check27{border-bottom:1px solid #e5eaf0;margin:0 0 14px;padding:0 0 14px}#check27-result{font-size:14px;line-height:1.7;margin-top:8px}#check27-result:empty{display:none}#check27-result p{margin:6px 0 0}.hg27-step b{color:#0f6b5f}.hg27-step.bad b{color:#9a3412}</style>
+        <div id="check27"><button type="button" class="btn btn-light" id="btnCheck27">系統打不開？檢查連線</button><div id="check27-result" role="status" aria-live="polite"></div></div>
         <div id="my-email" hidden style="border-bottom:1px solid #e5eaf0;margin-bottom:14px;padding-bottom:14px">
           <div style="font-weight:800;color:#0f2e46">備援 Email（選填）</div>
           <div id="my-email-state" class="small-muted" style="margin:4px 0 8px"></div>
@@ -1285,7 +1308,7 @@ function entryIcon(key) {
       const btn=document.createElement('button');btn.type='button';btn.className='dashboard-card';
       btn.dataset.locked=item.module;btn.title=note;
       btn.innerHTML='<span class="entry-symbol">'+entryIcon(item.module)+'</span><span class="entry-arrow" aria-hidden="true">🔒</span><span class="entry-name">'+title+'</span><span class="entry-desc">'+note+'</span>';
-      btn.onclick=()=>sopPortal23.enter(mode);grid.append(btn);
+      btn.onclick=()=>mode==='rights'&&typeof openRights27==='function'?openRights27(item.module):sopPortal23.enter(mode);grid.append(btn);
       const li=document.createElement('li'),a=document.createElement('a');a.href='#';a.title=note;
       a.innerHTML=entryIcon(item.module)+' '+title+' · '+(mode==='allocation'?'練習用':'限執行長');
       a.onclick=e=>{e.preventDefault();btn.click()};li.append(a);nav.append(li);
@@ -1310,15 +1333,148 @@ function entryIcon(key) {
 }
 
 function updateSessionSummary() {
+  $("sessionSummary").style.whiteSpace = "pre-line";
   if (!currentSession) return;
   $("sessionSummary").textContent = [
     `${currentSession.name}｜${currentSession.role}｜${currentSession.isCEO ? "最高權限" : currentSession.isChair ? "董事長 · 案件唯讀" : "一般權限"}`,
     `裝置：${myDeviceId}`,
-    `權限：${currentSession.permissions?.join("、") || "-"}`,
+    ...rightsLines27(currentSession.roleCode, currentSession),
     `登入時間：${new Date(currentSession.loginAt).toLocaleString("zh-TW", { hour12: false })}`
   ].join("\n");
 }
 
+// ---- 權限說明（2026-12-24）：能不能開一律問 canOpenItem，這裡只負責說清楚 ----
+const RIGHTS27 = {
+  employee: { all: "打卡、請假、公務車和工作日誌，看自己的出勤和特休", CEO: "全部同仁的出勤、核假、授權與離職封存" },
+  case: { all: "新增、修改、存檔、結案；封存與還原由主管或執行長處理", MANAGER: "全部功能，包含封存、還原、匯入匯出與主管覆核", CEO: "全部功能，包含封存、還原、匯入匯出與異常決定", CHAIR: "查案件、進度、日期和文件", no: "辦案職務才有：一般助理、會計、地政士／資深助理、主管" },
+  desk: { all: "選案件，產生登記申請書與公契", CHAIR: "查標的和已存文件", no: "辦案職務才有：一般助理、會計、地政士／資深助理、主管" },
+  caseSummary: { all: "查全公司在辦案件的日期、缺漏與分派", no: "主管、董事長、執行長才有" },
+  loanEval: { all: "查行情、銀行條件，試算可貸金額與月付" },
+  receipts: { all: "開立、定稿、列印；作廢要填原因", CHAIR: "查詢、試算，再印已定稿的收據" },
+  quotation: { all: "報價、折扣、列印；封存要填原因", CHAIR: "查詢、試算、列印" },
+  fenping: { all: "正式分坪：建物、車位、持分", no: "地政士／資深助理以上才有，可以先做分坪練習" },
+  oshaTainan: { all: "查職災、建設公司與工地紀錄" },
+  officeGuide: { all: "查應備文件、審查重點，試算遺產稅" },
+  land: { all: "土地、容積與效益試算", no: "執行長專用" },
+  hgStudio: { all: "上傳原片、查看進度", no: "" }
+};
+const ROLES27 = ["CEO", "CHAIR", "MANAGER", "SENIOR", "ACCOUNTING", "OPS", "STAFF"];
+const MARK27 = { use: "可用", view: "只看", try: "練習", no: "—" };
+function rightsOf27(role, session = { roleCode: role, isCEO: role === "CEO", isChair: role === "CHAIR" }) {
+  return Object.keys(RIGHTS27).map(key => {
+    const item = DASHBOARD_ITEMS.find(x => x.module === key), say = RIGHTS27[key];
+    const ok = canOpenItem(item, session) || (session !== currentSession && role === "CEO" && ["land", "hgStudio"].includes(key));
+    const state = !ok ? (key === "fenping" ? "try" : "no") : role === "CHAIR" && ["case", "desk", "receipts", "quotation", "caseSummary"].includes(key) ? "view" : "use";
+    return { key, title: item.title, state, text: ok ? say[role] || say.all : say.no };
+  }).filter(x => x.text);
+}
+const names27 = (list, ...states) => list.filter(x => states.includes(x.state)).map(x => x.title).join("、");
+function rightsLines27(role, session) {
+  const list = rightsOf27(role, session), view = names27(list, "view"), no = names27(list, "no", "try");
+  return ["可以使用：" + names27(list, "use"), view && "只能看：" + view, no && "沒有開放：" + no].filter(Boolean);
+}
+async function caseData27() { try { return await staffApi("case_staff_ok") === true; } catch { return null; } }
+function openRights27(focus) {
+  const s = currentSession;
+  if (!s || !auth.currentUser) return;
+  $("rights27")?.remove();
+  const d = document.createElement("dialog"), mk = (to, tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; to.append(e); return e; };
+  const act = (to, text, run, cls = "btn btn-light") => { const b = mk(to, "button", text, cls); b.type = "button"; b.onclick = run; return b; };
+  const go = run => () => { d.close(); run(); };
+  d.id = "rights27"; d.className = "modal-card"; d.setAttribute("aria-labelledby", "rights27-title"); d.onclose = () => d.remove();
+  const head = mk(d, "div", "", "modal-head"), title = mk(head, "h3", "我能用哪些功能"); title.id = "rights27-title";
+  act(head, "關閉", () => d.close());
+  const body = mk(d, "div", "", "modal-body"); body.tabIndex = -1;
+  mk(body, "div", s.name + "｜" + s.role, "r27-who");
+  const data = mk(body, "div", "案件資料：核對中…", "r27-data"); data.setAttribute("role", "status");
+  const list = rightsOf27(s.roleCode, s), lessons = window.HGTeach26?.catalog?.() || [];
+  for (const [states, name, cls] of [[["use"], "可以使用", ""], [["view"], "只能看，不能修改", "view"], [["try", "no"], "目前沒有開放", "no"]]) {
+    const part = list.filter(x => states.includes(x.state));
+    if (!part.length) continue;
+    mk(body, "h4", name, "r27-group " + cls);
+    for (const x of part) {
+      const row = mk(body, "div", "", "r27-row" + (x.key === focus ? " here" : "")); row.dataset.key = x.key;
+      mk(row, "b", x.title); mk(row, "span", x.text);
+      if (x.state === "try") act(row, "先練習", go(() => sopPortal23.enter("allocation")));
+      else if (x.state !== "no" && lessons.includes(x.title)) act(row, "教我用", go(() => window.HGTeach26.open(x.title))).setAttribute("aria-label", x.title + "教學");
+    }
+  }
+  const ask = mk(body, "div", "", "r27-ask");
+  mk(ask, "div", s.isCEO ? "要調整同仁的權限，請到「CEO 人員管理」，按該同仁的「管理」。" : "需要更多功能：先向主管說明工作內容和要用的功能，由執行長開通。請不要借用別人的帳號。");
+  const foot = mk(ask, "div", "", "row-actions");
+  if (s.isCEO) act(foot, "看各角色能用什麼", go(() => { showAdminPanel(); $("rights27-box").open = true; $("rights27-box").scrollIntoView({ block: "start" }); }), "btn btn-navy");
+  act(foot, "進階條件與練習", go(() => sopPortal23.enter("rights")));
+  if (!s.isCEO) act(foot, "回報問題", go(() => sopPortal23.enter("report")));
+  document.body.append(d); d.showModal(); body.scrollTop = 0;
+  if (focus) d.querySelector(".r27-row.here")?.scrollIntoView({ block: "center" });
+  caseData27().then(ok => {
+    if (!d.isConnected || s !== currentSession) return;
+    data.classList.toggle("warn", ok !== true);
+    data.textContent = ok ? "案件資料：已開通" + (s.isChair ? "，只看不改" : "") : ok === null ? "案件資料：暫時核對不到，稍後再看。" :
+      CASE_ROLES.includes(s.roleCode) ? "案件資料：還沒開通。案件和作業台會打不開，報價和收據可以試算，但存不進公司雲端。請執行長開通。" : "案件資料：沒有開通。報價和收據可以試算，要存進公司雲端請執行長開通。";
+  });
+}
+onAuthStateChanged(auth, () => $("rights27")?.close());
+function renderMatrix27() {
+  const lists = ROLES27.map(r => new Map(rightsOf27(r).map(x => [x.key, x])));
+  const line = (name, cells) => "<tr><td><b>" + escapeHtml(name) + "</b></td>" + cells.map(([k, t]) => '<td class="r27-' + k + '"' + (t ? ' title="' + escapeAttr(t) + '"' : "") + ">" + MARK27[k] + "</td>").join("") + "</tr>";
+  const only = (name, ...roles) => line(name, ROLES27.map(r => [roles.includes(r) ? "use" : "no"]));
+  $("rights27-table").innerHTML = '<p>這張表照系統現在的判斷產生。案件、作業台、報價、收據的雲端資料，還要在每個人的「管理」裡開通。</p><div class="table-responsive"><table><thead><tr><th>功能</th>' +
+    ROLES27.map(r => "<th>" + escapeHtml(roleLabel(r)) + "</th>").join("") + "</tr></thead><tbody>" +
+    Object.keys(RIGHTS27).map(k => line(DASHBOARD_ITEMS.find(x => x.module === k).title, lists.map(m => m.has(k) ? [m.get(k).state, m.get(k).text] : ["no"]))).join("") +
+    only("封存與還原案件", "CEO", "MANAGER") + only("匯入匯出交接檔", "CEO", "MANAGER") + only("主管覆核", "CEO", "MANAGER") + only("異常案件決定", "CEO") + only("人員管理", "CEO") +
+    '</tbody></table></div><p>核准請假不看這裡的角色，由執行長在員工管理另外授權；特休只由執行長核准。</p>';
+}
+$("rights27-box").addEventListener("toggle", e => { if (e.target.open) renderMatrix27(); });
+// 改角色前先看清楚會多什麼、少什麼。
+function syncRights27() {
+  const box = $("pm-rights27"), role = $("pm-role")?.value, view = personView;
+  box.replaceChildren(); box.hidden = !role || role === "CHAIR" || !RIGHTS27;
+  if (box.hidden) return;
+  const now = rightsOf27(role), lines = ["可以使用：" + names27(now, "use"), "沒有開放：" + names27(now, "no", "try"), "案件：" + (now.find(x => x.key === "case")?.state === "use" ? RIGHTS27.case[role] || RIGHTS27.case.all : "沒有案件管理")];
+  const old = view?.mode === "edit" ? view.item?.roleCode : "";
+  if (old && old !== role && ROLES27.includes(old)) {
+    const before = rightsOf27(old), had = new Set(before.filter(x => x.state === "use").map(x => x.title)), has = new Set(now.filter(x => x.state === "use").map(x => x.title));
+    const more = [...has].filter(x => !had.has(x)), less = [...had].filter(x => !has.has(x)), arch = r => ["CEO", "MANAGER"].includes(r);
+    if (arch(role) && !arch(old)) more.push("封存與還原案件、主管覆核"); if (arch(old) && !arch(role)) less.push("封存與還原案件、主管覆核");
+    lines.push("和現在比：" + ([more.length && "多了" + more.join("、"), less.length && "少了" + less.join("、")].filter(Boolean).join("；") || "能用的功能相同"));
+  }
+  lines.forEach((t, i) => { const e = document.createElement(i === lines.length - 1 && lines.length > 3 ? "b" : "div"); e.textContent = t; if (e.tagName === "B") e.style.display = "block"; box.append(e); });
+}
+$("pm-fields").addEventListener("change", e => { if (e.target.id === "pm-role") syncRights27(); });
+// 帳號、角色、案件資料三邊互相核對，只列出不一致的地方。
+function rightsIssues27() {
+  if (!accountOverview || !staffList) return null;
+  const { people } = accountOverview, me = auth.currentUser?.uid, out = [];
+  people.forEach((p, i) => {
+    if (!p.uid || p.uid === me) return;
+    const st = accountState(p), on = staffOn(p.uid), add = (hard, text, more) => out.push({ hard, i, name: p.employee, text, ...more });
+    if (on && ["off", "left"].includes(st.key)) add(true, "帳號已停用，但案件資料還開著。", { shut: p.uid });
+    if (!st.on) return;
+    if (p.admin) add(true, "有管理員權限，請確認是否需要。");
+    if (p.roleCode === "CHAIR" && on && chairRoster26 && !chairRoster26.has(p.uid)) add(true, "董事長的案件資料還不是唯讀。");
+    if (!on && !p.admin && CASE_ROLES.includes(p.roleCode)) add(false, "看得到案件入口，但案件資料還沒開通，打開會被擋。");
+    if (on && p.roleCode === "STAFF" && !chairRoster26?.has(p.uid)) add(false, "一般人員開通了案件資料。要存報價、收據才需要，不需要可以關閉。");
+    if (p.lastLogin && Date.now() - new Date(p.lastLogin) > 90 * 864e5) add(false, "超過 90 天沒有登入，請確認是否還在職。");
+  });
+  staffList.filter(s => s.active && s.uid !== me && !people.some(p => p.uid === s.uid)).forEach(s => out.push({ hard: true, name: s.name || "未命名", text: "開通了案件資料，但人員名單找不到這個帳號。", shut: s.uid }));
+  return out;
+}
+function renderCheck27() {
+  const all = rightsIssues27(), box = $("rights27-check"), hard = all?.filter(x => x.hard) || [], soft = all?.filter(x => !x.hard) || [];
+  const card = x => '<div class="hg-inbox"><div><b>' + escapeHtml(x.name) + '</b><div class="small-muted">' + escapeHtml(x.text) + '</div></div><div class="row-actions">' +
+    (x.shut ? '<button type="button" class="btn btn-orange" data-shut27="' + escapeAttr(x.shut) + '" data-name="' + escapeAttr(x.name) + '">關閉案件資料</button>' : "") +
+    (x.i === undefined ? "" : '<button type="button" class="btn btn-light" data-person="' + x.i + '">管理</button>') + "</div></div>";
+  box.innerHTML = (hard.length ? "<h4>權限需要處理 " + hard.length + " 件</h4>" + hard.map(card).join("") : "") + (soft.length ? "<details><summary>可以再確認 " + soft.length + " 件</summary>" + soft.map(card).join("") + "</details>" : "");
+  if (all) $("people-status").textContent += all.length ? "" : "權限核對過，沒有不一致。";
+}
+$("rights27-check").addEventListener("click", async e => {
+  const b = e.target.closest("[data-shut27]");
+  if (!b) return;
+  if (!confirm("關閉「" + b.dataset.name + "」的案件資料？\n關閉後讀不到案件，也不能存報價和收據；資料都會保留，之後可以再開通。")) return;
+  showLoading(true, "關閉中...");
+  try { const why = await setStaff(b.dataset.shut27, b.dataset.name, false); if (why) alert(why); await loadAccounts(); } finally { showLoading(false); }
+});
 function setActive(el) {
   document.querySelectorAll(".nav-links a").forEach(a => a.classList.remove("active"));
   if (el) el.classList.add("active");
@@ -1336,6 +1492,7 @@ function frameHealth23(frame,label,current,retry,leave){
    desc.textContent='先保留未存內容。可繼續等，或只重開這個工具。若持續異常，從首頁「回報問題」留下紀錄。';
    desc.style.margin='7px 0 12px';bar.append(title,desc);
    const button=(text,fn)=>{const b=document.createElement('button');b.type='button';b.className='btn btn-light';b.style.cssText='margin:4px;min-height:40px';b.textContent=text;b.onclick=()=>{if(!dead&&current())fn()};bar.append(b)};
+   button('檢查原因',async()=>{desc.textContent='檢查中…';let text='檢查沒有完成，請稍後再按一次。';try{const r=await selfCheck27();text=r.cause?r.text:'帳號、權限和資料庫都正常，可能是這個工具剛好在更新。請按「重開此工具」。'}catch{}if(desc.isConnected)desc.textContent=text});
    button('繼續等',hide);button('重開此工具',()=>{if(confirm('尚未儲存的變更可能遺失。確定只重開「'+label+'」？')){hide();retry()}});button('返回',leave);
    frame.parentNode?.append(bar);
  }
@@ -1434,7 +1591,7 @@ const sopPortal23=(function linkedViews23(){
 })();
   $('s23-home').onclick=()=>enter('daily');
   $('daily-list24').onclick=()=>enter('home');
-  $('s23-rights').onclick=()=>enter('rights');
+  $('s23-rights').onclick=()=>openRights27();
   $('s23-help').onclick=()=>enter('report');
   onAuthStateChanged(auth,()=>{if(active&&!isLive(active))close()});
   window.addEventListener('pagehide',close);
@@ -1843,10 +2000,10 @@ window.loadPage = function(idx, el) {
   if (menuButton) menuButton.hidden = idx === -1;
   if (idx === -1) {
     currentFrameItem = null;
-    if(rows9)refresh9();
     frame.style.display = "none";
     toolbar.style.display = "none";
     grid.style.display = "block";
+    if(rows9||link27.tries)refresh9();
     if (!el) el = $("home-link");
     setActive(el);
   } else {
@@ -1867,7 +2024,7 @@ window.loadPage = function(idx, el) {
       ()=>navigationSequence===portalNavigationSequence&&currentFrameItem===expectedItem&&frame.style.display!=='none'&&frame.src===expectedSrc&&!!auth.currentUser&&!!currentSession&&canOpenItem(expectedItem),
       ()=>window.loadPage(idx),()=>window.loadPage(-1));
     frame.src = expectedSrc;
-    const navIdx = expectedItem.inMenu === false ? DASHBOARD_ITEMS.findIndex(x => x.group === expectedItem.group && x.inMenu !== false) : idx;
+    const navIdx = expectedItem.inMenu !== false ? idx : expectedItem.group ? DASHBOARD_ITEMS.findIndex(x => x.group === expectedItem.group && x.inMenu !== false) : expectedItem.module === 'caseSummary' ? caseIdx9 : DASHBOARD_ITEMS.findIndex(x => x.module === 'officeGuide');
     if (!el || expectedItem.inMenu === false) el = document.querySelector(`#sidebar-nav-links a[data-idx="${navIdx}"]`);
     setActive(el);
   }
@@ -1921,7 +2078,7 @@ function renderEmployeeTable() {
     const user = loginInfo?.user;
     const loginKey = loginInfo?.key || rec.primaryLogin || rec.name;
     const tagClass = rec.isActive ? roleMeta(rec.roleCode).tag : "tag-off";
-    const perms = rec.roleCode === "CHAIR" ? "案件唯讀" : rec.permissions.includes("ALL") ? "全部權限" : rec.permissions.join("、");
+    const perms = rec.roleCode === "CHAIR" ? "案件唯讀" : rec.permissions.includes("ALL") ? "全部權限" : RIGHTS27.case[rec.roleCode] || (CASE_ROLES.includes(rec.roleCode) ? "案件：" + RIGHTS27.case.all : "沒有案件管理");
     return `<tr>
       <td><span class="status-dot ${rec.isActive ? "" : "off"}"></span> ${rec.isActive ? "啟用" : "停用"}</td>
       <td><b>${escapeHtml(rec.name)}</b><div class="small-muted">登入別名：${escapeHtml((rec.loginAliases || []).join("、") || rec.primaryLogin || rec.name)}</div><div class="small-muted">${escapeHtml(rec.note || "")}</div></td>
@@ -2088,7 +2245,13 @@ function updateAdminBadge(n) {
 }
 async function refreshAdminBadge() {
   if (currentAccess?.admin !== true) return;
-  try { const o = await adminApi("overview"); updateAdminBadge(o.requests.length + (o.joins || []).length); } catch (err) { console.warn("account requests", err); }
+  try {
+    const o = await adminApi("overview"), n = o.requests.length + (o.joins || []).length;
+    updateAdminBadge(n);
+    // 董事長本人設好密碼、等執行長完成指定時，也算一件待處理。
+    const wait27 = (o.people || []).filter(p => p.roleCode === "STAFF" && accountState(p).on);
+    if (wait27.length && chairOwner26()) { const ro = chairList26(await staffApi("hg_chair_list26")), more = wait27.filter(p => ro.has(p.uid)).length; if (more) updateAdminBadge(n + more); }
+  } catch (err) { console.warn("account requests", err); }
 }
 async function loadAccounts() {
   if (currentAccess?.admin !== true) return;
@@ -2138,8 +2301,9 @@ function showIssuedCode(r) {
   const notes = [`${r.hours} 小時內有效，只能用一次。請直接交給本人，不要貼在群組。`];
   if (HOME_STATE[r.home]) notes.push(`注意：${HOME_STATE[r.home]}。打卡與請假${accountOverview?.version >= 4 ? "請按這位同仁的「管理」，在「員工系統」選好再儲存。" : `要先到員工系統的員工管理處理${r.home === "archived" ? "復職" : ""}，辦好後回到這裡按「對應員工系統」。`}`);
   if (!(accountOverview?.version >= 4)) notes.push("案件背表與作業台另有名單，新開通或恢復的同仁要另外加入。");
+  if (r.chair27) notes.push("案件已設為唯讀。本人設好密碼後，回到人員管理按「完成指定董事長」。");
   $("code-note").textContent = notes.join("\n");
-  $("codeModal").dataset.message = `${r.employee} 您好，總管理開通碼：${r.code}（${r.hours} 小時內有效，只能用一次）。\n1. 打開 https://homegoestate.github.io/mainmanagement/\n2. 按「忘記密碼」→「我已經有驗證碼或開通碼」\n3. 帳號輸入「${r.account}」，再自己設定新密碼\n請勿轉傳。`;
+  $("codeModal").dataset.message = `${r.employee} 您好，總管理開通碼：${r.code}（${r.hours} 小時內有效，只能用一次）。\n1. 打開 https://homegoestate.github.io/mainmanagement/#code\n2. 帳號輸入「${r.account}」，填上開通碼，再自己設定密碼${r.chair27 ? "\n3. 設好以後跟我說一聲。我開放案件查看後，請重新登入一次" : ""}\n沒有出現輸入的地方時，按「忘記密碼」→「我已經有驗證碼或開通碼」。\n請勿轉傳。`;
   $("codeModal").classList.add("show");
 }
 function closeCodeModal() { $("codeModal").classList.remove("show"); $("code-value").textContent = ""; $("codeModal").dataset.message = ""; }
@@ -2242,12 +2406,22 @@ async function refreshJoinStatus() {
 }
 function showForgotStep(code) {
   $("forgot-ask").classList.toggle("hidden", code); $("forgot-code").classList.toggle("hidden", !code);
+  const head27 = $("forgot-form").querySelector(".auth-brand"); // 第一次設密碼的人，不是「忘記密碼」（2026-12-24）
+  head27.querySelector("h1").textContent = code ? "設定密碼" : "忘記密碼";
+  head27.querySelector("p").textContent = code ? "輸入開通碼或驗證碼，自己設定密碼" : "收驗證碼，自己設定新密碼";
   helpFeedback("");
 }
 function openForgot() {
   const typed = $("login-user").value.trim();
   if (typed) { $("forgot-account").value = typed; $("help-account").value = typed; }
   showForgotStep(false); showAuthBox("forgot-form");
+}
+// 開通碼訊息裡的連結（#code）：直接打開「設定密碼」。開通碼本身不放在網址裡（2026-12-24）。
+function openCode27() {
+  if (location.hash !== "#code") return;
+  history.replaceState(history.state, "", location.pathname + location.search);
+  if (currentSession) return alert(`這台裝置現在登入的是「${currentSession.name}」。要用開通碼設密碼，請先登出，再打開一次連結。`);
+  openForgot(); showForgotStep(true); $("help-account").focus();
 }
 async function sendForgot() {
   const account = $("forgot-account").value.trim();
@@ -2369,7 +2543,7 @@ function chairProblem26(p, rows) {
   return "";
 }
 function chairPanel26(mode, p) {
-  if (mode !== "edit") return '<div class="small-muted">指定董事長須由執行長在帳號與案件背表開通後，另按「管理」辦理。</div>';
+  if (mode !== "edit") return "";
   if (p.roleCode === "CEO" || p.admin || isCEOName(p.employee)) return "";
   const issue = chairProblem26(p, staffList) || (!chairRoster26 ? "案件唯讀名單尚未核對，請重新整理。" : "");
   const chair = p.roleCode === "CHAIR", ro = chairRoster26?.has(p.uid);
@@ -2379,6 +2553,47 @@ function chairPanel26(mode, p) {
   const button = (op, text) => `<button type="button" data-chair26="${op}" class="btn ${op === "appoint" ? "btn-navy" : "btn-light"}">${text}</button>`;
   return `<strong>董事長權限</strong><div class="small-muted" style="margin:5px 0 8px">${escapeHtml(state)}</div>` +
     (issue ? "" : `<div class="row-actions">${chair && ro ? "" : button("appoint", chair ? "補設案件唯讀" : ro ? "完成指定董事長" : "指定董事長")}${chair || ro ? button("release", chair ? "解除董事長，改為一般人員" : "改為一般人員並解除唯讀") : ""}</div>`);
+}
+// 新增或核准時選董事長（2026-12-24）：帳號先用最低職位開通，同時把案件鎖成唯讀並讀回確認。
+// 唯讀沒有確認時就把案件存取關掉，寧可暫時看不到，也不開出能修改的帳號。
+const chairOption27 = mode => mode !== "edit" && chairOwner26() ? '<option value="CHAIR">董事長（只看不改）</option>' : "";
+const chairPicked27 = () => !!personView && personView.mode !== "edit" && $("pm-role")?.value === "CHAIR";
+function chairWaiting27(p) { return chairOwner26() && chairRoster26?.has(p.uid) === true && p.roleCode !== "CHAIR" && accountState(p).on; }
+function syncChair27() {
+  const view = personView, slot = $("pm-chair26"), box = $("pm-staff");
+  if (!view || view.mode === "edit") return;
+  const on = chairPicked27();
+  if (box) {
+    const text = box.closest("label")?.querySelector("span");
+    if (on && box.dataset.before27 === undefined) { box.dataset.before27 = [box.checked ? 1 : 0, box.disabled ? 1 : 0].join(); box.dataset.text27 = text?.textContent || ""; box.checked = true; box.disabled = true; if (text) text.textContent = "案件背表與作業台：唯讀，看得到、不能修改"; }
+    else if (!on && box.dataset.before27 !== undefined) { const [c, d] = box.dataset.before27.split(","); box.checked = c === "1"; box.disabled = d === "1"; if (text) text.textContent = box.dataset.text27; delete box.dataset.before27; delete box.dataset.text27; }
+  }
+  slot.hidden = !on;
+  if (!on) { slot.innerHTML = ""; return; }
+  const other = accountOverview?.people.find(p => p.roleCode === "CHAIR" && accountState(p).on);
+  slot.innerHTML = '<strong>董事長看得到、用得到，不能修改</strong>' +
+    '<ul class="hg27-list"><li><b>可以看</b>全部案件、作業台、報價、收據、日期盤點</li><li><b>可以用</b>打卡請假、分坪、行情與貸款、試算、列印、辦案助手</li><li><b>不能做</b>新增、修改、刪除、封存案件與單據，也不能管理人員</li></ul>' +
+    '<div class="small-muted">按新增後，系統會先把案件鎖成唯讀，再給開通碼。本人設好密碼後，這裡會出現「完成指定董事長」，按一次就好。<br>上面的「員工系統」請保留，報價和收據要靠它才打得開，不必打卡。</div>' +
+    (other ? `<div class="small-muted" style="color:#9a3412;margin-top:6px">名單裡已經有董事長「${escapeHtml(other.employee)}」，請確認要再加一位。</div>` : "");
+}
+async function chairFirst27(uid, name) {
+  try {
+    if (!uid) throw Error("沒有取得帳號編號");
+    const why = await setStaff(uid, name, true);
+    if (why) throw Error(why);
+    if (await staffApi("hg_chair_set26", { p_uid: uid, p_name: name, p_readonly: true }) !== true) throw Error("案件端沒有確認唯讀");
+    if (!chairList26(await staffApi("hg_chair_list26")).has(uid)) throw Error("讀回的唯讀名單沒有這個人");
+    return "";
+  } catch (err) {
+    let closed = !uid;
+    try { if (uid) closed = await staffApi("case_staff_set", { p_uid: uid, p_name: name, p_active: false }) !== null; } catch {}
+    return closed ? `案件唯讀沒有設定成功，已先關閉「${name}」的案件存取，不會誤改資料。原因：${err.message}。請按「重新整理」，再從「管理」辦理。`
+      : `案件唯讀沒有確認，案件存取也沒有關成功。請先不要把帳號交給「${name}」，按「重新整理」後從「管理」停用，再重新辦理。原因：${err.message}`;
+  }
+}
+async function chairFinish27(p) {
+  openPerson("edit", p);
+  await changeChair26("appoint");
 }
 function chairFormDirty26() {
   return Array.from($("pm-fields").querySelectorAll("input,select")).some(el =>
@@ -2534,10 +2749,14 @@ function renderPeople() {
       <div class="small-muted">${p ? "給碼前，請先確認是本人" : "名單裡沒有這個人，多半是打錯字或外人"}</div></div>
       <div class="row-actions">${p ? `<button type="button" class="btn btn-green" data-reqcode="${i}">給開通碼</button>` : ""}<button type="button" class="btn btn-light" data-reqdrop="${i}">略過</button></div></div>`;
   });
-  const cards = joinCards.concat(reqCards);
+  const chairCards27 = people.map((p, i) => !chairWaiting27(p) ? "" : `<div class="hg-inbox"><div><b>${escapeHtml(p.employee)}</b> 可以完成指定董事長 <span class="small-muted">案件已是唯讀</span>
+      <div class="small-muted">本人已設好密碼。按下後職位改為董事長，請本人重新登入。</div></div>
+      <div class="row-actions"><button type="button" class="btn btn-green" data-chair27="${i}">完成指定董事長</button></div></div>`).filter(Boolean);
+  const cards = chairCards27.concat(joinCards, reqCards);
   $("people-inbox").innerHTML = cards.length ? `<h4>待處理 ${cards.length} 件</h4>` + cards.join("") : "";
   $("people-status").textContent = `共 ${people.length} 人，可登入 ${people.filter(p => accountState(p).on).length} 人。` + (accountOverview.mail ? "" : "寄信功能尚未開啟，忘記密碼會改由您給開通碼。") + (staffNote ? staffNote : "");
   updateAdminBadge(cards.length);
+  renderCheck27();
 }
 function homeOptions(choices, editing) {
   const live = choices.filter(c => !c.archived), old = choices.filter(c => c.archived), d = v => v || "未填";
@@ -2566,13 +2785,13 @@ function openPerson(mode, item = null) {
   $("pm-fields").innerHTML =
     (mode === "add" ? field("姓名", `<input type="text" id="pm-name" maxlength="20" autocomplete="off" placeholder="真實姓名">`) : "") +
     (mode === "approve" ? field("本人告知的 4 位核對碼", `<input type="text" id="pm-pin" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="請向本人確認">`, true) : "") +
-    (reserved26 || isCEO ? field("角色", `<strong>${escapeHtml(chairLabel26(p))}</strong>`) : locked ? "" : field("角色", `<select id="pm-role">${roleOptions(p.roleCode)}</select>`)) +
+    (reserved26 || isCEO ? field("角色", `<strong>${escapeHtml(chairLabel26(p))}</strong>`) : locked ? "" : field("角色", `<select id="pm-role">${roleOptions(p.roleCode)}${chairOption27(mode)}</select>`)) +
     (mode === "approve" || locked ? "" : field(mode === "add" ? "登入帳號（可不填，空白用姓名）" : "登入帳號（改了之後，舊的也能用）", `<input type="text" id="pm-account" maxlength="30" autocomplete="off" value="${escapeAttr(editing ? p.account : "")}">`)) +
     (locked ? "" : field("到職日", `<input type="date" id="pm-onboard" value="${escapeAttr(editing ? p.onboardDate : (mode === "approve" && p.hasMaster && p.masterActive && p.onboardDate) || todayTaipei())}">`)) +
     (mode === "approve" || locked ? "" : field("備註", `<input type="text" id="pm-memo" maxlength="100" autocomplete="off" value="${escapeAttr(editing ? p.note : "")}">`)) +
     (p.admin ? "" : field("員工系統（打卡、請假）", `<select id="pm-home">${opts.map(([v, t]) => `<option value="${escapeAttr(v)}">${escapeHtml(t)}</option>`).join("")}</select><div id="pm-home-note" class="small-muted"></div>`, true)) +
     (p.admin ? "" : `<div id="pm-gender-box" class="input-group" hidden><label>性別（員工系統假別用，可不填）</label><select id="pm-gender"><option value="">不填</option><option value="female">女</option><option value="male">男</option></select></div>`) +
-    (p.admin ? "" : `<label class="checkbox-group wide"><input type="checkbox" id="pm-staff" ${staffList && !reserved26 ? "" : "disabled"} ${staffList && (editing ? staffOn(p.uid) : true) ? "checked" : ""} ${editing && !p.uid ? "disabled" : ""}><span>可以看案件背表與作業台（內含客戶個資）${staffList ? "" : "｜" + escapeHtml(staffNote)}</span></label>`);
+    (p.admin ? "" : `<label class="checkbox-group wide"><input type="checkbox" id="pm-staff" ${staffList && !reserved26 ? "" : "disabled"} ${staffList && (editing ? staffOn(p.uid) : true) ? "checked" : ""} ${editing && !p.uid ? "disabled" : ""}><span>可以使用案件、作業台、報價、收據的雲端資料（內含客戶個資）${staffList ? "" : "｜" + escapeHtml(staffNote)}</span></label>`);
   const act = (a, t, c) => `<button type="button" class="btn ${c}" data-pm="${a}">${t}</button>`;
   $("pm-actions").innerHTML = !editing || locked ? "" : (p.hasMaster ? "" : act("disable", "停用", "btn-orange")) + (!p.hasMaster ? "" :
     st.key === "ok" ? act("code", "給開通碼（重設密碼）", "btn-light") + (p.email ? act("clearEmail", "清除 Email", "btn-light") : "") + (self ? "" : act("disable", "停用（離職）", "btn-orange"))
@@ -2581,15 +2800,29 @@ function openPerson(mode, item = null) {
   $("btnPmSave").hidden = locked || (editing && !p.hasMaster);
   $("btnPmSave").innerHTML = mode === "add" ? '<i class="fa-solid fa-user-plus"></i> 新增並產生開通碼' : mode === "approve" ? '<i class="fa-solid fa-check"></i> 核准' : '<i class="fa-solid fa-floppy-disk"></i> 儲存修改';
   hgFeedback("pm-feedback", locked ? "這是管理員帳號，只能由本人修改。" : "");
+  syncStaff27();
   $("personModal").classList.add("show");
   syncPersonHome();
+  syncChair27();
 }
 function syncPersonHome() {
+  syncRights27();
   const v = $("pm-home")?.value;
   if (v === undefined) return;
   $("pm-gender-box").hidden = v !== "create";
   $("pm-home-note").textContent = v.startsWith("restore") ? "復職後，特休從上面的到職日重新起算；年資要不要合併，請到員工系統核對。" : "";
 }
+function syncStaff27() {
+  const view = personView, box = $("pm-staff"), role = $("pm-role")?.value;
+  let note = $("pm-staff-note27");
+  if (!view || !box) return;
+  if (!note) { box.closest("label").insertAdjacentHTML("afterend", '<div id="pm-staff-note27" class="small-muted wide" role="status" style="margin-top:-4px;line-height:1.6"></div>'); note = $("pm-staff-note27"); }
+  note.textContent = ""; note.style.color = "";
+  if (box.disabled || !role || role === "CHAIR") return;
+  if (!box.checked) note.textContent = "不勾選：讀不到案件，報價和收據打得開，但不能存到公司雲端。";
+  else if (!CASE_ROLES.includes(role)) { note.textContent = "請確認：這個職位的畫面沒有案件管理，但勾選後，案件資料庫仍允許他讀寫。只有要做報價、收據時才需要勾選。"; note.style.color = "#9a3412"; }
+}
+$("pm-fields").addEventListener("change", (e) => { if (["pm-staff", "pm-role"].includes(e.target.id)) setTimeout(syncStaff27, 0); });
 function closePerson() { $("personModal").classList.remove("show"); $("pm-fields").innerHTML = ""; personView = null; }
 function personHome() {
   const v = $("pm-home") ? $("pm-home").value : "none";
@@ -2604,6 +2837,12 @@ async function savePerson() {
   try {
     const home = personHome(), staff = $("pm-staff")?.checked === true;
     const base = { roleCode: $("pm-role") ? val("pm-role") : "", onboardDate: val("pm-onboard"), home };
+    const chair27 = chairPicked27();
+    if (chair27) {
+      if (!chairOwner26()) return say("只有執行長本人可以新增董事長。");
+      if (!staffList || !chairRoster26) return say("案件唯讀名單還沒核對完成。為了不要開出能修改的帳號，這次先不新增，請關閉後按「重新整理」再試。");
+      base.roleCode = "STAFF";
+    }
     if (["CHAIR","CEO"].includes(base.roleCode) || (mode === "edit" && chairLocked26(item) && base.roleCode))
       return say("請從董事長權限區單獨辦理職位變更。");
     if (mode === "approve" && (item?.roleCode === "CHAIR" || accountOverview.people.some(p =>
@@ -2619,6 +2858,7 @@ async function savePerson() {
       const restore = !!old && !old.masterActive;
       if (old && old.homeChoices?.length && home.mode === "create") { openPerson("edit", old); return say(`「${old.employee}」原本就在名單裡，已改成修改畫面。請按下面的「${restore ? "恢復並" : ""}給開通碼」。`); }
       if (restore && !confirm(`「${old.employee}」是離職停用的同仁。確定要恢復，並產生開通碼？`)) return;
+      if (chair27 && home.mode === "none" && !confirm("不建立員工系統資料時，董事長可能打不開報價和收據。確定要這樣新增？")) return;
       showLoading(true, "新增同仁中，約需十幾秒...");
       done = await adminApi("invite", { ...base, employee: name, account: val("pm-account"), note: val("pm-memo"), restore });
     } else if (mode === "approve") {
@@ -2637,13 +2877,20 @@ async function savePerson() {
       }
     }
     const uid = done?.uid || item?.uid;
-    if (uid && !chairLocked26(item) && !item?.admin && $("pm-staff") && !$("pm-staff").disabled) { const why = await setStaff(uid, name, staff); if (why) notes.push(why); }
+    let chairNote27 = "";
+    if (chair27) { showLoading(true, "設定案件唯讀並核對中..."); chairNote27 = await chairFirst27(uid, name); }
+    else if (uid && !chairLocked26(item) && !item?.admin && $("pm-staff") && !$("pm-staff").disabled) { const why = await setStaff(uid, name, staff); if (why) notes.push(why); }
     showLoading(false);
     closePerson();
-    if (done?.code) showIssuedCode(done);
+    if (chairNote27) alert(chairNote27);
+    if (done?.code) showIssuedCode(chair27 && !chairNote27 ? { ...done, chair27: true } : done);
     else alert((mode === "approve" ? `已核准「${name}」，本人現在就能用自己設的密碼登入。` : `「${name}」已儲存。`) + (HOME_STATE[done?.home] ? `\n${HOME_STATE[done.home]}。` : ""));
     if (notes.length) alert("還有一件事沒完成，請再按一次「管理」→「儲存修改」：\n" + notes.join("\n"));
     await loadAccounts();
+    if (chair27 && !chairNote27 && mode === "approve") {
+      const ready27 = accountOverview?.people.find(p => p.uid === uid);
+      if (ready27 && chairWaiting27(ready27)) await chairFinish27(ready27);
+    }
   } catch (err) { say(err.message); if (mode === "approve") accountOverview && loadAccounts(); }
   finally { showLoading(false); }
 }
@@ -2684,7 +2931,8 @@ async function onPeopleClick(e) {
   if (!b || !accountOverview) return;
   const d = b.dataset, { people, joins, requests } = accountOverview;
   try {
-    if (d.person) openPerson("edit", people[d.person]);
+    if (d.chair27) await chairFinish27(people[d.chair27]);
+    else if (d.person) openPerson("edit", people[d.person]);
     else if (d.join) openPerson("approve", joins[d.join]);
     else if (d.reject) {
       if (!confirm(`不核准「${joins[d.reject].employee}」的加入申請？申請資料會刪除，對方可以重新申請。`)) return;
@@ -2746,6 +2994,51 @@ async function checkSharedLogin(session) {
     if (session === currentSession) $("sharedNotice").hidden = false;
   }
 }
+// ---- 連線自我檢查（2026-12-24）：依序確認，停在第一個有問題的地方 ----
+const HOME_DB27 = "https://homego-system-default-rtdb.firebaseio.com";
+const CHECK27 = {
+  login: ["登入", "登入已結束，請重新登入。"],
+  net: ["網路", "這台裝置目前連不到網路，恢復後會自動核對。"],
+  main: ["ERP 帳號", "ERP 帳號狀態有變動，請登出後重新登入；仍不行請聯絡執行長。", "ERP 登入資料庫暫時沒有回應，稍後會自動再試。"],
+  shared: ["子系統登入", "員工、案件、收據、報價的共用登入中斷了，重新連接就會恢復。"],
+  home: ["員工系統帳號", "員工系統帳號沒有啟用，請聯絡執行長。", "員工系統暫時沒有回應，稍後會自動再試。"],
+  roster: ["在職名單", "員工系統的在職名單沒有找到您的姓名，分不出哪些是您的案件，請聯絡執行長。", "在職名單暫時讀不到，稍後會自動再試。"],
+  staff: ["案件資料庫", "案件名單還沒有加入您，請聯絡執行長。", "案件資料庫暫時沒有回應，不是您的帳號問題；其他功能可以照常使用。"]
+};
+let checkNote27 = {};
+function causeText27(key) { return currentSession?.isCEO ? (checkNote27[key] || "").replace("請聯絡執行長", "請到「CEO 人員管理」核對") : checkNote27[key] || ""; }
+async function selfCheck27() {
+  const session = currentSession, user = auth.currentUser, steps = [];
+  const put = (key, ok) => { const note = ok === true ? "" : CHECK27[key][ok === false ? 1 : 2]; steps.push({ key, label: CHECK27[key][0], ok, note }); checkNote27[key] = note; return ok === true; };
+  const end = () => { const s = steps.find(x => x.ok !== true); return { steps, cause: s?.key || "", denied: s?.ok === false, text: s ? causeText27(s.key) : "帳號、權限和資料庫都正常。" }; };
+  const ask = async (url, opt) => { const r = await fetch(url, { cache: "no-store", credentials: "omit", referrerPolicy: "no-referrer", ...opt, signal: AbortSignal.timeout(9000) }); if (!r.ok) throw Object.assign(Error("http"), { status: r.status }); return r.json(); };
+  const db27 = (base, path, token) => ask(base + "/" + path + ".json?auth=" + encodeURIComponent(token));
+  const step = async (key, test, no = [401, 403]) => { try { return put(key, await test() === true); } catch (e) { return put(key, no.includes(e.status) ? false : null); } };
+  if (!session || !user) { put("login", false); return end(); }
+  try { await ask(new URL("./manifest.json?check=" + Date.now(), location.href)); put("net", true); } catch { put("net", false); return end(); }
+  if (!await step("main", async () => { const a = await db27(firebaseConfig.databaseURL, "access/" + encodeURIComponent(user.uid), await user.getIdToken()); return a?.active === true && a.account === currentAccess?.account; })) return end();
+  let peer = null;
+  try { const shared = sharedEmployeeAuth(); await shared.authStateReady(); peer = shared.currentUser; } catch {}
+  if (!put("shared", sameAccount(user, peer))) return end();
+  let token = "";
+  if (!await step("home", async () => { token = await peer.getIdToken(); return (await db27(HOME_DB27, "access/" + encodeURIComponent(peer.uid), token))?.active === true; })) return end();
+  if (!CASE_ROLES.includes(session.roleCode)) return end();
+  if (!session.isChair && !await step("roster", async () => Object.values(await db27(HOME_DB27, "roster", token) || {}).some(r => r && String(r.name || "").trim() === session.employeeName && r.employmentStatus !== "archived" && r.loginDisabled !== true))) return end();
+  await step("staff", async () => await ask(STAFF_URL + "case_staff_ok", { method: "POST", headers: { "Content-Type": "application/json", apikey: STAFF_KEY, Authorization: "Bearer " + token }, body: "{}" }), [403]);
+  return end();
+}
+async function showCheck27() {
+  const out = $("check27-result"), btn = $("btnCheck27");
+  btn.disabled = true; out.textContent = "檢查中…";
+  try {
+    const r = await selfCheck27(), row = (a, b, c) => { const d = document.createElement("div"), m = document.createElement("b"); d.className = "hg27-step " + c; m.textContent = b; d.append(a + "　", m); return d; };
+    out.replaceChildren(...r.steps.map(s => row(s.label, s.ok === true ? "正常" : s.ok === false ? "需要處理" : "暫時連不上", s.ok === true ? "ok" : "bad")));
+    const p = document.createElement("p"); p.textContent = r.text; out.append(p);
+    if (r.cause === "shared") $("sharedNotice").hidden = false;
+  } catch { out.textContent = "檢查沒有完成，請稍後再按一次。"; }
+  finally { btn.disabled = false; }
+}
+$("btnCheck27").addEventListener("click", showCheck27);
 async function repairShared(e) {
   e.preventDefault();
   const field = $("sharedPass"), status = $("sharedStatus"), btn = $("sharedSubmit");
@@ -2836,6 +3129,7 @@ function openPasswordModal() {
   pwFeedback("");
   hgFeedback("my-email-feedback", ""); $("my-email-code").hidden = true; $("my-email-input").value = ""; renderMyEmail();
   $("sessionDetails").open = false;
+  $("check27-result").textContent = "";
   showEntryDialog("passwordModal", "btnClosePasswordModal");
 }
 function closePasswordModal() { hideEntryDialog("passwordModal"); }
@@ -2947,7 +3241,7 @@ function escapeAttr(v) { return escapeHtml(v).replace(/\n/g, ""); }
 
 async function logout() {
   lockAllocationFrame();
-  if (!confirm("確定登出？")) return;
+  if (arguments[0] !== true && !confirm("確定登出？")) return; // 帳號停用時由系統帶 true，不再詢問
   sopPortal23.close();stopHealth23?.();stopHealth23=null;
   clearStudioBinding();
   lockBankFrame();
@@ -2968,6 +3262,25 @@ async function logout() {
   location.reload();
 }
 window.logout = logout;
+// 帳號停用後自動登出（2026-12-24）。只認明確的「停用」，讀不到就不動作。
+let checked27 = Date.now();
+async function closedAccount27() {
+  const user = auth.currentUser;
+  if (!currentSession || !user || document.hidden || Date.now() - checked27 < 60000) return;
+  checked27 = Date.now();
+  let active; try { active = (await get(ref(db, "access/" + user.uid + "/active"))).val(); } catch { return; }
+  if (active !== false || !currentSession || auth.currentUser !== user) return;
+  erpStorageWrite(sessionStorage, "hg_closed27", "1");
+  await logout(true);
+}
+window.addEventListener("focus", closedAccount27);
+document.addEventListener("visibilitychange", closedAccount27);
+setInterval(closedAccount27, 300000);
+if (erpStorageRead(sessionStorage, "hg_closed27")) {
+  erpStorageRemove(sessionStorage, "hg_closed27");
+  $("login-feedback").textContent = "這個帳號已停用，系統已自動登出。還需要使用，請找執行長。";
+  $("login-feedback").hidden = false;
+}
 const mobileMenu = window.matchMedia("(max-width:768px)");
 function syncEntryMenu() {
   const mobile = mobileMenu.matches;
@@ -3042,6 +3355,7 @@ $("pm-chair26").addEventListener("click", e => {
 $("btnPmSave").addEventListener("click", savePerson);
 $("pm-actions").addEventListener("click", (e) => { const a = e.target.closest("[data-pm]")?.dataset.pm; if (a) onPersonAction(a); });
 $("pm-fields").addEventListener("change", (e) => { if (e.target.id === "pm-home") syncPersonHome(); });
+$("pm-fields").addEventListener("change", (e) => { if (e.target.id === "pm-role") { syncChair27(); if (chairPicked27()) $("pm-chair26").scrollIntoView({ block: "nearest" }); } });
 $("help-pass2").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); redeemLoginCode(); } });
 $("btnOpenChangePassword").addEventListener("click", openPasswordModal);
 $("entryAccount").addEventListener("click", openPasswordModal);
@@ -3101,30 +3415,94 @@ $('hg-review6-open').onclick=()=>{
  jump9=null;openQueue6=true;
  try{window.loadPage(caseIdx9,null)}finally{openQueue6=false}
 };
+// ---- 待辦提醒的穩定連線（2026-12-24）----
+// 斷線：保留上次核對的資料、標上時間、自動再試。換人、登出、權限關閉，或超過 30 分鐘沒核對到：清空。
+const link27={tries:0,timer:0,busy:false,cause:'',denied:false,review:null};
+const WAIT27=[8000,20000,60000,180000],SLOW27=900000,KEEP27=1800000;
+const CLOSED27=['main','home','staff'];
+const sameWho27=()=>!!identity9&&identity9.s===currentSession&&identity9.u===auth.currentUser;
+const atHome27=()=>$('dashboard-grid-view').style.display!=='none';
+const hm27=t=>new Date(t).toLocaleTimeString('zh-TW',{hour12:false,hour:'2-digit',minute:'2-digit'});
+function calm27(){
+ clearTimeout(link27.timer);const was=link27.tries>0;Object.assign(link27,{tries:0,timer:0,cause:'',denied:false});
+ $('due-state27').hidden=true;$('due-state27').replaceChildren();$('due-retry').hidden=true;return was
+}
+// 收起案件名稱與件數，只留連線說明。
+function drop27(){
+ rows9=null;link27.review=null;view9='';$('due-list').replaceChildren();$('due-tabs').replaceChildren();$('due-count').textContent='';$('due-note').textContent=''
+}
+function mount27(){
+ clearTimeout(deadlineTimer9);frame9?.remove();
+ const f=document.createElement('iframe'),began=last9;frame9=f;f.hidden=true;f.title='核對本人的在辦案件';f.setAttribute('aria-hidden','true');f.style.display='none';
+ f.src=new URL('/case/index.html?hgTool9=feed&rv=hg23b',location.origin).href;
+ deadlineTimer9=setTimeout(()=>{if(frame9===f&&last9===began)issue9()},42000);document.body.appendChild(f)
+}
+function show27(){
+ const old=!!rows9,box=$('due-state27');
+ if(old&&link27.tries<2)return; // 剛斷一次先安靜重試，畫面不跳動
+ $('due-home').hidden=false;$('due-retry').hidden=false;
+ renderQueue6(link27.review,link27.denied?'目前無法提供件數，原因請看上面的說明。':'案件連線還沒接上，系統會自動再試。也可以直接進入案件管理。');
+ if(old)$('hg-review6-info').textContent='這是 '+hm27(last9)+' 的件數。'+$('hg-review6-info').textContent;else $('due-note').textContent='';
+ const why=link27.cause&&typeof causeText27==='function'?causeText27(link27.cause):'',lines=[];
+ if(old)lines.push('連線中斷。下面是 '+hm27(last9)+' 核對的資料，系統會自動再試。');else if(!why||!link27.denied)lines.push('案件連線還沒接上，系統會自動再試。');
+ if(why)lines.push(why);
+ box.replaceChildren(...lines.map(x=>Object.assign(document.createElement('p'),{textContent:x})));
+ if(link27.cause==='shared'){const b=document.createElement('button');b.type='button';b.className='btn btn-gold';b.textContent='重新連接子系統';b.onclick=()=>{$('sharedNotice').hidden=false;$('sharedOpen').hidden=false;$('sharedOpen').click();$('sharedNotice').scrollIntoView({block:'center'})};box.append(b)}
+ box.hidden=false
+}
+async function explain27(){
+ if(typeof selfCheck27!=='function'||link27.busy)return;
+ const s=currentSession;link27.busy=true;
+ try{
+  const r=await selfCheck27();if(s!==currentSession||!link27.tries)return;
+  link27.cause=r.cause;link27.denied=r.denied;if(r.denied&&CLOSED27.includes(r.cause))drop27();
+  show27()
+ }catch{}finally{link27.busy=false}
+}
+function retry27(){
+ clearTimeout(link27.timer);
+ if(!eligible9()||!sameWho27()){stopFeed9();return}
+ if(document.hidden||navigator.onLine===false||!atHome27())return; // 回到首頁、恢復網路或切回畫面時再試
+ mount27()
+}
+// 不同人的登入混在一起時，不顯示任何案件。
+function mixed27(){
+ const s=currentSession,u=auth.currentUser;stopFeed9();if(!eligible9())return;
+ identity9={s,u};$('due-home').hidden=false;$('due-retry').hidden=false;$('due-note').textContent='目前登入的人和案件端不同，請按「重新連接子系統」，用同一個帳號連接。';$('sharedNotice').hidden=false
+}
+function chair27(){
+ $('hg-review6').hidden=true;$('due-home').hidden=false;$('due-retry').hidden=true;$('due-home').querySelector('.dh8-head small').textContent='全公司在辦案件　／　只供查看';
+ $('due-note').textContent='到期、缺漏與分派都整理在「在辦案件日期盤點」。';
+ const b=document.createElement('button');b.type='button';b.id='due-chair27';b.className='btn btn-navy';b.style.marginTop='8px';b.textContent='開啟在辦案件日期盤點　→';
+ b.onclick=()=>window.loadPage(DASHBOARD_ITEMS.findIndex(x=>x.module==='caseSummary'));$('due-list').replaceChildren(b)
+}
 function stopFeed9(){
+ calm27();link27.review=null;
  $('hg-review6').hidden=true;$('hg-review6-count').replaceChildren();$('hg-review6-info').textContent='';$('hg-review6-scope').textContent='';
  clearTimeout(deadlineTimer9);frame9?.remove();frame9=null;identity9=null;last9=0;rows9=null;view9='';jump9=null;
  $('due-list').replaceChildren();$('due-tabs').replaceChildren();$('due-home').hidden=true;$('due-count').textContent='';$('due-note').textContent='';
 }
 function issue9(){
- stopFeed9();if(!eligible9())return;
- renderQueue6(null,'案件連線待確認，未提供件數。可重新連線或進入案件核對。');
- $('due-home').hidden=false;$('due-note').textContent='暫時無法核對案件，請確認子系統連線。';$('due-retry').hidden=false;
+ if(!eligible9()||!sameWho27()){stopFeed9();return}
+ clearTimeout(deadlineTimer9);frame9?.remove();frame9=null;
+ if(rows9&&Date.now()-last9>KEEP27)drop27();
+ link27.tries++;clearTimeout(link27.timer);
+ link27.timer=setTimeout(retry27,[...CLOSED27,'roster'].includes(link27.cause)?SLOW27:WAIT27[Math.min(link27.tries,WAIT27.length)-1]);
+ show27();if(link27.tries>1||!rows9)explain27()
 }
 function startFeed9(){
  stopFeed9();if(!eligible9())return;
  const s=currentSession,u=auth.currentUser;
+ if(s.isChair){identity9={s,u};chair27();return}
  renderQueue6(null,'正在核對案件與可見範圍…');
  identity9={s,u};$('due-home').hidden=false;$('due-retry').hidden=true;$('due-note').textContent='正在核對承辦與在辦案件…';
- const f=document.createElement('iframe');frame9=f;f.hidden=true;f.title='核對本人的在辦案件';f.setAttribute('aria-hidden','true');f.style.display='none';
- f.src=new URL('/case/index.html?hgTool9=feed&rv=hg23b',location.origin).href;
- deadlineTimer9=setTimeout(()=>{if(frame9===f&&!rows9)issue9()},42000);document.body.appendChild(f)
+ mount27()
 }
 function refresh9(){
  if(!eligible9()){stopFeed9();return}
- if(!frame9)return;
- if(identity9?.s!==currentSession||identity9.u!==auth.currentUser){stopFeed9();return}
- if(rows9&&Date.now()-last9>240000){startFeed9();return}
+ if(!frame9){if(link27.tries)retry27();return}
+ if(!sameWho27()){stopFeed9();return}
+ if(rows9&&Date.now()-last9>240000){if(Date.now()-last9>KEEP27){drop27();$('due-note').textContent='正在重新核對承辦與在辦案件…'}mount27();return}
  frame9.contentWindow?.postMessage('hg-refresh-9',location.origin)
 }
 function taipei9(){return new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}
@@ -3160,7 +3538,7 @@ function paint9(){
  }
  list.scrollTop=top
 }
-$('due-retry').onclick=startFeed9;
+$('due-retry').onclick=()=>{if(rows9&&sameWho27()){$('due-state27').replaceChildren(Object.assign(document.createElement('p'),{textContent:'正在重新核對…'}));clearTimeout(link27.timer);mount27()}else startFeed9()};
 window.addEventListener('message',e=>{
  if(!e.source||e.origin!==location.origin||!currentSession)return;
  const data=e.data,content=$('content-frame'),embedded=content?.contentWindow===e.source&&content.style.display!=='none';
@@ -3170,20 +3548,21 @@ window.addEventListener('message',e=>{
  const board=embedded&&currentFrameItem?.module==='case';
  if(!feed&&!board)return;
  try{if(!/^\/case\/(?:index\.html)?$/.test(e.source.location.pathname))return}catch{return}
- if(data?.kind==='hg-terms-locked-9'){issue9();return}
+ if(data?.kind==='hg-terms-locked-9'){if(feed)issue9();return}
  if(data?.kind!=='hg-terms-9'||!Array.isArray(data.items))return;
  if(board){
    if(jump9){const want=jump9;jump9=null;e.source.postMessage({kind:'hg-open-9',...want},location.origin)}
    return
  }
- if(data.staff!==currentSession.employeeName){issue9();return}
- renderQueue6(data.review6);
+ if(data.staff!==currentSession.employeeName){mixed27();return}
+ link27.review=data.review6||null;renderQueue6(data.review6);
  clearTimeout(deadlineTimer9);last9=Date.now();
- if(rows9&&JSON.stringify(rows9)===JSON.stringify(data.items)&&clock9===taipei9())return;
+ if(!calm27()&&rows9&&JSON.stringify(rows9)===JSON.stringify(data.items)&&clock9===taipei9())return;
  rows9=data.items;paint9()
 });
 onAuthStateChanged(auth,user=>{if(identity9&&identity9.u!==user)stopFeed9()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh9()});
+window.addEventListener('online',()=>{if(link27.tries)retry27()});
 setInterval(()=>{if(!document.hidden&&frame9){if(clock9!==taipei9()&&rows9)paint9();if(last9&&Date.now()-last9>240000)refresh9()}},60000);
 
 
@@ -3450,6 +3829,8 @@ window.hgTeachAllowed26=title=>{
  if(title==='申報與登記提醒')return canOpenItem(DASHBOARD_ITEMS.find(x=>x.module==='case'));
  return canOpenItem(DASHBOARD_ITEMS.find(x=>x.title===title));
 };
+// 影片與實際操作引導（2026-12-24）只能問這四件事：能不能用、是不是董事長、開著哪個系統、已登入的識別碼。
+window.hgTeachEnv27=Object.freeze({allowed:t=>window.hgTeachAllowed26(t),chair:()=>currentSession?.isChair===true,module:()=>currentFrameItem?.module||'',uid:()=>auth.currentUser?.uid||''});
 /* HomeGo ERP ｜教學沙盒。素材均為虛構，無正式表單、外部請求或持久化。 */
 (function () {
   'use strict';
@@ -3666,6 +4047,21 @@ window.hgTeachAllowed26=title=>{
     if (!modal.open) modal.showModal();
     heading.focus({preventScroll:true});
   }
+  let more27;
+  function load27() {
+    return more27 ||= new Promise((ok,no)=>{
+      const s=document.createElement('script');
+      s.src='./teach/teach27.js?v=20261224';
+      s.onload=()=>window.HGTeach27?ok(window.HGTeach27):no();
+      s.onerror=()=>{more27=null;s.remove();no()};
+      document.head.append(s);
+    });
+  }
+  function media27(title,index) {
+    const box=element(panel,'div');
+    box.hidden=true;
+    load27().then(m=>box.isConnected&&m.show(box,title,index)).catch(()=>{});
+  }
   function directory() {
     const list=catalog().filter(allowed);
     if (!list.length) {close();return false}
@@ -3674,7 +4070,8 @@ window.hgTeachAllowed26=title=>{
     render('操作教學');
     panel.dataset.list=list.join('|');
     element(panel,'div','今天想查什麼？','t-goal');
-    element(panel,'p','挑一項工作，試著換條件，比較兩次結果。');
+    media27('',0);
+    element(panel,'p','挑一項工作，看影片、請系統帶著做，或做練習題。');
     const grid=element(panel,'div',null,'t-grid');
     for (const name of list) {
       const lessons=courses.get(name);
@@ -3695,6 +4092,7 @@ window.hgTeachAllowed26=title=>{
       const b=button(row,item.task,()=>lesson(title,n));
       b.setAttribute('aria-pressed',String(index===n));
     });
+    if(!answered) media27(title,index);
     const sample=l.cases[selected];
     const box=element(panel,'div',null,'t-card');
     if (!answered) {
@@ -3744,9 +4142,9 @@ window.hgTeachAllowed26=title=>{
     }
     return true;
   }
-  function open(title) {
+  function open(title,index=0) {
     if (title===undefined || title===null || title==='') return directory();
-    return lesson(title,0);
+    return lesson(title,courses.get(title)?.[index]?index:0);
   }
   window.HGTeach26=Object.freeze({catalog,open,close});
 })();
@@ -3765,6 +4163,7 @@ document.getElementById('teach-here26').onclick=()=>window.HGTeach26.open(curren
     }
     await initializeErpDeviceIdentity();
     await restoreSession();
+openCode27(); window.addEventListener("hashchange", openCode27);
     if (!currentSession) refreshJoinStatus();
   } catch (err) {
     console.error(err);

@@ -144,7 +144,7 @@ table.grid td.n{text-align:right;white-space:nowrap}
   <ul>
     <li>重大職災：<a href="https://pacs.osha.gov.tw/2875/" target="_blank" rel="noopener">職安署 重大職業災害公開網</a>（縣市＝臺南市，民國 107 年起）。座標由官方提供，少數案件官方沒有地址或座標，只出現在清單、不在地圖上。</li>
     <li>違反職安法：<a href="https://announcement.mol.gov.tw/" target="_blank" rel="noopener">勞動部 違反勞動法令事業單位查詢</a>（臺南市政府、南部科學園區管理局）。</li>
-    <li>系統每週一自動更新一次；頁首顯示資料抓取時間。正式引用前請點「職安署原始資料」核對。</li>
+    <li>頁首顯示資料抓取的日期。超過 10 天沒有更新，頁首會提醒。正式引用前請點「職安署原始資料」核對。</li>
     <li>重大職災是指工作場所發生的勞工死亡或多人受傷事故，<b>不等於</b>不動產說明書上的「非自然死亡」事項，判斷時請另行查證。</li>
   </ul>
 </div></div></section>
@@ -171,6 +171,8 @@ async function load(){
   $('loading').remove();
   const t=new Date(D.generatedAt);
   $('meta').innerHTML=`資料更新：${t.toLocaleString('zh-TW',{hour12:false})}｜來源：<a href="${esc(D.sources.pacs)}" target="_blank" rel="noopener">職安署重大職災公開網</a>、<a href="${esc(D.sources.mol)}" target="_blank" rel="noopener">勞動部違反勞動法令查詢</a>`;
+  const age=Math.floor((Date.now()-t)/864e5);
+  if(age>10)$('meta').insertAdjacentHTML('afterbegin',`<b role="status" style="display:block;font-size:14px;color:#ffe3a6">這份資料已經 ${age} 天沒有更新。最近的案件，請點「來源」的兩個網站查。</b>`);
   const opts=(el,vals)=>vals.forEach(v=>el.insertAdjacentHTML('beforeend',`<option>${esc(v)}</option>`));
   const cnt=k=>Object.entries(D.accidents.reduce((m,x)=>(x[k]&&(m[x[k]]=(m[x[k]]||0)+1),m),{})).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
   opts($('fDist'),[...new Set(D.accidents.map(x=>x.district).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'zh-Hant')));

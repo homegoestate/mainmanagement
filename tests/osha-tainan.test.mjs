@@ -2,6 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import vm from "node:vm";
 
 const data = JSON.parse(readFileSync(new URL("../osha-tainan/data.json", import.meta.url), "utf8"));
 const page = readFileSync(new URL("../osha-tainan/index.html", import.meta.url), "utf8");
@@ -39,6 +40,13 @@ test("page escapes data before inserting HTML and pins Leaflet with SRI", () => 
 
 test("portal lists the module and keeps session data out of its URL", () => {
   assert.match(portal, /url: "https:\/\/homegoestate\.github\.io\/mainmanagement\/osha-tainan\/", module: "oshaTainan"/);
-  assert.match(portal, /\["fenping","bankConditions","oshaTainan"\]\.includes\(currentFrameItem\?\.module\)\) return new URL/);
+  // 2026-12-24 Claude：直接執行入口組網址的程式，不再比對程式碼長相。
+  const src = portal.replace(/\r\n/g, "\n"), from = src.indexOf("function sessionParams("), to = src.indexOf("\n}\n", from) + 2;
+  const location = { origin: "https://homegoestate.github.io", href: "https://homegoestate.github.io/mainmanagement/" };
+  const base = "https://homegoestate.github.io/mainmanagement/osha-tainan/";
+  const open = url => vm.runInNewContext("(" + src.slice(from, to) + ")", { URL, location, window: { location }, currentFrameItem: { module: "oshaTainan", url } })(url);
+  assert.equal(open(base), base);
+  assert.equal(open(base + "?q=%E4%BD%B3%E6%99%9F&name=a&employeeName=b&roleCode=c&operator=d&session=e&hg_session=f"), base + "?q=%E4%BD%B3%E6%99%9F");
+  assert.throws(() => open("https://example.invalid/osha-tainan/"));
   assert.match(portal, /if\(\["fenping","bankConditions","oshaTainan"\]\.includes\(currentFrameItem\?\.module\)\) return;/);
 });
