@@ -718,7 +718,7 @@ let currentSession = null;
 
 // CEO field desk. Static Pages contains no office plan, price, media or application body.
 const officeField23 = (() => {
-  const folder='officeDesignERP/v1/studio20/', digest='6205c385bbeb97de494ab030cf6142fe380617a010973ee71226882df3516955', pics='officeDesignERP/v1/studioPics/', deep='#office-design';
+  const folder='officeDesignERP/v1/studio21/', digest='56f267a5bd2a64387d6b9f6fa97d066a4666c60e41f935ae3e53b404e450335b', pics='officeDesignERP/v1/studioPics21/', deep='#office-design';
   const tool={folder:'officeDesignERP/v1/studio171/',digest:'b8cb70125bac902ea0016f423c81ff5f0fcf563881fac02cc2d53fdffa6f1c6c'};
   let gate=null,active=null;
 
@@ -741,7 +741,7 @@ const officeField23 = (() => {
     li.dataset.officeField='';a.href=deep;a.innerHTML=symbol+' 裝修工作室';a.onclick=e=>{e.preventDefault();open()};li.append(a);
     nav.insertBefore(li,nav.querySelector('#admin-link'));
     const card=document.createElement('button');card.type='button';card.dataset.app='officeDesign';card.className='dashboard-card';
-    card.innerHTML='<span class="entry-symbol">'+symbol+'</span><span class="entry-arrow"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span><span class="entry-name">裝修工作室</span><span class="entry-desc">3D 效果圖、預算與補量</span>';
+    card.innerHTML='<span class="entry-symbol">'+symbol+'</span><span class="entry-arrow"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span><span class="entry-name">裝修工作室</span><span class="entry-desc">排格局、算報價、做提案書</span>';
     card.onclick=open;grid.append(card)
   }
   function watch(){
@@ -789,6 +789,39 @@ const officeField23 = (() => {
     x.timer=setTimeout(()=>{if(active===x&&!x.frame)x.status.textContent='暫時無法載入。請確認網路，返回 ERP 重試。'},18000);
     await load(x,g,folder,digest);
   }
+  // Pictures and case notes of the isolated page, kept on this device only and separated by account.
+  const shelf=(name,mode,job)=>new Promise((done,fail)=>{
+    const r=indexedDB.open('hgOfficeStudio',1);r.onerror=()=>fail(r.error);r.onblocked=()=>fail(Error('blocked'));
+    r.onupgradeneeded=()=>{r.result.createObjectStore('pic').createIndex('t','t');r.result.createObjectStore('photo');r.result.createObjectStore('note')};
+    r.onsuccess=()=>{const d=r.result;try{const x=d.transaction(name,mode),q=job(x.objectStore(name));x.oncomplete=()=>{d.close();done(q?.result)};x.onerror=x.onabort=()=>{d.close();fail(x.error)}}catch(e){d.close();fail(e)}};
+  });
+  let puts=0;
+  async function keep(uid,m){
+    if(!/^[sp]_[a-z0-9]{4,24}$/.test(m.key))return {};
+    const name=m.key[0]==='s'?'pic':'photo',key=uid+'/'+m.key;
+    if(m.op==='get'){const v=await shelf(name,'readonly',s=>s.get(key));return {data:v?.d instanceof ArrayBuffer?v.d:null}}
+    if(m.op==='del'){await shelf(name,'readwrite',s=>s.delete(key));return {ok:true}}
+    if(m.op!=='put'||!(m.data instanceof ArrayBuffer)||m.data.byteLength>4e6)return {};
+    await shelf(name,'readwrite',s=>s.put({d:m.data,t:Date.now()},key));
+    if(name==='pic'&&++puts%20===1){const n=await shelf('pic','readonly',s=>s.count());if(n>260)await shelf('pic','readwrite',s=>{let left=n-220;s.index('t').openCursor().onsuccess=e=>{const c=e.target.result;if(c&&left-->0){c.delete();c.continue()}}})}
+    return {ok:true};
+  }
+  // Hands one finished file (proposal, table or backup) to the phone's own share sheet, or downloads it.
+  function hand(x,m){
+    const name=String(m.name||'').replace(/[\\/:*?"<>|\u0000-\u001f]/g,'').slice(0,120);
+    if(!name||!['application/pdf','text/csv','application/json'].includes(m.mime)||!(m.data instanceof ArrayBuffer)||m.data.byteLength>3e7)return false;
+    x.shell.querySelector('[data-hand]')?.remove();
+    const file=new File([m.data],name,{type:m.mime}),url=URL.createObjectURL(file),box=document.createElement('div'),btn='min-height:52px;border:0;border-radius:12px;font:700 17px/1.3 sans-serif;';
+    box.dataset.hand='';box.setAttribute('role','dialog');box.setAttribute('aria-label','檔案已做好');box.style.cssText='position:absolute;inset:0;background:#000a;display:flex;align-items:flex-end;justify-content:center;z-index:5';
+    const card=document.createElement('div');card.style.cssText='background:#fff;color:#1b1918;width:min(520px,100%);padding:22px 20px calc(20px + env(safe-area-inset-bottom));border-radius:18px 18px 0 0;display:grid;gap:12px;font:16px/1.5 sans-serif';
+    const title=document.createElement('b');title.style.fontSize='20px';title.textContent='檔案做好了';const line=document.createElement('span');line.style.overflowWrap='anywhere';line.textContent=name;card.append(title,line);
+    const end=()=>{box.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)};
+    const add=(text,main,run)=>{const e=document.createElement('button');e.type='button';e.textContent=text;e.style.cssText=btn+(main?'background:#1a3147;color:#fff':'background:#efece6;color:#1b1918');e.onclick=run;card.append(e);return e};
+    let can=false;try{can=!!navigator.canShare?.({files:[file]})}catch{}
+    if(can)add('傳給客戶（LINE、郵件…）',true,()=>{navigator.share({files:[file],title:name}).then(end).catch(e=>{if(e?.name!=='AbortError')line.textContent='這台裝置沒辦法直接分享，請改按下載。'})});
+    add('下載到這台裝置',!can,()=>{const e=document.createElement('a');e.href=url;e.download=name;document.body.append(e);e.click();e.remove();end()});
+    add('關閉',false,end);box.append(card);x.shell.append(box);card.querySelector('button').focus();return true;
+  }
   async function load(x,g,from,sum){
     try{
       const data=(await get(ref(db,from+'app'))).val();
@@ -804,7 +837,7 @@ const officeField23 = (() => {
   }
   window.addEventListener('message',ev=>{if(!active?.frame||ev.source!==active.frame.contentWindow||ev.origin!=='null'||ev.data?.kind!=='HG_OFFICE_LEAVE_1')return;
     if(!ev.data.changed||confirm('尚未另存的修改與暫看影像會清除。確定回到 ERP？'))leave()});
-  // The isolated page may only ask for its own images, one small saved note on this device, or the earlier field tool.
+  // The isolated page may only ask for its own images, its notes and pictures on this device, handing over a finished file, or the earlier field tool.
   window.addEventListener('message',async ev=>{
     const x=active,g=gate,m=ev.data;if(!x?.frame||x.tool||ev.source!==x.frame.contentWindow||ev.origin!=='null'||!ok())return;
     const say=v=>{if(active===x&&!x.tool&&ok())x.frame.contentWindow.postMessage(v,'*')},key='hgOfficeStudio:'+g.binding.uid;
@@ -812,9 +845,13 @@ const officeField23 = (() => {
       let data=null;try{data=(await get(ref(db,pics+m.name))).val()}catch{}
       say({kind:m.kind,name:m.name,data:typeof data==='string'?data:null});
     }else if(m?.kind==='HG_OFFICE_LOAD_1'){
-      let data=null;try{data=localStorage.getItem(key)}catch{}say({kind:m.kind,data});
+      let data=null,more=null;try{data=localStorage.getItem(key)}catch{}try{more=await shelf('note','readonly',s=>s.get(g.binding.uid))}catch{}say({kind:m.kind,data,more:typeof more==='string'?more:null});
     }else if(m?.kind==='HG_OFFICE_SAVE_1'){
-      let done=false;if(typeof m.data==='string'&&m.data.length<=300000)try{localStorage.setItem(key,m.data);done=true}catch{}say({kind:m.kind,ok:done});
+      let done=false;if(typeof m.data==='string'&&m.data.length<=3e6){try{await shelf('note','readwrite',s=>s.put(m.data,g.binding.uid));done=true}catch{}if(m.data.length<=300000)try{localStorage.setItem(key,m.data);done=true}catch{}}say({kind:m.kind,ok:done});
+    }else if(m?.kind==='HG_OFFICE_KEEP_1'){
+      let out={};try{out=await keep(g.binding.uid,m)}catch{}say({kind:m.kind,id:m.id,...out});
+    }else if(m?.kind==='HG_OFFICE_FILE_1'){
+      let done=false;try{done=hand(x,m)}catch{}say({kind:m.kind,id:m.id,ok:done});
     }else if(m?.kind==='HG_OFFICE_TOOL_1'){
       x.tool=true;x.frame.remove();x.frame=null;x.status.hidden=false;x.status.textContent='正在開啟現場工具…';await load(x,g,tool.folder,tool.digest);
     }
