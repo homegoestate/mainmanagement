@@ -424,7 +424,7 @@
 
       <section id="admin-panel">
         <div class="admin-wrap">
-          <div class="admin-title"><h2><i class="fa-solid fa-crown"></i> CEO 人員與系統管理</h2><button type="button" class="btn btn-light" id="hg23-load">案件負荷與支援</button><button class="btn btn-light" onclick="loadPage(-1)"><i class="fa-solid fa-house"></i> 回首頁</button></div>
+          <div class="admin-title"><h2><i class="fa-solid fa-crown"></i> CEO 人員與系統管理</h2><button type="button" class="btn btn-light" id="btnGoTools27">工具與權限</button><button type="button" class="btn btn-light" id="hg23-load">案件負荷與支援</button><button class="btn btn-light" onclick="loadPage(-1)"><i class="fa-solid fa-house"></i> 回首頁</button></div>
           <div class="admin-section hidden" id="people-section">
             <div class="people-head"><h3 style="border:0;padding:0;margin:0"><i class="fa-solid fa-users-gear"></i> 人員與帳號</h3><div class="row-actions"><button type="button" class="btn btn-green" id="btnAddPerson"><i class="fa-solid fa-user-plus"></i> 新增同仁</button><button type="button" class="btn btn-light" id="btnReloadPeople"><i class="fa-solid fa-arrows-rotate"></i> 重新整理</button></div></div>
             <p class="small-muted" style="margin:6px 0 12px">同仁可以自己在登入頁「加入會員」，您按核准；也可以由您直接新增。密碼都由本人設定，您不會看到。</p>
@@ -447,6 +447,23 @@
             <div id="people-list"></div>
           </div>
 
+          <style>
+            .t27-list{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.t27-list.one{grid-template-columns:1fr}.t27-row{display:flex;gap:10px;align-items:center;min-height:46px;padding:5px 2px;border-top:1px solid #e5edf1;cursor:pointer;margin:0;font-weight:400}.t27-row.off{cursor:default;color:#64748b}
+            .t27-row input{width:22px;height:22px;flex:none;margin:0;accent-color:#0f6b5f}.t27-row span{min-width:0;line-height:1.45}.t27-row b{font-size:15.5px;font-weight:700;display:block;white-space:pre-wrap}.t27-row small{font-size:13px;color:#64748b}.t27-row small.on{color:#0f6b5f;font-weight:700}.t27-row small.no{color:#9a3412;font-weight:700}
+            #pm-tools27{margin:14px 0 0}#pm-tools27[hidden]{display:none}#pm-tools27 h4,#give27 h4{margin:0 0 6px;font-size:16px;color:var(--navy)}#give27 h4{margin-top:16px}
+            #give27{padding:0;border:0;width:min(560px,96vw);max-height:min(860px,92dvh);color:#17344a}#give27::backdrop{background:rgba(2,6,23,.62)}#give27 .modal-body{padding:14px 18px;overscroll-behavior:contain}#give27 .hg-feedback{margin:0 18px 10px}#give27 .modal-foot{justify-content:flex-end;gap:10px}#give27 .modal-foot .btn{min-height:46px;font-size:15px;padding:10px 22px}#give27 input[type=text]{font-size:16px}#give27 .modal-body>p{line-height:1.6;font-size:14px}
+            .t27-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#eef2f6;border-radius:12px;padding:4px;margin-bottom:6px}.t27-seg button{border:0;background:none;border-radius:9px;min-height:44px;font:700 15px/1.3 inherit;font-family:inherit;color:#43596a;cursor:pointer}.t27-seg button.on{background:#fff;color:var(--navy);box-shadow:0 1px 4px #0002}.t27-warn{color:#9a3412}
+            .t27-tool{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:9px 2px;border-top:1px solid #e5edf1}.t27-tool b{font-size:16px}.t27-tool .small-muted{font-size:14px;line-height:1.55}.t27-tool .btn{min-height:44px;font-size:14px;padding:8px 15px}
+            #tools27-log summary{cursor:pointer;padding:12px 0 6px;color:#475569;font-weight:700}#tools27-log ul{margin:0;padding:0;list-style:none;font-size:14px;line-height:1.7;color:#43596a}#tools27-note{margin:10px 0}.dashboard-card[data-own27]{text-decoration:none}[data-app="own27"],[data-app="officeDesign"]{--ink:#7a3d52;--tint:#f9e9ee}
+            #tools27-box{scroll-margin-top:14px}@media(max-width:640px){#tools27-box{scroll-margin-top:64px}.admin-title{flex-wrap:wrap}.admin-title h2{flex:1 0 100%}.admin-title .btn{flex:1 1 auto;white-space:nowrap}.t27-list{grid-template-columns:1fr}.t27-tool .row-actions{flex-direction:column}}
+          </style>
+          <section class="admin-section" id="tools27-box" aria-label="工具與權限" hidden>
+            <div class="people-head"><h3 style="border:0;padding:0;margin:0"><i class="fa-solid fa-toolbox"></i> 工具與權限</h3><div class="row-actions"><button type="button" class="btn btn-green" id="btnAddTool27"><i class="fa-solid fa-plus"></i> 新增工具</button></div></div>
+            <p class="small-muted" style="margin:6px 0 10px">按「給人」勾名字，存好馬上生效。也可以在上面按同仁的「管理」，一次勾完他要用的工具。</p>
+            <div id="tools27-note" class="hg-feedback ok" role="status" hidden></div>
+            <div id="tools27-list"></div>
+            <details id="tools27-log" hidden><summary>最近改過什麼</summary><ul></ul></details>
+          </section>
           <details class="admin-section" id="rights27-box"><summary>各角色能用什麼</summary><div id="rights27-table"></div></details>
           <div id="legacy-people">
           <div class="admin-section">
@@ -513,6 +530,7 @@
         <div class="alert-box" id="pm-note"></div>
         <div id="pm-fields"></div>
         <div id="pm-rights27" class="alert-box" role="status" aria-label="這個角色能用的功能" hidden></div>
+        <section id="pm-tools27" aria-label="他可以用的工具" hidden></section>
         <section id="pm-chair26" class="alert-box" style="margin:12px 0 0" aria-label="董事長權限" hidden></section>
         <div id="pm-feedback" class="hg-feedback" role="alert" hidden></div>
         <div id="pm-actions"></div>
@@ -613,12 +631,79 @@ if (EMULATOR_MODE) {
 // Resolves once Firebase has restored (or not) the previous sign-in.
 const authReady = new Promise(resolve => { const stop = onAuthStateChanged(auth, user => { stop(); resolve(user); }); });
 let currentAccess = null;
+// ---- 個人工具權限（2026-12-26）：職位是預設，這裡只記執行長另外開、另外關的，以及他自己加的工具。讀不到時照職位，不影響登入和其他系統。----
+let mine27 = null, own27 = [], guest27 = null, grants27 = null;
+const SAME27 = { bankConditions: "loanEval", ai: "loanEval", inherit: "officeGuide" };
+const said27 = (module, session) => session && session === currentSession && !session.isCEO ? mine27?.[SAME27[module] || module] : undefined;
+function url27(v) {
+  let s = String(v || "").trim(); if (!s) return "";
+  if (!/^[a-z][a-z0-9+.-]*:/i.test(s)) s = "https://" + s;
+  try { const u = new URL(s); return u.protocol === "https:" && u.hostname.includes(".") && !u.username && !u.password && u.href.length <= 1000 ? u.href : ""; } catch { return ""; }
+}
+function clearGuest27() { const b = guest27; guest27 = null; if (b) for (const off of b.stop) off(); }
+function stopGrants27() {
+  const g = grants27; grants27 = null; if (g) for (const off of g.off) off();
+  mine27 = null; own27 = []; clearGuest27(); document.querySelectorAll("[data-own27]").forEach(n => n.remove());
+}
+const guestOK27 = b => !!b && guest27 === b && auth.currentUser?.uid === b.uid && b.session === currentSession &&
+  currentAccess?.active === true && currentAccess.mock !== true && mine27?.officeDesign === true;
+function bindGuest27(user, session) {
+  clearGuest27();
+  if (session.isCEO || mine27?.officeDesign !== true || currentAccess?.active !== true || currentAccess.mock === true || !currentAccess.account) return;
+  const b = guest27 = { uid: user.uid, account: currentAccess.account, session, guest27: true, wx: mine27.officeDesignHome === true, stop: [] };
+  const end = () => { if (guest27 === b) clearGuest27(); };
+  const watch = (path, ok) => { const off = onValue(ref(db, path), s => { if (!ok(s.val())) end(); }, end); if (guest27 === b) b.stop.push(off); else off(); };
+  try {
+    watch("access/" + user.uid, a => a?.active === true && a.account === b.account && (!a.employee || a.employee === session.employeeName));
+    watch("employees/" + safeKey(session.employeeName), e => e?.isActive === true && e.loginDisabled !== true);
+  } catch { end(); }
+}
+function startGrants27(user, session) {
+  stopGrants27();
+  if (!user?.uid || !session) return;
+  const g = grants27 = { uid: user.uid, off: [] }, alive = () => grants27 === g && currentSession === session && auth.currentUser?.uid === g.uid, shelf = {};
+  const hear = (path, run) => {
+    try { const off = onValue(ref(db, "toolAccess27/" + path), s => { if (alive()) run(s.val()); }, () => { if (alive()) run(null); }); if (grants27 === g) g.off.push(off); else off(); } catch {}
+  };
+  const tools = () => {
+    const all = new Map();
+    for (const list of Object.values(shelf)) for (const [id, t] of Object.entries(list && typeof list === "object" ? list : {})) if (t && t.on !== false && url27(t.url) && t.title) all.set(id, { id, title: String(t.title).slice(0, 24), desc: String(t.desc || "").slice(0, 40), url: url27(t.url) });
+    own27 = [...all.values()].sort((a, b) => a.id < b.id ? -1 : 1); drawOwn27(); updateSessionSummary();
+  };
+  if (session.isCEO) return hear("tools", v => { shelf.tools = v; tools(); });
+  hear("people/" + g.uid, v => {
+    const next = v && typeof v === "object" ? v : null;
+    if (JSON.stringify(next) === JSON.stringify(mine27)) return;
+    mine27 = next; applyMine27(user, session);
+  });
+  for (const k of ["all", "role_" + session.roleCode, g.uid]) hear("show/" + k, v => { shelf[k] = v; tools(); });
+}
+// 執行長一改，正在使用的畫面馬上跟著變，不用重新登入。
+function applyMine27(user, session) {
+  bindGuest27(user, session); renderDashboardUI(); officeField23.watch(); drawOwn27(); updateSessionSummary();
+  if (!currentFrameItem) return setActive($("home-link"));
+  if (canOpenItem(currentFrameItem)) return setActive(document.querySelector(`#sidebar-nav-links a[data-idx="${DASHBOARD_ITEMS.indexOf(currentFrameItem)}"]`));
+  const name = currentFrameItem.title; window.loadPage(-1); alert(`執行長剛關閉「${name}」。需要使用時，請找執行長開通。`);
+}
+function drawOwn27() {
+  document.querySelectorAll("[data-own27]").forEach(n => n.remove());
+  if (!currentSession) return;
+  const nav = $("sidebar-nav-links"), icon = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a4.5 4.5 0 0 0 6.6.5l3-3a4.5 4.5 0 0 0-6.4-6.4L11.500 5.800M14 11a4.500 4.500 0 0 0-6.600-.5l-3 3a4.500 4.500 0 0 0 6.400 6.400l1.700-1.700"/></svg>';
+  const link = (t, cls) => { const a = document.createElement("a"); a.href = t.url; a.target = "_blank"; a.rel = "noopener noreferrer"; a.className = cls; a.title = t.desc || t.title; return a; };
+  for (const t of own27) {
+    const li = document.createElement("li"), side = link(t, ""), card = link(t, "dashboard-card"); li.dataset.own27 = card.dataset.own27 = t.id; card.dataset.app = "own27";
+    side.innerHTML = icon; side.append(" " + t.title); li.append(side); nav.insertBefore(li, nav.querySelector("#admin-link"));
+    card.innerHTML = '<span class="entry-symbol">' + icon + '</span><span class="entry-arrow" aria-hidden="true">↗</span><span class="entry-name"></span><span class="entry-desc"></span>';
+    card.querySelector(".entry-name").textContent = t.title; card.querySelector(".entry-desc").textContent = t.desc || "另開新頁"; $("grid-cards-container").append(card);
+  }
+}
 // The private studio uses its own sign-in. Keep this binding out of ERP session payloads.
 let studioBinding = null;
 function clearStudioBinding() {
   window.landMobile26?.close();
   window.HGTeach26?.close();
   window.HGBudget22?.clear();
+  stopGrants27();
     if(typeof ownerLand23!=="undefined")ownerLand23.clear();
   const prior = studioBinding;
   studioBinding = null;
@@ -649,6 +734,7 @@ function bindStudio(user, session) {
 }
 onAuthStateChanged(auth, user => {
   if (studioBinding && user?.uid !== studioBinding.uid) clearStudioBinding();
+  if (grants27 && user?.uid !== grants27.uid) stopGrants27();
 });
 
 const ERP_SESSION_KEY = "HG_ERP_SESSION_V1";
@@ -687,7 +773,9 @@ const EMPLOYEE_ALIAS_MAP = {
 const CASE_ROLES = ["CHAIR", "CEO", "MANAGER", "SENIOR", "ACCOUNTING", "OPS"];
 function canOpenItem(item, session = currentSession) {
   if (!item) return false;
-  if(item.module==="fenping")return !!session&&["CEO","CHAIR","MANAGER","SENIOR"].includes(session.roleCode)&&currentAccess?.active===true;
+  const own = said27(item.module, session);
+  if (own === false && item.module !== "employee" || item.module === "caseSummary" && said27("case", session) === false) return false;
+  if(item.module==="fenping")return !!session&&(own===true||["CEO","CHAIR","MANAGER","SENIOR"].includes(session.roleCode))&&currentAccess?.active===true;
   if (item.module === "hgStudio" || item.module === "land") {
     return !!studioBinding && session === currentSession && session === studioBinding.session &&
       studioBinding.uid === auth.currentUser?.uid && studioBinding.account === currentAccess?.account &&
@@ -718,12 +806,12 @@ let currentSession = null;
 
 // CEO field desk. Static Pages contains no office plan, price, media or application body.
 const officeField23 = (() => {
-  const folder='officeDesignERP/v1/studio22/', digest='e2cb41d358f22ef9a9ec4589b4196d75aae32605a2751a2c6d7a7a600e418fdf', pics='officeDesignERP/v1/studioPics22/', deep='#office-design';
+  const folder='officeDesignERP/v1/studio23/', digest='da7cfd0c22e729a373b23ec07d6bcdeac85d8a40a65072f0e1f1b6b8ab5eeb0e', pics='officeDesignERP/v1/studioPics22/', deep='#office-design';
   const tool={folder:'officeDesignERP/v1/studio171/',digest:'b8cb70125bac902ea0016f423c81ff5f0fcf563881fac02cc2d53fdffa6f1c6c'};
   let gate=null,active=null;
 
-  const sessionOK=b=>!!b&&studioBinding===b&&auth.currentUser?.uid===b.uid&&b.session===currentSession&&
-    studioEligible(b.session)&&currentAccess?.employee===b.session.employeeName&&currentAccess?.mock!==true;
+  const sessionOK=b=>!!b&&(b.guest27?guestOK27(b):studioBinding===b&&auth.currentUser?.uid===b.uid&&b.session===currentSession&&
+    studioEligible(b.session)&&currentAccess?.employee===b.session.employeeName&&currentAccess?.mock!==true);
   const ok=()=>!!gate&&gate.ready&&sessionOK(gate.binding);
   function unroute(){if(location.hash===deep)history.replaceState(history.state,'',location.pathname+location.search)}
   function hide(){const x=active;active=null;if(!x)return;
@@ -745,7 +833,7 @@ const officeField23 = (() => {
     card.onclick=open;grid.append(card)
   }
   function watch(){
-    reset();const b=studioBinding;if(!sessionOK(b))return;
+    reset();const b=studioBinding||guest27;if(!sessionOK(b))return;
     const g=gate={binding:b,off:[],ready:false,live:false,serial:0,release:false};
     function stop(){if(gate===g)reset()}
     b.stop.push(stop);
@@ -782,7 +870,7 @@ const officeField23 = (() => {
     const shell=document.createElement('div');shell.id='office-field-shell';shell.setAttribute('role','dialog');
     shell.setAttribute('aria-label','裝修工作室');shell.setAttribute('aria-modal','true');
     shell.style.cssText='position:fixed;inset:0;background:#f5f4ee;z-index:2147483646;display:flex;flex-direction:column;height:100%;height:100dvh';
-    shell.innerHTML='<div style="background:#1a3147;color:white;display:flex;align-items:center;gap:12px;padding:calc(5px + env(safe-area-inset-top)) 12px 5px;font:600 14px/1.3 sans-serif"><button type="button" style="min-height:38px;padding:6px 11px;border:1px solid #8394a3;color:#fff;background:transparent;border-radius:7px;font:inherit">‹ 返回 ERP</button><span>裝修工作室</span><small style="margin-left:auto;color:#ebcc98">執行長專用</small></div><div role="status" style="padding:32px;text-align:center;color:#20453f">正在核對權限並載入現勘工具…</div>';
+    shell.innerHTML='<div style="background:#1a3147;color:white;display:flex;align-items:center;gap:12px;padding:calc(5px + env(safe-area-inset-top)) 12px 5px;font:600 14px/1.3 sans-serif"><button type="button" style="min-height:38px;padding:6px 11px;border:1px solid #8394a3;color:#fff;background:transparent;border-radius:7px;font:inherit">‹ 返回 ERP</button><span>裝修工作室</span><small style="margin-left:auto;color:#ebcc98">'+(g.binding.guest27?'執行長開通':'執行長專用')+'</small></div><div role="status" style="padding:32px;text-align:center;color:#20453f">正在核對權限並載入現勘工具…</div>';
     const x=active={shell,frame:null,last:document.activeElement,status:shell.querySelector('[role=status]'),previous:document.body.style.overflow};
     document.body.append(shell);document.body.style.overflow='hidden';
     const close=shell.querySelector('button');close.onclick=()=>{if(!x.frame||x.frame.hidden){if(!x.frame||confirm('離開會清除本次暫存，確定返回 ERP？'))leave();return}x.frame.contentWindow.postMessage({kind:'HG_OFFICE_CLOSE_1'},'*')};close.focus();
@@ -845,20 +933,20 @@ const officeField23 = (() => {
       let data=null;try{data=(await get(ref(db,pics+m.name))).val()}catch{}
       say({kind:m.kind,name:m.name,data:typeof data==='string'?data:null});
     }else if(m?.kind==='HG_OFFICE_LOAD_1'){
-      let data=null,more=null;try{data=localStorage.getItem(key)}catch{}try{more=await shelf('note','readonly',s=>s.get(g.binding.uid))}catch{}say({kind:m.kind,data,more:typeof more==='string'?more:null});
+      let data=null,more=null;try{data=localStorage.getItem(key)}catch{}try{more=await shelf('note','readonly',s=>s.get(g.binding.uid))}catch{}say({kind:m.kind,data,more:typeof more==='string'?more:null,guest:g.binding.guest27?{wx:g.binding.wx===true}:null});
     }else if(m?.kind==='HG_OFFICE_SAVE_1'){
       let done=false;if(typeof m.data==='string'&&m.data.length<=3e6){try{await shelf('note','readwrite',s=>s.put(m.data,g.binding.uid));done=true}catch{}if(m.data.length<=300000)try{localStorage.setItem(key,m.data);done=true}catch{}}say({kind:m.kind,ok:done});
     }else if(m?.kind==='HG_OFFICE_KEEP_1'){
       let out={};try{out=await keep(g.binding.uid,m)}catch{}say({kind:m.kind,id:m.id,...out});
     }else if(m?.kind==='HG_OFFICE_FILE_1'){
       let done=false;try{done=hand(x,m)}catch{}say({kind:m.kind,id:m.id,ok:done});
-    }else if(m?.kind==='HG_OFFICE_TOOL_1'){
+    }else if(m?.kind==='HG_OFFICE_TOOL_1'&&!g.binding.guest27){
       x.tool=true;x.frame.remove();x.frame=null;x.status.hidden=false;x.status.textContent='正在開啟現場工具…';await load(x,g,tool.folder,tool.digest);
     }
   });
   window.addEventListener('hashchange',()=>{if(location.hash===deep&&ok())open()});
   window.addEventListener('pagehide',()=>reset());
-  window.addEventListener('pageshow',e=>{if(e.persisted&&studioBinding)watch()});
+  window.addEventListener('pageshow',e=>{if(e.persisted&&(studioBinding||guest27))watch()});
   return {watch};
 })();
 
@@ -1273,6 +1361,7 @@ function enterDashboard(session, openAdmin = false) {
   $("grid-username").innerText = session.name;
   renderDashboardUI();
   officeField23.watch();
+  startGrants27(auth.currentUser, session);
   checkSharedLogin(session);
   updateSessionSummary();
   if ($("portal-startup-notice").textContent === "上次登入無法恢復，請重新輸入帳號密碼。") $("portal-startup-notice").hidden = true;
@@ -1402,8 +1491,9 @@ function rightsOf27(role, session = { roleCode: role, isCEO: role === "CEO", isC
     const item = DASHBOARD_ITEMS.find(x => x.module === key), say = RIGHTS27[key];
     const ok = canOpenItem(item, session) || (session !== currentSession && role === "CEO" && ["land", "hgStudio"].includes(key));
     const state = !ok ? (key === "fenping" ? "try" : "no") : role === "CHAIR" && ["case", "desk", "receipts", "quotation", "caseSummary"].includes(key) ? "view" : "use";
-    return { key, title: item.title, state, text: ok ? say[role] || say.all : say.no };
-  }).filter(x => x.text);
+    return { key, title: item.title, state, text: ok ? say[role] || say.all : said27(key, session) === false ? "執行長先關掉了，需要時請找執行長開通" : say.no };
+  }).concat(session !== currentSession ? [] : [...(document.querySelector("[data-office-field]") ? [{ key: "officeDesign", title: "裝修工作室", state: "use", text: "排格局、算報價、做提案書" }] : []),
+    ...own27.map(t => ({ key: "own27", title: t.title, state: "use", text: t.desc || "執行長加的工具，會另開新頁" }))]).filter(x => x.text);
 }
 const names27 = (list, ...states) => list.filter(x => states.includes(x.state)).map(x => x.title).join("、");
 function rightsLines27(role, session) {
@@ -1456,7 +1546,7 @@ function renderMatrix27() {
   const lists = ROLES27.map(r => new Map(rightsOf27(r).map(x => [x.key, x])));
   const line = (name, cells) => "<tr><td><b>" + escapeHtml(name) + "</b></td>" + cells.map(([k, t]) => '<td class="r27-' + k + '"' + (t ? ' title="' + escapeAttr(t) + '"' : "") + ">" + MARK27[k] + "</td>").join("") + "</tr>";
   const only = (name, ...roles) => line(name, ROLES27.map(r => [roles.includes(r) ? "use" : "no"]));
-  $("rights27-table").innerHTML = '<p>這張表照系統現在的判斷產生。案件、作業台、報價、收據的雲端資料，還要在每個人的「管理」裡開通。</p><div class="table-responsive"><table><thead><tr><th>功能</th>' +
+  $("rights27-table").innerHTML = '<p>這張表照系統現在的判斷產生。案件、作業台、報價、收據的雲端資料，還要在每個人的「管理」裡開通。個別另外開或關的，看上面的「工具與權限」。</p><div class="table-responsive"><table><thead><tr><th>功能</th>' +
     ROLES27.map(r => "<th>" + escapeHtml(roleLabel(r)) + "</th>").join("") + "</tr></thead><tbody>" +
     Object.keys(RIGHTS27).map(k => line(DASHBOARD_ITEMS.find(x => x.module === k).title, lists.map(m => m.has(k) ? [m.get(k).state, m.get(k).text] : ["no"]))).join("") +
     only("封存與還原案件", "CEO", "MANAGER") + only("匯入匯出交接檔", "CEO", "MANAGER") + only("主管覆核", "CEO", "MANAGER") + only("異常案件決定", "CEO") + only("人員管理", "CEO") +
@@ -1476,7 +1566,8 @@ function syncRights27() {
     if (arch(role) && !arch(old)) more.push("封存與還原案件、主管覆核"); if (arch(old) && !arch(role)) less.push("封存與還原案件、主管覆核");
     lines.push("和現在比：" + ([more.length && "多了" + more.join("、"), less.length && "少了" + less.join("、")].filter(Boolean).join("；") || "能用的功能相同"));
   }
-  lines.forEach((t, i) => { const e = document.createElement(i === lines.length - 1 && lines.length > 3 ? "b" : "div"); e.textContent = t; if (e.tagName === "B") e.style.display = "block"; box.append(e); });
+  const more27 = lines.length > 3; if (pick27) lines.splice(0, 2); // 下面的「他可以用的工具」已經逐項列出
+  lines.forEach((t, i) => { const e = document.createElement(i === lines.length - 1 && more27 ? "b" : "div"); e.textContent = t; if (e.tagName === "B") e.style.display = "block"; box.append(e); });
 }
 $("pm-fields").addEventListener("change", e => { if (e.target.id === "pm-role") syncRights27(); });
 // 帳號、角色、案件資料三邊互相核對，只列出不一致的地方。
@@ -2306,6 +2397,7 @@ async function loadAccounts() {
     if (people) {
       await loadStaff();
       renderPeople();
+      renderTools27(); watchAdmin27();
       return;
     }
     if (overview) {
@@ -2774,7 +2866,7 @@ function renderPeople() {
     return `<div class="hg-person ${st.on ? "" : "off"}"><div class="who"><b>${escapeHtml(p.employee)}</b> <span class="small-muted">${escapeHtml(chairLabel26(p))}${p.admin && p.roleCode !== "CEO" ? "・管理員" : ""}</span>
       <div class="small-muted">${escapeHtml(p.account)}${p.email ? `｜${escapeHtml(p.email)}${p.emailOk ? "" : "（未驗證）"}` : ""}</div></div>
       <div class="state"><span class="status-dot ${st.on ? "" : "off"}"></span> ${escapeHtml(st.label)}<div class="small-muted">最近登入 ${escapeHtml(when(p.lastLogin))}</div></div>
-      <div class="sys">${personSystems(p).html}</div>
+      <div class="sys">${personSystems(p).html}${chips27(p)}</div>
       <button type="button" class="btn btn-light" data-person="${i}">管理</button></div>`;
   }).join("") || `<div class="small-muted">尚無人員</div>`;
   const joinCards = joins.map((j, i) => `<div class="hg-inbox"><div><b>${escapeHtml(j.employee)}</b> 申請加入 <span class="small-muted">${escapeHtml(when(j.at))}｜帳號 ${escapeHtml(j.account)}${j.email ? `｜${escapeHtml(j.email)}` : ""}</span>
@@ -2839,6 +2931,7 @@ function openPerson(mode, item = null) {
   hgFeedback("pm-feedback", locked ? "這是管理員帳號，只能由本人修改。" : "");
   syncStaff27();
   $("personModal").classList.add("show");
+  openPick27(mode, p);
   syncPersonHome();
   syncChair27();
 }
@@ -2860,7 +2953,7 @@ function syncStaff27() {
   else if (!CASE_ROLES.includes(role)) { note.textContent = "請確認：這個職位的畫面沒有案件管理，但勾選後，案件資料庫仍允許他讀寫。只有要做報價、收據時才需要勾選。"; note.style.color = "#9a3412"; }
 }
 $("pm-fields").addEventListener("change", (e) => { if (["pm-staff", "pm-role"].includes(e.target.id)) setTimeout(syncStaff27, 0); });
-function closePerson() { $("personModal").classList.remove("show"); $("pm-fields").innerHTML = ""; personView = null; }
+function closePerson() { $("personModal").classList.remove("show"); $("pm-fields").innerHTML = ""; personView = null; pick27 = null; }
 function personHome() {
   const v = $("pm-home") ? $("pm-home").value : "none";
   if (!v) throw new Error("請選擇員工系統要怎麼處理。");
@@ -2872,7 +2965,7 @@ async function savePerson() {
   const { mode, item } = personView, val = id => $(id)?.value.trim() ?? "";
   const say = m => hgFeedback("pm-feedback", m);
   try {
-    const home = personHome(), staff = $("pm-staff")?.checked === true;
+    const home = personHome(), staff = $("pm-staff")?.checked === true, picked27 = pick27, pickedRole27 = pickRole27();
     const base = { roleCode: $("pm-role") ? val("pm-role") : "", onboardDate: val("pm-onboard"), home };
     const chair27 = chairPicked27();
     if (chair27) {
@@ -2917,6 +3010,7 @@ async function savePerson() {
     let chairNote27 = "";
     if (chair27) { showLoading(true, "設定案件唯讀並核對中..."); chairNote27 = await chairFirst27(uid, name); }
     else if (uid && !chairLocked26(item) && !item?.admin && $("pm-staff") && !$("pm-staff").disabled) { const why = await setStaff(uid, name, staff); if (why) notes.push(why); }
+    const toolNote27 = await savePick27(uid, name, picked27, pickedRole27); if (toolNote27) notes.push(toolNote27);
     showLoading(false);
     closePerson();
     if (chairNote27) alert(chairNote27);
@@ -3382,6 +3476,150 @@ $("btnMyEmailSend").addEventListener("click", () => myEmailAction("send"));
 $("btnMyEmailConfirm").addEventListener("click", () => myEmailAction("confirm"));
 $("btnMyEmailRemove").addEventListener("click", () => myEmailAction("remove"));
 $("btnAddPerson").addEventListener("click", () => openPerson("add"));
+// ---- 工具與權限（執行長）：從「人」勾，或從「工具」給人，兩邊改的是同一份。----
+const LIST27 = { employee: "fix", case: "role", caseSummary: "role", desk: "role", loanEval: "", receipts: "", quotation: "", fenping: "give", officeDesign: "give", oshaTainan: "", officeGuide: "", land: "me", hgStudio: "me" };
+const title27 = k => k === "officeDesign" ? "裝修工作室" : DASHBOARD_ITEMS.find(x => x.module === k)?.title || k;
+const byRole27 = (role, k) => k === "officeDesign" || LIST27[k] === "me" ? role === "CEO" : canOpenItem(DASHBOARD_ITEMS.find(x => x.module === k), { roleCode: role, isCEO: role === "CEO", isChair: role === "CHAIR" });
+const roleName27 = r => r === "SENIOR" ? "地政士／資深助理" : roleLabel(r);
+let data27 = { people: null, tools: null, log: null, bad: false }, watch27 = null, pick27 = null;
+/** 只留下和職位不同、而且這個工具真的做得到的設定。 */
+function neat27(grant, role) {
+  const out = {};
+  for (const k of Object.keys(LIST27)) { const v = grant?.[k], kind = LIST27[k]; if (typeof v !== "boolean" || ["fix", "me"].includes(kind) || v === byRole27(role, k)) continue; if (v && kind !== "give") continue; out[k] = v; }
+  if (out.officeDesign === true && grant.officeDesignHome === true) out.officeDesignHome = true;
+  return out;
+}
+const has27 = (grant, role, k) => { const n = neat27(grant, role); return typeof n[k] === "boolean" ? n[k] : byRole27(role, k); };
+const covers27 = (t, role) => t.who === "all" || t.who === "roles" && t.roles?.[role] === true;
+const shows27 = t => t.on === false ? [] : [...(t.who === "all" ? ["all"] : t.who === "roles" ? Object.keys(t.roles || {}).map(r => "role_" + r) : []), ...Object.keys(t.people || {})];
+const staff27 = () => (accountOverview?.people || []).filter(p => p.uid && p.roleCode !== "CEO" && !p.admin && !["off", "left"].includes(accountState(p).key));
+const toolList27 = () => Object.entries(data27.tools || {}).filter(([, t]) => t?.title && url27(t.url)).sort((a, b) => a[0] < b[0] ? -1 : 1).map(([id, t]) => ({ id, ...t }));
+const allowed27 = () => currentSession?.isCEO === true && currentAccess?.admin === true;
+function watchAdmin27() {
+  const g = grants27; if (!allowed27() || !g || watch27 === g) return; watch27 = g; data27 = { people: null, tools: null, log: null, bad: false };
+  for (const k of ["people", "tools", "log"]) g.off.push(onValue(ref(db, "toolAccess27/" + k), s => {
+    if (grants27 !== g) return; data27[k] = s.val() || {};
+    if (data27.people && data27.tools && accountOverview?.version >= 4) { renderPeople(); renderTools27(); if (personView && !pick27) openPick27(personView.mode, personView.item || {}); }
+  }, () => { if (grants27 === g) { data27.bad = true; renderTools27(); } }));
+}
+async function write27(changes, text) {
+  if (!allowed27()) throw new Error("只有執行長可以調整。");
+  const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  changes["log/" + id] = { at: { ".sv": "timestamp" }, by: currentSession.name, text: text.slice(0, 300) };
+  try { await update(ref(db, "toolAccess27"), changes); } catch (e) { throw new Error(/permission/i.test(String(e?.code || e?.message)) ? "資料庫沒有接受這次修改，請重新登入再試。" : "目前連不上，還沒有存進去，請再按一次。"); }
+  for (const [p, v] of Object.entries(changes)) { const ks = p.split("/"), top = ks[0]; if (!data27[top]) continue; let o = data27; for (const k of ks.slice(0, -1)) o = o[k] ??= {}; const last = ks.at(-1); if (v === null) delete o[last]; else o[last] = v && typeof v === "object" && v.at ? { ...v, at: Date.now() } : v; }
+  renderPeople(); renderTools27();
+}
+const people27 = list => list.map(p => p.employee).join("、");
+/** 一個人的設定：回傳要寫的內容和一句話紀錄。 */
+function change27(uid, name, role, grant, tools) {
+  const now = neat27(data27.people?.[uid], role), next = neat27(grant, role), out = {}, say = [], on = [], off = [], back = [];
+  for (const k of Object.keys(LIST27)) if (now[k] !== next[k]) (next[k] === true ? on : next[k] === false ? off : back).push(title27(k));
+  if (JSON.stringify(now) !== JSON.stringify(next)) out["people/" + uid] = Object.keys(next).length ? { ...next, name, at: { ".sv": "timestamp" } } : null;
+  if (next.officeDesign && now.officeDesign && !!now.officeDesignHome !== !!next.officeDesignHome) (next.officeDesignHome ? on : off).push("文賢路案");
+  for (const t of toolList27()) { const want = tools?.[t.id]; if (want === undefined || covers27(t, role) || want === !!t.people?.[uid]) continue; out[`tools/${t.id}/people/${uid}`] = want || null; if (t.on !== false) out[`show/${uid}/${t.id}`] = want ? { title: t.title, url: t.url, desc: t.desc || "" } : null; (want ? on : off).push(t.title); }
+  if (on.length) say.push("開 " + on.join("、")); if (off.length) say.push("關 " + off.join("、")); if (back.length) say.push("改回照職位 " + back.join("、"));
+  return { out, text: say.length ? `${name}：${say.join("；")}` : "" };
+}
+
+/* 從人開始：「管理」視窗裡的「他可以用的工具」 */
+const pickRole27 = () => $("pm-role")?.value || pick27?.role || "OPS";
+function openPick27(mode, p) {
+  const box = $("pm-tools27"); pick27 = null; box.hidden = true; box.replaceChildren();
+  if (!allowed27() || p.roleCode === "CEO" || p.admin || mode === "edit" && (!p.uid || !p.hasMaster)) return;
+  if (!data27.people || !data27.tools) { if (data27.bad) { box.hidden = false; box.textContent = "工具開關目前讀不到，先照職位使用。"; } return; }
+  pick27 = { role: p.roleCode || "OPS", grant: { ...(data27.people[p.uid] || {}) }, tools: Object.fromEntries(toolList27().map(t => [t.id, !!(p.uid && t.people?.[p.uid])])) };
+  drawPick27(); syncRights27();
+}
+function row27(to, name, note, checked, off, run, tone = "") {
+  const l = document.createElement("label"), i = document.createElement("input"), s = document.createElement("span"), b = document.createElement("b"); l.className = "t27-row" + (off ? " off" : "");
+  i.type = "checkbox"; i.checked = checked; i.disabled = off; i.onchange = () => run(i.checked); b.textContent = name; s.append(b); if (note) { const m = document.createElement("small"); m.textContent = note; if (tone) m.className = tone; s.append(m); } l.append(i, s); to.append(l); return i;
+}
+function drawPick27() {
+  const box = $("pm-tools27"); if (!pick27) return; const role = pickRole27(), g = pick27.grant, focus = document.activeElement?.closest?.("#pm-tools27 label")?.dataset.k; box.replaceChildren(); box.hidden = false;
+  const h = document.createElement("h4"), list = document.createElement("div"); h.textContent = "他可以用的工具"; list.className = "t27-list"; box.append(h, list);
+  const add = (k, ...a) => { const i = row27(list, ...a); i.closest("label").dataset.k = k; if (k === focus) i.focus(); };
+  for (const [k, kind] of Object.entries(LIST27)) {
+    if (kind === "me") continue; const base = byRole27(role, k), on = has27(g, role, k), stuck = kind === "fix" || !base && kind !== "give";
+    add(k, title27(k), kind === "fix" ? "打卡要用，固定開著" : stuck ? "改上面的角色才會有" : on !== base ? on ? "另外開給他" : "另外關掉" : "", on, stuck, v => { if (v === base) delete g[k]; else g[k] = v; drawPick27(); }, on && !base ? "on" : !on && base ? "no" : "");
+    if (k === "officeDesign" && on) add("home", "　也看得到文賢路案", "", g.officeDesignHome === true, false, v => { g.officeDesignHome = v; drawPick27(); });
+  }
+  for (const t of toolList27()) { if (t.on === false) continue; const all = covers27(t, role); add(t.id, t.title, all ? t.who === "all" ? "大家都有" : "這個職位都有" : pick27.tools[t.id] ? "另外開給他" : "", all || pick27.tools[t.id], all, v => { pick27.tools[t.id] = v; drawPick27(); }, all ? "" : "on"); }
+  const n = document.createElement("p"); n.className = "small-muted"; n.textContent = "勾好按下面的儲存才會生效。關掉時，對方正在用也會馬上收起來。"; box.append(n);
+}
+async function savePick27(uid, name, pick, role) {
+  if (!pick || !uid) return "";
+  const c = change27(uid, name, role, pick.grant, pick.tools); if (!c.text) return "";
+  try { await write27(c.out, c.text); return ""; } catch (e) { return "工具沒有存好：" + e.message; }
+}
+const chips27 = p => { const g = data27.people?.[p.uid]; if (!g || p.roleCode === "CEO") return ""; const n = neat27(g, p.roleCode); return Object.keys(LIST27).filter(k => typeof n[k] === "boolean").map(k => `<span class="hg-chip ${n[k] ? "on" : ""}" title="${n[k] ? "執行長另外開" : "執行長另外關"}">${n[k] ? "＋" : "－"} ${escapeHtml(title27(k))}</span>`).join(""); };
+
+/* 從工具開始：一個工具給很多人 */
+function dialog27(title) {
+  $("give27")?.remove(); const d = document.createElement("dialog"), mk = (to, tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; to.append(e); return e; };
+  d.id = "give27"; d.className = "modal-card"; d.setAttribute("aria-label", title); d.onclose = () => d.remove(); const head = mk(d, "div", "", "modal-head"); mk(head, "h3", title);
+  const x = mk(head, "button", "關閉", "btn btn-light"); x.type = "button"; x.onclick = () => d.close(); const body = mk(d, "div", "", "modal-body"), note = mk(d, "div", "", "hg-feedback"), foot = mk(d, "div", "", "modal-foot"); note.hidden = true; note.setAttribute("role", "alert");
+  const say = m => { note.textContent = m; note.hidden = !m; }, btn = (text, cls, run) => { const b = mk(foot, "button", text, "btn " + cls); b.type = "button"; b.onclick = async () => { say(""); b.disabled = true; try { if (await run() !== false) d.close(); } catch (e) { say(e.message); } b.disabled = false; }; return b; };
+  document.body.append(d); d.showModal(); return { d, mk, body, foot, say, btn };
+}
+const done27 = m => { const e = $("tools27-note"); e.textContent = m; e.hidden = !m; };
+function give27(k) {
+  const own = data27.tools?.[k], name = own ? own.title : title27(k), kind = own ? "give" : LIST27[k], list = staff27(), { mk, body, btn, d } = dialog27(name + "：給誰用"), want = new Map(), home = new Map();
+  mk(body, "p", k === "officeDesign" ? "案子存在各人自己的手機或電腦，不會互相看到。要交接，用工作室裡的「匯出備份」。" : own ? "沒勾的人，畫面上不會出現這個工具。" : kind === "role" ? "這個工具會看職位，沒有的人要先改職位。已經有的人可以在這裡關掉。" : "勾了就能用，取消就收起來。", "small-muted");
+  const box = mk(body, "div", "", "t27-list one"), draw = () => {
+    box.replaceChildren(); for (const p of list) {
+      const g = data27.people?.[p.uid] || {}, base = own ? covers27(own, p.roleCode) : byRole27(p.roleCode, k), stuck = own ? base : !base && kind !== "give"; if (!want.has(p.uid)) want.set(p.uid, own ? base || !!own.people?.[p.uid] : has27(g, p.roleCode, k)); if (!home.has(p.uid)) home.set(p.uid, g.officeDesignHome === true);
+      row27(box, p.employee, chairLabel26(p) + (stuck ? own ? "・已經有" : "・要先改職位" : base && !own ? "・職位就有" : ""), want.get(p.uid), stuck, v => { want.set(p.uid, v); draw(); });
+      if (k === "officeDesign" && want.get(p.uid)) row27(box, "　也看得到文賢路案", "", home.get(p.uid), false, v => home.set(p.uid, v));
+    }
+  }; draw(); if (!list.length) mk(body, "p", "目前沒有其他同仁。");
+  btn("儲存", "btn-primary", async () => {
+    const out = {}, on = [], off = []; for (const p of list) {
+      const g = { ...(data27.people?.[p.uid] || {}) }; if (!own) { g[k] = want.get(p.uid); if (k === "officeDesign") g.officeDesignHome = home.get(p.uid); }
+      const c = change27(p.uid, p.employee, p.roleCode, g, own ? { [k]: want.get(p.uid) } : {}); if (!c.text) continue; Object.assign(out, c.out); (want.get(p.uid) ? on : off).push(p);
+    }
+    if (!on.length && !off.length) return done27("沒有改變。"); const text = `${name}：${[on.length && "開給 " + people27(on), off.length && "關掉 " + people27(off)].filter(Boolean).join("；")}`; await write27(out, text); done27("已存好。" + text);
+  }); d.querySelector("input:not(:disabled)")?.focus();
+}
+function edit27(id) {
+  const old = id ? data27.tools?.[id] : null, { d, mk, body, foot, say, btn } = dialog27(old ? "修改工具" : "新增工具"), t = { who: old?.who || "people", roles: { ...(old?.roles || {}) }, people: { ...(old?.people || {}) } };
+  const field = (label, max, val, hint, mode) => { const w = mk(body, "div", "", "input-group"), l = mk(w, "label", label), i = mk(w, "input"); i.type = "text"; i.maxLength = max; i.value = val || ""; i.placeholder = hint; i.autocomplete = "off"; if (mode) i.inputMode = mode; i.id = "t27-" + max; l.htmlFor = i.id; return i; };
+  const name = field("名稱", 14, old?.title, "例如：公司共用表單"), url = field("網址", 1000, old?.url, "把連結貼在這裡", "url"), desc = field("一句說明（可不填）", 20, old?.desc, "例如：看本月值班");
+  const warn = mk(body, "p", "", "t27-warn"); warn.hidden = true; url.oninput = () => { warn.hidden = !/(pass|pwd|token|secret|api_?key)[^&]*=/i.test(url.value); warn.textContent = "這個網址裡好像有密碼或金鑰。拿到工具的人都看得到，建議換一個連結。"; }; url.oninput();
+  mk(body, "h4", "給誰用"); const seg = mk(body, "div", "", "t27-seg"), box = mk(body, "div", "", "t27-list one");
+  const draw = () => {
+    seg.replaceChildren(); box.replaceChildren(); for (const [k, n] of [["people", "指定的人"], ["roles", "照職位"], ["all", "大家"]]) { const b = mk(seg, "button", n, t.who === k ? "on" : ""); b.type = "button"; b.setAttribute("aria-pressed", t.who === k); b.onclick = () => { t.who = k; draw(); }; }
+    if (t.who === "roles") for (const r of ROLES27.slice(1)) row27(box, roleName27(r), "", t.roles[r] === true, false, v => { if (v) t.roles[r] = true; else delete t.roles[r]; });
+    if (t.who === "people") for (const p of staff27()) row27(box, p.employee, chairLabel26(p), t.people[p.uid] === true, false, v => { if (v) t.people[p.uid] = true; else delete t.people[p.uid]; });
+    if (t.who === "all") mk(box, "p", "所有能登入的同仁都會看到。", "small-muted");
+  }; draw(); mk(body, "p", "這裡只是放一個入口，不會改對方網站的權限。像 Google 文件，還是要在那邊分享給他。", "small-muted");
+  const save = async on => {
+    const title = name.value.trim(), href = url27(url.value); if (!title) { name.focus(); throw new Error("請填名稱。"); } if (!href) { url.focus(); throw new Error("網址要是 https 開頭的完整連結，請再貼一次。"); }
+    if (toolList27().some(x => x.id !== id && x.on !== false && x.title === title) || Object.keys(LIST27).some(k => title27(k) === title)) throw new Error("已經有同名的工具，請換一個名稱。");
+    const next = { title, url: href, desc: desc.value.trim(), who: t.who, on, at: { ".sv": "timestamp" } }; if (t.who === "roles") next.roles = t.roles; if (Object.keys(t.people).length && t.who !== "all") next.people = t.people;
+    if (on && t.who === "roles" && !Object.keys(t.roles).length || on && t.who === "people" && !Object.keys(t.people).length) throw new Error("還沒選給誰用。");
+    const key = id || "t" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), out = { ["tools/" + key]: next }; if (old) for (const w of shows27(old)) out[`show/${w}/${key}`] = null; for (const w of shows27(next)) out[`show/${w}/${key}`] = { title, url: href, desc: next.desc };
+    const text = `${old ? on ? old.on === false ? "放回" : "修改" : "拿掉" : "新增"}工具「${title}」${on ? "，給" + who27(next) : ""}`; await write27(out, text); done27("已存好。" + text + "。");
+  };
+  if (old && old.on !== false) btn("先拿掉", "btn-light", () => save(false)); btn(old ? old.on === false ? "放回去" : "儲存" : "新增", "btn-primary", () => save(true)); if (!old) name.focus();
+}
+const nameOf27 = uid => (accountOverview?.people || []).find(p => p.uid === uid)?.employee;
+const who27 = t => t.who === "all" ? "大家" : [...(t.who === "roles" ? ROLES27.filter(r => t.roles?.[r]).map(roleName27) : []), ...Object.keys(t.people || {}).map(nameOf27).filter(Boolean)].join("、") || "還沒有人";
+function renderTools27() {
+  const box = $("tools27-box"), list = $("tools27-list"); if (!allowed27() || !(accountOverview?.version >= 4)) { box.hidden = true; return; } box.hidden = false;
+  if (data27.bad || !data27.people || !data27.tools) { list.textContent = data27.bad ? "工具設定目前讀不到，大家先照職位使用。" : "讀取中…"; $("btnAddTool27").disabled = true; return; } $("btnAddTool27").disabled = false; list.replaceChildren();
+  const mk = (to, tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; to.append(e); return e; }, act = (to, text, run, label) => { const b = mk(to, "button", text, "btn btn-light"); b.type = "button"; b.setAttribute("aria-label", label); b.onclick = run; }, crew = staff27();
+  const line = (name, text, acts) => { const r = mk(list, "div", "", "t27-tool"), s = mk(r, "div"); mk(s, "b", name); mk(s, "div", text, "small-muted"); const a = mk(r, "div", "", "row-actions"); for (const [t, run] of acts) act(a, t, run, name + t); };
+  for (const [k, kind] of Object.entries(LIST27)) {
+    const yes = crew.filter(p => has27(data27.people[p.uid], p.roleCode, k)), extra = yes.filter(p => !byRole27(p.roleCode, k)), shut = crew.filter(p => byRole27(p.roleCode, k) && !yes.includes(p));
+    line(title27(k), kind === "me" ? "只有你" : kind === "fix" ? "每個人都有，打卡要用" : (yes.length === crew.length && crew.length ? "大家都有" : yes.length ? people27(yes) : "只有你") + (extra.length && yes.length !== extra.length ? `（另外開給 ${people27(extra)}）` : "") + (shut.length ? `（另外關掉 ${people27(shut)}）` : ""), ["me", "fix"].includes(kind) ? [] : [["給人", () => give27(k)]]);
+  }
+  for (const t of toolList27()) line(t.title + (t.on === false ? "（已拿掉）" : ""), t.on === false ? "沒有人看得到" : "你加的・" + who27(t), t.on === false ? [["放回去", () => edit27(t.id)]] : [["給人", () => give27(t.id)], ["修改", () => edit27(t.id)]]);
+  const log = Object.entries(data27.log || {}).map(([, v]) => v).filter(v => v?.text).sort((a, b) => b.at - a.at).slice(0, 12), hist = $("tools27-log"); hist.hidden = !log.length; const ul = hist.querySelector("ul"); ul.replaceChildren(); for (const v of log) mk(ul, "li", when(v.at) + "　" + v.text);
+}
+$("btnGoTools27").addEventListener("click", () => $("tools27-box").scrollIntoView({ block: "start", behavior: "smooth" }));
+$("btnAddTool27").addEventListener("click", () => { done27(""); edit27(""); });
+$("pm-fields").addEventListener("change", e => { if (e.target.id === "pm-role") drawPick27(); });
 $("btnReloadPeople").addEventListener("click", loadAccounts);
 $("people-section").addEventListener("click", onPeopleClick);
 $("btnPmClose").addEventListener("click", closePerson);
@@ -3860,7 +4098,7 @@ window.landMobile26=(()=>{
 })();
 window.hgTeachAllowed26=title=>{
  if(!currentSession||!auth.currentUser||currentAccess?.active!==true)return false;
- if(title==='裝修工作室')return !!document.querySelector('[data-office-field]')&&studioEligible(currentSession);
+ if(title==='裝修工作室')return !!document.querySelector('[data-office-field]')&&(studioEligible(currentSession)||guestOK27(guest27));
  if(title==='CEO 人員管理')return currentSession.isCEO===true&&currentAccess?.admin===true;
  if(title==='新聞'||title==='我的帳號')return true;
  if(title==='申報與登記提醒')return canOpenItem(DASHBOARD_ITEMS.find(x=>x.module==='case'));
@@ -3956,6 +4194,9 @@ window.hgTeachEnv27=Object.freeze({allowed:t=>window.hgTeachAllowed26(t),chair:(
   add('CEO 人員管理','人員與帳號','分辨職務資料及登入狀態','進入「人員與帳號」，核對同一位示例同仁的兩項資料。','檢視人員狀態',
     ['人員主檔','職務｜一般同仁\n到職日｜示例年 08／01','核對實際職務、到職資料與權限摘要。另查登入帳號是否已開通。'],
     ['帳號管理','帳號｜待開通\n最近登入｜無','先核實申請人與帳號歸屬，再決定是否開通。帳號變更後重新整理清單確認結果。']);
+  add('CEO 人員管理','給人工具、加新工具','把一個工具開給指定的人，或收回來','在「工具與權限」找到工具，按「給人」，勾名字再按儲存。','看結果',
+    ['開裝修工作室給示例同仁','示例同仁｜另外開給他\n他的首頁｜多一張「裝修工作室」','對方不用重新登入，畫面會自己多出來。要收回，同一個地方取消勾選再儲存。'],
+    ['加一個公司共用表單','名稱｜公司共用表單\n給誰用｜指定的人','貼上 https 開頭的連結。這裡只放入口，Google 文件還是要在那邊分享給對方。']);
   add('宏國剪輯','影片工作台','辨識原片、處理狀態與可審版本','在私人工作台選擇一筆虛構的剪輯工作。','查看進度',
     ['原片已上傳','原片｜示例影片甲\n成品｜尚待處理','先確認原片與工作狀態。若已收到檔案，避免重複上傳。'],
     ['已有預覽版本','預覽｜主片及短版\n狀態｜待本人審片','逐支核對字幕、專業用詞、畫面和文案。完成預覽後仍由本人決定是否發布。']);
@@ -3965,6 +4206,9 @@ window.hgTeachEnv27=Object.freeze({allowed:t=>window.hgTeachAllowed26(t),chair:(
   add('裝修工作室','調整與另存','保留原方案並追蹤實測差額','調整配置後，核對尺寸與預算依據。','預覽另存結果',
     ['只有圖面尺寸','新版本｜調整稿\n實測差額｜尚未確認','以新名稱另存，保留原方案。缺實測資料時，先標記待丈量。'],
     ['已有現場實測','新版本｜實測核對稿\n尺寸差額｜有差異','核對圖面與現場量測基準，依差額調整後再另存。金額仍須對照廠商報價。']);
+  add('裝修工作室','直接說要改什麼','用一句話改設計，不喜歡就復原','在圖下面的「想改什麼，直接說」打一句話，或用鍵盤的麥克風。','改改看',
+    ['地板換深木紋','地板｜深木紋\n成本｜馬上重算','畫面和總價一起變。不喜歡按「復原」，會回到改之前。'],
+    ['聽不懂的時候','結果｜沒有改動\n下一步｜給幾個可以點的說法','換個說法，或按「還能說什麼」點一句。想從頭學，按「跟著做一次」。']);
   add('土地效益評估','手機填寫基地','辨認基地、容積、建蔽與樓層限制','手機上先核對基地面積和單位，依資料來源填入容積率、建蔽率與樓層。','查看試算條件',
     ['只填基地和樓層','基地｜已填\n容積率、建蔽率｜待確認','先查基地適用的土地使用管制，補齊條件後再看面積試算。'],
     ['基地與管制條件已填','容積｜總樓地板面積條件\n建蔽｜建築面積條件\n樓層｜示例配置','往下比對面積與樓層配置。試算仍須核對現場限制與建築專業意見。']);
