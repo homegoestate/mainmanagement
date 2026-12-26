@@ -1965,13 +1965,12 @@ window.HGBudget22=(function mountOwnerLink(erp,publicKey){
  const note=create('div','flex:none;padding:8px 14px;font:14px/1.5 system-ui;background:#e1f1ee;color:#164e45','執行長專用 · 暫存試算，關閉或切到背景即清除。');
  const msg=create('div','margin:auto;padding:20px 16px;text-align:center;font:600 16px/1.6 system-ui;color:#224356','正在核對 ERP 與員工身分…');
  msg.setAttribute('role','status');header.append(title,exit);dialog.append(header,note,msg);
- let closed=false,frame,url,ready=false,connected=false,enabled=false,last=Date.now(),checking=false;
+ let closed=false,frame,ready=false,connected=false,enabled=false,last=Date.now(),checking=false;
  const current=()=>!closed&&stop===end&&currentSession===session&&scope(caller,emp)&&erp(caller)===u&&emp()===v&&dialog.isConnected&&document.hidden!==true;
  const active=()=>{try{return current()}catch{return false}};
  function end(why){
    if(closed)return;closed=true;abort.abort();if(stop===end)stop=null;
    if(frame){frame.style.visibility='hidden';frame.remove();frame=null}
-   if(url){URL.revokeObjectURL(url);url=null}
    for(const clear of cleanups)try{clear()}catch{}
    try{dialog.close()}catch{}dialog.remove();doc.style.overflow=scroll;
    try{status(typeof why==='string'?why:'試算已關閉，沒有儲存變更。')}catch{}
@@ -2031,12 +2030,28 @@ window.HGBudget22=(function mountOwnerLink(erp,publicKey){
    const marker=crypto.getRandomValues(new Uint32Array(4)).join('-');
    const probe='<script>addEventListener("load",function(){if(document.querySelector("#profit")?.textContent.trim()&&document.querySelector("#rev")&&document.querySelector("#reset"))parent.postMessage({readyBudget27:'+JSON.stringify(marker)+'},"*")})<'+ '/script>';
    listen(window,'message',e=>{
-     if(ready||!frame||e.source!==frame.contentWindow||e.origin!=='null'||e.data?.readyBudget27!==marker)return;
+     if(ready||!frame||e.source!==frame.contentWindow||e.origin!=='null')return;
+     if(e.data?.receiveBudget27===marker&&plain.byteLength&&active()&&enabled&&connected){
+       try{e.source.postMessage({sheet27:plain.buffer,probe},'*',[plain.buffer])}catch{invalid()}
+       return
+     }
+     if(e.data?.readyBudget27!==marker)return;
      if(!active()||!enabled||!connected)return end();
-     ready=true;last=Date.now();clearTimeout(timer);URL.revokeObjectURL(url);url=null;
+     ready=true;last=Date.now();clearTimeout(timer);
      msg.remove();frame.style.visibility='visible';status('執行長試算已開啟。關閉或切到背景即清除。')
    });
-   url=URL.createObjectURL(new Blob([plain,probe],{type:'text/html;charset=utf-8'}));plain.fill(0);frame.src=url;dialog.append(frame);
+   const receive=function(marker,host){
+     function take(e){
+       if(e.source!==parent||e.origin!==host||!(e.data?.sheet27 instanceof ArrayBuffer))return;
+       removeEventListener('message',take);
+       const buf=new Uint8Array(e.data.sheet27);
+       const content=new TextDecoder().decode(buf);buf.fill(0);
+       document.open();document.write(content+e.data.probe);document.close()
+     }
+     addEventListener('message',take);parent.postMessage({receiveBudget27:marker},host)
+   };
+   frame.srcdoc='<!doctype html><meta charset="utf-8"><meta name="referrer" content="no-referrer"><script>('+receive.toString()+')('+JSON.stringify(marker)+','+JSON.stringify(location.origin)+')<'+ '/script>';
+   dialog.append(frame);
  }
  stop=end;status('正在核對 ERP 與員工身分…');open().catch(()=>end('無法安全開啟，請確認網路或重新登入 ERP 後重試。'));return true
 }
