@@ -1917,7 +1917,7 @@ window.HGBudget22=(function mountOwnerLink(erp,publicKey){
    const sealed=await api.encrypt({name:'RSA-OAEP'},pub,await api.exportKey('raw',key));
    return {iv:b64(iv),key:b64(sealed),box:b64(bytes)};
  }
- function show(caller,emp,status){
+ function desktop(caller,emp,status){
    if(!scope(caller,emp))return false;
    const u=erp(caller), v=emp();stop?.();
    const pop=window.open(service+'/open','_blank');
@@ -1944,12 +1944,103 @@ window.HGBudget22=(function mountOwnerLink(erp,publicKey){
         if(!done&&binding())send('proof',{sealed});else end()
       }catch{status('驗證失敗，請重新從工作入口登入。');end()}finally{attempt=false}
    }
-   const tick=setInterval(()=>{if(pop.closed||!binding())return end();send('ping')},1800);
+   const tick=setInterval(()=>{if(pop.closed||!binding()){status('本機視窗已關閉。可改用「開啟損益試算器」。');return end()}send('ping')},1800);
    const timeout=setTimeout(()=>{if(!connected){status('找不到這台電腦的私人工具，請由執行長電腦啟動「本機損益」後重試。');end()}},16000);
    window.addEventListener('message',respond);window.addEventListener('pagehide',end);
    stop=end;status('正在核對兩個登入身分與這台電腦…');return true
  }
- return Object.freeze({scope,show,clear:()=>stop?.()});
+ function show(caller,emp,status){
+ if(!scope(caller,emp)||window.top!==window||document.hidden){status('請由執行長登入 ERP，在員工管理開啟。');return false}
+ const u=erp(caller),v=emp(),session=currentSession;
+ stop?.();
+ const ver='b20261227a',path='ownerBudgetERP/v27/',gate='https://stsbxxredsudldyxwqpw.supabase.co/functions/v1/owner-sheet-27';
+ const cleanups=[],abort=new AbortController(),doc=document.documentElement,scroll=doc.style.overflow;
+ const create=(tag,style,label)=>{const el=document.createElement(tag);el.style.cssText=style;if(label)el.textContent=label;return el};
+ const dialog=create('dialog','inset:0;width:100%;max-width:100%;height:100vh;height:100dvh;max-height:100%;margin:auto;padding:0;border:0;background:#f3f7f8;color:#123147;box-sizing:border-box;overflow:hidden;flex-direction:column;z-index:2147483500');
+ dialog.id='budgetDialog27';dialog.setAttribute('aria-label','執行長經營損益');
+ const header=create('div','display:flex;flex:none;color:white;align-items:center;gap:12px;justify-content:space-between;background:#102e40;padding:calc(8px + env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 8px max(14px,env(safe-area-inset-left))');
+ const title=create('strong','font-size:17px;line-height:1.35','經營損益');
+ const exit=create('button','font:700 15px system-ui;background:#daeee7;color:#0c4a42;padding:8px 14px;border:0;border-radius:10px;min-height:44px;cursor:pointer','關閉試算');
+ exit.type='button';exit.id='budgetBack27';
+ const note=create('div','flex:none;padding:8px 14px;font:14px/1.5 system-ui;background:#e1f1ee;color:#164e45','執行長專用 · 暫存試算，關閉或切到背景即清除。');
+ const msg=create('div','margin:auto;padding:20px 16px;text-align:center;font:600 16px/1.6 system-ui;color:#224356','正在核對 ERP 與員工身分…');
+ msg.setAttribute('role','status');header.append(title,exit);dialog.append(header,note,msg);
+ let closed=false,frame,url,ready=false,connected=false,enabled=false,last=Date.now(),checking=false;
+ const current=()=>!closed&&stop===end&&currentSession===session&&scope(caller,emp)&&erp(caller)===u&&emp()===v&&dialog.isConnected&&document.hidden!==true;
+ const active=()=>{try{return current()}catch{return false}};
+ function end(why){
+   if(closed)return;closed=true;abort.abort();if(stop===end)stop=null;
+   if(frame){frame.style.visibility='hidden';frame.remove();frame=null}
+   if(url){URL.revokeObjectURL(url);url=null}
+   for(const clear of cleanups)try{clear()}catch{}
+   try{dialog.close()}catch{}dialog.remove();doc.style.overflow=scroll;
+   try{status(typeof why==='string'?why:'試算已關閉，沒有儲存變更。')}catch{}
+ }
+ const invalid=()=>end('身分核對未通過或此版本暫停。請從 ERP 重新登入後再試。');
+ const lost=()=>end('連線中斷，試算已鎖定。請連上網路後再開啟。');
+ const slow=()=>end('驗證逾時，沒有載入財務資料。請確認連線再開啟。');
+ function listen(o,k,fn){o.addEventListener(k,fn);cleanups.push(()=>o.removeEventListener(k,fn))}
+ function watch(p,fn){const off=onValue(ref(db,p),s=>{if(!closed)fn(s.val())},invalid);if(closed)off();else cleanups.push(off)}
+ async function hr(mode){
+   const token=await v.getIdToken();
+   if(!active())throw Error();
+   const res=await fetch(gate,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token,version:ver,key:HOME_AUTH_CONFIG.apiKey,mode}),credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',redirect:'error',signal:abort.signal});
+   if(res.status===403){invalid();throw Error()}
+   if(!res.ok)throw Error();const body=await res.json();
+   if(!body?.ok||body.version!==ver){invalid();throw Error()}
+   return body.box
+ }
+ function guard(){
+   if(!active())return end();
+   if(!ready)return;
+   if(!connected||!enabled||Date.now()-last>64000)return lost();
+   if(!checking&&Date.now()-last>=40000){
+     checking=true;
+     hr('check').then(()=>{if(!active()||Date.now()-last>64000)return lost();last=Date.now();checking=false}).catch(lost)
+   }
+ }
+ async function open(){
+   if(!window.isSecureContext||!crypto.subtle||typeof dialog.showModal!=='function')return end('請使用新版 Safari 或 Chrome，從 ERP 重新開啟。');
+   if(!navigator.onLine)return lost();
+   document.body.append(dialog);dialog.showModal();dialog.style.display='flex';doc.style.overflow='hidden';
+   exit.onclick=()=>end();listen(dialog,'cancel',e=>{e.preventDefault();end()});listen(dialog,'close',()=>end());
+   listen(window,'offline',lost);listen(window,'pagehide',end);
+   listen(document,'visibilitychange',()=>{if(document.hidden)end('已切換畫面，試算已鎖定。請重新開啟。')});
+   const tick=setInterval(guard,650),timer=setTimeout(slow,23000);
+   cleanups.push(()=>clearInterval(tick),()=>clearTimeout(timer));
+   watch('.info/connected',ok=>{if(ok===true)connected=true;else if(connected)lost()});
+   watch(path+'release',s=>{if(s?.enabled===true&&s.version===ver)enabled=true;else invalid()});
+   const box=await hr('open');
+   if(!active())return end();
+   if(typeof box!=='string'||box.length>180000||box.length<52)return invalid();
+   msg.textContent='身分已確認，正在開啟試算…';
+   const snap=await get(ref(db,path+'unlock'));
+   if(!active())return end();
+   const secret=snap.val();
+   if(!secret||secret.version!==ver||typeof secret.material!=='string')return invalid();
+   const decode=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+   const buf=decode(box),key=decode(secret.material);
+   const sig=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',buf)),c=>c.toString(16).padStart(2,'0')).join('');
+   if(key.length!==32||sig!==secret.digest)return invalid();
+   const k=await crypto.subtle.importKey('raw',key,{name:'AES-GCM'},false,['decrypt']);key.fill(0);
+   const plain=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.subarray(0,12),additionalData:new TextEncoder().encode('hg-owner-budget:'+ver)},k,buf.subarray(12)));
+   for(let n=0;active()&&(!connected||!enabled)&&n<70;n++)await new Promise(r=>setTimeout(r,80));
+   if(!active()||!connected||!enabled){plain.fill(0);return lost()}
+   frame=create('iframe','display:block;border:0;width:100%;min-height:0;flex:1 1 0;height:0;background:#fff;visibility:hidden');
+   frame.id='budgetFrame27';frame.title='經營損益試算';frame.referrerPolicy='no-referrer';frame.setAttribute('sandbox','allow-scripts');
+   const marker=crypto.getRandomValues(new Uint32Array(4)).join('-');
+   const probe='<script>addEventListener("load",function(){if(document.querySelector("#profit")?.textContent.trim()&&document.querySelector("#rev")&&document.querySelector("#reset"))parent.postMessage({readyBudget27:'+JSON.stringify(marker)+'},"*")})<'+ '/script>';
+   listen(window,'message',e=>{
+     if(ready||!frame||e.source!==frame.contentWindow||e.origin!=='null'||e.data?.readyBudget27!==marker)return;
+     if(!active()||!enabled||!connected)return end();
+     ready=true;last=Date.now();clearTimeout(timer);URL.revokeObjectURL(url);url=null;
+     msg.remove();frame.style.visibility='visible';status('執行長試算已開啟。關閉或切到背景即清除。')
+   });
+   url=URL.createObjectURL(new Blob([plain,probe],{type:'text/html;charset=utf-8'}));plain.fill(0);frame.src=url;dialog.append(frame);
+ }
+ stop=end;status('正在核對 ERP 與員工身分…');open().catch(()=>end('無法安全開啟，請確認網路或重新登入 ERP 後重試。'));return true
+}
+ return Object.freeze({scope,show,desktop,clear:()=>stop?.()});
 })(caller=>{if(!erpFrameIs(caller,"employee",["/Employee-management/","/Employee-management/index.html"])||!studioBinding||!studioEligible(currentSession)||studioBinding.session!==currentSession||!auth.currentUser||studioBinding.uid!==auth.currentUser.uid||studioBinding.account!==currentAccess?.account||!sameAccount(auth.currentUser,sharedEmployeeAuth().currentUser))return null;return auth.currentUser},"MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEApU94ZKx+2oA54McDd/CLJr8FrUitmbzXU5MzDXIyKmGg1xJfYjofWX6Bki5gIqwr0oqZy0S8fvJC8TZ5Rvh6W4k03faiOcOysKpystqGCVdLRDSH8UyPHnHpMDL/f578etOvkmvSOLSbqgguhU7ywcChyyGv8RtVC2ZkOQjqf7KXtVmCy6KWkUAZUFVXUL7Ifs7Nb8/fOISkYvBYjIa8qri9GfRF8cOt5nS1Nyra7GGWesPl6vnhvfYkJSK0bJMx1PNCe90MPR1z3rI8WrBjfnHeg65POmbvWFv74KNx+a8K/+Xny2QApDKQe7JKgxDh1pwbV7wCCMtQ704QAYKfYxO17mxYVIWXQBb5I0tUW6OVQIYjgJiI5qw9Xxw0uPAihxeLbWU1ebPlIztliuXM2dn5PVGvS02WXe2BR9/QVz2RDYDG0HJiXhp5iyUIACQuaic6ZhoVuXIfxMyjVu8ESzssRoSX82XiOZ4uT0yuQnNeIP54PrlVAHSNJjrS0vnJAgMBAAE=");
 const ownerLand23=(function mountOwnerLink(erp,publicKey){
  const service='http://127.0.0.1:18743', b64=a=>btoa(String.fromCharCode(...new Uint8Array(a)));
