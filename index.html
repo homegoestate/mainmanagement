@@ -2,6 +2,7 @@
 <html lang="zh-TW">
 <head>
   <meta charset="UTF-8">
+  <meta name="robots" content="noindex, nofollow">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>宏國地政｜易丞地政｜內部 ERP 總控制管理</title>
   <link rel="manifest" href="./manifest.json">
@@ -2214,10 +2215,10 @@ function renderEmployeeTable() {
       <td>${escapeHtml(rec.onboardDate || "-")}</td>
       <td class="small-muted">${escapeHtml(perms)}</td>
       <td>${user ? `<span class="tag tag-ops">${escapeHtml(loginKey)}</span><div class="small-muted">最近登入：${user.lastLoginAt ? new Date(user.lastLoginAt).toLocaleDateString("zh-TW") : "-"}</div>` : `<span class="tag tag-off">未建立</span><div class="small-muted">建議帳號：${escapeHtml(loginKey)}</div>`}</td>
-      <td><div class="row-actions">
-        <button class="btn btn-light" onclick="editEmployee('${rec.name}')">編輯</button>
-        ${accountOverview ? "" : (rec.isActive ? `<button class="btn btn-orange" onclick="deactivateEmployee('${rec.name}')">停用</button>` : `<button class="btn btn-green" onclick="reactivateEmployee('${rec.name}')">啟用</button>`)}
-        <button class="btn btn-light" onclick="hardDeleteEmployee('${rec.name}')">封存說明</button>
+      <td><div class="row-actions" data-employee="${escapeHtml(String(rec.name)).replace(/\r/g, "&#13;")}">
+        <button class="btn btn-light" onclick="editEmployee(this.parentElement.dataset.employee)">編輯</button>
+        ${accountOverview ? "" : (rec.isActive ? `<button class="btn btn-orange" onclick="deactivateEmployee(this.parentElement.dataset.employee)">停用</button>` : `<button class="btn btn-green" onclick="reactivateEmployee(this.parentElement.dataset.employee)">啟用</button>`)}
+        <button class="btn btn-light" onclick="hardDeleteEmployee(this.parentElement.dataset.employee)">封存說明</button>
       </div></td>
     </tr>`;
   }).join("");

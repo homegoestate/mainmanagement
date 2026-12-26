@@ -25,7 +25,7 @@ const READ_ONLY=['case','desk','receipts','quotation'];        // 董事長開�
 
 const production=[
   cut('const ROLE_META =','const DEFAULT_EMPLOYEES ='),
-  cut('let studioBinding = null;','onAuthStateChanged(auth, user => {'),
+  cut('let mine27 = null,','const ERP_SESSION_KEY ='),
   cut('const CASE_ROLES =','let currentSession ='),
   cut('const safeKey =','async function seedDefaultEmployees('),
   cut('function getDeviceType()','function deviceLabel('),

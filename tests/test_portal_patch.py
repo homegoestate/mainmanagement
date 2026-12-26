@@ -22,13 +22,16 @@ class PortalTests(unittest.TestCase):
   # Re-baselined 2026-12-24 (Claude) after comparing 0169add7 with caae5c7a line by line. The only differences:
   # role CHAIR (CASE_READ only) and CHAIR in CASE_ROLES and in the allocation gate, as 楊總 asked;
   # clearing the CEO binding also closes the land tool and the lesson window. Nothing else changed.
+  # 2026-12-26 07:30 UTC+8, a357ba58c4 -> 84794cd5c1 (2.3), also verified in 239f778c62.
+  # Both original digests match after reversing only the per-user tools, cleanup and menu changes.
+  # Keep pinning BOTH full fragments, including the new grant code. Config and roles are unchanged.
   start, stop = frag.index('// The private studio'), frag.index('const ERP_SESSION_KEY')
   guard, end = frag.index('  if(item.module==="fenping")'), frag.index('  if (!item.roles)')
   self.assertTrue(start < stop < guard < end)
   access = frag[start:stop] + frag[guard:end]
-  self.assertEqual(hashlib.sha256(access.encode()).hexdigest(),'ad3be6edcf5fedc660566fe28c43c5786ce112b21d253b3b404e492fe955b50b')
+  self.assertEqual(hashlib.sha256(access.encode()).hexdigest(),'c78c34b73dc18abc921bd80e2ad42749911b9c65fa5147f0a79f35f354efbe88')
   original = frag[:start] + '\n' + frag[stop:guard] + frag[end:]
-  self.assertEqual(hashlib.sha256(original.encode()).hexdigest(),'6f8b803ac6c4ab198d0bb9d785adc5f10d67950914c31d3045e250c34cf7371c')
+  self.assertEqual(hashlib.sha256(original.encode()).hexdigest(),'339d568776c603ade97fd38e1ab4890c91bb3e24b23d6b504cd656a130859cb0')
   self.assertIn('projectId: "mainmanagement-1f3d2"',frag)
   self.assertIn('["localhost", "127.0.0.1"].includes(location.hostname)',frag)
  def test_existing_brand_styling_exact(self):

@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
+import './tool-access.cases.mjs';
 // 2026-12-17 Claude：依職位顯示系統、行情與貸款評估、土地坪效權限、離職同仁不出現。只用合成資料。
 const src = readFileSync(new URL('../index.html', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
 const land = readFileSync(new URL('../land/index.html', import.meta.url), 'utf8');
@@ -33,7 +34,7 @@ const items = (roleCode = 'STAFF') => {
     onAuthStateChanged() {}, onValue(p, next) { watched.set(p, next); return () => watched.delete(p); }
   });
   vm.runInContext([
-    fragment('let studioBinding = null;', 'onAuthStateChanged(auth, user => {'),
+    fragment('let mine27 = null,', 'const ERP_SESSION_KEY ='),
     fragment('const CASE_ROLES =', 'let currentSession = '),
     fragment('function renderDashboardUI() {', 'function updateSessionSummary() {'),
     fragment('const sopPortal23=', 'function sessionParams('),
