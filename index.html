@@ -2,6 +2,50 @@
 <html lang="zh-TW">
 <head>
   <meta charset="UTF-8">
+<script>
+// 只在背景核對版號。儲存流程只讀 stale，不啟動或等候查詢。
+(() => {
+  const installed = 2026122701; // W7_PAGE_VERSION
+  let stale = false;
+  window.W7Version = Object.freeze({installed, get stale() { return stale; }});
+  function showNotice() {
+    if (!document.body) {
+      document.addEventListener('DOMContentLoaded', showNotice, {once:true});
+      return;
+    }
+    if (document.getElementById('w7-version-notice')) return;
+    const bar = document.createElement('div');
+    bar.id = 'w7-version-notice';
+    bar.setAttribute('role','alert');
+    bar.textContent = '系統已更新，請存好草稿後重新整理';
+    bar.style.cssText = 'position:fixed;z-index:2147483647;inset:auto;top:8px;top:calc(8px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);margin:0;width:max-content;max-width:calc(100% - 16px);box-sizing:border-box;border:2px solid #ffd894;border-radius:10px;background:#562a0c;color:white;font:bold 16px/1.45 system-ui;text-align:center;white-space:normal;pointer-events:none;padding:9px 12px;visibility:visible!important;display:block!important';
+    document.body.appendChild(bar);
+    if (bar.showPopover) {
+      bar.popover = 'manual';
+      try { bar.showPopover(); } catch { bar.removeAttribute('popover'); }
+    }
+  }
+  async function checkInBackground() {
+    if (stale) { showNotice(); return; }
+    try {
+      const response = await fetch(new URL('version.json', location.href), {
+        method:'GET', mode:'same-origin', credentials:'omit', cache:'no-store', redirect:'error'
+      });
+      if (!response.ok) return;
+      const info = await response.json();
+      if (Number.isSafeInteger(info?.version) && info.version > installed) {
+        stale = true;
+        showNotice();
+      }
+    } catch { /* 讀不到版本時不攔截，也不取消先前已確認的更新。 */ }
+  }
+  checkInBackground();
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) checkInBackground(); });
+  window.addEventListener('pageshow', e => { if (e.persisted) checkInBackground(); });
+  window.addEventListener('focus', () => { if (!document.hidden) checkInBackground(); });
+  setInterval(checkInBackground, 300000);
+})();
+</script>
   <meta name="robots" content="noindex, nofollow">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>宏國地政｜易丞地政｜內部 ERP 總控制管理</title>
@@ -397,7 +441,7 @@
           </form>
         </div>
 <style>#s23-intro>div{display:grid;gap:3px}#s23-intro b{color:#17455a}#s23-intro span{font-size:14px}#s23-intro button{padding:8px 13px}@media(max-width:560px){#s23-intro{display:grid;grid-template-columns:1fr 1fr;gap:7px}#s23-intro>div{grid-column:1/-1}#s23-intro button{font-size:14px;padding:8px 4px;min-height:44px}}</style>
-<div id="s23-intro"><div><b>第一天上班，先練一件小事</b><span>把散頁放回資料夾。用練習資料，做錯可以重來。</span></div><button type="button" id="s23-home" class="s-main">跟著做　→</button><button type="button" id="daily-list24">選日常練習</button><button type="button" id="how26">各系統怎麼用</button><button type="button" id="s23-rights">工作權限</button><button type="button" id="s23-help">回報問題</button></div>
+<div id="s23-intro"><div><b>第一天上班，先練一件小事</b><span>把散頁放回資料夾。用練習資料，做錯可以重來。</span></div><button type="button" id="s23-home" class="s-main">跟著做　→</button><button type="button" id="daily-list24">選日常練習</button><button type="button" id="how26">各系統怎麼用</button><button type="button" id="s23-rights">工作權限</button><button type="button" id="quickToolsW7" hidden style="display:none">工具與權限</button><button type="button" id="s23-help">回報問題</button></div>
 <section id="due-home" class="dh8" hidden>
 <div class="dh8-head"><div><small>我的在辦案件　／　台北時間</small><h2>申報與登記提醒 <b id="due-count"></b></h2></div><button type="button" id="due-retry" hidden>重新連線</button></div>
 <style>#due-state27{margin:10px 0 0;padding:10px 13px;border-radius:10px;background:#fff6df;color:#5b3f0e;font-size:15px;line-height:1.6;overflow-wrap:anywhere}#due-state27[hidden]{display:none}#due-state27 p{margin:0}#due-state27 p+p{margin-top:3px}#due-state27 button{margin-top:8px}</style>
@@ -1114,6 +1158,7 @@ async function seedDefaultEmployees() {
       updates[`employees/${key}`] = rec;
     }
   }
+  if (Object.keys(updates).length) { if (globalThis.W7Version?.stale) throw new Error('系統已更新，請存好草稿後重新整理'); }
   if (Object.keys(updates).length) await update(ref(db), updates);
 }
 
@@ -1138,6 +1183,10 @@ function sessionFromEmployee(emp, source = "login", loginAccount = null) {
       currentAccess?.mock === true || currentAccess?.active !== true || currentAccess?.admin === true ||
       currentAccess?.employee !== record.name || record.isActive !== true || isCEOName(record.name))) {
     throw new Error("董事長帳號與在職身分不符，請聯絡執行長核對後重新登入。");
+  }
+  if ((currentAccess?.employee && currentAccess.employee !== record.name) ||
+      !Object.hasOwn(ROLE_META, record.roleCode) || (record.roleCode === "CEO" && currentAccess?.admin !== true)) {
+    throw new Error("帳號與員工身分不符，請聯絡系統管理員核對。");
   }
   const account = loginAccount || record.primaryLogin || record.name;
   return {
@@ -1241,18 +1290,22 @@ function storeSession(session, keepUser = false) {
 }
 
 async function getEmployee(name) {
+  const forLogin = row => {
+    if (row.loginDisabled === true) throw new Error("這個員工帳號已停用，請聯絡系統管理員。");
+    return buildEmployeeRecord(row);
+  };
   const canonicalDefault = defaultEmployeeByLogin(name) || defaultEmployeeByName(name);
   const candidateNames = [name, canonicalDefault?.name].filter(Boolean);
   for (const candidate of candidateNames) {
     const snap = await get(ref(db, "employees/" + safeKey(candidate)));
-    if (snap.exists()) return buildEmployeeRecord(snap.val());
+    if (snap.exists()) return forLogin(snap.val());
   }
   // Default aliases are lookup hints only. Never recreate a missing or archived staff row.
   const all = await get(ref(db, "employees"));
   if (all.exists()) {
     const key = normalizeLogin(name);
     const found = Object.values(all.val()).find(emp => normalizeName(emp.name) === normalizeName(name) || (emp.loginAliases || []).some(a => normalizeLogin(a) === key) || normalizeLogin(emp.primaryLogin) === key);
-    if (found) return buildEmployeeRecord(found);
+    if (found) return forLogin(found);
   }
   return null;
 }
@@ -1303,10 +1356,10 @@ async function completeSignedInSession(user, source, keepUser) {
   currentAccess = await loadAccess(user);
   const { emp, account } = await resolveLoginIdentity(currentAccess.account);
   if (emp.isActive === false) throw new Error("員工主檔已停用，無法登入。");
-  try {
+  const session = sessionFromEmployee(emp, source, account);
+  if (!session.isChair) try {
     await update(ref(db, "users/" + safeKey(account)), { lastDeviceType: getDeviceType(), lastLoginAt: new Date().toISOString(), employeeName: emp.name });
   } catch (auditError) { console.warn("login audit write failed", auditError); }
-  const session = sessionFromEmployee(emp, source, account);
   bindStudio(user, session);
   storeSession(session, keepUser);
   enterDashboard(session, false);
@@ -1360,6 +1413,11 @@ function enterDashboard(session, openAdmin = false) {
   $("display-username").innerText = session.name;
   $("display-role").innerText = session.role;
   $("grid-username").innerText = session.name;
+  const quickTools = $("quickToolsW7");
+  quickTools.hidden = !(session.isCEO && currentAccess?.admin === true);
+  quickTools.style.display = quickTools.hidden ? "none" : "";
+  $("s23-help").style.gridColumn = quickTools.hidden ? "" : "auto";
+  quickTools.onclick = () => { if (allowed27()) showAdminPanel(null, true); };
   renderDashboardUI();
   officeField23.watch();
   startGrants27(auth.currentUser, session);
@@ -1745,6 +1803,7 @@ function sessionParams(url) {
   const u = new URL(url, window.location.href);
   if(u.origin!=='https://homegoestate.github.io'||u.username||u.password||url!==currentFrameItem?.url)throw Error('請從工作入口重開此工具。');
   for(const k of ['name','displayName','employeeName','alias','legacyName','role','roleCode','operator','hg_session','session'])u.searchParams.delete(k);
+  if (currentFrameItem?.module === "employee" && currentSession?.isChair === true) u.searchParams.set("hgReadOnly", "1");
   return new URL(location.origin+u.pathname+u.search+u.hash).href;
 }
 
@@ -2285,7 +2344,7 @@ function renderGroupTabs(idx) {
   bar.style.display = "flex";
 }
 
-window.showAdminPanel = function(el) {
+window.showAdminPanel = function(el, focusTools = false) {
   if (!currentSession?.isCEO && !currentSession?.systemAdmin) return alert("只有楊翊晟可進入人員管理。 ");
   lockBankFrame();
   sopPortal23.close();stopHealth23?.();stopHealth23=null;
@@ -2296,7 +2355,14 @@ window.showAdminPanel = function(el) {
   document.querySelector(".menu-toggle-btn").hidden = false;
   if (window.innerWidth <= 768 && $("sidebar").classList.contains("active")) toggleSidebar();
   setActive(el || document.querySelector("#admin-link a"));
-  loadAccounts();
+  const current = currentSession;
+  loadAccounts().then(() => {
+    if (!focusTools || current !== currentSession || !allowed27() || $("admin-panel").style.display === "none") return;
+    const box = $("tools27-box");
+    if (box.hidden) return;
+    box.scrollIntoView({ block: "start" });
+    box.querySelector("button:enabled")?.focus({preventScroll:true});
+  });
 };
 
 function renderEmployeeTable() {
@@ -2358,6 +2424,7 @@ async function saveEmployee() {
   const rec = buildEmployeeRecord({ ...(employeesCache[name] || {}), name, roleCode, onboardDate, note, isActive: employeesCache[name] ? employeesCache[name].isActive !== false : true });
   showLoading(true, "儲存人員資料中...");
   try {
+    if (globalThis.W7Version?.stale) throw new Error('系統已更新，請存好草稿後重新整理');
     await update(ref(db, "employees/" + safeKey(name)), rec);
     alert("人員主檔已更新。要開通登入，請到下方「帳號與密碼管理」按「給開通碼」。");
     loadAccounts();
@@ -2378,6 +2445,7 @@ window.editEmployee = function(name) {
 
 async function setActiveEmployee(name, isActive) {
   if (!currentSession?.isCEO && !currentSession?.systemAdmin) return alert("只有楊翊晟可以調整人員狀態。 ");
+  if (globalThis.W7Version?.stale) throw new Error('系統已更新，請存好草稿後重新整理');
   await update(ref(db, "employees/" + safeKey(name)), { isActive, updatedAt: new Date().toISOString() });
 }
 window.deactivateEmployee = async function(name) {
@@ -2403,6 +2471,7 @@ window.deleteLoginUser = async function(name) {
 // Fill in after deploying admin-backend/Code.gs as a web app.
 const ADMIN_API_URL = EMULATOR_MODE ? "http://127.0.0.1:8787/" : "https://script.google.com/macros/s/AKfycbzhTY5E_K2eQCWWXkSBSsgJIVFWVYHu37s2-oNWSme8cpKm3T_vVZBBrPbpfe5OPKsw8w/exec";
 async function adminApi(action, payload = {}) {
+  if (!['overview','list','me','badge','summary'].includes(action)) { if (globalThis.W7Version?.stale) throw new Error('系統已更新，請存好草稿後重新整理'); }
   if (!ADMIN_API_URL) throw new Error("帳號管理後端尚未設定。");
   if (!auth.currentUser) throw new Error("請重新登入。");
   const idToken = await auth.currentUser.getIdToken();
@@ -2737,6 +2806,7 @@ const STAFF_URL = EMULATOR_MODE ? "http://127.0.0.1:8788/rpc/" : "https://stsbxx
 const STAFF_KEY = "sb_publishable_Ii9luYqjDErotcRxiBVEtw_StDtZc5w"; // public key, same as the case pages
 let staffList = null, staffNote = "", personView = null;
 async function staffApi(fn, body = {}) {
+  if (fn === 'case_staff_set' || fn === 'hg_chair_set26') { if (globalThis.W7Version?.stale) throw new Error('系統已更新，請存好草稿後重新整理'); }
   const sharedAuth = sharedEmployeeAuth();
   await sharedAuth.authStateReady();
   if (!sharedAuth.currentUser) throw new Error("請登出再登入一次，才能更新案件背表名單。");
@@ -2898,6 +2968,7 @@ async function changeChair26(action) {
     if (matches.length !== 1 || p.uid !== item.uid || p.employee !== name || p.account !== item.account ||
         p.roleCode !== item.roleCode || chairProblem26(p, rows) || !chairProfile26(before, name, item.roleCode) ||
         (before.chairUid26 != null && before.chairUid26 !== item.uid) || chairList26(roster).has(item.uid) !== prior) throw Error("名單或職位已有變動，請先重新整理。");
+    if (globalThis.W7Version?.stale) throw new Error('系統已更新，請存好草稿後重新整理');
     if (readonly && before.chairReleasing26 && prior) throw Error("上次解除尚未完成，請先完成解除唯讀。");
     if (readonly) { stage = "設定案件唯讀"; await setRestriction(true); }
     check();
@@ -3068,6 +3139,7 @@ function personHome() {
   return { mode, key: key || "", gender: $("pm-gender")?.value || "" };
 }
 async function savePerson() {
+  if (globalThis.W7Version?.stale) return;
   if (chairBusy26 || !personView) return;
   const { mode, item } = personView, val = id => $(id)?.value.trim() ?? "";
   const say = m => hgFeedback("pm-feedback", m);
@@ -3610,6 +3682,7 @@ function watchAdmin27() {
   }, () => { if (grants27 === g) { data27.bad = true; renderTools27(); } }));
 }
 async function write27(changes, text) {
+  if (globalThis.W7Version?.stale) throw new Error('系統已更新，請存好草稿後重新整理');
   if (!allowed27()) throw new Error("只有執行長可以調整。");
   const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   changes["log/" + id] = { at: { ".sv": "timestamp" }, by: currentSession.name, text: text.slice(0, 300) };
@@ -3635,7 +3708,8 @@ function openPick27(mode, p) {
   const box = $("pm-tools27"); pick27 = null; box.hidden = true; box.replaceChildren();
   if (!allowed27() || p.roleCode === "CEO" || p.admin || mode === "edit" && (!p.uid || !p.hasMaster)) return;
   if (!data27.people || !data27.tools) { if (data27.bad) { box.hidden = false; box.textContent = "工具開關目前讀不到，先照職位使用。"; } return; }
-  pick27 = { role: p.roleCode || "OPS", grant: { ...(data27.people[p.uid] || {}) }, tools: Object.fromEntries(toolList27().map(t => [t.id, !!(p.uid && t.people?.[p.uid])])) };
+  pick27 = { openedGrant: JSON.stringify(neat27(data27.people[p.uid], p.roleCode)), openedUid: p.uid, role: p.roleCode || "OPS", grant: { ...(data27.people[p.uid] || {}) }, tools: Object.fromEntries(toolList27().map(t => [t.id, !!(p.uid && t.people?.[p.uid])])) };
+  pick27.openedTools = { ...pick27.tools };
   drawPick27(); syncRights27();
 }
 function row27(to, name, note, checked, off, run, tone = "") {
@@ -3656,7 +3730,12 @@ function drawPick27() {
 }
 async function savePick27(uid, name, pick, role) {
   if (!pick || !uid) return "";
-  const c = change27(uid, name, role, pick.grant, pick.tools); if (!c.text) return "";
+  if (pick.openedUid === uid && pick.openedGrant !== JSON.stringify(neat27(data27.people?.[uid], pick.role))) {
+    return "這位同仁的工具已在別處變更，本次未覆蓋。請重新開啟「管理」核對。";
+  }
+  // 僅寫這個視窗實際勾改的自訂工具，保留其他頁剛開通或收回的設定。
+  const tools = Object.fromEntries(Object.entries(pick.tools || {}).filter(([id, on]) => pick.openedTools?.[id] !== on));
+  const c = change27(uid, name, role, pick.grant, tools); if (!c.text) return "";
   try { await write27(c.out, c.text); return ""; } catch (e) { return "工具沒有存好：" + e.message; }
 }
 const chips27 = p => { const g = data27.people?.[p.uid]; if (!g || p.roleCode === "CEO") return ""; const n = neat27(g, p.roleCode); return Object.keys(LIST27).filter(k => typeof n[k] === "boolean").map(k => `<span class="hg-chip ${n[k] ? "on" : ""}" title="${n[k] ? "執行長另外開" : "執行長另外關"}">${n[k] ? "＋" : "－"} ${escapeHtml(title27(k))}</span>`).join(""); };
@@ -3673,15 +3752,29 @@ const done27 = m => { const e = $("tools27-note"); e.textContent = m; e.hidden =
 function give27(k) {
   const own = data27.tools?.[k], name = own ? own.title : title27(k), kind = own ? "give" : LIST27[k], list = staff27(), { mk, body, btn, d } = dialog27(name + "：給誰用"), want = new Map(), home = new Map();
   mk(body, "p", k === "officeDesign" ? "案子存在各人自己的手機或電腦，不會互相看到。要交接，用工作室裡的「匯出備份」。" : own ? "沒勾的人，畫面上不會出現這個工具。" : kind === "role" ? "這個工具會看職位，沒有的人要先改職位。已經有的人可以在這裡關掉。" : "勾了就能用，取消就收起來。", "small-muted");
+  const preview = mk(body, "p", "", "small-muted");
+  preview.dataset.preview = "changes"; preview.setAttribute("role","status");
+  preview.style.cssText = "color:#17455a;font-weight:700;overflow-wrap:anywhere";
+  const original = new Map(), originalHome = new Map();
   const box = mk(body, "div", "", "t27-list one"), draw = () => {
     box.replaceChildren(); for (const p of list) {
       const g = data27.people?.[p.uid] || {}, base = own ? covers27(own, p.roleCode) : byRole27(p.roleCode, k), stuck = own ? base : !base && kind !== "give"; if (!want.has(p.uid)) want.set(p.uid, own ? base || !!own.people?.[p.uid] : has27(g, p.roleCode, k)); if (!home.has(p.uid)) home.set(p.uid, g.officeDesignHome === true);
+      if (!original.has(p.uid)) original.set(p.uid,want.get(p.uid));
+      if (!originalHome.has(p.uid)) originalHome.set(p.uid,home.get(p.uid));
       row27(box, p.employee, chairLabel26(p) + (stuck ? own ? "・已經有" : "・要先改職位" : base && !own ? "・職位就有" : ""), want.get(p.uid), stuck, v => { want.set(p.uid, v); draw(); });
-      if (k === "officeDesign" && want.get(p.uid)) row27(box, "　也看得到文賢路案", "", home.get(p.uid), false, v => home.set(p.uid, v));
+      if (k === "officeDesign" && want.get(p.uid)) row27(box, "　也看得到文賢路案", "", home.get(p.uid), false, v => { home.set(p.uid, v); draw(); });
     }
+    const changed = list.filter(p => original.get(p.uid) !== want.get(p.uid));
+    const add = changed.filter(p => want.get(p.uid)), drop = changed.filter(p => !want.get(p.uid));
+    const sub = k === "officeDesign" ? list.filter(p => want.get(p.uid) && originalHome.get(p.uid) !== home.get(p.uid)) : [];
+    const more = sub.filter(p => home.get(p.uid)), less = sub.filter(p => !home.get(p.uid));
+    preview.hidden = !changed.length && !sub.length;
+    preview.textContent = [add.length && "將開給 " + people27(add), drop.length && "將收回 " + people27(drop) + " 的使用權", more.length && "子項將開給 " + people27(more), less.length && "子項將收回 " + people27(less) + " 的使用權"].filter(Boolean).join("，");
   }; draw(); if (!list.length) mk(body, "p", "目前沒有其他同仁。");
+  const initial = new Map(want), initialHome = new Map(home);
   btn("儲存", "btn-primary", async () => {
     const out = {}, on = [], off = []; for (const p of list) {
+      if (initial.get(p.uid) === want.get(p.uid) && initialHome.get(p.uid) === home.get(p.uid)) continue;
       const g = { ...(data27.people?.[p.uid] || {}) }; if (!own) { g[k] = want.get(p.uid); if (k === "officeDesign") g.officeDesignHome = home.get(p.uid); }
       const c = change27(p.uid, p.employee, p.roleCode, g, own ? { [k]: want.get(p.uid) } : {}); if (!c.text) continue; Object.assign(out, c.out); (want.get(p.uid) ? on : off).push(p);
     }
@@ -3902,7 +3995,7 @@ function paint9(){
  const names={urgent:'近期到期',missing:'補日期／核對',type:'確認案型與資料',dates:'全部期限'};
  const tabs=$('due-tabs'),list=$('due-list'),note=$('due-note');
  if(!view9)view9=urgent.length?'urgent':missing.length?'missing':type.length?'type':'urgent';
- $('due-count').textContent=urgent.length+' 項待辦';
+ $('due-count').textContent=['近期 '+urgent.length+' 項',missing.length?'待補日期 '+missing.length+' 案':'',type.length?'待核對 '+type.length+' 案':''].filter(Boolean).join(' · ');
  tabs.replaceChildren();
  for(const [k,items] of Object.entries(groups)){
    const a=document.createElement('button');a.type='button';a.dataset.dueTab=k;a.textContent=names[k]+' '+items.length+(k==='type'||k==='missing'?' 案':' 項');

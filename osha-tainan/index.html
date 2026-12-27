@@ -61,7 +61,7 @@ table.grid{border-collapse:collapse;width:100%;background:#fff;font-size:13px}
 table.grid th{background:#eef1f5;text-align:left;padding:7px 8px;position:sticky;top:0;white-space:nowrap}
 table.grid td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 table.grid td.n{text-align:right;white-space:nowrap}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:14px}
 .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
 .card h3{margin:0 0 10px;font-size:15px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
@@ -180,7 +180,13 @@ async function load(){
   const years=[...new Set([...D.accidents.map(x=>x.date.slice(0,4)),...D.violations.map(x=>(x.decisionDate||'').slice(0,4))].filter(Boolean))].sort().reverse();
   years.forEach(y=>$('fYear').insertAdjacentHTML('beforeend',`<option value="${y}">${y-1911} 年（${y}）</option>`));
   opts($('fType'),cnt('type'));
-  initMap();
+  if (window.L) initMap();
+  else {
+    const panel = $('map');
+    panel.className = 'empty'; panel.style.height = 'auto'; panel.setAttribute('role', 'status');
+    panel.textContent = '地圖暫時無法載入。仍可搜尋、查看下方清單及匯出資料。';
+    $('radius').disabled = true; $('radius').parentElement.hidden = true;
+  }
   ['q','fDist','fYear','fType','fCon'].forEach(id=>$(id).addEventListener(id==='q'?'input':'change',()=>{violPage=1;apply();}));
   $('btnReset').onclick=()=>{$('q').value='';['fDist','fYear','fType'].forEach(id=>$(id).value='');$('fCon').checked=false;clearNear();violPage=1;apply();};
   $('btnKml').onclick=exportKml;$('btnCsv').onclick=exportCsv;
@@ -213,7 +219,8 @@ function apply(){
   filtered();
   const dead=acc.reduce((s,r)=>s+r.dead,0),hurt=acc.reduce((s,r)=>s+r.injured,0),fine=viol.reduce((s,v)=>s+v.fine,0);
   const onMap=acc.filter(r=>r.lat).length;
-  $('summary').innerHTML=`重大職災 <b>${acc.length}</b> 件（死亡 <b>${dead}</b> 人${hurt?`、受傷 <b>${hurt}</b> 人`:''}；地圖上 ${onMap} 件）｜違反職安法公布 <b>${viol.length}</b> 件，罰鍰合計 <b>${fine.toLocaleString()}</b> 元`+
+  const locationLabel=map ? "地圖上" : "有座標";
+  $('summary').innerHTML=`重大職災 <b>${acc.length}</b> 件（死亡 <b>${dead}</b> 人${hurt?`、受傷 <b>${hurt}</b> 人`:''}；${locationLabel} ${onMap} 件）｜違反職安法公布 <b>${viol.length}</b> 件，罰鍰合計 <b>${fine.toLocaleString()}</b> 元`+
     ($('q').value.trim()?`｜搜尋「${esc($('q').value.trim())}」`:'');
   drawMarkers();renderList();renderViol();renderStats();
   if(selected&&!acc.includes(selected)){selected=null;$('detail').innerHTML='';}
@@ -222,6 +229,7 @@ function apply(){
 
 function color(r){return r.construction?'#d63a3b':'#257de0';}
 function drawMarkers(){
+  if (!layer) return;
   layer.clearLayers();markers.clear();
   const pts=[];
   // 同一地點多件時，後畫（較新）的在上面
@@ -273,7 +281,7 @@ function select(r,fly){
   $('detail').querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{$('q').value=b.dataset.q;['fDist','fYear','fType'].forEach(id=>$(id).value='');$('fCon').checked=false;clearNear();apply();});
   document.querySelectorAll('#list .item').forEach(el=>el.classList.toggle('sel',+el.dataset.id===r.id));
   $('side').scrollTop=0;
-  if(r.lat){if(fly)map.setView([r.lat,r.lng],Math.max(map.getZoom(),16));markers.get(r.id)?.openTooltip();}
+  if(map&&r.lat){if(fly)map.setView([r.lat,r.lng],Math.max(map.getZoom(),16));markers.get(r.id)?.openTooltip();}
 }
 
 function dist(a,b,c,d){const R=6371000,p=Math.PI/180,x=(d-b)*p*Math.cos((a+c)/2*p),y=(c-a)*p;return Math.sqrt(x*x+y*y)*R;}
