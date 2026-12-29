@@ -852,6 +852,47 @@ let currentSession = null;
 // CEO field desk. Static Pages contains no office plan, price, media or application body.
 const officeField23 = (() => {
   const folder='officeDesignERP/v1/studio23/', digest='da7cfd0c22e729a373b23ec07d6bcdeac85d8a40a65072f0e1f1b6b8ab5eeb0e', pics='officeDesignERP/v1/studioPics22/', deep='#office-design';
+  /* studio24:begin */
+  const candidate24={folder:'officeDesignERP/v1/studio24/',digest:'b9bda4bd4d7da781777aef51d9ccf5b808889ae6608001137a58d4faf35481e1'};
+  async function start24(x,g) {
+    const {folder:dir,digest:sum}=candidate24;
+    let frame,timer,receive,done=false;
+    const current=()=>!done&&active===x&&gate===g&&g.live&&ok();
+    const fetch24=async part=>(await get(ref(db,dir+part))).val();
+    async function boot(){
+      const r=await fetch24('release');
+      if(!current()||r?.enabled!==true||r.version!=='2.4.0'||r.sha256!==sum)throw Error();
+      const body=await fetch24('app');
+      if(!current()||typeof body!=='string'||!body.length||body.length>5000000)throw Error();
+      const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(body));
+      if(!current()||Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,'0')).join('')!==sum)throw Error();
+      return new Promise((resolve,reject)=>{
+        frame=x.frame=document.createElement('iframe');frame.title='裝修現勘與預算';
+        frame.setAttribute('sandbox','allow-scripts allow-modals allow-downloads');
+        frame.referrerPolicy='no-referrer';frame.style.cssText='width:100%;min-height:0;flex:1;display:block;border:none;background:#f5f4ee;visibility:hidden';
+        receive=e=>{
+          if(e.source!==frame.contentWindow||e.origin!=='null'||e.data?.kind!=='HG_OFFICE_BOOT_24')return;
+          if(current()&&e.data.ok===true)resolve();else reject();
+        };
+        window.addEventListener('message',receive);frame.onerror=reject;
+        frame.srcdoc=body;x.shell.append(frame);
+      });
+    }
+    try{
+      await Promise.race([boot(),new Promise((_,reject)=>{timer=setTimeout(reject,14000)})]);
+      if(!current()||x.frame!==frame)throw Error();
+      frame.style.visibility='visible';x.status.hidden=true;clearTimeout(x.timer);return true;
+    }catch{
+      frame?.remove();if(x.frame===frame)x.frame=null;
+      if(active!==x||gate!==g||!ok())return true;
+      const note=document.createElement('div');note.setAttribute('role','status');note.dataset.fallback24='';
+      note.style.cssText='padding:6px 12px;background:#fff2d6;color:#533b14;text-align:center;font:15px/1.4 sans-serif';
+      note.textContent='2.4 暫時無法開啟，已改開 2.3。';x.status.before(note);return false;
+    }finally{
+      done=true;clearTimeout(timer);if(receive)window.removeEventListener('message',receive);if(frame)frame.onerror=null;
+    }
+  }
+  /* studio24:end */
   const tool={folder:'officeDesignERP/v1/studio171/',digest:'b8cb70125bac902ea0016f423c81ff5f0fcf563881fac02cc2d53fdffa6f1c6c'};
   let gate=null,active=null;
 
@@ -920,6 +961,7 @@ const officeField23 = (() => {
     document.body.append(shell);document.body.style.overflow='hidden';
     const close=shell.querySelector('button');close.onclick=()=>{if(!x.frame||x.frame.hidden){if(!x.frame||confirm('離開會清除本次暫存，確定返回 ERP？'))leave();return}x.frame.contentWindow.postMessage({kind:'HG_OFFICE_CLOSE_1'},'*')};close.focus();
     x.timer=setTimeout(()=>{if(active===x&&!x.frame)x.status.textContent='暫時無法載入。請確認網路，返回 ERP 重試。'},18000);
+    if(!g.binding.guest27&&await start24(x,g))return;
     await load(x,g,folder,digest);
   }
   // Pictures and case notes of the isolated page, kept on this device only and separated by account.
@@ -973,7 +1015,7 @@ const officeField23 = (() => {
   // The isolated page may only ask for its own images, its notes and pictures on this device, handing over a finished file, or the earlier field tool.
   window.addEventListener('message',async ev=>{
     const x=active,g=gate,m=ev.data;if(!x?.frame||x.tool||ev.source!==x.frame.contentWindow||ev.origin!=='null'||!ok())return;
-    const say=v=>{if(active===x&&!x.tool&&ok())x.frame.contentWindow.postMessage(v,'*')},key='hgOfficeStudio:'+g.binding.uid;
+    const say=v=>{if(active===x&&x.frame?.contentWindow===ev.source&&!x.tool&&ok())x.frame.contentWindow.postMessage(v,'*')},key='hgOfficeStudio:'+g.binding.uid;
     if(m?.kind==='HG_OFFICE_ASSET_1'&&/^[a-z0-9_]{2,24}$/.test(m.name)){
       let data=null;try{data=(await get(ref(db,pics+m.name))).val()}catch{}
       say({kind:m.kind,name:m.name,data:typeof data==='string'?data:null});
