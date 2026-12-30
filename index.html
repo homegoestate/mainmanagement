@@ -853,7 +853,7 @@ let currentSession = null;
 const officeField23 = (() => {
   const folder='officeDesignERP/v1/studio23/', digest='da7cfd0c22e729a373b23ec07d6bcdeac85d8a40a65072f0e1f1b6b8ab5eeb0e', pics='officeDesignERP/v1/studioPics22/', deep='#office-design';
   /* studio24:begin */
-  const candidate24={folder:'officeDesignERP/v1/studio243/',digest:'e2763c4a520bf44468788a9a049e634ba17e117d3c34ff5d61b7d51860c2841e'};
+  const candidate24={folder:'officeDesignERP/v1/studio244/',digest:'441443750c3516c50ede5febc24795a475b73575c2b79422c3517dedb4086adf'};
   async function start24(x,g) {
     const {folder:dir,digest:sum}=candidate24;
     let frame,timer,receive,done=false;
@@ -875,7 +875,7 @@ const officeField23 = (() => {
           if(current()&&e.data.ok===true)resolve();else reject();
         };
         window.addEventListener('message',receive);frame.onerror=reject;
-        frame.srcdoc=body;x.shell.append(frame);
+        x.verifiedRevisionFrame=frame;frame.srcdoc=body;x.shell.append(frame);
       });
     }
     try{
@@ -1127,6 +1127,318 @@ const officeField23 = (() => {
       let data=null,more=null;try{data=localStorage.getItem(key)}catch{}try{more=await shelf('note','readonly',s=>s.get(g.binding.uid))}catch{}say({kind:m.kind,data,more:typeof more==='string'?more:null,guest:g.binding.guest27?{wx:g.binding.wx===true}:null});
     }else if(m?.kind==='HG_OFFICE_SAVE_1'){
       let done=false;if(typeof m.data==='string'&&m.data.length<=3e6){try{await shelf('note','readwrite',s=>s.put(m.data,g.binding.uid));done=true}catch{}if(m.data.length<=300000)try{localStorage.setItem(key,m.data);done=true}catch{}}say({kind:m.kind,ok:done});
+}else if(m?.kind==='HG_OFFICE_REV_1'&&x.verifiedRevisionFrame===x.frame&&!g.binding.guest27){
+      async function studioVaultIO(framed, uid, request, valid = () => true) {
+  // This function is deliberately self-contained: the caller may copy its
+  // toString() into either the framed ERP page or the standalone studio.
+  const DOC_MAX = 3000000;
+  const RECORD_MAX = 4000000;
+  const IMAGE_MAX = 4000000;
+  const BATCH_MAX = 100000000;
+  const HEAD_RE = /^[a-z0-9]{16}$/;
+  const HASH_RE = /^[a-f0-9]{64}$/;
+  const PHOTO_RE = /^([ps])_[a-z0-9]{4,24}$/;
+  const bad = error => ({ ok: false, error });
+  const tagged = (error, cause) => {
+    const e = cause instanceof Error ? cause : Error(String(cause || error));
+    e.vaultError = error;
+    return e;
+  };
+  const errorCode = e => {
+    if (e && e.vaultError) return e.vaultError;
+    if (e && (e.name === 'QuotaExceededError' || e.code === 22 || e.code === 1014)) return 'quota';
+    return 'storage';
+  };
+  const isAB = value => Object.prototype.toString.call(value) === '[object ArrayBuffer]';
+  const copyAB = value => new Uint8Array(value).slice().buffer;
+  const sameAB = (a, b) => {
+    if (!isAB(a) || !isAB(b) || a.byteLength !== b.byteLength) return false;
+    const x = new Uint8Array(a), y = new Uint8Array(b);
+    for (let i = 0; i < x.length; i++) if (x[i] !== y[i]) return false;
+    return true;
+  };
+  const cleanUID = value => typeof value === 'string' && value.length > 0 && value.length <= 256 && !/[\u0000-\u001f\u007f]/.test(value);
+  const cleanID = value => typeof value === 'string' && value.length > 0 && value.length <= 256 && !/[\u0000-\u001f\u007f]/.test(value);
+  const can = async () => {
+    try { return (await valid()) === true; } catch { return false; }
+  };
+
+  if (typeof valid !== 'function' || !(await can())) return bad('denied');
+  if (typeof framed !== 'boolean' || !cleanUID(uid) || !request || typeof request !== 'object' || Array.isArray(request)) return bad('invalid');
+
+  const primary = framed ? 'note' : 'f';
+  const dbName = framed ? 'hgOfficeStudio' : 'hg-studio';
+  const lsKey = framed ? `hgOfficeStudio:${uid}` : 'hg-studio20';
+  const metaKey = [uid, 'head'];
+  const recordKey = id => [uid, 'record', id];
+  const assetKey = hash => [uid, 'asset', hash];
+  const stores = framed ? ['note', 'photo', 'pic'] : ['f'];
+
+  const openDB = () => new Promise((resolve, reject) => {
+    let r;
+    try {
+      r = globalThis.indexedDB && globalThis.indexedDB.open(dbName, 1);
+      if (!r) throw tagged('storage');
+    } catch (e) { reject(tagged(errorCode(e), e)); return; }
+    r.onblocked = () => reject(tagged('storage'));
+    r.onerror = () => reject(tagged(errorCode(r.error), r.error));
+    r.onupgradeneeded = e => {
+      try {
+        const db = e.target.result;
+        const has = name => db.objectStoreNames && typeof db.objectStoreNames.contains === 'function'
+          ? db.objectStoreNames.contains(name) : false;
+        if (framed) {
+          if (!has('pic')) {
+            const pic = db.createObjectStore('pic');
+            pic.createIndex('t', 't');
+          }
+          if (!has('photo')) db.createObjectStore('photo');
+          if (!has('note')) db.createObjectStore('note');
+        } else if (!has('f')) db.createObjectStore('f');
+      } catch (x) {
+        try { e.target.transaction.abort(); } catch { }
+        reject(tagged(errorCode(x), x));
+      }
+    };
+    r.onsuccess = () => resolve(r.result);
+  });
+
+  // setup is synchronous and schedules IDB requests. Keeping it callback based
+  // keeps the read/compare/write sequence in one IDB transaction.
+  const txRun = async (mode, setup) => {
+    let db;
+    try { db = await openDB(); } catch (e) { throw e; }
+    return new Promise((resolve, reject) => {
+      let tx, result, reason, closed = false;
+      const close = () => { if (!closed) { closed = true; try { db.close(); } catch { } } };
+      const stop = e => {
+        if (reason) return;
+        reason = e instanceof Error ? e : tagged('storage', e);
+        try { tx.abort(); } catch { close(); reject(reason); }
+      };
+      const finish = value => { result = value; };
+      try {
+        tx = db.transaction(stores, mode);
+        tx.oncomplete = () => { close(); reason ? reject(reason) : resolve(result); };
+        tx.onerror = () => { if (!reason) reason = tagged(errorCode(tx.error), tx.error); };
+        tx.onabort = () => { close(); reject(reason || tagged(errorCode(tx.error), tx.error)); };
+        setup(Object.fromEntries(stores.map(name => [name, tx.objectStore(name)])), stop, finish);
+      } catch (e) { stop(tagged(errorCode(e), e)); }
+    });
+  };
+
+  const readLegacy = () => {
+    try {
+      const storage = globalThis.localStorage;
+      const value = storage && typeof storage.getItem === 'function' ? storage.getItem(lsKey) : null;
+      return typeof value === 'string' && value.length <= DOC_MAX ? value : null;
+    } catch { return null; }
+  };
+  const writeLegacy = doc => {
+    try {
+      const storage = globalThis.localStorage;
+      if (storage && typeof storage.setItem === 'function') storage.setItem(lsKey, doc);
+    } catch { }
+  };
+
+  let op;
+  try { op = request.op; } catch { return bad('invalid'); }
+  if (op === 'head') {
+    try {
+      let result = await txRun('readonly', (s, stop, finish) => {
+        const q = s[primary].get(metaKey);
+        q.onerror = () => stop(tagged(errorCode(q.error), q.error));
+        q.onsuccess = () => {
+          const meta = q.result;
+          if (meta !== undefined) {
+            if (!meta || typeof meta !== 'object' || Array.isArray(meta) ||
+              (meta.head !== '' && !HEAD_RE.test(meta.head)) ||
+              (meta.doc !== null && meta.doc !== undefined && (typeof meta.doc !== 'string' || meta.doc.length > DOC_MAX))) {
+              stop(tagged('storage')); return;
+            }
+            finish({ ok: true, head: meta.head || '', doc: typeof meta.doc === 'string' ? meta.doc : null });
+            return;
+          }
+          if (!framed) { finish({ ok: true, head: '', doc: null }); return; }
+          const old = s.note.get(uid);
+          old.onerror = () => stop(tagged(errorCode(old.error), old.error));
+          old.onsuccess = () => finish({ ok: true, head: '', doc: typeof old.result === 'string' && old.result.length <= DOC_MAX ? old.result : null });
+        };
+      });
+      if (result.doc === null) {
+        const legacy = readLegacy();
+        if (legacy !== null) result = { ...result, doc: legacy };
+      }
+      return result;
+    } catch (e) { return bad(errorCode(e)); }
+  }
+
+  if (op === 'get') {
+    let id;
+    try { id = request.id; } catch { return bad('invalid'); }
+    if (!cleanID(id)) return bad('invalid');
+    try {
+      const result = await txRun('readonly', (s, stop, finish) => {
+        const q = s[primary].get(recordKey(id));
+        q.onerror = () => stop(tagged(errorCode(q.error), q.error));
+        q.onsuccess = () => {
+          if (q.result === undefined) { stop(tagged('missing')); return; }
+          if (typeof q.result !== 'string' || q.result.length > RECORD_MAX) { stop(tagged('storage')); return; }
+          finish({ ok: true, record: q.result });
+        };
+      });
+      return result;
+    } catch (e) { return bad(errorCode(e)); }
+  }
+
+  if (op === 'asset') {
+    let hash;
+    try { hash = request.hash; } catch { return bad('invalid'); }
+    if (typeof hash !== 'string' || !HASH_RE.test(hash)) return bad('invalid');
+    try {
+      const result = await txRun('readonly', (s, stop, finish) => {
+        const q = s[primary].get(assetKey(hash));
+        q.onerror = () => stop(tagged(errorCode(q.error), q.error));
+        q.onsuccess = () => {
+          if (q.result === undefined) { stop(tagged('missing')); return; }
+          if (!isAB(q.result) || q.result.byteLength > IMAGE_MAX) { stop(tagged('storage')); return; }
+          finish({ ok: true, bytes: q.result });
+        };
+      });
+      return result;
+    } catch (e) { return bad(errorCode(e)); }
+  }
+
+  if (op !== 'commit') return bad('invalid');
+
+  let expected, head, doc, records, assets, restore;
+  try {
+    expected = request.expected;
+    head = request.head;
+    doc = request.doc;
+    records = request.records === undefined ? [] : request.records;
+    assets = request.assets === undefined ? [] : request.assets;
+    restore = request.restore === undefined ? [] : request.restore;
+  } catch { return bad('invalid'); }
+  if ((expected !== '' && !HEAD_RE.test(expected)) || !HEAD_RE.test(head) || typeof doc !== 'string' || doc.length > DOC_MAX ||
+    !Array.isArray(records) || !Array.isArray(assets) || !Array.isArray(restore)) return bad('invalid');
+
+  const recordList = [];
+  const recordIDs = new Set();
+  for (const item of records) {
+    if (!item || typeof item !== 'object' || Array.isArray(item) || !cleanID(item.id) || typeof item.record !== 'string' || item.record.length > RECORD_MAX || recordIDs.has(item.id)) return bad('invalid');
+    recordIDs.add(item.id);
+    recordList.push({ id: item.id, record: item.record });
+  }
+  if (head !== expected && !recordIDs.has(head)) return bad('invalid');
+
+  const assetList = [];
+  const assetHashes = new Set();
+  let batchBytes = 0;
+  for (const item of assets) {
+    if (!item || typeof item !== 'object' || Array.isArray(item) || typeof item.hash !== 'string' || !HASH_RE.test(item.hash) || !isAB(item.bytes) || item.bytes.byteLength > IMAGE_MAX || assetHashes.has(item.hash)) return bad('invalid');
+    batchBytes += item.bytes.byteLength;
+    if (batchBytes > BATCH_MAX) return bad('invalid');
+    let copied;
+    try { copied = copyAB(item.bytes); } catch { return bad('invalid'); }
+    assetHashes.add(item.hash);
+    assetList.push({ hash: item.hash, bytes: copied });
+  }
+
+  const restoreList = [];
+  const restoreKeys = new Set();
+  for (const item of restore) {
+    if (!item || typeof item !== 'object' || Array.isArray(item) || typeof item.key !== 'string' || !PHOTO_RE.test(item.key) || typeof item.hash !== 'string' || !HASH_RE.test(item.hash) || restoreKeys.has(item.key)) return bad('invalid');
+    restoreKeys.add(item.key);
+    restoreList.push({ key: item.key, hash: item.hash });
+  }
+
+  // This is the second authorization check, immediately before opening the
+  // write transaction. The head comparison below is still atomic in IDB.
+  if (!(await can())) return bad('denied');
+  try {
+    const result = await txRun('readwrite', (s, stop, finish) => {
+      const main = s[primary];
+      let stopped = false;
+      const fail = code => { if (!stopped) { stopped = true; stop(tagged(code)); } };
+      const metaReq = main.get(metaKey);
+      metaReq.onerror = () => fail('storage');
+      metaReq.onsuccess = () => {
+        if (stopped) return;
+        const meta = metaReq.result;
+        if (meta !== undefined && (!meta || typeof meta !== 'object' || Array.isArray(meta) ||
+          (meta.head !== '' && !HEAD_RE.test(meta.head)) ||
+          (meta.doc !== null && meta.doc !== undefined && (typeof meta.doc !== 'string' || meta.doc.length > DOC_MAX)))) { fail('storage'); return; }
+        const current = meta === undefined ? '' : (meta.head || '');
+        if (current !== expected) { fail('conflict'); return; }
+
+        const existingAssets = new Map();
+        const checks = [];
+        for (const item of recordList) checks.push({ type: 'record', id: item.id, key: recordKey(item.id) });
+        for (const item of assetList) checks.push({ type: 'newAsset', hash: item.hash, key: assetKey(item.hash) });
+        for (const item of restoreList) if (!assetHashes.has(item.hash) && !checks.some(x => x.type === 'restoreAsset' && x.hash === item.hash)) checks.push({ type: 'restoreAsset', hash: item.hash, key: assetKey(item.hash) });
+
+        if (!checks.length) { proceed(); return; }
+        let left = checks.length;
+        for (const check of checks) {
+          let q;
+          try { q = main.get(check.key); } catch { fail('storage'); return; }
+          q.onerror = () => fail('storage');
+          q.onsuccess = () => {
+            if (stopped) return;
+            if (check.type === 'record') {
+              if (q.result !== undefined) { fail('conflict'); return; }
+            } else if (check.type === 'newAsset') {
+              if (q.result !== undefined) {
+                const incoming = assetList.find(item => item.hash === check.hash)?.bytes;
+                if (!isAB(q.result) || q.result.byteLength > IMAGE_MAX) { fail('storage'); return; }
+                if (!sameAB(q.result, incoming)) { fail('conflict'); return; }
+                // An identical content hash is idempotent: retain the original
+                // immutable bytes and let the rest of this commit proceed.
+                existingAssets.set(check.hash, q.result);
+              }
+            } else {
+              if (q.result === undefined) { fail('missing'); return; }
+              if (!isAB(q.result) || q.result.byteLength > IMAGE_MAX) { fail('storage'); return; }
+              existingAssets.set(check.hash, q.result);
+            }
+            if (--left === 0) proceed();
+          };
+        }
+
+        function proceed() {
+          if (stopped) return;
+          try {
+            const bytes = new Map(assetList.map(item => [item.hash, item.bytes]));
+            for (const item of restoreList) if (!bytes.has(item.hash)) bytes.set(item.hash, existingAssets.get(item.hash));
+            for (const item of restoreList) if (!isAB(bytes.get(item.hash))) { fail('missing'); return; }
+            main.put({ head, doc }, metaKey);
+            if (framed) main.put(doc, uid);
+            for (const item of recordList) main.put(item.record, recordKey(item.id));
+            for (const item of assetList) if (!existingAssets.has(item.hash)) main.put(item.bytes, assetKey(item.hash));
+            for (const item of restoreList) {
+              const data = bytes.get(item.hash);
+              if (framed) s[item.key[0] === 's' ? 'pic' : 'photo'].put({ d: copyAB(data), t: Date.now() }, `${uid}/${item.key}`);
+              else s.f.put(copyAB(data), item.key);
+            }
+            finish({ ok: true, head });
+          } catch (e) { fail(errorCode(e)); }
+        }
+      };
+    });
+    writeLegacy(doc);
+    return result;
+  } catch (e) { return bad(errorCode(e)); }
+}
+      const permitted=()=>active===x&&gate===g&&x.frame?.contentWindow===ev.source&&!x.tool&&x.verifiedRevisionFrame===x.frame&&!g.binding.guest27&&ok();
+      if(permitted()&&m.request?.op==='reader'){
+        try{const reader=(await get(ref(db,tool.folder+'app'))).val();
+          if(permitted()&&typeof reader==='string'&&reader.length<=5e6)say({kind:m.kind,id:m.id,reader});else say({kind:m.kind,id:m.id,ok:false})
+        }catch{say({kind:m.kind,id:m.id,ok:false})}return
+      }
+      let out={ok:false,error:'storage'};
+      try{out=await studioVaultIO(true,g.binding.uid,m.request,permitted)}catch{}
+      say({kind:m.kind,id:m.id,...out});
     }else if(m?.kind==='HG_OFFICE_KEEP_1'){
       let out={};try{out=await keep(g.binding.uid,m)}catch{}say({kind:m.kind,id:m.id,...out});
     }else if(m?.kind==='HG_OFFICE_FILE_1'){
