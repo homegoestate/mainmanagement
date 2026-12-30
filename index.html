@@ -853,7 +853,7 @@ let currentSession = null;
 const officeField23 = (() => {
   const folder='officeDesignERP/v1/studio23/', digest='da7cfd0c22e729a373b23ec07d6bcdeac85d8a40a65072f0e1f1b6b8ab5eeb0e', pics='officeDesignERP/v1/studioPics22/', deep='#office-design';
   /* studio24:begin */
-  const candidate24={folder:'officeDesignERP/v1/studio244/',digest:'441443750c3516c50ede5febc24795a475b73575c2b79422c3517dedb4086adf'};
+  const candidate24={folder:'officeDesignERP/v1/studio245/',digest:'9f01c1f4ed39030a5762a920249f8aa2edc51332678dfbebe8eec3fca0e0ab66'};
   async function start24(x,g) {
     const {folder:dir,digest:sum}=candidate24;
     let frame,timer,receive,done=false;
@@ -1309,6 +1309,21 @@ const officeField23 = (() => {
     } catch (e) { return bad(errorCode(e)); }
   }
 
+if (op === 'stage245' && framed) {
+    const {hash,bytes}=request;
+    if(!HASH_RE.test(hash)||!isAB(bytes)||bytes.byteLength>IMAGE_MAX||bytes.byteLength<12||!(await can()))return bad('invalid');
+    try {
+      return await txRun('readwrite',(s,stop,finish)=>{
+        const key=assetKey(hash),q=s[primary].get(key);
+        q.onerror=()=>stop(tagged('storage'));
+        q.onsuccess=()=>{
+          if(q.result===undefined)s[primary].add(copyAB(bytes),key);
+          else if(!sameAB(q.result,bytes)){stop(tagged('conflict'));return}
+          finish({ok:true})
+        }
+      });
+    }catch(e){return bad(errorCode(e))}
+  }
   if (op !== 'commit') return bad('invalid');
 
   let expected, head, doc, records, assets, restore;
@@ -1431,6 +1446,34 @@ const officeField23 = (() => {
   } catch (e) { return bad(errorCode(e)); }
 }
       const permitted=()=>active===x&&gate===g&&x.frame?.contentWindow===ev.source&&!x.tool&&x.verifiedRevisionFrame===x.frame&&!g.binding.guest27&&ok();
+if(m.request?.op==='sync245'){
+        const canSync=()=>permitted()&&g.live===true&&g.verified?.[24]===true&&x.frame&&!x.frame.hidden&&auth.currentUser?.uid===g.binding.uid;
+        let result={ok:false,error:'unavailable'};
+        try{
+          const {path,write,value}=m.request;
+          if(!canSync()||typeof path!=='string'||!(/^(?:head|rows\/[0-9a-f]{16}|images\/[0-9a-f]{64})$/.test(path))||typeof write!=='boolean')throw Error();
+          const dst=ref(db,'officeDesignERP/cloud1/'+path);
+          const valid=v=>typeof v==='string'&&/^(?:start|[0-9a-f]{16})$/.test(v);
+          if(write){
+            if(path==='head'){
+              if(!valid(value?.base)||!valid(value?.id)||value.id==='start'||value.id===value.base)throw Error();
+              await set(dst,{id:value.id,base:value.base})
+            }else if(path.startsWith('rows/')){
+              if(!valid(value?.prev)||typeof value?.text!=='string'||value.text.length>4000000||!/^[0-9a-f]{64}$/.test(value.hash))throw Error();
+              await set(dst,{text:value.text,hash:value.hash,prev:value.prev})
+            }else{
+              if(typeof value!=='string'||value.length<16||value.length>5400000)throw Error();
+              await set(dst,value)
+            }
+            if(canSync())result={ok:true}
+          }else{
+            const value=(await get(dst)).val();
+            if(canSync())result={ok:true,value}
+          }
+        }catch{}
+        if(permitted())say({kind:m.kind,id:m.id,...result});
+        return
+      }
       if(permitted()&&m.request?.op==='reader'){
         try{const reader=(await get(ref(db,tool.folder+'app'))).val();
           if(permitted()&&typeof reader==='string'&&reader.length<=5e6)say({kind:m.kind,id:m.id,reader});else say({kind:m.kind,id:m.id,ok:false})
