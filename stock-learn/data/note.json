@@ -1,0 +1,29 @@
+{
+  "schema": "r4.1",
+  "date": "2026-12-30",
+  "updatedAt": "2026-12-30T14:50:02.722Z",
+  "dataAsOf": "2026-12-30T14:49:13.273Z",
+  "world": [
+    {
+      "news": "n2",
+      "say": "w13"
+    }
+  ],
+  "right": null,
+  "wrong": null,
+  "lesson": "l04",
+  "watch": "q08",
+  "sources": [
+    {
+      "id": "n2",
+      "title": "Cost of living increases debt concerns",
+      "url": "https://www.bbc.co.uk/news/articles/cwkgg05kpddmo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC",
+      "publishedAt": "2026-12-29T06:28:44.000Z"
+    }
+  ],
+  "targets": {
+    "right": null,
+    "wrong": null
+  }
+}
