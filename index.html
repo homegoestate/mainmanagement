@@ -972,6 +972,176 @@ const officeField23 = (() => {
     }
   }
   /* studio24:end */
+  /* W35:build 1a4e73c66b03929710903bed59549103e5961f4d62703efe3340c2b6b230fd11 */
+  const build30={"folder":"officeDesignERP/v1/studio30/","digest":"1a4e73c66b03929710903bed59549103e5961f4d62703efe3340c2b6b230fd11","version":"3.0.0"};
+// 這段程式只在 officeField23 閉包內執行。接案版由按鈕明確選取，從不接管原連結。
+function attach30(g,grid){
+  if(!g.card?.isConnected || g.binding.guest27 || g.intake?.isConnected)return;
+  const card=g.intake=g.card.cloneNode(true);
+  card.dataset.app='officeIntake30';
+  card.querySelector('.entry-name').textContent='裝修接案版';
+  card.querySelector('.entry-desc').textContent='接客戶案件用：自由格局、報價、圖冊、變更單';
+  // 接案說明比原卡多一行，只收緊新卡的間距，避免撐高同列的工作室。
+  Object.assign(card.style,{paddingBlock:'8px',gap:'2px',justifyContent:'center'});
+  card.querySelector('.entry-symbol').style.marginBottom='0';
+  card.onclick=()=>{if(gate===g&&ok())open(build30)};
+  g.card.after(card);
+}
+function drop30(g){g?.intake?.remove();g?.notice30?.remove()}
+function failed30(x,g){
+  if(active!==x||gate!==g||!ok())return;
+  if(x.intake30){
+    leave();
+    const note=g.notice30=document.createElement('div');
+    note.dataset.fallback30='';note.setAttribute('role','status');
+    note.textContent='裝修接案版暫時無法開啟，請稍後再試。';
+    note.style.cssText='grid-column:1/-1;padding:10px;background:#fff2d6;color:#533b14';
+    g.intake?.after(note);
+    return;
+  }
+  if(!g.live||!g.verified[23]){x.retry30=true;return}
+  const note=document.createElement('div');
+  note.dataset.fallback30='';note.setAttribute('role','status');
+  note.style.cssText='padding:6px 12px;background:#fff2d6;color:#533b14;text-align:center;font:15px/1.4 sans-serif';
+  note.textContent='3.0 暫時無法開啟，正在開啟 2.3。';
+  x.status.before(note);x.status.hidden=true;
+  x.timer=setTimeout(()=>{if(active===x&&!x.frame)note.textContent='暫時無法開啟，請返回 ERP 再試。'},18000);
+  load(x,g,folder,digest).then(()=>{
+    if(active!==x)return;
+    clearTimeout(x.timer);
+    if(x.version===23)note.textContent='3.0 暫時無法開啟，已改開 2.3。';
+    else {note.remove();x.status.hidden=false}
+  });
+}
+function valid30(r){
+  return r?.enabled===true&&r.version===build30.version&&r.sha256===build30.digest
+}
+// 2.3 另存時會省略新版欄位。只補回原來同一案、舊版沒有送回的值，
+// 不回填已刪除案件，不更動 2.3 可編輯的欄位與順序。
+function remember30(data,more){
+  const docs=[];
+  for(const text of [data,more]){
+    try{const doc=JSON.parse(text);if(Array.isArray(doc?.cases))docs.push(doc)}catch{}
+  }
+  const last=docs.sort((a,b)=>(b.at||0)-(a.at||0))[0];
+  return new Map((last?.cases||[]).filter(c=>typeof c?.id==='string').map(c=>[c.id,c]))
+}
+function preserve30(saved,text){
+  if(!saved?.size||typeof text!=='string'||text.length>3e6)return text;
+  try{
+    const doc=JSON.parse(text);let changed=false;
+    for(const c of doc.cases){
+      const prior=saved.get(c.id);
+      if(!prior)continue;
+      for(const key of ['rq','noPrice','noActual','previousQty','receipts']){
+        if(Object.hasOwn(prior,key)&&!Object.hasOwn(c,key)){c[key]=prior[key];changed=true}
+      }
+    }
+    if(changed)return JSON.stringify(doc)
+  }catch{}
+  return text
+}
+function resume30(x,g){
+  if(!x||!g.live||!(g.verified[23]||x.intake30&&g.verified[24]))return;
+  if(x.retry30){x.retry30=false;start30(x,g);return}
+  if(x.version!==30||!x.frame?.hidden||x.checking30)return;
+  const seq=x.checking30={};
+  const current=()=>active===x&&gate===g&&g.live&&ok()&&x.checking30===seq;
+  const timer=setTimeout(fail,14000);
+  function fail(){
+    if(!current())return;
+    x.checking30=null;x.frame.remove();x.frame=null;x.version=null;
+    failed30(x,g)
+  }
+  get(ref(db,build30.folder+'release')).then(r=>{
+    if(!current())return;
+    if(!valid30(r.val()))return fail();
+    x.checking30=null;x.frame.hidden=false;x.frame.style.visibility='visible';x.status.hidden=true
+  }).catch(fail).finally(()=>clearTimeout(timer))
+}
+async function start30(x,g){
+  clearTimeout(x.timer);
+  let frame,receive,timer,cancel,done=false;
+  const current=()=>!done&&active===x&&gate===g&&ok()&&g.live&&x.cancel30===cancel;
+  const read=async part=>(await get(ref(db,build30.folder+part))).val();
+  const abort=new Promise((_,reject)=>{cancel=x.cancel30=()=>reject(Error());timer=setTimeout(cancel,14000)});
+  async function boot(){
+    const r=await read('release');
+    if(!current()||!valid30(r))throw Error();
+    const body=await read('app');
+    if(!current()||typeof body!=='string'||!body.length||body.length>5e6)throw Error();
+    const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(body));
+    if(!current()||Array.from(new Uint8Array(hash),v=>v.toString(16).padStart(2,'0')).join('')!==build30.digest)throw Error();
+    return new Promise((resolve,reject)=>{
+      frame=x.frame=document.createElement('iframe');frame.title=x.intake30?'裝修接案版':'裝修現勘與預算';
+      frame.setAttribute('sandbox','allow-scripts allow-modals allow-downloads');
+      frame.referrerPolicy='no-referrer';
+      frame.style.cssText='width:100%;min-height:0;flex:1;display:block;border:none;background:#f5f4ee;visibility:hidden';
+      receive=e=>{
+        if(e.source!==frame.contentWindow||e.origin!=='null'||e.data?.kind!=='HG_OFFICE_BOOT_30')return;
+        if(current()&&e.data.ok===true)resolve();else reject()
+      };
+      window.addEventListener('message',receive);frame.onerror=reject;
+      frame.srcdoc=body;x.shell.append(frame)
+    })
+  }
+  try{
+    await Promise.race([boot(),abort]);
+    if(!current()||x.frame!==frame)throw Error();
+    x.version=30;frame.style.visibility='visible';x.status.hidden=true
+  }catch{
+    frame?.remove();if(frame&&x.frame===frame)x.frame=null;
+    if(x.cancel30===cancel&&active===x&&gate===g&&ok()){
+      if(g.live)failed30(x,g);else x.retry30=true
+    }
+  }finally{
+    done=true;clearTimeout(timer);if(x.cancel30===cancel)x.cancel30=null;
+    if(receive)window.removeEventListener('message',receive);if(frame)frame.onerror=null
+  }
+}
+
+// 分開資料庫，避免同名照片、縮圖淘汰或未完成的交易碰到另一版。
+const intakeStore30=(()=>{
+    const shelf=(name,mode,job)=>new Promise((done,fail)=>{
+    const r=indexedDB.open('hgOfficeIntake30',1);r.onerror=()=>fail(r.error);r.onblocked=()=>fail(Error('blocked'));
+    r.onupgradeneeded=()=>{r.result.createObjectStore('pic').createIndex('t','t');r.result.createObjectStore('photo');r.result.createObjectStore('note')};
+    r.onsuccess=()=>{const d=r.result;try{const x=d.transaction(name,mode),q=job(x.objectStore(name));x.oncomplete=()=>{d.close();done(q?.result)};x.onerror=x.onabort=()=>{d.close();fail(x.error)}}catch(e){d.close();fail(e)}};
+  });
+  let puts=0;
+  async function keep(uid,m){
+    if(!/^[sp]_[a-z0-9]{4,24}$/.test(m.key))return {};
+    const name=m.key[0]==='s'?'pic':'photo',key=uid+'/'+m.key;
+    if(m.op==='get'){const v=await shelf(name,'readonly',s=>s.get(key));return {data:v?.d instanceof ArrayBuffer?v.d:null}}
+    if(m.op==='del'){await shelf(name,'readwrite',s=>s.delete(key));return {ok:true}}
+    if(m.op!=='put'||!(m.data instanceof ArrayBuffer)||m.data.byteLength>4e6)return {};
+    await shelf(name,'readwrite',s=>s.put({d:m.data,t:Date.now()},key));
+    if(name==='pic'&&++puts%20===1){const n=await shelf('pic','readonly',s=>s.count());if(n>260)await shelf('pic','readwrite',s=>{let left=n-220;s.index('t').openCursor().onsuccess=e=>{const c=e.target.result;if(c&&left-->0){c.delete();c.continue()}}})}
+    return {ok:true};
+  }
+
+  return async (uid,m,say)=>{
+    const key='hgOfficeIntake30:'+uid;
+    if(m.kind==='HG_OFFICE_KEEP_1'){
+      let out={};try{out=await keep(uid,m)}catch{}
+      say({kind:m.kind,id:m.id,...out})
+    }else if(m.kind==='HG_OFFICE_LOAD_1'){
+      let data=null,more=null;
+      try{data=localStorage.getItem(key)}catch{}
+      try{more=await shelf('note','readonly',s=>s.get(uid))}catch{}
+      say({kind:m.kind,data,more:typeof more==='string'?more:null,guest:null})
+    }else if(m.kind==='HG_OFFICE_SAVE_1'){
+      let done=false;
+      if(typeof m.data==='string'&&m.data.length<=3e6){
+        try{await shelf('note','readwrite',s=>s.put(m.data,uid));done=true}catch{}
+        if(m.data.length<=300000)try{localStorage.setItem(key,m.data);done=true}catch{}
+      }
+      say({kind:m.kind,ok:done})
+    }
+  }
+})();
+
+  /* /W35:build */
+  
   const tool={folder:'officeDesignERP/v1/studio171/',digest:'b8cb70125bac902ea0016f423c81ff5f0fcf563881fac02cc2d53fdffa6f1c6c'};
   let gate=null,active=null;
 
@@ -980,8 +1150,16 @@ const officeField23 = (() => {
   const ok=()=>!!gate&&gate.ready&&sessionOK(gate.binding);
   function unroute(){if(location.hash===deep)history.replaceState(history.state,'',location.pathname+location.search)}
   function hide(){const x=active;active=null;if(!x)return;
+  /* W35:cancel */
+  x.cancel30?.();
+  /* /W35:cancel */
+  
     clearTimeout(x.timer);x.shell.remove();document.body.style.overflow=x.previous;x.last?.focus?.({preventScroll:true});}
   function reset(){
+  /* W35:reset */
+  drop30(gate);
+  /* /W35:reset */
+  
     const g=gate;gate=null;if(g){clearTimeout(g.timer);for(const off of g.off)off();g.prompt?.remove();g.shortcut?.remove()}
     hide();document.querySelectorAll('[data-app="officeDesign"],#sidebar-nav-links [data-office-field]').forEach(n=>n.remove());
   }
@@ -1018,6 +1196,10 @@ const officeField23 = (() => {
     const nav=$('sidebar-nav-links'),grid=$('grid-cards-container');
     if(!nav||!grid)return;
     const g=gate,owner=!g.binding.guest27,intro=$('s23-intro');
+  /* W35:redraw */
+  if(owner)attach30(g,grid);
+  /* /W35:redraw */
+  
     if(owner&&intro&&!g.shortcut?.isConnected){
       const quick=g.shortcut=document.createElement('button');
       quick.type='button';quick.dataset.officeShortcut='';quick.textContent='裝修工作室';
@@ -1037,6 +1219,10 @@ const officeField23 = (() => {
 
     g.card=card;g.link=li;card.onclick=open;
     if(owner&&grid.prepend)grid.prepend(card);else grid.append(card);
+  /* W35:card */
+  if(owner)attach30(g,grid);
+  /* /W35:card */
+  
     summarize()
 
   }
@@ -1061,12 +1247,20 @@ const officeField23 = (() => {
       const ready=g.account&&g.employee&&(g.verified[23]===true||(!b.guest27&&g.verified[24]===true));
       if(!ready){
         if(g.ready){
-          g.ready=false;hide();g.card?.remove();g.link?.remove();g.shortcut?.remove();summarize()
+          g.ready=false;hide();
+  /* W35:disable */
+  drop30(g);
+  /* /W35:disable */
+  g.card?.remove();g.link?.remove();g.shortcut?.remove();summarize()
         }
         if(g.seen[23]===false&&(b.guest27||g.seen[24]===false))officeRouteStatus(g,true);
         return
       }
       g.ready=true;clearTimeout(g.timer);officeRouteStatus(g);attach();
+  /* W35:resume */
+  resume30(active,g);
+  /* /W35:resume */
+  
       if(active?.frame&&active.version&&g.verified[active.version===17?23:active.version]){
         active.frame.hidden=false;active.frame.style.visibility='visible';active.status.hidden=true
       }
@@ -1108,6 +1302,10 @@ const officeField23 = (() => {
       g.live=live===true;
       if(!g.live){
         g.seq[23]++;g.seq[24]++;g.verified={};
+  /* W35:offline */
+  if(active){active.checking30=null;if(active.cancel30){active.cancel30();active.retry30=true}}
+  /* /W35:offline */
+  
         if(active){if(active.frame){active.frame.hidden=true;active.frame.style.visibility='hidden'}active.status.hidden=false;active.status.textContent='等待連線，重新確認權限後恢復。'}
         return
       }
@@ -1122,6 +1320,10 @@ const officeField23 = (() => {
     }
   }
     async function open(){
+  /* W35:route */
+  const intake30=arguments[0]===build30;if(intake30&&gate?.binding.guest27)return;
+  /* /W35:route */
+  
     if(!ok()||active)return;
     const g=gate;
     if(!g.live){alert('請先恢復網路，再開啟現勘。');return}
@@ -1132,8 +1334,16 @@ const officeField23 = (() => {
     shell.innerHTML='<div style="background:#1a3147;color:white;display:flex;align-items:center;gap:12px;padding:calc(5px + env(safe-area-inset-top)) 12px 5px;font:600 14px/1.3 sans-serif"><button type="button" style="min-height:38px;padding:6px 11px;border:1px solid #8394a3;color:#fff;background:transparent;border-radius:7px;font:inherit">‹ 返回 ERP</button><span>裝修工作室</span><small style="margin-left:auto;color:#ebcc98">'+(g.binding.guest27?'執行長開通':'執行長專用')+'</small></div><div role="status" style="padding:32px;text-align:center;color:#20453f">正在核對權限並載入現勘工具…</div>';
     const x=active={shell,frame:null,last:document.activeElement,status:shell.querySelector('[role=status]'),previous:document.body.style.overflow};
     document.body.append(shell);document.body.style.overflow='hidden';
+  /* W35:title */
+  g.notice30?.remove();if(intake30){x.intake30=true;shell.setAttribute('aria-label','裝修接案版');shell.querySelector('span').textContent='裝修接案版'}
+  /* /W35:title */
+  
     const close=shell.querySelector('button');close.onclick=()=>{if(!x.frame||x.frame.hidden||!x.version){if(!x.frame||!x.version||confirm('離開會清除本次暫存，確定返回 ERP？'))leave();return}x.frame.contentWindow.postMessage({kind:'HG_OFFICE_CLOSE_1'},'*')};close.focus();
     x.timer=setTimeout(()=>{if(active===x&&!x.frame)x.status.textContent='暫時無法載入。請確認網路，返回 ERP 重試。'},18000);
+  /* W35:open */
+  if(intake30||g.binding.guest27)return start30(x,g);
+  /* /W35:open */
+  
     if(!g.binding.guest27&&await start24(x,g))return;
     await load(x,g,folder,digest);
   }
@@ -1184,16 +1394,35 @@ const officeField23 = (() => {
     }catch{if(active===x){x.fallback?.remove();x.status.textContent='未能取得已驗證的工作室。請返回 ERP，確認登入與網路後重試。'}}
   }
   window.addEventListener('message',ev=>{if(!active?.frame||ev.source!==active.frame.contentWindow||ev.origin!=='null'||ev.data?.kind!=='HG_OFFICE_LEAVE_1')return;
+  /* W35:leave */
+  if(active.cancel30)return;
+  /* /W35:leave */
+  
     if(!ev.data.changed||confirm('尚未另存的修改與暫看影像會清除。確定回到 ERP？'))leave()});
   // The isolated page may only ask for its own images, its notes and pictures on this device, handing over a finished file, or the earlier field tool.
   window.addEventListener('message',async ev=>{
     const x=active,g=gate,m=ev.data;if(!x?.frame||x.tool||ev.source!==x.frame.contentWindow||ev.origin!=='null'||!ok())return;
     const say=v=>{if(active===x&&x.frame?.contentWindow===ev.source&&!x.tool&&ok())x.frame.contentWindow.postMessage(v,'*')},key='hgOfficeStudio:'+g.binding.uid;
+  /* W35:store */
+  
+    if((x.cancel30||x.version===30&&(!g.live||x.frame.hidden))&&
+      !['HG_OFFICE_LOAD_1','HG_OFFICE_ASSET_1'].includes(m?.kind)&&
+      !(m?.kind==='HG_OFFICE_KEEP_1'&&m.op==='get'))return;
+    if(x.version===23&&g.binding.guest27&&m?.kind==='HG_OFFICE_SAVE_1')
+      m.data=preserve30(x.legacy30,m.data);
+    if(x.intake30&&['HG_OFFICE_LOAD_1','HG_OFFICE_SAVE_1','HG_OFFICE_KEEP_1','HG_OFFICE_REV_1'].includes(m?.kind))
+      return intakeStore30(g.binding.uid,m,say);
+  /* /W35:store */
+  
     if(m?.kind==='HG_OFFICE_ASSET_1'&&/^[a-z0-9_]{2,24}$/.test(m.name)){
       let data=null;try{data=(await get(ref(db,pics+m.name))).val()}catch{}
       say({kind:m.kind,name:m.name,data:typeof data==='string'?data:null});
     }else if(m?.kind==='HG_OFFICE_LOAD_1'){
-      let data=null,more=null;try{data=localStorage.getItem(key)}catch{}try{more=await shelf('note','readonly',s=>s.get(g.binding.uid))}catch{}say({kind:m.kind,data,more:typeof more==='string'?more:null,guest:g.binding.guest27?{wx:g.binding.wx===true}:null});
+      let data=null,more=null;try{data=localStorage.getItem(key)}catch{}try{more=await shelf('note','readonly',s=>s.get(g.binding.uid))}catch{}
+  /* W35:legacy */
+  if(x.version===23&&g.binding.guest27)x.legacy30=remember30(data,more);
+  /* /W35:legacy */
+  say({kind:m.kind,data,more:typeof more==='string'?more:null,guest:g.binding.guest27?{wx:g.binding.wx===true}:null});
     }else if(m?.kind==='HG_OFFICE_SAVE_1'){
       let done=false;if(typeof m.data==='string'&&m.data.length<=3e6){try{await shelf('note','readwrite',s=>s.put(m.data,g.binding.uid));done=true}catch{}if(m.data.length<=300000)try{localStorage.setItem(key,m.data);done=true}catch{}}say({kind:m.kind,ok:done});
 }else if(m?.kind==='HG_OFFICE_REV_1'&&x.verifiedRevisionFrame===x.frame&&!g.binding.guest27){
