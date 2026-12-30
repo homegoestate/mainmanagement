@@ -853,7 +853,7 @@ let currentSession = null;
 const officeField23 = (() => {
   const folder='officeDesignERP/v1/studio23/', digest='da7cfd0c22e729a373b23ec07d6bcdeac85d8a40a65072f0e1f1b6b8ab5eeb0e', pics='officeDesignERP/v1/studioPics22/', deep='#office-design';
   /* studio24:begin */
-  const candidate24={folder:'officeDesignERP/v1/studio242/',digest:'8e47fbaa3d355d69ce052295abcff5d1176495aeafc004231bf0daf38f660523'};
+  const candidate24={folder:'officeDesignERP/v1/studio243/',digest:'e2763c4a520bf44468788a9a049e634ba17e117d3c34ff5d61b7d51860c2841e'};
   async function start24(x,g) {
     const {folder:dir,digest:sum}=candidate24;
     let frame,timer,receive,done=false;
@@ -881,13 +881,23 @@ const officeField23 = (() => {
     try{
       await Promise.race([boot(),new Promise((_,reject)=>{timer=setTimeout(reject,14000)})]);
       if(!current()||x.frame!==frame)throw Error();
-      frame.style.visibility='visible';x.status.hidden=true;clearTimeout(x.timer);return true;
+      x.version=24;frame.style.visibility='visible';x.status.hidden=true;clearTimeout(x.timer);return true;
     }catch{
       frame?.remove();if(x.frame===frame)x.frame=null;
       if(active!==x||gate!==g||!ok())return true;
+      if(!g.live){x.status.textContent='網路中斷。恢復連線後請返回 ERP 重試。';return true}
+      try{
+        const prior=(await get(ref(db,folder+'release'))).val();
+        if(prior?.enabled!==true||prior.sha256!==digest)throw Error();
+        if(active!==x||gate!==g||!g.live||!ok())return true;
+      }catch{
+        if(active===x)x.status.textContent='目前無法驗證工作室版本。請返回 ERP 再試。';
+        return true;
+      }
+
       const note=document.createElement('div');note.setAttribute('role','status');note.dataset.fallback24='';
       note.style.cssText='padding:6px 12px;background:#fff2d6;color:#533b14;text-align:center;font:15px/1.4 sans-serif';
-      note.textContent='2.4 暫時無法開啟，已改開 2.3。';x.status.before(note);return false;
+      note.textContent='2.4 暫時無法開啟，正在確認 2.3。';x.status.before(note);x.fallback=note;return false;
     }finally{
       done=true;clearTimeout(timer);if(receive)window.removeEventListener('message',receive);if(frame)frame.onerror=null;
     }
@@ -897,58 +907,152 @@ const officeField23 = (() => {
   let gate=null,active=null;
 
   const sessionOK=b=>!!b&&(b.guest27?guestOK27(b):studioBinding===b&&auth.currentUser?.uid===b.uid&&b.session===currentSession&&
-    studioEligible(b.session)&&currentAccess?.employee===b.session.employeeName&&currentAccess?.mock!==true);
+    studioEligible(b.session)&&currentAccess?.account===b.account&&currentAccess?.employee===b.session.employeeName&&currentAccess?.mock!==true);
   const ok=()=>!!gate&&gate.ready&&sessionOK(gate.binding);
   function unroute(){if(location.hash===deep)history.replaceState(history.state,'',location.pathname+location.search)}
   function hide(){const x=active;active=null;if(!x)return;
     clearTimeout(x.timer);x.shell.remove();document.body.style.overflow=x.previous;x.last?.focus?.({preventScroll:true});}
   function reset(){
-    const g=gate;gate=null;if(g)for(const off of g.off)off();
+    const g=gate;gate=null;if(g){clearTimeout(g.timer);for(const off of g.off)off();g.prompt?.remove();g.shortcut?.remove()}
     hide();document.querySelectorAll('[data-app="officeDesign"],#sidebar-nav-links [data-office-field]').forEach(n=>n.remove());
   }
+
   function leave(){hide();unroute()}
+  const bound=new WeakSet();
+  // Never expose a project name, package or opening action until authorization has been checked.
+  function officeRouteStatus(g,retry=false){
+    if(!g||gate!==g)return;
+    g.prompt?.remove();g.prompt=null;
+    if(g.binding.guest27||!sessionOK(g.binding)||g.ready||location.hash!==deep)return;
+    const host=$('s23-intro')||$('grid-cards-container');
+    if(!host)return;
+    const box=g.prompt=document.createElement('div');
+    box.dataset.officeChecking='';box.setAttribute('role','status');
+    box.style.cssText='grid-column:1/-1;display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:#184959;line-height:1.6;font-size:15px';
+    const label=document.createElement('span');
+    label.textContent=retry?'暫時無法核對此連結。請確認網路和登入身分。':'正在確認此連結的使用權限…';
+    box.append(label);
+    if(retry){
+      const button=document.createElement('button');button.type='button';button.textContent='重新核對';
+      button.onclick=()=>{if(gate===g&&sessionOK(g.binding)&&!g.ready)watch()};
+      box.append(button);
+    }
+    host.append(box)
+  }
+  function summarize(){
+    if(typeof updateSessionSummary==='function'&&currentSession&&$('sessionSummary'))updateSessionSummary()
+  }
+
   function attach(){
     if(!ok())return;
+
     const nav=$('sidebar-nav-links'),grid=$('grid-cards-container');
+    if(!nav||!grid)return;
+    const g=gate,owner=!g.binding.guest27,intro=$('s23-intro');
+    if(owner&&intro&&!g.shortcut?.isConnected){
+      const quick=g.shortcut=document.createElement('button');
+      quick.type='button';quick.dataset.officeShortcut='';quick.textContent='裝修工作室';
+      quick.className='s-main';quick.onclick=open;
+      const first=intro.querySelector('div');
+      if(first)first.after(quick);else intro.append(quick)
+    }
+    if(g.card?.isConnected&&g.link?.isConnected)return;
+    g.card?.remove();g.link?.remove();
+
     const symbol='<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V3h18v18H3Zm6-18v9h12M3 15h6v6m5-9v4m0 4v1"/></svg>';
     const li=document.createElement('li'),a=document.createElement('a');
     li.dataset.officeField='';a.href=deep;a.innerHTML=symbol+' 裝修工作室';a.onclick=e=>{e.preventDefault();open()};li.append(a);
     nav.insertBefore(li,nav.querySelector('#admin-link'));
     const card=document.createElement('button');card.type='button';card.dataset.app='officeDesign';card.className='dashboard-card';
     card.innerHTML='<span class="entry-symbol">'+symbol+'</span><span class="entry-arrow"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span><span class="entry-name">裝修工作室</span><span class="entry-desc">排格局、算報價、做提案書</span>';
-    card.onclick=open;grid.append(card)
+
+    g.card=card;g.link=li;card.onclick=open;
+    if(owner&&grid.prepend)grid.prepend(card);else grid.append(card);
+    summarize()
+
   }
+
   function watch(){
     reset();const b=studioBinding||guest27;if(!sessionOK(b))return;
-    const g=gate={binding:b,off:[],ready:false,live:false,serial:0,release:false};
-    function stop(){if(gate===g)reset()}
-    b.stop.push(stop);
-    function install(path,cb){
-      const off=onValue(ref(db,path),s=>{if(gate!==g)return;if(!sessionOK(b))return stop();cb(s.val())},stop);
-      if(gate===g)g.off.push(off);else off()
-    }
-    async function validate(){
-      if(!g.release||!g.live||gate!==g)return;
-      const seq=++g.serial;
+    const g=gate={binding:b,off:[],ready:false,live:false,verified:{},seen:{},seq:{23:0,24:0},account:false,employee:false};
+    const current=()=>gate===g&&sessionOK(b);
+    const stop=()=>{if(gate===g){reset();summarize()}};
+    if(!bound.has(b)){bound.add(b);b.stop.push(()=>{if(gate?.binding===b){reset();summarize()}})}
+    officeRouteStatus(g);
+    g.timer=setTimeout(()=>{if(current()&&!g.ready)officeRouteStatus(g,true)},6500);
+    function install(path,cb,onError=stop){
+      if(!current())return;
       try{
-        const valid=(await get(ref(db,folder+'release'))).val();
-        if(gate!==g||seq!==g.serial||!g.live)return;
-        if(!sessionOK(b)||!valid?.enabled||valid.sha256!==digest)return stop();
-        if(!g.ready){g.ready=true;attach()}
-        if(active?.frame){active.frame.hidden=false;active.frame.style.visibility='visible';active.status.hidden=true}
-        if(!active&&location.hash===deep)open()
-      }catch{if(seq===g.serial)stop()}
+        const off=onValue(ref(db,path),s=>{if(gate!==g)return;if(!current())return stop();cb(s.val())},()=>{if(gate===g)onError()});
+        if(gate===g)g.off.push(off);else off()
+      }catch{if(gate===g)onError()}
     }
-    try{
-      install('.info/connected',live=>{
-        g.live=live===true;
-        if(!g.live){g.serial++;if(active){if(active.frame){active.frame.hidden=true;active.frame.style.visibility='hidden'}active.status.hidden=false;active.status.textContent='等待連線，重新確認權限後恢復。'}return}
-        validate()
-      });
-      install(folder+'release',data=>{if(data?.enabled!==true||data.sha256!==digest)return stop();g.release=true;validate()});
-    }catch{stop()}
+    function sync(){
+      if(!current()||!g.live)return;
+      const ready=g.account&&g.employee&&(g.verified[23]===true||(!b.guest27&&g.verified[24]===true));
+      if(!ready){
+        if(g.ready){
+          g.ready=false;hide();g.card?.remove();g.link?.remove();g.shortcut?.remove();summarize()
+        }
+        if(g.seen[23]===false&&(b.guest27||g.seen[24]===false))officeRouteStatus(g,true);
+        return
+      }
+      g.ready=true;clearTimeout(g.timer);officeRouteStatus(g);attach();
+      if(active?.frame&&active.version&&g.verified[active.version===17?23:active.version]){
+        active.frame.hidden=false;active.frame.style.visibility='visible';active.status.hidden=true
+      }
+      if(!active&&location.hash===deep)open()
+    }
+    // Each published release is independently pinned. Only an owner watches the private release.
+    function listen(version,dir,sha){
+      function valid(r){return r?.enabled===true&&r.sha256===sha&&(version===23||r.version==='2.4.0')}
+      function unavailable(){
+        if(!current())return;
+        ++g.seq[version];g.seen[version]=false;g.verified[version]=false;
+        if(active?.version===version||(version===23&&active?.version===17)){hide();unroute()}
+        sync()
+      }
+      async function check(){
+        if(!current()||!g.live||!g.seen[version])return;
+        const n=++g.seq[version];
+        try{
+          const r=(await get(ref(db,dir+'release'))).val();
+          if(!current()||!g.live||g.seq[version]!==n)return;
+          if(!valid(r))return unavailable();
+          g.verified[version]=true;sync()
+        }catch{if(g.seq[version]===n)unavailable()}
+      }
+      install(dir+'release',r=>{if(!valid(r))return unavailable();g.seen[version]=true;check()},unavailable);
+      return check
+    }
+    install('access/'+b.uid,a=>{
+      if(a?.active!==true||a.mock===true||a.account!==b.account||a.employee!==b.session.employeeName||(!b.guest27&&a.admin!==true))return stop();
+      g.account=true;sync()
+    });
+    install('employees/'+safeKey(b.session.employeeName),e=>{
+      if(e?.isActive!==true||e.loginDisabled===true||(!b.guest27&&e.roleCode!=='CEO'))return stop();
+      g.employee=true;sync()
+    });
+    const check24=b.guest27?null:listen(24,candidate24.folder,candidate24.digest);
+    const check23=listen(23,folder,digest);
+    install('.info/connected',live=>{
+      g.live=live===true;
+      if(!g.live){
+        g.seq[23]++;g.seq[24]++;g.verified={};
+        if(active){if(active.frame){active.frame.hidden=true;active.frame.style.visibility='hidden'}active.status.hidden=false;active.status.textContent='等待連線，重新確認權限後恢復。'}
+        return
+      }
+      check24?.();check23();if(!g.ready)sync()
+    });
+    if(current()&&typeof MutationObserver==='function'){
+      const observer=new MutationObserver(()=>{if(gate===g&&ok())attach()});
+      for(const id of ['sidebar-nav-links','grid-cards-container','s23-intro']){
+        const node=$(id);if(node)observer.observe(node,{childList:true})
+      }
+      g.off.push(()=>observer.disconnect())
+    }
   }
-  async function open(){
+    async function open(){
     if(!ok()||active)return;
     const g=gate;
     if(!g.live){alert('請先恢復網路，再開啟現勘。');return}
@@ -959,7 +1063,7 @@ const officeField23 = (() => {
     shell.innerHTML='<div style="background:#1a3147;color:white;display:flex;align-items:center;gap:12px;padding:calc(5px + env(safe-area-inset-top)) 12px 5px;font:600 14px/1.3 sans-serif"><button type="button" style="min-height:38px;padding:6px 11px;border:1px solid #8394a3;color:#fff;background:transparent;border-radius:7px;font:inherit">‹ 返回 ERP</button><span>裝修工作室</span><small style="margin-left:auto;color:#ebcc98">'+(g.binding.guest27?'執行長開通':'執行長專用')+'</small></div><div role="status" style="padding:32px;text-align:center;color:#20453f">正在核對權限並載入現勘工具…</div>';
     const x=active={shell,frame:null,last:document.activeElement,status:shell.querySelector('[role=status]'),previous:document.body.style.overflow};
     document.body.append(shell);document.body.style.overflow='hidden';
-    const close=shell.querySelector('button');close.onclick=()=>{if(!x.frame||x.frame.hidden){if(!x.frame||confirm('離開會清除本次暫存，確定返回 ERP？'))leave();return}x.frame.contentWindow.postMessage({kind:'HG_OFFICE_CLOSE_1'},'*')};close.focus();
+    const close=shell.querySelector('button');close.onclick=()=>{if(!x.frame||x.frame.hidden||!x.version){if(!x.frame||!x.version||confirm('離開會清除本次暫存，確定返回 ERP？'))leave();return}x.frame.contentWindow.postMessage({kind:'HG_OFFICE_CLOSE_1'},'*')};close.focus();
     x.timer=setTimeout(()=>{if(active===x&&!x.frame)x.status.textContent='暫時無法載入。請確認網路，返回 ERP 重試。'},18000);
     if(!g.binding.guest27&&await start24(x,g))return;
     await load(x,g,folder,digest);
@@ -1007,8 +1111,8 @@ const officeField23 = (() => {
       const iframe=x.frame=document.createElement('iframe');iframe.title='裝修現勘與預算';
       iframe.setAttribute('sandbox','allow-scripts allow-modals allow-downloads allow-popups allow-popups-to-escape-sandbox');
       iframe.referrerPolicy='no-referrer';iframe.style.cssText='width:100%;min-height:0;flex:1;display:block;border:none;background:#f5f4ee';
-      iframe.srcdoc=data;x.shell.append(iframe);x.status.hidden=true;clearTimeout(x.timer);
-    }catch{if(active===x)x.status.textContent='未能取得已驗證的工作室。請返回 ERP，確認登入與網路後重試。'}
+      x.version=from===folder?23:17;iframe.srcdoc=data;x.shell.append(iframe);if(x.fallback)x.fallback.textContent='2.4 暫時無法開啟，已改開 2.3。';x.status.hidden=true;clearTimeout(x.timer);
+    }catch{if(active===x){x.fallback?.remove();x.status.textContent='未能取得已驗證的工作室。請返回 ERP，確認登入與網路後重試。'}}
   }
   window.addEventListener('message',ev=>{if(!active?.frame||ev.source!==active.frame.contentWindow||ev.origin!=='null'||ev.data?.kind!=='HG_OFFICE_LEAVE_1')return;
     if(!ev.data.changed||confirm('尚未另存的修改與暫看影像會清除。確定回到 ERP？'))leave()});
@@ -1031,7 +1135,12 @@ const officeField23 = (() => {
       x.tool=true;x.frame.remove();x.frame=null;x.status.hidden=false;x.status.textContent='正在開啟現場工具…';await load(x,g,tool.folder,tool.digest);
     }
   });
-  window.addEventListener('hashchange',()=>{if(location.hash===deep&&ok())open()});
+
+  window.addEventListener('hashchange',()=>{
+    if(location.hash!==deep){if(gate)officeRouteStatus(gate);return}
+    if(ok())open();else if(gate)officeRouteStatus(gate,true);else if(sessionOK(studioBinding||guest27))watch()
+  });
+
   window.addEventListener('pagehide',()=>reset());
   window.addEventListener('pageshow',e=>{if(e.persisted&&(studioBinding||guest27))watch()});
   return {watch};
