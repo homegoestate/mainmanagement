@@ -1,19 +1,47 @@
 {
   "schemaVersion": 2,
-  "fetchedAt": "2026-12-30T08:11:14.804071+00:00",
-  "status": "partial",
-  "feedsSucceeded": 25,
+  "fetchedAt": "2026-12-30T08:34:19.050781+00:00",
+  "status": "ok",
+  "feedsSucceeded": 26,
   "feedsChecked": 26,
-  "errors": [
-    "law: HTTPError HTTP Error 429: Too Many Requests"
-  ],
+  "errors": [],
   "fetchedItems": 200,
   "total": 200,
-  "latestPublishedAt": "2026-12-30T08:01:36+00:00",
+  "latestPublishedAt": "2026-12-30T08:26:15+00:00",
   "items": [
     {
+      "title": "進口物價漲31.47%！2027通膨三大變數：原物料、匯率、通膨預期一次看 - PChome Online 新聞",
+      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPc1F2NERSbjQtSHVFZ2VxNmZhM3ZPQkZqVDFUM2d5cWVtWkVreVVIbGw4WDJWc1I3UVItSGw3WWlKN1BrNTNCVnNyR0oteHIwZExwTzJXYTRqaTU5azlZVTA5ejBWcUVBUkpTU05mSFI2ZGg4eWdoZGNMR2FpcFFhTGVOSUdBNDNV?oc=5",
+      "date": "2026-12-30T08:26:15+00:00",
+      "source": "PChome Online 新聞",
+      "sourceUrl": "https://news.pchome.com.tw",
+      "categories": [
+        "finance"
+      ]
+    },
+    {
+      "title": "大繼承時代房產、股票如何留給下一代？南山人壽「臻傳保倍」助攻世代傳承 - 鉅亨網",
+      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE13S0U4WWJYRGhIVzdNb3hoNldTLVJneGxwV1NxbkdXeE9MaklhZXRXQVJBQU9wTTJoT0p1N2hTdUZGbWxUSlF1THdlNHZIUWs?oc=5",
+      "date": "2026-12-30T08:22:40+00:00",
+      "source": "鉅亨網",
+      "sourceUrl": "https://news.cnyes.com",
+      "categories": [
+        "inherit"
+      ]
+    },
+    {
+      "title": "達明因應客戶需求 提前布局AI機器人資安 - 自由時報",
+      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBLa2NvMXBQWC1qbWJrVkhaS1F2Ulp2akhaUktwUEwzUVJvd3c1V213dGQyLTUwbjlmbjZVT1l1NXFTRlRzakdNeXVobFh0MGtxZkc1UWdrQmU?oc=5",
+      "date": "2026-12-30T08:10:56+00:00",
+      "source": "自由時報",
+      "sourceUrl": "https://stock.ltn.com.tw",
+      "categories": [
+        "ai"
+      ]
+    },
+    {
       "title": "信僑研發企業AI大腦 推動產業升級 | 熱門亮點 | 商情 - 經濟日報",
-      "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxON19JQndxN0I0NUZhNVlMcTJmYUlYVVI2MUdpMFdiTjRBQlRtWGlyQnJ5UExSNVdWa2VUclQtSXhLcjk3cE9mc3hXNGVkOFJLWjI5WkI0S0Vqc3p1UjJJVUg4aWd0Mlktd1dodHdqWHFCTFZJWm1NZGVkXzFzRmlkZA?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE42SWpxUEZ0TlFCOU5odnBjVExibk9SaE1kM28xaElqNHlYb2pnNkJvR1BEUlhJSW1Kbm55UTZPV1YwenowekJwSUFNZjZvTjdtejNvT09XbHB4UQ?oc=5",
       "date": "2026-12-30T08:01:36+00:00",
       "source": "經濟日報",
       "sourceUrl": "https://money.udn.com",
@@ -52,21 +80,21 @@
       ]
     },
     {
-      "title": "他益信託房屋稅放寬 符合條件可享自住優惠 - PChome Online 新聞",
-      "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPanItNzd5VUxwb0lGN0dtZHUwWW05QVJlbEpWWkVrQ3FySjBPY0wyNktwVXhxemYxZUpOTWVpSExlYkU1RXlHQVZHcXBYckxhbTZQN3gyRUtiUjVMUlhKNTFNQjNtM1BXbGNQekwzYmQxR3F2Uk5tNG1WZHNuTWxmdnp1c3A?oc=5",
-      "date": "2026-12-30T07:35:26+00:00",
-      "source": "PChome Online 新聞",
-      "sourceUrl": "https://news.pchome.com.tw",
-      "categories": [
-        "tax"
-      ]
-    },
-    {
       "title": "他益信託房屋稅放寬 符合條件可享自住優惠 - 蕃新聞",
       "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5VVlBGQmhnQWh0ajFiZWRkSXF5OHd2WE9ocHNwX2FBVFZ5cjFoTnZHaWpiU2txZ2daR1hEd0U5Qld6QlUzSUhhYW10bk5keXdubmc?oc=5",
       "date": "2026-12-30T07:35:26+00:00",
       "source": "蕃新聞",
       "sourceUrl": "https://n.yam.com",
+      "categories": [
+        "tax"
+      ]
+    },
+    {
+      "title": "他益信託房屋稅放寬 符合條件可享自住優惠 - PChome Online 新聞",
+      "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPanItNzd5VUxwb0lGN0dtZHUwWW05QVJlbEpWWkVrQ3FySjBPY0wyNktwVXhxemYxZUpOTWVpSExlYkU1RXlHQVZHcXBYckxhbTZQN3gyRUtiUjVMUlhKNTFNQjNtM1BXbGNQekwzYmQxR3F2Uk5tNG1WZHNuTWxmdnp1c3A?oc=5",
+      "date": "2026-12-30T07:35:26+00:00",
+      "source": "PChome Online 新聞",
+      "sourceUrl": "https://news.pchome.com.tw",
       "categories": [
         "tax"
       ]
@@ -108,6 +136,7 @@
       "source": "中央社 CNA",
       "sourceUrl": "https://www.cna.com.tw",
       "categories": [
+        "law",
         "loan"
       ]
     },
@@ -169,6 +198,16 @@
       "sourceUrl": "https://www.myhousing.com.tw",
       "categories": [
         "loan"
+      ]
+    },
+    {
+      "title": "屏東首批國有耕地放領啟動 恆春16筆土地受理一年 - 蕃新聞",
+      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5sZktvTDlaMG44Wk93NXZyTGFZWmxXeTdValk1Y21YV2N1b3ppaWpWYXVMTnRZNHl0WGNONTZaTG1vNG9ELWIydXF3dkd5dS16eVE?oc=5",
+      "date": "2026-12-30T06:13:57+00:00",
+      "source": "蕃新聞",
+      "sourceUrl": "https://n.yam.com",
+      "categories": [
+        "law"
       ]
     },
     {
@@ -259,6 +298,16 @@
       "sourceUrl": "https://sunmedia.tw",
       "categories": [
         "ai"
+      ]
+    },
+    {
+      "title": "回歸正常，是目前聯準會的要點 - vocus.cc",
+      "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1nblVCYU5oSjlueDFFYno5cU1oMkp5S21XVThaTjVKb1JOa3Nlc01icXFCc1BrajhqZmZ1T0E4NVA2V3liNGR2YUJqQndWRERYellLZWhnSXFHbktkekHSAWNBVV95cUxQSkJWUUVNLS1ZS0E0bU5RR2tWUHFna2FEUGlBY0FrTzVDRzZtdks2aWVWSThaUDJkMklVREM2TUJYeGxLQTh4VVZIT1hqY0xqMDZLbUMxSVJaaDkycks5MGFHOVE?oc=5",
+      "date": "2026-12-30T05:40:41+00:00",
+      "source": "vocus.cc",
+      "sourceUrl": "https://vocus.cc",
+      "categories": [
+        "finance"
       ]
     },
     {
@@ -639,16 +688,6 @@
       "sourceUrl": "https://news.housefun.com.tw",
       "categories": [
         "market"
-      ]
-    },
-    {
-      "title": "進口物價漲31.47%！專家拆解2027通膨三大變數：原物料、匯率、通膨預期一次看 - PChome Online 新聞",
-      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPc1F2NERSbjQtSHVFZ2VxNmZhM3ZPQkZqVDFUM2d5cWVtWkVreVVIbGw4WDJWc1I3UVItSGw3WWlKN1BrNTNCVnNyR0oteHIwZExwTzJXYTRqaTU5azlZVTA5ejBWcUVBUkpTU05mSFI2ZGg4eWdoZGNMR2FpcFFhTGVOSUdBNDNV?oc=5",
-      "date": "2026-12-30T00:45:07+00:00",
-      "source": "PChome Online 新聞",
-      "sourceUrl": "https://news.pchome.com.tw",
-      "categories": [
-        "finance"
       ]
     },
     {
@@ -1154,6 +1193,16 @@
       ]
     },
     {
+      "title": "美10年債殖利率升破5.09% 市場靜候聯準會紀要 - 樂屋網",
+      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1ZeWVQY3EwT0hsdTcyaGtXUF8yYWc1UmJFUkJQbHpyYVhkM3JQRlhpc0QyR3VJNzRneWI3dVlPQVVKc01MNjE5d05vQlA4bFowbjlQa0tRUDROd1Joc3Ew?oc=5",
+      "date": "2026-12-29T15:04:58+00:00",
+      "source": "樂屋網",
+      "sourceUrl": "https://extra.rakuya.com.tw",
+      "categories": [
+        "finance"
+      ]
+    },
+    {
       "title": "超越宣傳資料：人工智慧製造平台在2027年工廠車間的實際應用前景 - 区块周刊BlockWeeks",
       "link": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE9oYjRyYkhVM3pPQ2dfMTU1UmZSLV9CQWQtOUhKbjlhR3l5Uzh3SW5kX3RscTVPNk94eG13eGhEU19HRFl4Y2hKc05n?oc=5",
       "date": "2026-12-29T14:54:15+00:00",
@@ -1185,10 +1234,10 @@
     },
     {
       "title": "〈美股早盤〉聖誕行情再遇逆風！美債殖利率攀升、晶片戰陰影籠罩 主要指數開低 - 鉅亨網",
-      "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFB2SUlJR3VSNTBzZ3pFelRqUFFwem5teWhZQVkxZVpmVExmcER6RWprOEhhcEY2SkdCdWI2SDhYay1Vc21jZXp2a2tFZw?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE92VHZUNFAteDVBVHdSTXBGT2gxc1dURTVvQ3NlYW5lNmNzSTY3cHkxU2xvN3MzVzBUY2pmZnU5bFNLV29GQ0RDOHE3dkl0NWs?oc=5",
       "date": "2026-12-29T14:37:38+00:00",
       "source": "鉅亨網",
-      "sourceUrl": "https://m.cnyes.com",
+      "sourceUrl": "https://news.cnyes.com",
       "categories": [
         "finance"
       ]
@@ -1515,7 +1564,7 @@
     },
     {
       "title": "新莊海砂屋重建174戶完工 新北住都首件民辦都更案交屋 - 經濟日報",
-      "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNRlZudzhSUFdmQ0dLaV9fajR5VngydXNZT05ZUUpvU1FmTGRiTEt5TEcwOEdXSHFIQnhET2hCb2ItVDFDU1Jya2prbTcwUGw3elZfOTUzYUJPdnRxekFUT1VUdjBhTkNjVW9LeXBIVENaal9xNHY0T195Z3lxTWY2NtIBX0FVX3lxTE95clYwbmIzLXZYZm9HQXI3bTBuZnFfTWNfaXcwNk1veE5FQktCeVF2YVp0WndLczNSVWxNOG9kb09KYmxGRGI4SEd2R0QyMWhNOHNOWE90WU5xQ2pxQ3Vj?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1tQ05JX2tHRHBGa3RFR3FjOVFrUHhSMXlMYjNkM3RGa2lubUt4NWxVQ2h4N0ZWQzNPaUZyUWFub3JFdXZRRW52TWNsdFUyQmdNRE9lcHVELW1RZ9IBX0FVX3lxTE95clYwbmIzLXZYZm9HQXI3bTBuZnFfTWNfaXcwNk1veE5FQktCeVF2YVp0WndLczNSVWxNOG9kb09KYmxGRGI4SEd2R0QyMWhNOHNOWE90WU5xQ2pxQ3Vj?oc=5",
       "date": "2026-12-29T10:43:00+00:00",
       "source": "經濟日報",
       "sourceUrl": "https://money.udn.com",
@@ -1805,26 +1854,6 @@
       ]
     },
     {
-      "title": "房貸利率創17年新高 正在繳房貸「下月會多繳嗎？」看3關鍵 - 台灣好新聞",
-      "link": "https://news.google.com/rss/articles/CBMiggNBVV95cUxNMVY4RGl5cFBrN3RkOFZrSVNCNXpOcHpzcEhEaGpSQ3VSTWRmTzg5M0lEcDJCRDFXdjlwOVl1WDM1WnpoV0pxWGFwSDN2cTUxelc0QVA1dUc3a2stUWJmME5TT3Y1M0V5TnVMY3BvQl9aVmRlODZmTEZ1UkM1Z0VPeEk1UTZvcUJKMWdVZkVaelQxdEZTZ3ZxeG41QWFyNnRlanpOb2E5Mk9nOFNpSl9vVl9aV2ZEYXhfenVVQ1A0YkFMaERoYm1vWV9tSzJhcWpMVnhMMm0yalhFWHkzS2N0Qk5jOWdPbEh3MERNMWRjUkVUXy1rYmZnRm9mcDZpZ2NJRHoycnhmX0RaMmdLZWItTzl1bHdZM1cwM3ZUblJnZGQzdGs3eGhzYWUzYXE2M2dFSGxJanU0R3lhQ2dBdUhOTnlKT1l4M1cyZEpONGtPTkNlanFVTWpfd1ZLS0YyT0JnUXppZVJ4UjBVS0w5RUsxeXlDX0pNY0kyWGdJTS1oU3o0QQ?oc=5",
-      "date": "2026-12-29T09:20:17+00:00",
-      "source": "台灣好新聞",
-      "sourceUrl": "https://www.taiwanhot.net",
-      "categories": [
-        "loan"
-      ]
-    },
-    {
-      "title": "第二戶房貸鬆綁就敢換屋？專家拆解雙重房貸：過渡期現金流一次看- 生活新聞 - PChome Online 新聞",
-      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNb0o4NUZSNXhBcHhWYnZOTWxaNUlLT096b2twN0VkSXdvWFhkR0RWNFR5b3llSTVPemM2LW9aVkd0Y2Q4Z1FIeDd5RzFlMi1DV3V5N2pHb3JBa2FOU2l1LTBKeVhwWGlBcEdyal9vcHFUNTNDZmthRzI5NWxwM0tvam16emlYdnZw?oc=5",
-      "date": "2026-12-29T09:20:12+00:00",
-      "source": "PChome Online 新聞",
-      "sourceUrl": "https://news.pchome.com.tw",
-      "categories": [
-        "loan"
-      ]
-    },
-    {
       "title": "高雄祖產未辦繼承！ 政府1天賣1515萬「誰能領錢」 - 自由時報",
       "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9fMERvMm9VaDR6NlJLbmFvQjBPWGZUUi12UU1PbWlnMjQyRVBZZHV0VW1GRWptUzYyT3hSUVl2dEJ2ZzZoUC1sSXhtQlk4TjI5?oc=5",
       "date": "2026-12-29T09:11:24+00:00",
@@ -1902,26 +1931,6 @@
       "sourceUrl": "https://greatnews.com.tw",
       "categories": [
         "land"
-      ]
-    },
-    {
-      "title": "走進地政、接軌實務！亞洲大學財法系師生蒞臨大里地政 深化產學交流新視野 - 臺中市政府全球資訊網",
-      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBBRWlwVTNFUjVNa2Z3SDk1aUNhX0VXT1lBWjBJSTZDQ1lWQktVdjJXQ0lhUjBpVkFmWFVLSkV4bGlKM0p3azlTSDVuU0c2bE43NVE?oc=5",
-      "date": "2026-12-29T06:11:15+00:00",
-      "source": "臺中市政府全球資訊網",
-      "sourceUrl": "https://www.taichung.gov.tw",
-      "categories": [
-        "law"
-      ]
-    },
-    {
-      "title": "屏東國有耕地放領受理申請至116年12月15日 恆春鎮首批16筆土地 - 蕃新聞",
-      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5ZYU1nNWNSRFJBSGRRaW1jUTEySFQtQk9GLWJNcWRnMU5pOE5wMGFtMXV4a21vN2Q1M1dUNzZyanBwVFh3bFBLRFI2X0dFMDZySEE?oc=5",
-      "date": "2026-12-29T05:43:01+00:00",
-      "source": "蕃新聞",
-      "sourceUrl": "https://n.yam.com",
-      "categories": [
-        "law"
       ]
     },
     {
@@ -2005,16 +2014,6 @@
         "inherit",
         "law",
         "tax"
-      ]
-    },
-    {
-      "title": "獨家／都更信託就安全？變爛尾樓房地都沒了！住保會籲修法：別裝聾作啞 - 三立新聞",
-      "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE1fLVZBZ1BTTzhoVzFqUWRLc2FCNFBncXpvRWFMVkNiN2oyRF9sVFpoamdDU2JDVXp3NUdoVzZLNU4wQW1fdUoxVtIBTEFVX3lxTE4xZDZDZ284SUNKQUdhMF9ab2NjbUZLTHdRQWpkc1gyLVdXcEJLeWl0YXVrVVZiZFU5TEdrTkVSNVpXazNZLWJ2NndfQXM?oc=5",
-      "date": "2026-12-27T18:35:39+00:00",
-      "source": "三立新聞",
-      "sourceUrl": "https://www.setn.com",
-      "categories": [
-        "inherit"
       ]
     }
   ]
