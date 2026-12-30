@@ -844,8 +844,77 @@ const DASHBOARD_ITEMS = [
   { title: "台南職安地圖", desc: "台南重大職災、違反職安法公布、建設公司與工地紀錄，含 Google 地圖", icon: "fa-helmet-safety", url: "https://homegoestate.github.io/mainmanagement/osha-tainan/", module: "oshaTainan" },
   { title:"辦案助手", desc:"新手教學、應備文件、審查及遺產服務", icon:"fa-clipboard-list", url:"https://homegoestate.github.io/case/index.html?hgTool9=guide", module:"officeGuide" },
   { title:"在辦案件日期盤點", desc:"帶入、缺漏、到期與承辦分派統計", icon:"fa-clipboard-list", url:"https://homegoestate.github.io/case/index.html?hgTool9=summary", module:"caseSummary",inMenu:false,roles:["CEO","CHAIR","MANAGER"] },
-  { title:"宏國剪輯", desc:"執行長專用，另開私人工作台", icon:"fa-clapperboard", url:"https://hongguo-studio-m8c72.yang-ceo.chatgpt.site/", module:"hgStudio", roles:["CEO"] }
+  { title:"宏國剪輯", desc:"執行長專用，另開私人工作台", icon:"fa-clapperboard", url:"https://hongguo-studio-m8c72.yang-ceo.chatgpt.site/", module:"hgStudio", roles:["CEO"] },
+  { title: "股票學習", desc: "看世界市場、練習判斷、到期對答案", icon: "fa-chart-line", url: "https://homegoestate.github.io/mainmanagement/stock-learn/", module: "stockLearn", roles: ["CEO"] },
 ];
+
+(function installStockLearn() {
+  const original = canOpenItem;
+  const stock = DASHBOARD_ITEMS.find(item => item.module === 'stockLearn');
+  const owner = DASHBOARD_ITEMS.find(item => item.module === 'hgStudio');
+  canOpenItem = function (item, session = currentSession) {
+    if (item?.module !== 'stockLearn') return original(item, session);
+    if (!session) return false;
+    // 角色說明與「工具與權限」的試算不能套用目前登入者的個人勾選。
+    if (session !== currentSession) return session.roleCode === 'CEO' && session.isCEO === true;
+    if (!auth.currentUser?.uid || currentAccess?.active !== true || currentAccess.mock === true) return false;
+    if (session.roleCode === 'CEO') return original(owner, session);
+    return grants27?.uid === auth.currentUser.uid && said27('stockLearn', session) === true;
+  };
+
+  window.observeStockAccess = (source, notify) => {
+    const session = currentSession, user = auth.currentUser, g = grants27, nav = portalNavigationSequence;
+    const valid = () => g && g === grants27 && session === currentSession && user === auth.currentUser &&
+      g.uid === user?.uid && nav === portalNavigationSequence && canOpenItem(stock) &&
+      erpFrameIs(source, 'stockLearn', ['/mainmanagement/stock-learn/', '/mainmanagement/stock-learn/index.html']);
+    if (!valid() || typeof notify !== 'function') return;
+    g.stockEnd?.();
+    const account = currentAccess.account, name = session.employeeName, ceo = session.roleCode === 'CEO';
+    const stops = [], ready = new Set();
+    let ended = false, connected = false;
+    function end() {
+      if (ended) return;
+      ended = true;
+      if (g.stockEnd === end) g.stockEnd = null;
+      try { notify(false); } finally { for (const stop of stops) stop(); }
+    }
+    if (!Object.hasOwn(g, 'stockEnd')) g.off.push(() => g.stockEnd?.());
+    g.stockEnd = end;
+    function watch(path, ok) {
+      if (ended) return;
+      const off = onValue(ref(db, path), snap => {
+        if (ended) return;
+        if (!valid() || !ok(snap.val())) return end();
+        ready.add(path);
+        if (connected && ready.size === (ceo ? 3 : 4)) notify(true);
+      }, end);
+      if (ended) off(); else stops.push(off);
+    }
+    try {
+      watch('.info/connected', up => {
+        if (connected && up !== true) return false;
+        connected = up === true;
+        return true;
+      });
+      watch('access/' + user.uid, a => a?.active === true && !!account && a.account === account &&
+        a.mock !== true && (!a.employee || a.employee === name) && (!ceo || a.admin === true));
+      watch('employees/' + safeKey(name), e => e?.isActive === true && e.loginDisabled !== true &&
+        e.roleCode === session.roleCode && (e.roleCode !== 'CHAIR' || e.chairUid26 === user.uid));
+      if (!ceo) watch('toolAccess27/people/' + user.uid + '/stockLearn', value => value === true);
+    } catch { end(); }
+    return end;
+  };
+})();
+function routeStockLearn() {
+  if (window.location?.hash !== '#stock-learn') return;
+  const index = DASHBOARD_ITEMS.findIndex(item => item.module === 'stockLearn');
+  if (!canOpenItem(DASHBOARD_ITEMS[index])) return;
+  const session = currentSession;
+  history.replaceState(history.state, '', location.pathname + location.search);
+  queueMicrotask(() => {
+    if (currentSession === session && canOpenItem(DASHBOARD_ITEMS[index])) window.loadPage(index);
+  });
+}
 
 let currentSession = null;
 
@@ -1943,8 +2012,10 @@ function enterDashboard(session, openAdmin = false) {
 }
 
 function renderDashboardUI() {
+  routeStockLearn();
   // Static icons and captions. DASHBOARD_ITEMS controls access.
   const entryIcons = {
+  "stockLearn": "M3 3v18h18M6 15l5-5 3 3 7-8M15 5h6v6",
   "hgStudio": "M3 9h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2ZM3 9l-1-4 18-3 1 4-18 3ZM7 4.2l3 3.5M14 3l3 3.5M10 12l5 3-5 3Z",
   "officeGuide":"M6 4H4v17h16V4h-2M9 3h6v4H9zM8 12h8M8 16h6",
   "menu": "M3 6h18M3 12h18M3 18h18",
@@ -1968,6 +2039,7 @@ function renderDashboardUI() {
   "oshaTainan": "M4 14a8 8 0 0 1 5-7.5M15 6.5a8 8 0 0 1 5 7.5M9 11V5h6v6M2 15h20v4H2z"
 };
 const entryHints = {
+  "stockLearn": "全球走勢、練習與對答案",
   "hgStudio": "上傳原片、查看進度",
   "employee": "打卡、請假、補登",
   "case": canOpenItem(DASHBOARD_ITEMS.find(x=>x.module==="caseSummary"))?"新建、進度、日期盤點":"新建、進度、辦案 SOP",
@@ -2036,6 +2108,7 @@ function updateSessionSummary() {
 
 // ---- 權限說明（2026-12-24）：能不能開一律問 canOpenItem，這裡只負責說清楚 ----
 const RIGHTS27 = {
+  stockLearn: { all: "看全球市場、練習與對答案", no: "由執行長個別開通" },
   employee: { all: "打卡、請假、公務車和工作日誌，看自己的出勤和特休", CEO: "全部同仁的出勤、核假、授權與離職封存" },
   case: { all: "新增、修改、存檔、結案；封存與還原由主管或執行長處理", MANAGER: "全部功能，包含封存、還原、匯入匯出與主管覆核", CEO: "全部功能，包含封存、還原、匯入匯出與異常決定", CHAIR: "查案件、進度、日期和文件", no: "辦案職務才有：一般助理、會計、地政士／資深助理、主管" },
   desk: { all: "選案件，產生登記申請書與公契", CHAIR: "查標的和已存文件", no: "辦案職務才有：一般助理、會計、地政士／資深助理、主管" },
@@ -2778,6 +2851,7 @@ window.loadPage = function(idx, el) {
     return;
   }
   sopPortal23.close();
+  grants27?.stockEnd?.();
   if(idx!==caseIdx9)jump9=null;
   $("admin-panel").style.display = "none";
   lockBankFrame();
@@ -2788,7 +2862,7 @@ window.loadPage = function(idx, el) {
   note26.hidden=!ro26;note26.textContent=ro26?'董事長 · 案件唯讀，不能寫回':'';
   $("btnOpenExternal").style.display = (isBank || DASHBOARD_ITEMS[idx]?.module === "loanEval") ? "none" : "";
   renderGroupTabs(idx);
-  $("btnSendSession").style.display = (isBank || ["loanEval","fenping","oshaTainan","officeGuide","caseSummary"].includes(DASHBOARD_ITEMS[idx]?.module)) ? "none" : "";
+  $("btnSendSession").style.display = (isBank || ["loanEval","fenping","oshaTainan","officeGuide","caseSummary","stockLearn"].includes(DASHBOARD_ITEMS[idx]?.module)) ? "none" : "";
   const navigationSequence = ++portalNavigationSequence;
   if (portalFrameSendTimer) { clearTimeout(portalFrameSendTimer); portalFrameSendTimer = null; }
   const frame = $("content-frame");
@@ -3899,7 +3973,7 @@ window.addEventListener("message", async event => {
   if (event.origin !== location.origin || m?.type !== "HG_MEMBER_CHECK" || typeof m.id !== "string" || m.id.length > 80) return;
   const item = currentFrameItem, session = currentSession, user = auth.currentUser, nav = portalNavigationSequence;
   const companion=sopPortal23.member(event.source);
-  if (!session || !user || (!companion&&!["land","loanEval","inherit","oshaTainan"].includes(item?.module))) return;
+  if (!session || !user || (!companion&&!["land","loanEval","inherit","oshaTainan","stockLearn"].includes(item?.module))) return;
   const path = new URL(item.url,location.href).pathname;
   const valid = () => session === currentSession && user === auth.currentUser && nav === portalNavigationSequence &&
     item === currentFrameItem && canOpenItem(item) && (companion?sopPortal23.member(event.source):erpFrameIs(event.source,item.module,[path,path+"index.html"]));
@@ -4162,7 +4236,7 @@ $("btnMyEmailConfirm").addEventListener("click", () => myEmailAction("confirm"))
 $("btnMyEmailRemove").addEventListener("click", () => myEmailAction("remove"));
 $("btnAddPerson").addEventListener("click", () => openPerson("add"));
 // ---- 工具與權限（執行長）：從「人」勾，或從「工具」給人，兩邊改的是同一份。----
-const LIST27 = { employee: "fix", case: "role", caseSummary: "role", desk: "role", loanEval: "", receipts: "", quotation: "", fenping: "give", officeDesign: "give", oshaTainan: "", officeGuide: "", land: "me", hgStudio: "me" };
+const LIST27 = { stockLearn: "give", employee: "fix", case: "role", caseSummary: "role", desk: "role", loanEval: "", receipts: "", quotation: "", fenping: "give", officeDesign: "give", oshaTainan: "", officeGuide: "", land: "me", hgStudio: "me" };
 const title27 = k => k === "officeDesign" ? "裝修工作室" : DASHBOARD_ITEMS.find(x => x.module === k)?.title || k;
 const byRole27 = (role, k) => k === "officeDesign" || LIST27[k] === "me" ? role === "CEO" : canOpenItem(DASHBOARD_ITEMS.find(x => x.module === k), { roleCode: role, isCEO: role === "CEO", isChair: role === "CHAIR" });
 const roleName27 = r => r === "SENIOR" ? "地政士／資深助理" : roleLabel(r);

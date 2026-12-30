@@ -1,0 +1,40 @@
+name: Stock learning
+on:
+  schedule:
+    - cron: '50 21 * * *'
+    - cron: '30 10 * * *'
+  workflow_dispatch:
+    inputs:
+      phase:
+        type: choice
+        description: Run a forecast or check answers
+        required: true
+        default: judge
+        options: [judge, settle]
+permissions:
+  contents: read
+concurrency:
+  group: stock-learning
+  cancel-in-progress: false
+jobs:
+  daily:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check, refresh and commit only public stock data
+        env:
+          PHASE: ${{ inputs.phase || (github.event.schedule == '30 10 * * *' && 'settle' || 'judge') }}
+        run: |
+          set -euo pipefail
+          git config user.name 'HomeGo Stock Learning'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          node tools/stock/commit-refresh.mjs

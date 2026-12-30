@@ -77,7 +77,7 @@ class PortalTests(unittest.TestCase):
   self.assertNotIn('api.allorigins.win',self.s)
   self.assertNotIn('rss2json.com',self.s)
   # 2026-12-08 Claude: 10 -> 11 after the osha-tainan (台南職安地圖) module was added at 楊總's request.
-  self.assertEqual(self.s[self.s.index('const DASHBOARD_ITEMS = ['):self.s.index('let currentSession =')].count('module: '),12)  # 2026-12-17: + loanEval
+  self.assertEqual(self.s[self.s.index('const DASHBOARD_ITEMS = ['):self.s.index('let currentSession =')].count('module: '),13)  # 2026-12-17: + loanEval
  def test_unknown_baseline_refused(self):
   with self.assertRaises(ValueError):
    p.patch_bytes(b'<html>unexpected</html>')

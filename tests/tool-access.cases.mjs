@@ -7,7 +7,7 @@ const common=['employee','loanEval','receipts','quotation','oshaTainan','officeG
 const office=[...common,'case','desk'], senior=[...office,'fenping'];
 const defaults={
   STAFF:common, OPS:office, ACCOUNTING:office, SENIOR:senior, MANAGER:senior, CHAIR:senior,
-  CEO:[...senior,'land','hgStudio']
+  CEO:[...senior,'land','hgStudio','stockLearn']
 };
 const group={loanEval:['bankConditions','ai'],officeGuide:['inherit'],case:['caseSummary']};
 const screens=[...defaults.CEO,'caseSummary','bankConditions','ai','inherit'];

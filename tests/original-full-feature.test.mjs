@@ -14,6 +14,7 @@ const ids="admin-link admin-panel auth-section btnBackHome btnLogin btnOpenExter
 const retiredIds="admin-auth-form admin-pass-input btnAdminLogin btnMakeCode btnRegister btnResetPassword display-code emp-pass generated-code-area reg-code reg-pass reg-user register-form reset-code reset-form reset-pass reset-pass2 reset-user".split(" ");
 const firebaseIds="login-feedback btnOpenChangePassword passwordModal btnClosePasswordModal pw-current pw-new pw-new2 pw-feedback btnChangePassword account-admin-section account-admin-status account-table-body btnReloadAccounts acc-new-employee acc-new-account acc-new-pass btnCreateAccount".split(" ");
 const modules=[
+["stockLearn","https://homegoestate.github.io/mainmanagement/stock-learn/"],
 ["employee","https://homegoestate.github.io/Employee-management/"],
 ["case","https://homegoestate.github.io/case/"],
 ["desk","https://homegoestate.github.io/case/desk.html"],
@@ -43,7 +44,7 @@ test("keep every current module address (re-baselined 2026-12-08 after osha-tain
  const start=s.indexOf("const DASHBOARD_ITEMS = ["),end=s.indexOf("];",start);
  assert.ok(start>=0&&end>start);
  const body=s.slice(start,end);
- assert.equal([...body.matchAll(/module: "/g)].length,12); // 2026-12-17: + loanEval（行情與貸款評估）
+ assert.equal([...body.matchAll(/module: "/g)].length,13); // 2026-12-17: + loanEval（行情與貸款評估）
  for(const [name,url] of modules){assert.ok(body.includes('module: "'+name+'"'));assert.ok(body.includes(url),"Missing "+url);}
 });
 test("preserve staff and CEO management controls (Firebase Authentication era)",()=>{

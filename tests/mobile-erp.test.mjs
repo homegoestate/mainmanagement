@@ -17,10 +17,10 @@ test('mobile login and navigation have names and reserve their own space',()=>{
 });
 
 const all=['employee','loanEval','receipts','quotation','oshaTainan','officeGuide'], office=[...all,'case','desk'], senior=[...office,'fenping'];
-const MENU={STAFF:all,OPS:office,ACCOUNTING:office,SENIOR:senior,MANAGER:senior,CHAIR:senior,CEO:[...senior,'land','hgStudio']};
+const MENU={STAFF:all,OPS:office,ACCOUNTING:office,SENIOR:senior,MANAGER:senior,CHAIR:senior,CEO:[...senior,'land','hgStudio','stockLearn']};
 const SUMMARY=['CEO','CHAIR','MANAGER'];                       // 在辦案件日期盤點：不在選單，由首頁按鈕進入
 const TABS=['bankConditions','ai','inherit'];                  // 不在選單，由分頁或辦案助手進入
-const NO_SEND=['bankConditions','loanEval','fenping','oshaTainan','officeGuide','caseSummary'];
+const NO_SEND=['bankConditions','loanEval','fenping','oshaTainan','officeGuide','caseSummary','stockLearn'];
 const READ_ONLY=['case','desk','receipts','quotation'];        // 董事長開這四個時，工具列要寫明唯讀
 
 const production=[

@@ -1,0 +1,189 @@
+/* Everything remains scoped to the two lesson mounts. */
+.le-course {
+  --le-wash: color-mix(in srgb, var(--accent) 6%, var(--card));
+  display: grid;
+  gap: clamp(16px, 2.5vw, 28px);
+  color: var(--ink);
+  font-size: max(17px, 1rem);
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.le-course *, .le-course *::before, .le-course *::after { box-sizing: border-box; min-width: 0; }
+.le-course [hidden] { display: none !important; }
+.le-course .le-paper {
+  margin: 0;
+  padding: clamp(16px, 2.6vw, 30px);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--card);
+}
+.le-course h2, .le-course h3 { margin: 0 0 12px; line-height: 1.4; color: var(--ink); }
+.le-course h2 { font-size: clamp(22px, 2.45vw, 29px); letter-spacing: .01em; }
+.le-course h3 { font-size: clamp(19px, 1.8vw, 22px); }
+.le-course p, .le-course li, .le-course summary, .le-course label, .le-course a {
+  font-size: max(17px, 1rem);
+  line-height: 1.65;
+}
+.le-course p, .le-course ol, .le-course ul { margin: 0 0 14px; }
+.le-course p:last-child, .le-course ol:last-child { margin-bottom: 0; }
+.le-course ol, .le-course ul { padding-left: 1.4em; }
+.le-course li { margin-bottom: 10px; }
+.le-course li::marker { font-weight: 700; color: var(--accent); }
+.le-course .le-muted { color: var(--muted); }
+.le-course a { color: var(--accent); text-decoration: underline; text-underline-offset: .15em; }
+.le-course details { margin: 0; padding: 0; border: 0; border-top: 1px solid var(--line); background: transparent; }
+.le-course summary { display: list-item; padding: 12px 0; font-weight: 650; cursor: pointer; }
+.le-course summary::marker { color: var(--accent); }
+.le-course details[open] { padding-bottom: 12px; }
+.le-course details[open] summary { color: var(--accent); }
+.le-course :focus-visible { outline: 3px solid var(--warm); outline-offset: 3px; }
+.le-course :is(button, select, input) {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 9px 12px;
+  font: inherit;
+  font-size: max(17px, 1rem);
+  line-height: 1.4;
+  border: 1px solid var(--muted);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--ink);
+}
+.le-course button, .le-course select { cursor: pointer; }
+.le-course button { color: var(--accent); border-color: var(--accent); font-weight: 700; }
+.le-course button.le-primary { color: var(--card); background: var(--accent); }
+.le-course button.le-subtle { width: auto; margin-top: 8px; font-weight: 500; border-color: var(--line); }
+.le-course button:disabled, .le-course select:disabled { cursor: default; opacity: .66; }
+.le-course button:hover:not(:disabled) { box-shadow: 0 0 0 2px var(--line); }
+.le-course :is(.le-pair, .le-groups, .le-game) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(18px, 2.5vw, 32px);
+}
+.le-course .le-actions, .le-course .le-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.le-course .le-fields label { display: grid; align-content: end; gap: 5px; }
+.le-course .le-actions { margin: 12px 0; }
+.le-course .le-choices {
+  background: var(--le-wash);
+  border-radius: 14px;
+  padding: clamp(12px, 2vw, 22px);
+}
+.le-course .le-choices label { display: block; margin: 0 0 7px; font-weight: 650; }
+.le-course #lesson-say { margin: 12px 0 0; }
+.le-course #lesson-next { margin-top: 14px; }
+.le-course #lesson-chart {
+  display: block;
+  width: 100%;
+  height: clamp(190px, 29vw, 282px);
+  margin: 10px 0 4px;
+  border-radius: 8px;
+  background: var(--bg);
+}
+.le-course .le-legend, .le-course .le-axis {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 18px;
+}
+.le-course .le-axis { justify-content: space-between; color: var(--muted); margin-bottom: 8px; }
+.le-course .le-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.le-course .le-legend span::before { content: ""; width: 21px; border-top: 3px solid currentColor; }
+.le-course .le-legend .le-quarter::before { border-top: 2px dashed currentColor; }
+.le-course .le-legend .le-year::before { border-top: 2px dotted currentColor; }
+.le-course .le-price { color: var(--accent); stroke-width: 2.8; }
+.le-course .le-quarter { color: var(--ink); stroke-width: 1.7; stroke-dasharray: 7 4; }
+.le-course .le-year { color: var(--muted); stroke-width: 2; stroke-dasharray: 1 4; }
+.le-course .le-future { color: var(--warm); stroke-width: 3; }
+.le-course .le-exit { color: var(--ink); }
+.le-course .le-shade { fill: var(--warm); opacity: .08; }
+.le-course .le-guide { color: var(--muted); stroke-width: 1; stroke-dasharray: 3 5; opacity: .42; }
+.le-course #lesson-chart path {
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+.le-course .le-dot { stroke-width: 10; }
+.le-course .le-score {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  align-items: end;
+  margin: 18px 0 12px;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+.le-course .le-score > div { text-align: center; color: var(--muted); }
+.le-course .le-score strong, .le-course .le-result strong {
+  display: block;
+  margin: 3px 0;
+  font-size: clamp(21px, 2.8vw, 30px);
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1.35;
+}
+.le-course .le-result { margin: 16px 0; padding-top: 10px; border-top: 2px solid var(--accent); }
+.le-course .le-result p { margin-top: 10px; }
+.le-course #lesson-years { margin: 0; padding: 0; list-style: none; }
+.le-course #lesson-years li {
+  display: grid;
+  grid-template-columns: 4ch 1fr 7ch;
+  align-items: center;
+  gap: .65em;
+  margin: 0;
+  line-height: 1.45;
+}
+.le-course #lesson-years li > span:last-child { text-align: right; white-space: nowrap; }
+.le-course .le-track { position: relative; display: block; height: 100%; }
+.le-course .le-track::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 35%;
+  content: "";
+  width: 1px;
+  background: var(--muted);
+}
+.le-course .le-track i {
+  position: absolute;
+  top: 22%;
+  height: 56%;
+  background: var(--accent);
+  border-radius: 2px;
+}
+.le-course .le-track i.le-down { background: var(--muted); }
+.le-course .le-track i.le-standout { background: var(--warm); }
+.le-course .le-progress { background: var(--le-wash); padding: 14px; border-radius: 12px; }
+.le-course .le-progress progress { display: block; width: 100%; height: 14px; margin: 8px 0; accent-color: var(--accent); }
+.le-course .le-plan { padding: 0; list-style: none; }
+.le-course .le-plan li {
+  margin: 0;
+  border-bottom: 1px solid var(--line);
+  padding: 14px 0;
+  display: grid;
+  grid-template-columns: 6em 1fr;
+  gap: 8px;
+}
+.le-course .le-plan b { color: var(--accent); }
+@media (min-width: 840px) {
+  .le-course .le-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .le-course .le-game { grid-template-columns: minmax(0, 1.65fr) minmax(280px, 1fr); align-items: start; }
+  .le-course .le-groups { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 540px) {
+  .le-course .le-plan li { grid-template-columns: minmax(0, 1fr); gap: 3px; }
+  .le-course .le-legend { gap: 5px 12px; }
+  .le-course .le-score { gap: 4px; }
+  .le-course .le-score strong { font-size: clamp(18px, 5.1vw, 22px); }
+}
+@media (max-width: 360px) {
+  .le-course .le-fields { grid-template-columns: minmax(0, 1fr); }
+  .le-course .le-score { grid-template-columns: minmax(0, 1fr); }
+  .le-course .le-score > div { display: flex; justify-content: space-between; align-items: center; }
+}
