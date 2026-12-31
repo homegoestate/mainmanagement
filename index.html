@@ -922,7 +922,7 @@ let currentSession = null;
 const officeField23 = (() => {
   const folder='officeDesignERP/v1/studio23/', digest='da7cfd0c22e729a373b23ec07d6bcdeac85d8a40a65072f0e1f1b6b8ab5eeb0e', pics='officeDesignERP/v1/studioPics22/', deep='#office-design';
   /* studio24:begin */
-  const candidate24={folder:'officeDesignERP/v1/studio248/',digest:'2c22d61f2129977aa9ded202cfe3d53399e3d8866ad35962660f55b1d99e7d4f'};
+  const candidate24={folder:'officeDesignERP/v1/studio250/',digest:'0f7a0933c39b9697f5befd57c122f774c54db139c14d5213f556ef952aaffffc'}; const one25=true;const old25=(uid,m)=>new Promise(done=>intakeStore30(uid,m,done)); /* 兩版合成一張卡：接案版原本的存檔只讀，不改不刪 */
   async function start24(x,g) {
     const {folder:dir,digest:sum}=candidate24;
     let frame,timer,receive,done=false;
@@ -972,11 +972,11 @@ const officeField23 = (() => {
     }
   }
   /* studio24:end */
-  /* W35:build 105018a27ea6e07af196a8a4c685edf39d1cae0773bdad548dbcdca772426b87 */
-  const build30={"folder":"officeDesignERP/v1/studio30/","digest":"105018a27ea6e07af196a8a4c685edf39d1cae0773bdad548dbcdca772426b87","version":"3.0.0"};
+  /* W35:build 1f0d8ed92edc79ffbc4fb847732b230c025939c37d06688cf561033cb411efee */
+  const build30={"folder":"officeDesignERP/v1/studio30/","digest":"1f0d8ed92edc79ffbc4fb847732b230c025939c37d06688cf561033cb411efee","version":"3.0.0"};
 // 這段程式只在 officeField23 閉包內執行。接案版由按鈕明確選取，從不接管原連結。
 function attach30(g,grid){
-  if(!g.card?.isConnected || g.binding.guest27 || g.intake?.isConnected)return;
+  if(one25||!g.card?.isConnected || g.binding.guest27 || g.intake?.isConnected)return;
   const card=g.intake=g.card.cloneNode(true);
   card.dataset.app='officeIntake30';
   card.querySelector('.entry-name').textContent='裝修接案版';
@@ -1033,11 +1033,11 @@ function preserve30(saved,text){
     for(const c of doc.cases){
       const prior=saved.get(c.id);
       if(!prior)continue;
-      for(const key of ['rq','noPrice','noActual','previousQty','receipts']){
+      for(const key of Object.keys(prior).filter(k=>!['rsv','sum','p','ed','fin'].includes(k))){
         if(Object.hasOwn(prior,key)&&!Object.hasOwn(c,key)){c[key]=prior[key];changed=true}
       }
     }
-    if(changed)return JSON.stringify(doc)
+    for(const c of doc.cases){const o=saved.get(c.id);if(o?.free&&o.sum&&c.sum){c.sum=o.sum;changed=true}}for(const c of doc.cases)for(const [key,o] of Object.entries(saved.get(c.id)?.tb||{})){const n=c.tb?.[key];if(n&&JSON.stringify(n.l)===JSON.stringify(o?.l)&&['was','pkg','scope'].some(k=>o[k]&&!n[k])){c.tb[key]={...o,...n};changed=true}}if(changed)return JSON.stringify(doc)
   }catch{}
   return text
 }
@@ -1215,7 +1215,7 @@ const intakeStore30=(()=>{
     li.dataset.officeField='';a.href=deep;a.innerHTML=symbol+' 裝修工作室';a.onclick=e=>{e.preventDefault();open()};li.append(a);
     nav.insertBefore(li,nav.querySelector('#admin-link'));
     const card=document.createElement('button');card.type='button';card.dataset.app='officeDesign';card.className='dashboard-card';
-    card.innerHTML='<span class="entry-symbol">'+symbol+'</span><span class="entry-arrow"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span><span class="entry-name">裝修工作室</span><span class="entry-desc">排格局、算報價、做提案書</span>';
+    card.innerHTML='<span class="entry-symbol">'+symbol+'</span><span class="entry-arrow"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span><span class="entry-name">裝修工作室</span><span class="entry-desc">排格局、水電圖、報價、提案書</span>';
 
     g.card=card;g.link=li;card.onclick=open;
     if(owner&&grid.prepend)grid.prepend(card);else grid.append(card);
@@ -1408,7 +1408,7 @@ const intakeStore30=(()=>{
     if((x.cancel30||x.version===30&&(!g.live||x.frame.hidden))&&
       !['HG_OFFICE_LOAD_1','HG_OFFICE_ASSET_1'].includes(m?.kind)&&
       !(m?.kind==='HG_OFFICE_KEEP_1'&&m.op==='get'))return;
-    if(x.version===23&&g.binding.guest27&&m?.kind==='HG_OFFICE_SAVE_1')
+    if(x.version===23&&m?.kind==='HG_OFFICE_SAVE_1')
       m.data=preserve30(x.legacy30,m.data);
     if(x.intake30&&['HG_OFFICE_LOAD_1','HG_OFFICE_SAVE_1','HG_OFFICE_KEEP_1','HG_OFFICE_REV_1'].includes(m?.kind))
       return intakeStore30(g.binding.uid,m,say);
@@ -1420,9 +1420,9 @@ const intakeStore30=(()=>{
     }else if(m?.kind==='HG_OFFICE_LOAD_1'){
       let data=null,more=null;try{data=localStorage.getItem(key)}catch{}try{more=await shelf('note','readonly',s=>s.get(g.binding.uid))}catch{}
   /* W35:legacy */
-  if(x.version===23&&g.binding.guest27)x.legacy30=remember30(data,more);
+  if(x.version===23)x.legacy30=remember30(data,more);
   /* /W35:legacy */
-  say({kind:m.kind,data,more:typeof more==='string'?more:null,guest:g.binding.guest27?{wx:g.binding.wx===true}:null});
+  let intake=[];if(one25&&!g.binding.guest27)try{const o=await old25(g.binding.uid,{kind:m.kind});intake=[o.data,o.more].filter(s=>typeof s==='string')}catch{}say({kind:m.kind,data,more:typeof more==='string'?more:null,guest:g.binding.guest27?{wx:g.binding.wx===true}:null,intake});
     }else if(m?.kind==='HG_OFFICE_SAVE_1'){
       let done=false;if(typeof m.data==='string'&&m.data.length<=3e6){try{await shelf('note','readwrite',s=>s.put(m.data,g.binding.uid));done=true}catch{}if(m.data.length<=300000)try{localStorage.setItem(key,m.data);done=true}catch{}}say({kind:m.kind,ok:done});
 }else if(m?.kind==='HG_OFFICE_REV_1'&&x.verifiedRevisionFrame===x.frame&&!g.binding.guest27){
@@ -1781,7 +1781,7 @@ if(m.request?.op==='sync245'){
       try{out=await studioVaultIO(true,g.binding.uid,m.request,permitted)}catch{}
       say({kind:m.kind,id:m.id,...out});
     }else if(m?.kind==='HG_OFFICE_KEEP_1'){
-      let out={};try{out=await keep(g.binding.uid,m)}catch{}say({kind:m.kind,id:m.id,...out});
+      let out={};try{out=await keep(g.binding.uid,m)}catch{}if(one25&&!g.binding.guest27&&m.op==='get'&&!out.data&&/^p_/.test(m.key))try{out={data:(await old25(g.binding.uid,{kind:m.kind,op:'get',key:m.key})).data||null}}catch{}say({kind:m.kind,id:m.id,...out});
     }else if(m?.kind==='HG_OFFICE_FILE_1'){
       let done=false;try{done=hand(x,m)}catch{}say({kind:m.kind,id:m.id,ok:done});
     }else if(m?.kind==='HG_OFFICE_TOOL_1'&&!g.binding.guest27){
