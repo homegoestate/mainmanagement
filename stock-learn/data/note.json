@@ -1,29 +1,62 @@
 {
   "schema": "r4.1",
-  "date": "2026-12-30",
-  "updatedAt": "2026-12-30T14:51:03.087Z",
-  "dataAsOf": "2026-12-30T14:49:13.273Z",
+  "date": "2027-01-01",
+  "updatedAt": "2026-12-31T23:10:45.624Z",
+  "dataAsOf": "2026-12-31T18:00:20.988Z",
   "world": [
     {
-      "news": "n2",
-      "say": "w13"
+      "news": "n1",
+      "say": "w02"
+    },
+    {
+      "news": "n6",
+      "say": "w14"
+    },
+    {
+      "news": "n10",
+      "say": "w01"
+    },
+    {
+      "news": "n11",
+      "say": "w05"
     }
   ],
-  "right": null,
+  "right": "r14",
   "wrong": null,
-  "lesson": "l01",
-  "watch": "q04",
+  "lesson": "l08",
+  "watch": "q08",
   "sources": [
     {
-      "id": "n2",
-      "title": "Cost of living increases debt concerns",
-      "url": "https://www.bbc.co.uk/news/articles/cwkgg05kpddmo?at_medium=RSS&at_campaign=rss",
+      "id": "n1",
+      "title": "Minutes of the Federal Open Market Committee, December 8-9, 2026",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261230a.htm",
+      "source": "聯準會",
+      "publishedAt": "2026-12-30T19:00:00.000Z"
+    },
+    {
+      "id": "n6",
+      "title": "Trump signs legislation to ban Chinese cars from US market",
+      "url": "https://www.bbc.co.uk/news/articles/cr622xg3x9z9o?at_medium=RSS&at_campaign=rss",
       "source": "BBC",
-      "publishedAt": "2026-12-29T06:28:44.000Z"
+      "publishedAt": "2026-12-31T07:20:23.000Z"
+    },
+    {
+      "id": "n10",
+      "title": "China's factory activity contracts for a third straight month",
+      "url": "https://www.cnbc.com/2026/12/31/chinas-factory-activity-contracts-for-a-third-straight-month.html",
+      "source": "CNBC",
+      "publishedAt": "2026-12-31T02:42:53.000Z"
+    },
+    {
+      "id": "n11",
+      "title": "美國股市2026年最後交易日　三大指數開盤走低",
+      "url": "https://www.cna.com.tw/news/afe/202612310316.aspx",
+      "source": "中央社",
+      "publishedAt": "2026-12-31T14:52:56.000Z"
     }
   ],
   "targets": {
-    "right": null,
+    "right": "1.0.0|^NSEI|2026-12-30|1|短線反彈",
     "wrong": null
   }
 }
