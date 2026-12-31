@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "fetchedAt": "2026-12-31T02:21:56.858960+00:00",
+  "fetchedAt": "2026-12-31T02:30:41.920306+00:00",
   "status": "ok",
   "feedsSucceeded": 26,
   "feedsChecked": 26,
@@ -37,6 +37,16 @@
       "sourceUrl": "https://house.udn.com",
       "categories": [
         "loan"
+      ]
+    },
+    {
+      "title": "Fed會議紀錄曝！ 2官員喊「1次升2碼」2027年恐再升息2次 - 東森電視",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE55eDljOHpLY2RHT2FmUkJaRGVnd2g0SDNHcXRrNTJfMXVBdk56blhyc0gyRmtmX1RVV0htSENLYlF0N2FGWkJ0UTZZMEtSalc1cF9oc3VkYnZYUQ?oc=5",
+      "date": "2026-12-31T01:47:00+00:00",
+      "source": "東森電視",
+      "sourceUrl": "https://fnc.ebc.net.tw",
+      "categories": [
+        "finance"
       ]
     },
     {
@@ -217,6 +227,16 @@
       "date": "2026-12-31T00:10:46+00:00",
       "source": "vocus.cc",
       "sourceUrl": "https://vocus.cc",
+      "categories": [
+        "finance"
+      ]
+    },
+    {
+      "title": "Fed鷹氣逼人 會議紀錄揭六大訊息 明年升息不只2碼？ - 世界新聞網",
+      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE05UVRtcGRYZFBZNm1hRF82TGNNdFowMHJENjMtdjA3dHdVbXI0WGRTcDR3Mzg1bWUzV3F2VHN6bWoxZERkdUNFVVNwbTZ3VS1IRmg2NnRqd1ZyZG5udkduWGNfWmxsQUHSAWdBVV95cUxNOVFUbXBkWGRQWTZtYURfNkxjTXRaMDByRDYzLXYwN3R3VW1yNFhkU3A0dzM4NW1lM1dxdlRzem1qMWREZHVDRVVTcG02d1UtSEZoNjZ0andWcmRubnZHblhjX1psbEFB?oc=5",
+      "date": "2026-12-31T00:10:00+00:00",
+      "source": "世界新聞網",
+      "sourceUrl": "https://www.worldjournal.com",
       "categories": [
         "finance"
       ]
@@ -482,21 +502,21 @@
       ]
     },
     {
-      "title": "書劍集》聯準會的新一年挑戰 - 自由時報",
-      "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE85M01TaFNfSVJ1elAybkpGNmU5VmU0cWFSY1g1c2lTclJIbjlYVy1yVUM2UUtIOFd2Q3FkVy1pNE5wZjdZRVdVUl9hN0l4VXVxLTNOTFAxYw?oc=5",
-      "date": "2026-12-30T21:30:00+00:00",
-      "source": "自由時報",
-      "sourceUrl": "",
-      "categories": [
-        "finance"
-      ]
-    },
-    {
       "title": "書劍集》聯準會的新一年挑戰 - 自由財經",
       "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFA0RmVvRkdJS29nZFBNNEVYOWRTR3RLQTNXMnFZdXljNEdhemIyUE5GSWZHelRGbFlNRnRPVERwR2tfVW5QRF80a0hZeS1rVENSdkxJdVl30gFbQVVfeXFMT3RBb1pRaHNxdDlrcTJEdXNDSy1qTklXcE5wVzB0ZFl3ZFVuc2tBY1ZGWXY2c0dLV0tMODhkcXpQRUVHU3I0bGZNRzFodUVkcks4bG5iVWRnSnJTaw?oc=5",
       "date": "2026-12-30T21:30:00+00:00",
       "source": "自由財經",
       "sourceUrl": "https://ec.ltn.com.tw",
+      "categories": [
+        "finance"
+      ]
+    },
+    {
+      "title": "書劍集》聯準會的新一年挑戰 - 自由時報",
+      "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE85M01TaFNfSVJ1elAybkpGNmU5VmU0cWFSY1g1c2lTclJIbjlYVy1yVUM2UUtIOFd2Q3FkVy1pNE5wZjdZRVdVUl9hN0l4VXVxLTNOTFAxYw?oc=5",
+      "date": "2026-12-30T21:30:00+00:00",
+      "source": "自由時報",
+      "sourceUrl": "",
       "categories": [
         "finance"
       ]
@@ -1809,26 +1829,6 @@
       "date": "2026-12-30T06:02:09+00:00",
       "source": "TechNews 科技新報",
       "sourceUrl": "https://technews.tw",
-      "categories": [
-        "ai"
-      ]
-    },
-    {
-      "title": "AI 安全神話破滅？Anthropic「桌面監控風暴」撼動企業信任版圖，科技巨頭紛陷信賴危機 - CMoney投資網誌",
-      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOLWdYZ3hBOGI4R1BHN3lnWVR2V3c0WGQzMkNHMlp1dnkwSnQ5SVlIRG5DRnZXUFBnZ1lSbVRmRXVXTW9UaEh2R1A0QWI5SExzem5lVHpOOWw1UmJmbUp3NG8xcFBuTDkwUFdDaV8wWE5adkd3bGppV05kRVZBQjJmMzN6dGhBdk8yTlcxaVJR?oc=5",
-      "date": "2026-12-30T06:00:27+00:00",
-      "source": "CMoney投資網誌",
-      "sourceUrl": "https://cmnews.com.tw",
-      "categories": [
-        "ai"
-      ]
-    },
-    {
-      "title": "從 AI 到自動化好食好事2027年招募跨領域新創- 國際新聞 - PChome Online 新聞",
-      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOaWw1Y2ptYUxvZUJQZndCdzlKTVBpLUJXWGNqcW80QTYyUXdlckFYa0F0T2kxYXlOenpQLXVjV056QmVZM3lDTUY0ajQzNnpfODlTNHI1eDloQ3RDUGhkRUc0UmNuMjNILXpxTklhRVA4dF9qZHcxSTdwbUJlU3pUdVRiX0Z2N3U1XzQ0?oc=5",
-      "date": "2026-12-30T06:00:00+00:00",
-      "source": "PChome Online 新聞",
-      "sourceUrl": "https://news.pchome.com.tw",
       "categories": [
         "ai"
       ]
