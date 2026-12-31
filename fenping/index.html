@@ -536,6 +536,72 @@ function reveal(){
     active.frame.hidden=false;gate.hidden=true;
   }
 }
+// Keep credentials and routing in the trusted ERP frame. The sandbox receives case data only.
+async function teamBridge35(msg,{getToken,uid,live}){
+  const bad=code=>{throw Error(code)};
+  try{
+    const {op,room,v,payload,restore=0}=msg;
+    if(!['list','latest','history','get','save','create'].includes(op))bad('input');
+    if(op!=='list'&&(!/^[a-zA-Z0-9_-]{8,80}$/.test(room)||typeof room!=='string'))bad('input');
+    const n=x=>Number.isSafeInteger(x)&&x>0&&x<100000000;
+    const token=await getToken();
+    const call=async(path,params={},method='GET',body)=>{
+      if(!live())bad('expired');
+      const url=new URL('/'+path+'.json',config.databaseURL);
+      url.searchParams.set('auth',token);
+      for(const [key,value] of Object.entries(params))url.searchParams.set(key,JSON.stringify(value));
+      const init={method,credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(16000)};
+      if(body){init.headers={'Content-Type':'application/json'};init.body=JSON.stringify(body)}
+      const response=await fetch(url,init);
+      if(!response.ok)bad([401,403].includes(response.status)?'denied':'network');
+      const out=await response.json();
+      if(!live())bad('expired');
+      return out;
+    };
+    const root='fenpingTeam35',log=root+'/logs/'+room;
+    const rows=async(limit,end)=>{
+      const args={orderBy:'v',limitToLast:limit};
+      if(n(end))args.endAt=end;
+      const data=await call(log,args);
+      return Object.values(data||{}).sort((a,b)=>b.v-a.v);
+    };
+    if(op==='list')return {items:await call(root+'/catalog')||{}};
+    if(op==='get'){if(!n(v))bad('input');return {row:await call(log+'/v'+v)}}
+    if(op==='history')return {rows:await rows(6,v)};
+    if(op==='latest')return {row:(await rows(1))[0]||null};
+    if(!n(v)||!Number.isInteger(restore)||restore<0||restore>=v||typeof payload!=='string'||payload.length<100||payload.length>3000000)bad('input');
+    if((op==='create')!==(v===1))bad('input');
+    const c=JSON.parse(payload);
+    if(![c.units,c.cars,c.parcels,c.groups].every(Array.isArray)||!c.settings||!c.meta)bad('input');
+    const who=await call('access/'+encodeURIComponent(uid));
+    if(!who?.active||!who.employee||who.mock===true||/[.#$\[\]\/]/.test(who.employee))bad('denied');
+    const author=await call('employees/'+encodeURIComponent(who.employee)+'/name');
+    if(typeof author!=='string'||!author.trim())bad('denied');
+    const at={'.sv':'timestamp'},entry={uid,author,at,v,restore,payload};
+    try{
+      if(v===1){
+        const title=[c.project,c.name].filter(Boolean).join('｜').trim().slice(0,140);
+        if(!title)bad('input');
+        await call(root,{},'PATCH',{['catalog/'+room]:{title,uid,at},['logs/'+room+'/v1']:entry});
+      }else{
+        // Each version has one permanent key. Rules allow creation only at the next unused number.
+        await call(log+'/v'+v,{},'PUT',entry);
+      }
+    }catch(e){
+      if(e.message==='input')throw e;
+      const last=(await rows(1))[0];
+      if(last?.v>=v){
+        if(last.v===v&&last.uid===uid&&last.payload===payload&&last.restore===restore)return {row:last};
+        return {conflict:last};
+      }
+      throw e;
+    }
+    const row=await call(log+'/v'+v);
+    if(!row||row.uid!==uid||row.payload!==payload||row.restore!==restore||row.v!==v||!Number.isFinite(row.at))bad('network');
+    return {row};
+  }catch(e){return {error:['expired','denied','input'].includes(e.message)?e.message:'network'}}
+}
+
 function attach(who,release,html,seed,draft,vault,generation){
   clearFrame();
   const frame=document.createElement('iframe');
@@ -557,6 +623,11 @@ function attach(who,release,html,seed,draft,vault,generation){
     const msg=event.data;
     if(msg?.type==='FENPING_READY'){clearTimeout(bootTimer);entry.ready=true;reveal();return;}
     if(msg?.type==='FENPING_BOOT_ERROR'){lock('release');return;}
+    if(msg?.type==='FENPING_TEAM35'&&typeof msg.id==='string'){
+      teamBridge35(msg,{getToken,uid:entry.uid,live}).then(result=>{
+        if(live())port.postMessage({type:'FENPING_RESULT35',id:msg.id,result});
+      });return;
+    }
     if(msg?.type==='FENPING_SAVE'&&typeof msg.value==='string'){
       queue=queue.catch(()=>{}).then(async()=>{
         if(!live())return;
@@ -574,7 +645,7 @@ function attach(who,release,html,seed,draft,vault,generation){
     // Only the empty binding message targets the opaque frame origin. All case
     // data passes through its dedicated transferable channel, never the window bus.
     frame.contentWindow.postMessage({type:'FENPING_BIND'},'*',[channel.port2]);
-    port.postMessage({type:'FENPING_BOOT',uid:who.uid,revision:release.revision,seed,draft});
+    port.postMessage({type:'FENPING_BOOT',uid:who.uid,revision:release.revision,seed,draft,team35:true});
   },{once:true});
   frame.srcdoc=html;
   document.body.append(frame);
