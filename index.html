@@ -2313,6 +2313,7 @@ function entryIcon(key) {
       <span class="entry-desc">${escapeHtml((currentSession?.isChair && ({case:"唯讀 · 查案件、進度與日期",desk:"唯讀 · 查標的與已存文件",quotation:"試算與查詢 · 不可改案",receipts:"查詢 · 不可改案"})[item.module]) || entryHints[item.module] || item.desc)}</span>
     </button>`);
   });
+  try{window.hgBrokerDesk1?.mount()}catch{}
   const line=document.createElement('li'),start=document.createElement('button');
   start.id='s23-side';start.type='button';start.innerHTML=entryIcon('officeGuide')+'新手教學與 SOP';
   start.onclick=()=>sopPortal23.enter('home');line.append(start);
@@ -5105,6 +5106,80 @@ window.landMobile26=(()=>{
  }
  return Object.freeze({open,close});
 })();
+// broker desk begin 116.01
+window.hgBrokerDesk1=(()=>{
+ const digest='db143e39fc9369b7f935f3e3e4c6f28fb8c663bb5da033c9d34c1d1b7772b8b1',dir='landMobileERP/v26/brokerDesk1/'+digest.slice(0,20);
+ let live=null, routed=false;
+ const allowed=()=>!!currentSession&&!!auth.currentUser?.uid&&currentAccess?.mock!==true&&studioEligible(currentSession)&&studioBinding?.session===currentSession&&studioBinding.uid===auth.currentUser.uid&&studioBinding.account===currentAccess.account;
+ const now=a=>live===a&&allowed()&&auth.currentUser.uid===a.uid&&currentSession===a.session;
+ function end(){
+  const a=live;if(!a)return;live=null;for(const fn of a.clean)try{fn()}catch{}
+  a.frame?.remove();a.dialog.close();a.dialog.remove();document.documentElement.style.overflow=a.scroll;
+  if(a.anchor?.isConnected)a.anchor.focus({preventScroll:true});
+ }
+ function revoke(){end();document.querySelectorAll('[data-broker-desk]').forEach(x=>x.remove())}
+ function open(){
+  if(!allowed()||live)return;
+  if(window.innerWidth<=768&&$('sidebar')?.classList.contains('active'))toggleSidebar();
+  const dialog=document.createElement('dialog');
+  dialog.setAttribute('aria-label','委託銷售');
+  dialog.style.cssText='position:fixed;inset:0;margin:0;padding:0;box-sizing:border-box;width:100%;height:100%;height:100dvh;max-width:100%;max-height:100%;background:#f4f7f8;color:#173445;border:0;overflow:hidden';
+  dialog.innerHTML='<div style="display:flex;align-items:center;justify-content:space-between;padding:5px 12px;padding-top:max(5px,env(safe-area-inset-top));font:14px/1.5 sans-serif"><b>執行長專用 · 請離開前存檔</b><button type="button" style="background:white;color:#125b53;border:1px solid #aac5c6;border-radius:8px;padding:9px 15px">回 ERP</button></div><p style="padding:20px" role="status">正在核對登入與文件版本…</p>';
+  const a=live={uid:auth.currentUser.uid,session:currentSession,dialog,anchor:document.activeElement,clean:[],scroll:document.documentElement.style.overflow};
+  const status=dialog.querySelector('p'),close=()=>{if(!a.frame||confirm('返回會清除畫面，請先確認已加密存檔。要離開嗎？'))end()};
+  dialog.querySelector('button').onclick=close;dialog.oncancel=e=>{e.preventDefault();close()};
+  document.body.append(dialog);dialog.showModal();dialog.style.display='flex';dialog.style.flexDirection='column';document.documentElement.style.overflow='hidden';
+  const fail=()=>{if(live!==a||a.failed)return;a.failed=true;a.frame?.remove();a.frame=null;status.hidden=false;status.textContent='目前無法驗證委託銷售工具。請確認執行長登入及網路，回 ERP 後重開。原案件未變動。'};
+  const listen=(obj,name,fn)=>{obj.addEventListener(name,fn);a.clean.push(()=>obj.removeEventListener(name,fn))};
+  const timer=setTimeout(fail,20000);a.clean.push(()=>clearTimeout(timer));
+  listen(window,'pagehide',end);
+  let away=0;listen(document,'visibilitychange',()=>{
+   if(document.hidden)away=Date.now();else if(!now(a)||(away&&Date.now()-away>600000))end()
+  });
+  let up=false,start=false;
+  const load=async()=>{
+   if(start||!now(a)||a.failed||!up||!a.ready)return;start=true;
+   try{
+    const body=(await get(ref(db,dir+'/app'))).val();
+    if(typeof body!=='string'||body.length>800000||body.length<10000)throw Error();
+    const sum=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(body));
+    if([...new Uint8Array(sum)].map(x=>x.toString(16).padStart(2,'0')).join('')!==digest)throw Error();
+    if(!now(a)||a.failed||!up)return fail();
+    const frame=a.frame=document.createElement('iframe');frame.title='委託銷售與開票交辦';
+    frame.style.cssText='border:0;width:100%;flex:1;min-height:0;display:block;visibility:hidden';
+    frame.referrerPolicy='no-referrer';
+    frame.setAttribute('sandbox','allow-scripts allow-downloads allow-modals allow-popups allow-popups-to-escape-sandbox');
+    listen(window,'message',e=>{
+      if(e.source!==frame.contentWindow||e.origin!=='null'||e.data?.kind!=='HGB_READY_1'||!now(a)||a.failed)return;
+      clearTimeout(timer);status.hidden=true;frame.style.visibility='visible'
+    });
+    frame.srcdoc=body;dialog.append(frame);
+   }catch{fail()}
+  };
+  try{
+   function watch(key,fn){const off=onValue(ref(db,key),s=>{if(!now(a))return end();fn(s.val())},()=>{if(live===a){if(a.frame)end();else fail()}});if(live===a)a.clean.push(off);else off()}
+   watch('.info/connected',v=>{up=v===true;if(up){clearTimeout(a.offline);if(a.frame?.style.visibility==='visible')status.hidden=true;load()}else if(start){clearTimeout(a.offline);a.offline=setTimeout(()=>{if(live===a&&!up)end()},120000);status.hidden=false;status.textContent='連線中斷，請立即加密存檔，兩分鐘後將鎖定。'}});
+   a.clean.push(()=>clearTimeout(a.offline));
+   watch(dir+'/release',r=>{if(r?.enabled!==true||r?.sha256!==digest)return a.frame?end():fail();a.ready=true;load()});
+  }catch{fail()}
+ }
+ const onUnbind=()=>{try{revoke()}catch{}};
+ function mount(){
+  if(!allowed())return revoke();
+  if(!studioBinding.stop.includes(onUnbind))studioBinding.stop.push(onUnbind);
+  let n=$('sidebar-nav-links'),g=$('grid-cards-container');if(!n||!g||g.querySelector('[data-broker-desk]'))return;
+  const icon='<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V3h11l4 4v4 M14 3v5h5 M8 9h3 M8 13h5 M4 21h6 M13 21l1-4 6-6 3 3-6 6z"/></svg>';
+  let li=document.createElement('li'),a=document.createElement('a'),b=document.createElement('button');
+  li.dataset.brokerDesk='1';a.href='#broker';a.innerHTML=icon+' 委託銷售';a.onclick=e=>{e.preventDefault();open()};li.append(a);
+  b.dataset.brokerDesk='1';b.type='button';b.className='dashboard-card';b.innerHTML='<span class="entry-symbol">'+icon+'</span><span class="entry-arrow" aria-hidden="true">›</span><span class="entry-name">委託銷售</span><span class="entry-desc">一般、專任、現況、出價及開票交辦</span>';b.onclick=open;
+  const after=n.querySelector('a[data-idx="1"]')?.parentElement;if(after)after.after(li);else n.append(li);
+  const c=g.querySelector('[data-app="case"]');if(c)c.after(b);else g.append(b);
+  if(location.hash==='#broker'&&!routed){routed=true;history.replaceState(history.state,'',location.pathname+location.search);queueMicrotask(open)}
+ }
+ window.addEventListener('hashchange',()=>{if(location.hash==='#broker'&&allowed())open()});
+ return Object.freeze({mount,revoke});
+})();
+// broker desk end 116.01
 window.hgTeachAllowed26=title=>{
  if(!currentSession||!auth.currentUser||currentAccess?.active!==true)return false;
  if(title==='裝修工作室')return !!document.querySelector('[data-office-field]')&&(studioEligible(currentSession)||guestOK27(guest27));
