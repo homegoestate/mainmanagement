@@ -5198,7 +5198,7 @@ function bindDevice(a,frame,listen,now){
  })
 }
 
- const digest='0f59e047e6155f2c83ccd31e6e1d2d1390d83b75be94ae9dcddbe1ffe00e3cc2',dir='landMobileERP/v26/brokerDesk1/'+digest.slice(0,20);
+ const digest='b8b7c06445cbb4afd90193ff8f95edc4864f71fd5966c2332924879667b07250',dir='landMobileERP/v26/brokerDesk1/'+digest.slice(0,20);
  let live=null, routed=false;
  const allowed=()=>!!currentSession&&!!auth.currentUser?.uid&&currentAccess?.mock!==true&&studioEligible(currentSession)&&studioBinding?.session===currentSession&&studioBinding.uid===auth.currentUser.uid&&studioBinding.account===currentAccess.account;
  const now=a=>live===a&&allowed()&&auth.currentUser.uid===a.uid&&currentSession===a.session;
@@ -5230,7 +5230,10 @@ function bindDevice(a,frame,listen,now){
   const load=async()=>{
    if(start||!now(a)||a.failed||!up||!a.ready)return;start=true;
    try{
-    const body=(await get(ref(db,dir+'/app'))).val();
+    const [body,ext]=await Promise.all(['/app','/module'].map(async p=>(await get(ref(db,dir+p))).val()));
+    if(!now(a)||a.failed||!up||typeof ext!=='string'||!ext||ext.length>32768)throw Error();
+    const check=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(ext));
+    if([...new Uint8Array(check)].map(x=>x.toString(16).padStart(2,'0')).join('')!=='899f6d5ac761dcb98e0cb55ffbe37e1894aa0dc1649ae0f00fca7778bf919bed')throw Error();
     if(typeof body!=='string'||body.length>800000||body.length<10000)throw Error();
     const sum=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(body));
     if([...new Uint8Array(sum)].map(x=>x.toString(16).padStart(2,'0')).join('')!==digest)throw Error();
@@ -5243,6 +5246,11 @@ function bindDevice(a,frame,listen,now){
       if(e.source!==frame.contentWindow||e.origin!=='null'||e.data?.kind!=='HGB_READY_1'||!now(a)||a.failed)return;
       clearTimeout(timer);status.hidden=true;frame.style.visibility='visible'
     });
+    const url=URL.createObjectURL(new Blob([ext],{type:'text/javascript'}));
+    let initialize;
+    try{({default:initialize}=await import(url))}finally{URL.revokeObjectURL(url)}
+    if(!now(a)||a.failed||!up||typeof initialize!=='function')return fail();
+    initialize({a,frame,listen,now,online:()=>up,ref,db,get,onValue,runTransaction,end});
     bindDevice(a,frame,listen,now);
     const engineCache=new Map();
     listen(window,'message',async e=>{
