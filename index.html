@@ -5106,9 +5106,9 @@ window.landMobile26=(()=>{
  }
  return Object.freeze({open,close});
 })();
-// broker desk begin 116.01
+// broker desk begin 116.01B
 window.hgBrokerDesk1=(()=>{
- const digest='db143e39fc9369b7f935f3e3e4c6f28fb8c663bb5da033c9d34c1d1b7772b8b1',dir='landMobileERP/v26/brokerDesk1/'+digest.slice(0,20);
+ const digest='435c17d1069f655d39291138fdfb59f5de0c2f7de4417ac1bc5c2f80bbc18d26',dir='landMobileERP/v26/brokerDesk1/'+digest.slice(0,20);
  let live=null, routed=false;
  const allowed=()=>!!currentSession&&!!auth.currentUser?.uid&&currentAccess?.mock!==true&&studioEligible(currentSession)&&studioBinding?.session===currentSession&&studioBinding.uid===auth.currentUser.uid&&studioBinding.account===currentAccess.account;
  const now=a=>live===a&&allowed()&&auth.currentUser.uid===a.uid&&currentSession===a.session;
@@ -5171,7 +5171,7 @@ window.hgBrokerDesk1=(()=>{
   const icon='<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V3h11l4 4v4 M14 3v5h5 M8 9h3 M8 13h5 M4 21h6 M13 21l1-4 6-6 3 3-6 6z"/></svg>';
   let li=document.createElement('li'),a=document.createElement('a'),b=document.createElement('button');
   li.dataset.brokerDesk='1';a.href='#broker';a.innerHTML=icon+' 委託銷售';a.onclick=e=>{e.preventDefault();open()};li.append(a);
-  b.dataset.brokerDesk='1';b.type='button';b.className='dashboard-card';b.innerHTML='<span class="entry-symbol">'+icon+'</span><span class="entry-arrow" aria-hidden="true">›</span><span class="entry-name">委託銷售</span><span class="entry-desc">一般、專任、現況、出價及開票交辦</span>';b.onclick=open;
+  b.dataset.brokerDesk='1';b.type='button';b.className='dashboard-card';b.innerHTML='<span class="entry-symbol">'+icon+'</span><span class="entry-arrow" aria-hidden="true">›</span><span class="entry-name">委託銷售</span><span class="entry-desc">一般、專任、現況、出價、改約與開票</span>';b.onclick=open;
   const after=n.querySelector('a[data-idx="1"]')?.parentElement;if(after)after.after(li);else n.append(li);
   const c=g.querySelector('[data-app="case"]');if(c)c.after(b);else g.append(b);
   if(location.hash==='#broker'&&!routed){routed=true;history.replaceState(history.state,'',location.pathname+location.search);queueMicrotask(open)}
@@ -5179,7 +5179,7 @@ window.hgBrokerDesk1=(()=>{
  window.addEventListener('hashchange',()=>{if(location.hash==='#broker'&&allowed())open()});
  return Object.freeze({mount,revoke});
 })();
-// broker desk end 116.01
+// broker desk end 116.01B
 window.hgTeachAllowed26=title=>{
  if(!currentSession||!auth.currentUser||currentAccess?.active!==true)return false;
  if(title==='裝修工作室')return !!document.querySelector('[data-office-field]')&&(studioEligible(currentSession)||guestOK27(guest27));
