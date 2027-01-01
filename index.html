@@ -5198,7 +5198,7 @@ function bindDevice(a,frame,listen,now){
  })
 }
 
- const digest='0e0f0ea1ee9ab7b2ec6bd081ed5ff8cf30e8cdf76513adcb49b89cac27c63593',dir='landMobileERP/v26/brokerDesk1/'+digest.slice(0,20);
+ const digest='062309491cf676446ee568acf0a316aa6bdedd0eb8f04b4c16c11159f54dfc81',dir='landMobileERP/v26/brokerDesk1/'+digest.slice(0,20);
  let live=null, routed=false;
  const allowed=()=>!!currentSession&&!!auth.currentUser?.uid&&currentAccess?.mock!==true&&studioEligible(currentSession)&&studioBinding?.session===currentSession&&studioBinding.uid===auth.currentUser.uid&&studioBinding.account===currentAccess.account;
  const now=a=>live===a&&allowed()&&auth.currentUser.uid===a.uid&&currentSession===a.session;
