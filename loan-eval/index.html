@@ -45,6 +45,20 @@ tr.off td{color:#526273}label,select,input{min-width:0;max-width:100%}td{min-wid
 .scroll{overflow-x:auto}
 .copy{white-space:pre-wrap;background:#f7f9fb;border:1px dashed #c9d3de;border-radius:9px;padding:12px;font-size:14px;margin:10px 0 0}
 .foot{margin-top:18px;font-size:13px;color:#6a7988}
+/* E03 worksheet */
+@media print{#e03{display:none!important}}
+#e03 fieldset{min-width:0;margin:12px 0 0;padding:10px;border:1px solid #dfe5ec;border-radius:8px;align-items:end;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr))}
+#e03 legend{font-size:14px;font-weight:700;color:#334657}
+#e03 input,#e03 select{width:100%;font-size:16px}
+#e03-status,#e03-report{margin-top:12px}
+#e03 .e03-short{color:#8a2b2b;font-weight:700}
+#e03 caption{text-align:left;font-weight:700;padding:4px 0}
+#e03 summary{color:#0f2942}
+#e03 .kpi b{font-size:20px}
+#e03 .scroll:focus-visible,#e03 summary:focus-visible{outline:2px solid #a87925}
+@media(max-width:450px){#e03 .grid,#e03 .kpis{grid-template-columns:minmax(0,1fr)}#e03{padding:12px}}
+/* E03 end */
+
 </style>
 </head>
 <body>
@@ -134,6 +148,144 @@ tr.off td{color:#526273}label,select,input{min-width:0;max-width:100%}td{min-wid
   root.hgP0decide=decide;
 })(typeof window!=='undefined'?window:globalThis);
 </script>
+  <!-- E03: independent manual worksheet, outside the valuation form -->
+  <details class="card" id="e03">
+    <summary>自備款時序核對　哪一天要先準備多少錢？</summary>
+    <p class="muted">獨立手填，不讀取上方案件、不帶進轉傳摘要。僅輸入金額與日期，換案請清空。收款已包含在起始資金時，請勿再列一次。</p>
+    <div class="grid">
+      <label>起始已確認資金（萬元）<input id="e03-base" type="text" inputmode="decimal" maxlength="16" autocomplete="off"></label>
+      <label>銀行鑑價（萬元，選填，僅供核對）<input id="e03-value" type="text" inputmode="decimal" maxlength="16" autocomplete="off"></label>
+    </div>
+    <p class="muted">銀行鑑價不計入現金。試算金額和預計撥款都不代表已核貸或可立即動用。各筆填正數，最多 8 位整數、4 位小數，起始資金可以填 0。</p>
+    <div class="actions">
+      <button type="button" id="e03-add">＋ 新增收付節點</button>
+      <button type="button" id="e03-demo">看晚兩天撥款示例</button>
+      <button type="button" id="e03-clear">清空核對表</button>
+      <span id="e03-mode" class="tag"></span>
+    </div>
+    <div id="e03-list"></div>
+    <p class="muted">按日期重排，同日先付後收。每列餘額依序累計，不預設已補足缺口。三種情境共用起始資金、確定入帳及應付款。</p>
+    <div id="e03-status" role="status" aria-live="polite"></div>
+    <div id="e03-report"></div>
+    <p class="muted">若要靠預計撥款才夠付，先向承貸行確認金額、可動用時間及前置條件，再與交易雙方核對付款安排。若已確定入帳，將原列改為「確定入帳」，避免重複。</p>
+    <template id="e03-template">
+      <fieldset class="grid">
+        <legend></legend>
+        <label>款項<select autocomplete="off"><option value="pay">應付款</option><option value="in">確定入帳</option><option value="plan">預計撥款</option><option value="test">試算假設撥款</option></select></label>
+        <label>日期<input type="date" min="1900-01-01" max="2200-12-31" autocomplete="off"></label>
+        <label>金額（萬元）<input type="text" inputmode="decimal" maxlength="16" autocomplete="off"></label>
+        <button type="button">移除</button>
+      </fieldset>
+    </template>
+  </details>
+  <script id="e03-script">
+  (function(){
+    'use strict';
+    const root=document.getElementById('e03');
+    const get=k=>root.querySelector('#e03-'+k);
+    const list=get('list'), report=get('report'), note=get('status');
+    const fmt=n=>(n/10000).toLocaleString('zh-TW',{maximumFractionDigits:4})+' 萬';
+    const labels={pay:'應付款',in:'確定入帳',plan:'預計撥款',test:'試算假設撥款'};
+    let mode='自行填寫';
+    function readMoney(input,zero=false){
+      const text=input.value.trim(),m=/^(\d{1,8})(?:\.(\d{1,4}))?$/.exec(text);
+      const result=m?Number(m[1])*10000+Number((m[2]||'').padEnd(4,'0')):null;
+      return result===0&&!zero?null:result;
+    }
+    function add(kind='pay',date='',amount=''){
+      const row=get('template').content.firstElementChild.cloneNode(true);
+      row.querySelector('select').value=kind;
+      row.querySelector('[type=date]').value=date;
+      row.querySelector('[type=text]').value=amount;
+      row.querySelector('button').onclick=()=>{row.remove();edit();get('add').focus()};
+      list.append(row);
+      return row;
+    }
+    function element(parent,name,text,cls){
+      const node=document.createElement(name);
+      if(text!==undefined)node.textContent=text;
+      if(cls)node.className=cls;
+      parent.append(node);return node;
+    }
+    function update(){
+      report.replaceChildren();note.className='muted';
+      get('mode').textContent=mode;
+      const base=readMoney(get('base'),true),value=readMoney(get('value'));
+      const entries=[],missing=[];
+      get('add').disabled=list.children.length>=50;
+      if(base===null)missing.push('起始資金');
+      Array.from(list.children).forEach((row,i)=>{
+        const kind=row.querySelector('select').value,day=row.querySelector('[type=date]');
+        const amount=readMoney(row.querySelector('[type=text]'));
+        row.querySelector('legend').textContent='節點 '+(i+1);
+        row.querySelector('button').setAttribute('aria-label','移除節點 '+(i+1));
+        if(!Object.hasOwn(labels,kind)||!day.value||!day.validity.valid||!/^\d{4}-\d{2}-\d{2}$/.test(day.value)||amount===null)missing.push('節點 '+(i+1));
+        else entries.push({kind,date:day.value,amount,i:i+1});
+      });
+      if(missing.length){note.textContent='請補齊或修正'+missing.join('、')+'的金額或日期，暫不計算。';return}
+      if(!entries.some(x=>x.kind==='pay')){note.textContent='請至少列一筆應付款。';return}
+      entries.sort((a,b)=>a.date.localeCompare(b.date)||Number(b.kind==='pay')-Number(a.kind==='pay')||a.i-b.i);
+      const columns=[['cash','只計確定款'],['plan','加預計撥款'],['test','改用試算假設']].map(([key,label])=>({
+        key,label,enabled:key==='cash'||entries.some(x=>x.kind===key),balance:base,low:base,date:''
+      }));
+      const balances=entries.map(e=>columns.map(c=>{
+        if(!c.enabled)return null;
+        if(e.kind==='pay')c.balance-=e.amount;
+        else if(e.kind==='in'||e.kind===c.key)c.balance+=e.amount;
+        if(c.balance<c.low){c.low=c.balance;c.date=e.date}
+        return c.balance;
+      }));
+      const main=columns[0];
+      note.className=main.low<0?'warn':'muted';
+      note.textContent=main.low<0?'只計確定款，最大缺口在 '+main.date+'，差 '+fmt(-main.low)+'元。':'已列應付款按確定款計算均足夠。';
+      const grid=element(report,'div',undefined,'kpis');
+      columns.forEach(c=>{
+        const box=element(grid,'div',undefined,c.enabled&&c.low<0?'kpi gold':'kpi');
+        element(box,'span',c.label);
+        element(box,'b',!c.enabled?'未設定':c.low<0?'差 '+fmt(-c.low):'無缺口');
+        element(box,'small',!c.enabled?'新增對應節點即可比較':c.low<0?c.date+' 最大缺口':'最低餘額 '+fmt(c.low));
+      });
+      element(report,'p','銀行鑑價 '+(value===null?(get('value').value?'格式待核':'未填'):fmt(value))+'，不列入餘額。後兩欄是替代情境，預計撥款與試算假設不相加。未列該情境時顯示「未設定」。','muted');
+      const scroll=element(report,'div',undefined,'scroll');
+      scroll.tabIndex=0;
+      const table=element(scroll,'table'),head=element(element(table,'thead'),'tr'),body=element(table,'tbody');
+      element(table,'caption','節點收付後的餘額（新台幣萬元）');
+      for(const title of ['日期與節點','收付',...columns.map(c=>c.label)])element(head,'th',title).scope='col';
+      entries.forEach((e,index)=>{
+        const row=element(body,'tr');
+        element(row,'td',e.date+' · '+e.i+' '+labels[e.kind]);
+        element(row,'td',(e.kind==='pay'?'−':'+')+fmt(e.amount),'n');
+        balances[index].forEach(n=>{
+          const cell=element(row,'td',n===null?'未設定':n<0?'差 '+fmt(-n):fmt(n),'n');
+          if(n<0)cell.classList.add('e03-short');
+        });
+      });
+    }
+    function edit(){if(mode==='示例')mode='由示例修改，逐欄確認';update()}
+    function reset(demo){
+      if((get('base').value||get('value').value||Array.from(list.querySelectorAll('input')).some(el=>el.value))&&!window.confirm('要取代目前手填的時序核對表嗎？上方評估不會變動。'))return;
+      list.replaceChildren();get('base').value=demo?'150':'';get('value').value='';
+      mode=demo?'示例':'自行填寫';
+      if(demo){
+        add('pay','2027-01-10','200');add('plan','2027-01-12','80');add('test','2027-01-09','80');
+      }else add();
+      update();
+    }
+    get('add').onclick=()=>{if(list.children.length<50){const row=add();edit();row.querySelector('select').focus()}};
+    get('clear').onclick=()=>reset(false);
+    get('demo').onclick=()=>reset(true);
+    root.addEventListener('input',edit);root.addEventListener('change',edit);
+    function clearWorksheet(){
+      root.open=false;list.replaceChildren();get('base').value='';get('value').value='';
+      mode='自行填寫';add();update();
+    }
+    window.addEventListener('pagehide',clearWorksheet);
+    const gate=document.documentElement;
+    new MutationObserver(()=>{ if(gate.matches('.hg-locked,.hg-gate-error'))clearWorksheet() })
+      .observe(gate,{attributes:true,attributeFilter:['class']});
+    add();update();
+  })();
+  </script>
   <section id="out" aria-live="polite"></section>
   <p class="foot">行情資料：台南房產地圖 V5 實價登錄（只採地圖列為可比較的交易）。銀行條件：ERP「銀行條件」的窗口回覆及更正。本頁結果為初估，實際以銀行鑑價、徵審與核貸為準，不可當作承諾對客戶報價。</p>
 </main>

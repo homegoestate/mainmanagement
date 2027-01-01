@@ -3,7 +3,29 @@
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; frame-src 'self'; font-src data:; base-uri 'none'; form-action 'none'">
 <title>銀行條件｜宏國地政 · 易丞地政</title>
-<style>html,body{margin:0;height:100%;font:16px system-ui,sans-serif;color:#193748;background:#f3f6f6}main{margin:0 auto;max-width:42rem;padding:3rem 1.25rem}body{display:flex;flex-direction:column}aside{font-size:.9rem;padding:.45rem .9rem;background:#fff6e6;color:#684514}iframe{flex:1;min-height:0;width:100%;height:100%;border:0;background:white}a,button{color:#12534f;font:inherit}button{margin-right:1rem;padding:.4rem .75rem}[hidden]{display:none!important}</style>
+<style>html,body{margin:0;height:100%;font:16px system-ui,sans-serif;color:#193748;background:#f3f6f6}main{margin:0 auto;max-width:42rem;padding:3rem 1.25rem}body{display:flex;flex-direction:column}aside{font-size:.9rem;padding:.45rem .9rem;background:#fff6e6;color:#684514}iframe{flex:1;min-height:0;width:100%;height:100%;border:0;background:white}a,button{color:#12534f;font:inherit}button{margin-right:1rem;padding:.4rem .75rem}[hidden]{display:none!important}
+/* E04 CSS */
+#reviewDelta{background:#fff;color:#1f4646;border-bottom:1px solid #b4cdc5;flex:none;max-height:52vh;overflow:auto;overscroll-behavior:contain;font:15px/1.6 system-ui,sans-serif}
+#reviewDelta *{box-sizing:border-box}
+#reviewDelta summary{position:sticky;top:0;z-index:1;background:#e3f1ed;color:#185550;cursor:pointer;font-weight:bold;padding:.54rem .9rem}
+#reviewDelta section{padding:.7rem .9rem;max-width:78rem;margin:auto}
+#reviewDelta p{margin:.3rem 0 .55rem}
+#reviewDelta .deltaGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#reviewDelta article{border:1px solid #c8dcd5;padding:12px;border-radius:10px;min-width:0}
+#reviewDelta .deltaRow{display:grid;grid-template-columns:minmax(4.2em,.75fr) 1fr 1fr;align-items:center;gap:6px;margin:7px 0}
+#reviewDelta .deltaRow>*{min-width:0}
+#reviewDelta select{font:inherit;width:100%;background:white;color:#173b41;border:1px solid #aac1bd;padding:6px 0;border-radius:6px;min-height:40px}
+#reviewDelta input{width:18px;height:18px;flex:none;margin:.1em .45em 0 0}
+#reviewDelta label{display:flex;align-items:flex-start;margin:.65em 0}
+#reviewDelta .deltaAsk{border-left:3px solid #218678;background:#eaf6ef;padding:.55em .7em;white-space:pre-line}
+#reviewDelta button{font:inherit;border-radius:7px;background:#fff;border:1px solid #adc6bd;cursor:pointer;padding:6px 12px;margin:0}
+#reviewDelta .deltaInfo{font-size:.9rem;color:#5b5340}
+#reviewDelta :focus-visible{outline:3px solid #b96d1c;outline-offset:1px}
+@media(max-width:930px){#reviewDelta .deltaGrid{grid-template-columns:1fr}}
+@media(max-width:420px){#reviewDelta section{padding:8px}#reviewDelta article{padding:8px}#reviewDelta .deltaRow{gap:4px;font-size:14px}}
+@media print{#reviewDelta{display:none!important}}
+
+/* E04 end */</style>
 </head><body><main><small>宏國地政｜易丞地政 · 同仁專用</small><h1>銀行條件</h1><p role="status" id="status">正在向總控制管理確認權限…</p><button id="retry" type="button">重新確認</button><a href="../index.html" target="_top">回總控制管理</a></main><aside id="bankCaption" hidden>請核對回覆日、效期、適用身分與收件限制。未答成數不可用自設值補入銀行報價。歷史資料或效期待查，請先向窗口確認。</aside>
 <script>
 'use strict';
@@ -58,4 +80,87 @@ window.addEventListener('offline',()=>lock('目前離線，銀行條件已關閉
 window.addEventListener('online',check);window.addEventListener('pagehide',()=>lock());
 window.addEventListener('pageshow',check);document.addEventListener('visibilitychange',()=>{lock('切回畫面後會重新確認。');if(!document.hidden)check();});
 check();setInterval(check,15000);
-</script></body></html>
+
+/* E04 JS */
+;
+(()=>{
+'use strict';
+// The book remains opaque. Follow only the existing access indicator and iframe lifecycle.
+const caption=document.getElementById('bankCaption');
+let panel=null,previousFrame=null;
+const fields=[
+ ['適用對象',['適用','不適用','附條件'],'本類案件的適用對象與排除條件'],
+ ['收件',['受理','暫停','附條件'],'本類案件是否受理與收件限制'],
+ ['貸款成數',['有上限','個案核定','不提供'],'本類案件的成數上限與認定基準'],
+ ['利率',['固定','機動','分段','個案核定'],'本類案件的計息條件與適用期間'],
+ ['貸款年限',['有上限','個案核定','不提供'],'本類案件的期數上限及適用條件'],
+ ['寬限期',['提供','不提供','個案核定'],'本類案件的寬限期條件與期限'],
+ ['文件',['一般','需加附','個案核定'],'本類案件需要加附的文件與適用條件']
+];
+function node(tag,text,cls){
+ const n=document.createElement(tag);
+ if(text)n.textContent=text;if(cls)n.className=cls;return n
+}
+function branch(key){
+ const card=node('article'),title=node('strong',key+'分行'),rows=[];
+ const note=node('p',null,'deltaInfo'),draft=node('div',null,'deltaAsk');
+ draft.setAttribute('role','status');draft.hidden=true;
+ const reset=node('button','清除'+key+'欄');reset.type='button';
+ const label=node('label'),verify=node('input');
+ verify.type='checkbox';verify.autocomplete='off';label.append(verify,'已在手冊核對同一分行、同類案件、前後回覆日期、原答與效期，並確認勾選的差異確實影響本案。');
+ const head=node('div',null,'deltaRow');
+ for(const v of ['項目','前次回覆','本次回覆'])head.append(node('strong',v));
+ card.append(title,head);
+ function update(){
+  const todo=[],changes=[],evidence=[];
+  rows.forEach(({name,a,b,q})=>{
+   const x=a.value,y=b.value;
+   if(!x||!y){todo.push(name);return}
+   if(x==='未答'||y==='未答'){evidence.push(name);return}
+   if(y==='同前')return;
+   if(y==='細節變更'||x!==y)changes.push(q)
+  });
+  const info=[];
+  if(todo.length)info.push('待比對　'+todo.join('、'));
+  if(evidence.length)info.push('缺原答，無法認定變更　'+evidence.join('、'));
+  info.push(changes.length?'實質差異候選 '+changes.length+' 項'+(verify.checked?'，請再核稿。':'，核對後才顯示草稿。'):(todo.length||evidence.length?'目前無可確認差異。':'前後一致，無需補問。'));
+  note.textContent=info.join('。 ');
+  draft.hidden=!(changes.length&&verify.checked);
+  draft.textContent=draft.hidden?'':'補問草稿（未傳送）\n'+changes.map(q=>'請問'+q+'目前如何規定，何時生效？').join('\n')
+ }
+ for(const [name,options,q] of fields){
+  const row=node('div',null,'deltaRow'),[a,b]=['前次','本次'].map((version,i)=>{
+   const select=node('select');select.autocomplete='off';
+   select.setAttribute('aria-label',key+'分行'+name+version);
+   select.append(new Option('待比對',''));
+   for(const v of [...(i?['同前','細節變更']:[]),...options,'未答'])select.append(new Option(v,v));
+   select.onchange=()=>{verify.checked=false;if(!i)b.value='';update()};
+   return select
+  });
+  rows.push({name,a,b,q});row.append(node('span',name),a,b);card.append(row)
+ }
+ verify.onchange=update;
+ reset.onclick=()=>{for(const {a,b} of rows){a.value='';b.value=''}verify.checked=false;update()};
+ card.append(note,label,draft,reset);update();return card
+}
+function syncPanel(){
+ const frame=document.querySelector('body > iframe');
+ if(previousFrame!==frame||!frame||caption.hidden){
+  panel?.remove();panel=null;previousFrame=frame
+ }
+ if(!frame||caption.hidden||panel)return;
+ const box=node('details'),section=node('section'),grid=node('div',null,'deltaGrid');
+ box.id='reviewDelta';
+ box.append(node('summary','前後回覆比對　｜　兩家分行分開核對、只問異動'));
+ section.append(node('p','在下方手冊查原答，分別選甲、乙兩家，僅比同一家前後版本。此處手動勾選，不讀取手冊，不寫回或傳送。請在原紀錄保留版本與日期。'),
+ node('p','分類相同但成數、利率、期限或限制實際有改，請選「細節變更」。僅文字改寫請選「同前」。未答或缺原答的項目另查，不視為條件變更。','deltaInfo'));
+ grid.append(branch('甲'),branch('乙'));section.append(grid,node('p','草稿僅供核對，未列入的項目仍須按原流程確認。切離此頁、重新載入手冊或權限中斷時清空。','deltaInfo'));
+ box.append(section);caption.after(box);panel=box
+}
+const observer=new MutationObserver(syncPanel);
+observer.observe(document.body,{childList:true});
+observer.observe(caption,{attributes:true,attributeFilter:['hidden']});
+syncPanel()
+})();
+
+/* E04 end */</script></body></html>
