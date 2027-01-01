@@ -5106,9 +5106,99 @@ window.landMobile26=(()=>{
  }
  return Object.freeze({open,close});
 })();
-// broker desk begin 116.01B
+// broker desk begin 116.01C
 window.hgBrokerDesk1=(()=>{
- const digest='435c17d1069f655d39291138fdfb59f5de0c2f7de4417ac1bc5c2f80bbc18d26',dir='landMobileERP/v26/brokerDesk1/'+digest.slice(0,20);
+function bindDevice(a,frame,listen,now){
+ const alphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789', pending=new Set();
+ const code=()=>Array.from(crypto.getRandomValues(new Uint8Array(10)),n=>alphabet[n&31]).join('');
+ let stopped=false,loaded=false,dbName;
+ const active=()=>!stopped&&!a.failed&&a.frame===frame&&frame.isConnected&&now(a);
+ function stop(){stopped=true;for(const cancel of pending)cancel()}
+ a.clean.push(stop);
+ listen(frame,'load',()=>{if(loaded)stop();loaded=true});
+ listen(window,'message',e=>{
+  if(!e.isTrusted||e.origin!=='null'||e.source!==frame.contentWindow||e.data?.kind!=='HGB_DEVICE_1'||e.ports.length!==1||!active())return;
+  const port=e.ports[0],{action,id,rev,previous,blob,until}=e.data;
+  const fresh=action==='write'&&id===''&&rev===0, change=action==='write'||action==='remove';
+  let done=false,db,tx,timer,value,bytes;
+  const valid=()=>!done&&active()&&Date.now()<until;
+  function finish(error){
+   if(done)return;done=true;
+   clearTimeout(timer);pending.delete(cancel);
+   if(error)try{tx?.abort()}catch{}
+   db?.close();
+   try{if(active())port.postMessage(error?{ok:false,error}:{ok:true,value})}finally{port.close()}
+  }
+  const cancel=()=>finish('unavailable');
+  function guarded(fn){return ()=>{try{if(valid())fn();else cancel()}catch{cancel()}}}
+  if(!Number.isSafeInteger(until)||until<=Date.now()||until>Date.now()+10000||!['list','read','write','remove'].includes(action))return cancel();
+  if(action!=='list'&&!fresh&&(typeof id!=='string'||!(/^[A-HJ-NP-Z2-9]{10}$/).test(id)||!Number.isSafeInteger(rev)||rev<1||rev>=Number.MAX_SAFE_INTEGER))return cancel();
+  timer=setTimeout(cancel,until-Date.now());pending.add(cancel);
+  async function start(){
+   if(action==='write'){
+    if(!(blob instanceof Blob)||blob.size<50||blob.size>2048000)return cancel();
+    // Store bytes only. A File name, MIME parameters or other metadata never enter the DB.
+    bytes=await blob.arrayBuffer();
+    if(new DataView(bytes).getUint32(0)!==0x48474231)return cancel()
+   }
+   if(!dbName){
+    const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(a.uid));
+    dbName='hgb-device-v1-'+Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,'0')).join('')
+   }
+   if(!valid())return cancel();
+   const open=indexedDB.open(dbName,1);
+   open.onerror=open.onblocked=cancel;
+   open.onupgradeneeded=()=>{
+    if(!valid()){open.transaction.abort();return}
+    open.result.createObjectStore('copies',{keyPath:'id'});
+    open.result.createObjectStore('sealed')
+   };
+   open.onsuccess=()=>{
+    db=open.result;
+    if(!valid()){db.close();cancel();return}
+    guarded(begin)()
+   }
+  }
+  function begin(){
+   tx=db.transaction(action==='list'?['copies']:['copies','sealed'],change?'readwrite':'readonly');
+   tx.onabort=tx.onerror=cancel;
+   tx.oncomplete=()=>finish(valid()?null:'unavailable');
+   const copies=tx.objectStore('copies');
+   if(action==='list'){
+    const all=copies.getAll();
+    all.onsuccess=guarded(()=>{value=all.result.map(({id,rev,time,hasPrevious})=>({id,rev,time,hasPrevious})).sort((x,y)=>y.time-x.time)});
+    return
+   }
+   const sealed=tx.objectStore('sealed'),key=fresh?code():id;
+   // Revision check and mutation share the same readwrite transaction, including across tabs.
+   const get=copies.get(key);
+   get.onsuccess=guarded(()=>{
+    if(fresh){
+     if(get.result)return finish('conflict');
+     value={id:key,rev:1,time:Date.now(),hasPrevious:false};
+     copies.add(value);sealed.add([bytes],key);return
+    }
+    if(get.result?.rev!==rev)return finish('conflict');
+    if(action==='remove'){copies.delete(key);sealed.delete(key);value=true;return}
+    const read=sealed.get(key);
+    read.onsuccess=guarded(()=>{
+     const pair=read.result;
+     if(!(pair?.[0] instanceof ArrayBuffer))return cancel();
+     if(action==='read'){
+      const selected=pair[previous===true?1:0];
+      if(!selected)return finish('conflict');
+      value=new Blob([selected],{type:'application/octet-stream'});return
+     }
+     value={id:key,rev:rev+1,time:Date.now(),hasPrevious:true};
+     copies.put(value);sealed.put([bytes,pair[0]],key)
+    })
+   })
+  }
+  start().catch(cancel)
+ })
+}
+
+ const digest='6ab561709170d36f764b92e9938ed0cc411ef5e91da7c3cb210ca33b55b0e6cb',dir='landMobileERP/v26/brokerDesk1/'+digest.slice(0,20);
  let live=null, routed=false;
  const allowed=()=>!!currentSession&&!!auth.currentUser?.uid&&currentAccess?.mock!==true&&studioEligible(currentSession)&&studioBinding?.session===currentSession&&studioBinding.uid===auth.currentUser.uid&&studioBinding.account===currentAccess.account;
  const now=a=>live===a&&allowed()&&auth.currentUser.uid===a.uid&&currentSession===a.session;
@@ -5153,6 +5243,19 @@ window.hgBrokerDesk1=(()=>{
       if(e.source!==frame.contentWindow||e.origin!=='null'||e.data?.kind!=='HGB_READY_1'||!now(a)||a.failed)return;
       clearTimeout(timer);status.hidden=true;frame.style.visibility='visible'
     });
+    bindDevice(a,frame,listen,now);
+    const engineCache=new Map();
+    listen(window,'message',async e=>{
+      if(!e.isTrusted||e.source!==frame.contentWindow||e.origin!=='null'||!now(a)||a.failed||e.data?.kind!=='HGB_KIT_1'||!['pdf','ocr'].includes(e.data.name)||e.ports.length!==1)return;
+      const name=e.data.name,port=e.ports[0];
+      try{
+       if(!up)throw Error();
+       if(!engineCache.has(name))engineCache.set(name,get(ref(db,dir+'/engines/'+name)).then(x=>x.val()));
+       const x=await engineCache.get(name);
+       if(typeof x!=='string'||x.length>12000000)throw Error();
+       if(up&&now(a)&&!a.failed)port.postMessage(x)
+      }catch{engineCache.delete(name);port.postMessage(null)}finally{port.close()}
+    });
     frame.srcdoc=body;dialog.append(frame);
    }catch{fail()}
   };
@@ -5179,7 +5282,7 @@ window.hgBrokerDesk1=(()=>{
  window.addEventListener('hashchange',()=>{if(location.hash==='#broker'&&allowed())open()});
  return Object.freeze({mount,revoke});
 })();
-// broker desk end 116.01B
+// broker desk end 116.01C
 window.hgTeachAllowed26=title=>{
  if(!currentSession||!auth.currentUser||currentAccess?.active!==true)return false;
  if(title==='裝修工作室')return !!document.querySelector('[data-office-field]')&&(studioEligible(currentSession)||guestOK27(guest27));
