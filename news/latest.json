@@ -1,14 +1,24 @@
 {
   "schemaVersion": 2,
-  "fetchedAt": "2027-01-01T05:42:07.820076+00:00",
+  "fetchedAt": "2027-01-01T06:19:17.221482+00:00",
   "status": "ok",
   "feedsSucceeded": 26,
   "feedsChecked": 26,
   "errors": [],
   "fetchedItems": 200,
   "total": 200,
-  "latestPublishedAt": "2027-01-01T04:54:00+00:00",
+  "latestPublishedAt": "2027-01-01T05:43:37+00:00",
   "items": [
+    {
+      "title": "危老下半場的真正瓶頸：不是地主不簽，是營造廠不接 - PChome Online 新聞",
+      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOZk0tdG5LcG9ad2Juc3F4Z1pVZjI4bzljNVhuMklNRjFmeVRudXp2XzAzOUNDMGNyVzl1ZDNjZTc5RFE3dkxTelU3ZVlWREh4b1BCb0NzSENVZS01UUZtVTNXb3NhVkszQ3Z0OERkRXBockRGa251ZHhmOFFsaGZ5d0NhNU83UVFm?oc=5",
+      "date": "2027-01-01T05:43:37+00:00",
+      "source": "PChome Online 新聞",
+      "sourceUrl": "https://news.pchome.com.tw",
+      "categories": [
+        "land"
+      ]
+    },
     {
       "title": "2027遺產稅、贈與稅新制今上路！免稅額最高增加159萬元，繼承財產、贈與子女能省多少？ - 風傳媒",
       "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1JS1RnLV9iTTQ5a080b21SQ3N5V0I1OUc2c3R4SUVFd2sxQ0dMTXYzSnprU29EODl3b012SVFPdVN5ODJXSGJ5dVBHNjdXQUJ0?oc=5",
@@ -196,7 +206,8 @@
       "source": "LINE TODAY",
       "sourceUrl": "https://today.line.me",
       "categories": [
-        "inherit"
+        "inherit",
+        "tax"
       ]
     },
     {
@@ -318,7 +329,7 @@
     {
       "title": "美債拉響5%警報！Fed 2027年恐升息3次 經濟學家：遲早會出事 - 鉅亨網",
       "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBKMWxSRGhGZU9STHdobzVzSlpyUDhvcjJOa1VTWkd3SmROZHNuX2xGV0dmY2pPcWJrVDdBTHpfV3JWTGhuRWJ5QXkzbEdLRHM?oc=5",
-      "date": "2026-12-31T23:20:34+00:00",
+      "date": "2026-12-31T23:21:37+00:00",
       "source": "鉅亨網",
       "sourceUrl": "https://news.cnyes.com",
       "categories": [
@@ -740,6 +751,16 @@
       ]
     },
     {
+      "title": "Air 執行長談 AI 無法完成的創意工作｜Every (AI & I) - BigGo 財經",
+      "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9OaVlSRFNvY0hwd2Nza2QyY01rdHU4Ri1maDF5ZkpRTDFKSmVuUmxlSmNBLTE2cjRyejhHMGFHc3F6TlVfN0FPXzltRFpRckhDR0pyMFlrMmJuV3dRdm9GVnlTUQ?oc=5",
+      "date": "2026-12-31T14:00:16+00:00",
+      "source": "BigGo 財經",
+      "sourceUrl": "https://finance.biggo.com.tw",
+      "categories": [
+        "ai"
+      ]
+    },
+    {
       "title": "影音／青安3.0最高貸1500萬！專家示警：房貸育兒費壓力大、別忽略長期負擔 - TVBS新聞",
       "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFB4bjRYaUpxemZGQUV1MnVpUHduU212dXJGN00wYms4NV8xNkpDYmxiYWVrbldNMzRjQnRrdkpHMEZBX0o4QzlXeGozU21wYW8?oc=5",
       "date": "2026-12-31T14:00:00+00:00",
@@ -807,6 +828,16 @@
       "sourceUrl": "https://pinnews.com.tw",
       "categories": [
         "tax"
+      ]
+    },
+    {
+      "title": "聯準會會議紀錄／幾乎全數官員認為仍須升息AI投資推高物價| 優分析 - LINE TODAY",
+      "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBIMXFMQzJNYWNHY1N1My1xNWprUVZkelB1a2FXZVpIWTdYbWowbi15OTVnRmtuZDZsSko4VEFWSGF3clJmOUY0MldfQlhEOWJ3bnBWbDdlMHJsRWpyRjB5bXBPNkk0ZkJEcFpWZXB1YWs1U2RXUXViVndKZXkwdw?oc=5",
+      "date": "2026-12-31T11:51:07+00:00",
+      "source": "LINE TODAY",
+      "sourceUrl": "https://today.line.me",
+      "categories": [
+        "finance"
       ]
     },
     {
@@ -1884,26 +1915,6 @@
       ]
     },
     {
-      "title": "聯準會 12 月會議紀要明確鷹派，1 月升息為基準情境！ - TradingView",
-      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBXWVBORmVFaXdRdl9fckxUeUtHQkVFaWFIaGphei1iWnc4N085UmlkVHFNS1JJb0lyeWxMbUlLNVQtUkFSanV6OTNUclZ3bXdpRkh2dFo4NzB6YnNRLUdBTzJHTjZHV0xRTFlB?oc=5",
-      "date": "2026-12-31T02:25:54+00:00",
-      "source": "TradingView",
-      "sourceUrl": "https://tw.tradingview.com",
-      "categories": [
-        "finance"
-      ]
-    },
-    {
-      "title": "南科迎交屋潮！新市區10月交易暴增309％ 房價卻跌最兇 - 中時新聞網",
-      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE95MlktRFBpaUprMHNvbXB3c3pYbVJZLVJudGFFUkV1U1lMYWNpY0duNTNKemVma01YZm50N1BKdGR6dGw5NldacFRSSG03aFZ1aFJkOEtlNDU5U2dqTUln?oc=5",
-      "date": "2026-12-31T02:20:00+00:00",
-      "source": "中時新聞網",
-      "sourceUrl": "https://house.chinatimes.com",
-      "categories": [
-        "market"
-      ]
-    },
-    {
       "title": "大同拚地產3》大同手握40萬坪土地 430億住宅案2027年迎收成 - Yahoo新聞",
       "link": "https://news.google.com/rss/articles/CBMi3wJBVV95cUxPdDIwa2x5VTBvYWRTLVZHdHlzN0VDVkh5enBacDMyYU0xdVFiZ3o4T1Y0RURFMndNUEtVV3RSdG9wRU1sV3JxaE9KaVJDN0ktZ3J5V25uQWxtd09IRUh3dGNHSGk1QmR6RmFmS3QxWFFiN1QxdHJMdnRBckpzbm1RNkZ3dGtpRDdUZ3U0SzUwb1RHRXA1OGo1WE9fTDdSZnpRZ1EyNlZUblRqZ0xOejlSN1A1NlRwNXctd3lKSmwzUnM2SjJPaVNRNXR3QVhhcmtrXzFCQzgtak1ZLVdTYldKZlQ1aV9SNHVvT0FxZzdsc2dfMVFfSm93XzVzb09XZVZFTEhZaVN0djU0d2JYRjk1R3lBbU9EcVBkLTQtOTcwQUV5bU5HYVNIb0I0N0hZWUM2NGpfc1Q2dmY5RTFOdFF5U3k2ampnaXloajJfZjFHWjFMQkMyYWYtdHQ4cWlmbUk?oc=5",
       "date": "2026-12-31T00:15:55+00:00",
@@ -2009,16 +2020,6 @@
       "date": "2026-12-29T13:17:00+00:00",
       "source": "三立新聞",
       "sourceUrl": "https://www.setn.com",
-      "categories": [
-        "land"
-      ]
-    },
-    {
-      "title": "50年前起家厝變身AI園區！富創得逾90億危老案封頂 容積率衝上609% - LINE TODAY",
-      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5nRXZReWxYcnZrcFFYRUhVUWc4blJKdDExRGdsMkktWmVNTllGcVE3ckN4NVFadmFRUVZhZjdmSUtmd3pvQm5BOUJaZE1DLWZ4V3dRME1wbFJwX0FYMTgyR01QYmd4S3lxVnJ1Q2h3dDBaWjRq?oc=5",
-      "date": "2026-12-29T12:57:49+00:00",
-      "source": "LINE TODAY",
-      "sourceUrl": "https://today.line.me",
       "categories": [
         "land"
       ]
