@@ -39,7 +39,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}
 th,td{padding:8px 8px;border-bottom:1px solid #e8edf2;text-align:left;vertical-align:top}
 th{background:#f4f6f9;color:#334657;font-weight:700;white-space:nowrap}
 td.n,th.n{text-align:right;white-space:nowrap}
-tr.off td{color:#8795a3}
+tr.off td{color:#526273}label,select,input{min-width:0;max-width:100%}td{min-width:6em}summary{cursor:pointer;font-weight:600}.kpi,.copy{overflow-wrap:anywhere}
 .tag{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:700;background:#e9eef4;color:#334657;white-space:nowrap}
 .tag.ok{background:#e5f3ec;color:#1d6b43}.tag.no{background:#f6e7e7;color:#8a2b2b}.tag.best{background:#fbf0d8;color:#7a5610}
 .scroll{overflow-x:auto}
@@ -52,7 +52,7 @@ tr.off td{color:#8795a3}
   <header class="hd">
     <div class="kicker">宏國地政｜易丞地政 ERP</div>
     <h1>行情與貸款評估</h1>
-    <p>輸入地址，系統帶出實價登錄行情，再套入各銀行條件，算出可貸金額與月付。</p>
+    <p>先看實價行情。確認案件條件與銀行鑑價後，再比較窗口回覆與月付。</p>
   </header>
 
   <form id="form" class="card" novalidate>
@@ -68,15 +68,74 @@ tr.off td{color:#8795a3}
       <label>車位價（萬，可空白）<input id="park" inputmode="decimal" placeholder="例如：150"></label>
       <label>屋齡<select id="age"><option value="">不限</option><option value="5">5 年內</option><option value="10">10 年內</option><option value="20">20 年內</option><option value="30">30 年內</option><option value="31">30 年以上</option></select></label>
       <label>成交期間<select id="years"><option value="1">近 1 年</option><option value="2">近 2 年</option><option value="3" selected>近 3 年</option><option value="5">近 5 年</option></select></label>
-      <label>貸款身分<select id="who"><option value="first">首購</option><option value="nonFirst">非首購（名下第一戶）</option><option value="second">第二戶</option><option value="third">第三戶以上</option></select></label>
-      <label>銀行未答成數時用<select id="ltvDef"><option value="0.8">8 成</option><option value="0.75">7.5 成</option><option value="0.7">7 成</option><option value="0.6">6 成</option><option value="0.5">5 成</option><option value="0.4">4 成</option><option value="0.3">3 成</option></select></label>
       <label>希望年限<select id="term"><option value="20">20 年</option><option value="30" selected>30 年</option><option value="40">40 年</option></select></label>
     </div>
+    <h2 style="margin-top:1em">銀行回覆適用條件</h2>
+    <div class="grid">
+      <label class="wide">本次申貸範圍<select id="caseScope"><option value="">尚未確認，先看行情</option><option value="new">台南自然人新購一戶住宅（一般案件）</option><option value="special">特殊、過渡或用途待查案件</option></select></label>
+      <label>名下房屋數<select id="caseHouse"><option value="">待查</option><option value="0">無房屋</option><option value="1">1 戶</option><option value="2">2 戶以上</option></select></label>
+      <label>已有房貸戶數<select id="caseMort"><option value="">待查</option><option value="0">無房貸</option><option value="1">1 戶</option><option value="2">2 戶以上</option></select></label>
+      <label>本案買賣總價（萬）<input id="casePrice" inputmode="decimal" placeholder="含基地與車位"></label>
+      <label>本案銀行鑑價（萬）<input id="caseValue" inputmode="decimal" placeholder="未取得請留白"></label>
+    </div>
+    <p class="muted">一般案件限 2026/12/18 起新錄案的台南住宅。請分別查名下房屋與房貸，房貸以銀行核實的購屋擔保品戶數認定。繼承、清償待查、換屋切結、青安、舊案、法人、多戶同辦或用途有疑義，選特殊案另核。銀行首購資格須另確認。</p>
+    <div id="who" class="warn" role="status"></div>
+    <small><a href="https://www.law.cbc.gov.tw/Law/ShowAllPrint?LawID=LA03B026015&amp;SerialNumber=True&amp;useSimplePrint=True" target="_blank" rel="noopener noreferrer">央行規定第 2 至 4、9、10 點（2026/12/18 生效）</a> · <a href="https://www.cbc.gov.tw/tw/cp-4223-124873-79d4c-1.html" target="_blank" rel="noopener noreferrer">央行問答一 Q11 至 Q16</a></small>
+    <details style="margin-top:1em"><summary>另做自設情境，與銀行比較分開（選填）</summary>
+      <div class="grid">
+        <label>自設成數<select id="ltvDef"><option value="">不試算</option><option value="0.8">8 成</option><option value="0.75">7.5 成</option><option value="0.7">7 成</option><option value="0.6">6 成</option><option value="0.5">5 成</option><option value="0.4">4 成</option><option value="0.3">3 成</option></select></label>
+        <label>自設年利率（%）<input id="simRate" inputmode="decimal" placeholder="留白只看金額"></label>
+      </div>
+      <p class="muted">以同一比較基數估算。一般案未填兩項金額、且已確認未達第 3 戶房貸時，可用行情第 25 百分位單價乘坪數加車位做獨立假設。只填其中一項請先補齊。自設值不會代填銀行回覆或放入摘要。</p>
+    </details>
     <div class="actions"><button class="primary" id="go" type="submit">開始評估</button><span class="muted" id="status" role="status" aria-live="polite">正在讀取行情索引…</span></div>
   </form>
 
+  <script>
+/* 宏國地政｜易丞地政 • CBC 115.12.18 • 2027-01-01 核對
+   自然人、國內單戶、建物權狀含住（含基地）。適用範圍與歸戶須由承貸行確認。金額單位萬元。 */
+(function(root){
+  'use strict';
+  function yuan(s) {
+    if (typeof s!=='string'||s.length>32) return null;
+    s=s.replace(/[０-９]/g,d=>String.fromCharCode(d.charCodeAt(0)-65248)).replace(/，/g,',').replace(/．/g,'.').trim();
+    if (s.includes(',')){
+      if(!/^\d{1,3}(,\d{3})+(?:\.\d{1,4})?$/.test(s))return null;
+      s=s.replace(/,/g,'');
+    }
+    if (!/^\d{1,8}(?:\.\d{1,4})?$/.test(s.trim())) return null;
+    const [a,b='']=s.trim().split('.');
+    const y=Number(a)*10000+Number(b.padEnd(4,'0'));
+    return y>0&&Number.isSafeInteger(y)?y:null;
+  }
+  function decide(x){
+    const pending=text=>({ok:false,kind:'review',base:null,cap:null,text});
+    if(!x||typeof x!=='object'||Array.isArray(x)||x.scope!=='new')
+      return pending('先核對適用範圍。青安、法人、特殊換屋切結、繼承、同時申貸、清償未更新、舊案或條件未明，請由承貸銀行個別確認。');
+    const {house,mort,region}=x;
+    if(!['tp','nt','tn','other'].includes(region))return pending('請選擇房屋所在地，確認高價住宅門檻。');
+    const p=yuan(x.price), v=yuan(x.value);
+    const line=({tp:8000,nt:7000,tn:5000,other:5000})[region]*10000;
+    const high=p>=line||v>=line;
+    if(!p||!v) return pending((high?'有一項已達高價住宅門檻。':'')+'請核對成交總價及銀行鑑價。缺值時不代入成交價、不估可貸額。');
+    const base=Math.min(p,v)/10000;
+    const restricted=high||mort==='2';
+    if((!['0','1','2'].includes(house)||!['0','1','2'].includes(mort)))
+      return pending((high?'達高價門檻，須核對 4 成及無寬限期限制。':'')+'房屋與銀行認列的房貸戶數須分開確認。未確認時，不能用房屋數推定貸款上限。');
+    if(((house==='0'&&mort!=='0')||(house==='1'&&mort==='2')))
+      return pending((high?'達高價門檻，須核對 4 成及無寬限期限制。':'')+'房貸戶數高於填報的房屋數，請核對持分、擔保品與歸戶。');
+    const kind=high?'high':mort==='2'?'third':mort==='1'?'second':house==='0'?'first':'nonFirst';
+    const text=restricted?
+      (high?'達高價住宅門檻':'已有至少兩戶房貸，本次第 3 戶以上')+'。以銀行鑑價和買賣金額較低者的 4 成為上限，不得有寬限期。':
+      kind==='first'?'無房無房貸。央行本項未另設成數或寬限期限制，實際條件由銀行審核。':
+      (kind==='second'?'已有一戶房貸，本次第 2 戶':'有房無房貸，本次第 1 戶')+'。央行本項未設成數上限，不得有寬限期。';
+    return {ok:true,kind,cap:restricted?0.4:null,base,text};
+  }
+  root.hgP0decide=decide;
+})(typeof window!=='undefined'?window:globalThis);
+</script>
   <section id="out" aria-live="polite"></section>
-  <p class="foot">行情資料：台南房產地圖 V5 實價登錄（只採地圖列為可比較的交易）。銀行條件：ERP「銀行條件」已核對的窗口答覆與更正。本頁結果為初估，實際以銀行鑑價、徵審與核貸為準，不可當作承諾對客戶報價。</p>
+  <p class="foot">行情資料：台南房產地圖 V5 實價登錄（只採地圖列為可比較的交易）。銀行條件：ERP「銀行條件」的窗口回覆及更正。本頁結果為初估，實際以銀行鑑價、徵審與核貸為準，不可當作承諾對客戶報價。</p>
 </main>
 
 <script type="module">
@@ -88,10 +147,50 @@ const TYPES = {
   tower: { label: "大樓", re: /住宅大樓/ }, mid: { label: "華廈", re: /華廈/ }, apt: { label: "公寓", re: /公寓/ },
   house: { label: "透天", re: /透天/ }, shop: { label: "店面", re: /店面|店鋪/ }, suite: { label: "套房", re: /套房/ }, any: { label: "不限類型", re: /./ }
 };
-const WHO = { first: { label: "首購", keys: ["first"] }, nonFirst: { label: "非首購", keys: ["nonFirst", "owned"] }, second: { label: "第二戶", keys: ["second", "secondPlus"] }, third: { label: "第三戶以上", keys: ["third", "secondPlus"] } };
-const NO_DEAL = /不承作|暫不承作|不做|不受理|停止承作/;
-// 銀行沒答成數時的預設值（可改）：首購 8 成；名下第一戶非首購 7 成；央行 2024/9 選擇性信用管制：自然人第二戶 5 成、第三戶以上 3 成。
-const LTV_DEFAULT = { first: "0.8", nonFirst: "0.7", second: "0.5", third: "0.3" };
+const WHO = {
+  first: { label: "無房無貸（首購欄）", keys: ["first"] },
+  nonFirst: { label: "有房無貸（第 1 戶）", keys: ["nonFirst", "owned"] },
+  second: { label: "第 2 戶房貸", keys: ["second", "secondPlus"] },
+  third: { label: "第 3 戶以上房貸", keys: ["third", "secondPlus"] },
+  high: { label: "高價住宅", keys: ["high"] },
+  review: { label: "條件待核", keys: [] }
+};
+const NO_DEAL = /不承作|不做|不受理|停止承作|暫停收件|不收件|不接件|停辦/;
+const SUPPORTED = ["first","nonFirst","second","third","high"];
+function currentCase() {
+  const options = { house:$("caseHouse").value, mort:$("caseMort").value, scope:$("caseScope").value, region:"tn",
+    price:$("casePrice").value.normalize("NFKC").trim(), value:$("caseValue").value.normalize("NFKC").trim() };
+  for (const key of ["price","value"]) if (/^\d{1,3}(?:,\d{3})+(?:\.\d{1,4})?$/.test(options[key])) options[key] = options[key].replaceAll(",","");
+  const check = text => ({ok:false,kind:"review",cap:null,base:null,text});
+  if (typeof window.hgP0decide !== "function") return check("適用條件暫時無法核對。只顯示行情，暫不比較銀行。");
+  if (["any","shop"].includes($("type").value)) return check("物件用途待確認。請選定住宅類型或洽銀行確認，保留行情。");
+  if (!options.scope) return check("未確認貸款範圍，先看行情。一般住宅須核實身分、房貸戶數及買賣與鑑價兩項金額。");
+  let r;
+  try { r = window.hgP0decide(options); }
+  catch { return check("條件判讀失敗，先確認案件適用規定。"); }
+  if (options.scope !== "new") return check(r?.text || "特殊案請個別核對。");
+  const money = v => {
+    if (!/^(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d{1,4})?$/.test(v)) return null;
+    const n = Number(v.replaceAll(",",""));
+    return n > 0 && Number.isSafeInteger(Math.ceil(n * 10000)) ? n : null;
+  };
+  const price = money(options.price), value = money(options.value);
+  const partial = !price || !value;
+  if (partial || !["0","1","2"].includes(options.house) || !["0","1","2"].includes(options.mort) || !r?.ok || !SUPPORTED.includes(r.kind)) {
+    const msg = check((r?.text || "請核對資料。") + (partial ? " 買賣總價與銀行鑑價均需正數，缺一不做銀行金額比較。" : " 請先核對房屋與房貸戶數及適用條件。"));
+    msg.marketOnly = !options.price && !options.value && ["0","1","2"].includes(options.house) && ["0","1"].includes(options.mort) && Number(options.mort) <= Number(options.house);
+    msg.cap = r?.cap === .4 ? .4 : null;
+    return msg;
+  }
+  const base = Math.min(price,value);
+  if (r.base !== base || r.cap !== (["high","third"].includes(r.kind) ? .4 : null)) return check("判斷與金額基礎不一致，請洽銀行查核。");
+  return { ...r, price, value, base };
+}
+function showCase(c = currentCase()) {
+  $("who").textContent = (c.ok ? WHO[c.kind].label + "｜" : "") + c.text
+    + (c.ok ? " 同基數試算採買賣與鑑價較低值 " + basisText(c.base) + (c.cap ? "，依受限上限核對。" : "，僅為比較假設，請逐行確認計算基礎。") : "");
+}
+const basisText = n => n.toLocaleString("zh-TW",{maximumFractionDigits:4})+" 萬";
 
 let index = null, banks = null, bankState = "loading";
 const rowsCache = new Map();
@@ -217,44 +316,181 @@ function pendingReplies(w) {
   }
   return pending.join("；");
 }
-function bankTerms(w, who, type, termWanted, ltvDefault = 0) {
-  const out = { bank: w.bank || "", branch: w.branch || "", notes: [] };
-  const rateField = WHO[who].keys.map(k => fieldOf(w, k)).find(Boolean);
-  out.rateText = rateField?.value || "";
-  if (rateField && NO_DEAL.test(rateField.value)) out.blocked = WHO[who].label + "：" + rateField.value;
-  const rate = rateField ? numIn(/(\d+(?:\.\d+)?)\s*[%％]/, rateField.value) : null;
-  out.rate = rate && rate > 0 && rate < 20 ? rate : null;
-  const ltvText = fieldOf(w, "maxLtv")?.value || "";
-  const ratio = String(ltvText).normalize("NFKC").trim();
-  // 身分分列時只用吻合的一段。無法判別或有多個成數時，不帶入其他身分或預設值。
-  const labels = [...ratio.matchAll(/非首購|首購|第?[一1]戶|第?[二2]戶(?:以上)?|第?[三3]戶(?:以上)?/g)];
-  const terms = labels.length ? labels.map((m,i) => {
-    const role = m[0] === "非首購" ? "nonFirst" : /[三3]/.test(m[0]) ? "third" : /[二2]/.test(m[0]) ? "second" : "first";
-    const match = role === who || who === "third" && role === "second" && m[0].endsWith("以上");
-    return match ? ratio.slice(m.index + m[0].length, labels[i+1]?.index) : null;
-  }).filter(x => x != null) : [ratio];
-  const text = terms.length === 1 ? terms[0].replace(/[零一二三四五六七八九]/g, c => "零一二三四五六七八九".indexOf(c)) : "";
-  const values = [...text.matchAll(/(\d+(?:\.\d+)?)\s*(?:成(?:\s*(\d)(?![\d.年%]))?|(%))/g)];
-  const m = values.length === 1 ? values[0] : null;
-  const ambiguous = !m || /[-−~～至到／/]\s*$/.test(text.slice(0,m.index)) || /^(?:\s*[-~～至到／/]\s*\d|\s*\d+(?:\.\d+)?(?:$|[，、,。]))/.test(text.slice(m.index+m[0].length)) || (m[2] && m[1].includes("."));
-  const ltv = ambiguous ? null : (m[3] ? Number(m[1]) : Number(m[1]) * 10 + Number(m[2] || 0)) / 100;
-  out.ltv = ltv && ltv >= .3 && ltv <= 1 ? ltv : null; out.ltvText = ltvText;
-  if (ratio && out.ltv == null) out.checkLtv = true;
-  if (!ratio && out.ltv == null && ltvDefault) { out.ltv = ltvDefault; out.ltvDefaulted = true; }
-  const yrs = numIn(/(\d+)\s*年/, fieldOf(w, "loanYears")?.value);
-  out.years = yrs ? Math.min(yrs, termWanted) : termWanted; out.yearsCapped = !!(yrs && yrs < termWanted);
-  const graceText = fieldOf(w, "graceYears")?.value || "";
-  out.grace = /無|不提供|不承作/.test(graceText) ? 0 : (numIn(/(\d+)\s*年/, graceText) ?? null);
-  out.pending = pendingReplies(w);
-  for (const [key,label] of [["intake","收件"],["queue","排撥"],["timing","時間"]]) {
-    const v = fieldOf(w, key)?.value;
-    if (v) out.notes.push(label + "：" + v);
+// 只讀取已知欄位。明確回覆、資料時效與個案適用性須分開通過。
+const replyText = v => typeof v === "string" || typeof v === "number" ? String(v).normalize("NFKC").trim() : "";
+function parseLtv(raw, role) {
+  const input = replyText(raw);
+  if (!input || !SUPPORTED.includes(role)) return null;
+  const parts = input.split(/[,、;，；\n]/);
+  const matching = [];
+  for (const p of parts) {
+    const m = p.trim().match(/^(?:(非首購|首購|第?[一1]戶|第?[二2]戶(?:以上)?|第?[三3]戶(?:以上)?|高價住宅)\s*:?\s*)?(?:可貸|最高)?\s*([0-9零一二三四五六七八九]+(?:\.\d+)?)\s*(%|成)([0-9零一二三四五六七八九]?)$/);
+    if (!m || (!m[1] && parts.length !== 1) || (m[4] && (m[3] !== "成" || m[2].includes(".")))) return null;
+    const number = s => Number(s.replace(/[零一二三四五六七八九]/g, c => "零一二三四五六七八九".indexOf(c)));
+    const pct = m[3] === "%" ? number(m[2]) : number(m[2])*10 + number(m[4]);
+    if (!Number.isFinite(pct) || pct < 30 || pct > 100) return null;
+    const tag = m[1];
+    const fits = !tag || (role === "high" && tag === "高價住宅")
+      || (role === "first" && tag === "首購") || (role === "nonFirst" && tag === "非首購")
+      || (["first","nonFirst"].includes(role) && /[一1]/.test(tag))
+      || (role === "second" && /[二2]/.test(tag))
+      || (role === "third" && (/[三3]/.test(tag) || /[二2]戶以上/.test(tag)));
+    if (fits) matching.push(pct / 100);
   }
-  if (type === "shop") { const shop = fieldOf(w, "shop")?.value || ""; if (NO_DEAL.test(shop)) out.blocked = "店面：" + shop; else if (shop) out.notes.push("店面：" + shop); }
-  const debt = fieldOf(w, "debtRatio")?.value; if (debt) out.notes.push("收支比：" + debt);
-  if (w.fields?.some(f => f.corrected)) out.notes.push("含 ERP 已核更正");
+  return matching.length === 1 ? matching[0] : null;
+}
+const twDay = now => new Date(now + 8*3600000).toISOString().slice(0,10);
+function dayOrInstant(raw) {
+  if (typeof raw !== "string") return null;
+  const s = raw.trim();
+  if (!/^\d{4}-\d{2}-\d{2}(?:T(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z|[+-]\d{2}:\d{2}))?$/.test(s)) return null;
+  const d = s.slice(0,10), time = Date.parse(s);
+  if (!Number.isFinite(time) || new Date(d).toISOString().slice(0,10) !== d) return null;
+  return {day:s.length === 10 ? d : twDay(time), time:s.length === 10 ? null : time};
+}
+function validity(obj, now, sourceRequired = false) {
+  const today = twDay(now), failed = why => ({why});
+  if (!obj || typeof obj !== "object" || (sourceRequired || "currentVerified" in obj) && obj.currentVerified !== true)
+    return failed("歷史快照或尚未核實");
+  if (["expired","disabled","inactive","archived","isExpired"].some(k=>k in obj && obj[k] !== false)
+      || ["active","valid","applicable","verified","isActive","isValid"].some(k=>k in obj && obj[k] !== true))
+    return failed("已停用、失效或不適用");
+  let from = "", until = "", expires = Infinity;
+  for (const k of ["sourceAsOf","asOf","effectiveFrom","validFrom","verifiedAt","replyDate","repliedAt"]) {
+    if (!(k in obj) && !(k === "sourceAsOf" && sourceRequired)) continue;
+    const start = dayOrInstant(obj[k]);
+    if (!start) return failed("來源或生效日期缺失、格式待查");
+    if (start.time == null ? start.day > today : start.time > now) return failed("日期在未來或尚未生效");
+    if (k === "sourceAsOf" || k === "replyDate" || k === "repliedAt") from = start.day;
+  }
+  for (const k of ["expiresAt","expiryDate","validUntil","validTo","expiresOn","effectiveTo"]) {
+    if (!(k in obj)) continue;
+    const end = dayOrInstant(obj[k]);
+    if (!end) return failed("效期格式待查");
+    if (end.time == null ? end.day < today : end.time <= now) return failed("已過有效期");
+    expires = Math.min(expires, end.time ?? Date.parse(end.day+"T16:00:00Z")); // 台灣次日 00:00
+    if (!until || end.day < until) until = end.day;
+  }
+  return {why:"",from,until,expires};
+}
+// 同一窗口的寬限欄與附註必須一致。准入名單表示看懂文字，不能代替交叉核對。
+function graceRule(value, dedicated=false) {
+  const raw = replyText(value);
+  if (!raw || raw.length > 80 || /\d\s+\d/.test(raw)) return null;
+  const s = raw.replace(/[ \t]/g,"").replace(/[。.]$/,"");
+  if (/^(?:本行)?(?:無|不提供|不適用|不得有|禁止)寬限期?$/.test(s) ||
+      (dedicated && /^(?:無|不提供|不適用)$/.test(s))) return {years:0,maximum:false};
+  if (!dedicated && !s.includes("寬限")) return null;
+  const m = /^(?:目前|本行)?(?:寬限期?:?)?(最長|最多|上限|不超過)?(?:可選前)?([0-9]{1,2}|[零〇一二兩三四五六七八九]|[二三四五六七八九]?十[一二三四五六七八九]?)年(?:寬限期?)?$/.exec(s);
+  if (!m) return null;
+  const n = m[2].replace(/兩/g,"二").replace(/〇/g,"零").replace(/[零一二三四五六七八九]/g,d=>"零一二三四五六七八九".indexOf(d));
+  const [tens,ones] = n.split("十");
+  const years = ones === undefined ? Number(n) : Number(tens||1)*10 + Number(ones||0);
+  return {years,maximum:!!m[1]};
+}
+const graceMention = s => replyText(s).replace(/\s/g,"").includes("寬限");
+const graceNoteField = key => /^(?:notes?|remarks?|comments?|memo|description|備註|說明)$/i.test(key);
+function checkGrace(w, relevant, raw, term, who) {
+  const primary = graceRule(raw,true), years = primary?.years ?? null;
+  const mentions = [w.status,...relevant.filter(f=>f.key!=="graceYears").map(f=>f.value)];
+  for (const entry of [w,...relevant]) {
+    for (const [k,v] of Object.entries(entry)) if (graceNoteField(k) && v!=null) {
+      if (typeof v!=="string") return {years,issue:"寬限附註格式待核",notes:[]};
+      mentions.push(v);
+    }
+  }
+  const notes = [...new Set(mentions.filter(graceMention).map(replyText))];
+  const rules = notes.map(v=>graceRule(v));
+  let issue = "";
+  if ((raw && !primary) || rules.some(r=>!r)) issue = "寬限條件未能確認";
+  else if (years != null && years >= term) issue = "寬限期與貸款年限待核";
+  else if (who !== "first" && (years>0 || rules.some(r=>r.years>0))) issue = "寬限原答與適用條件衝突";
+  else if (years == null && rules.some(r=>r.years>0)) issue = "附註有寬限期，欄位未填";
+  else if (rules.some(r=>r.maximum && years>0 && !primary?.maximum ? years>r.years : r.years!==(years??0))
+        || new Set(rules.filter(r=>r.maximum).map(r=>r.years)).size>1) issue = "寬限欄與附註不一致";
+  return {years,issue,notes:notes.filter((v,i)=>rules[i])};
+}
+function bankTerms(w, who, type, termWanted) {
+  w = w && typeof w === "object" ? w : {};
+  const fields = Array.isArray(w.fields) ? w.fields.filter(f => f && typeof f === "object" && typeof f.key === "string") : [];
+  const safe = { ...w, fields };
+  const out = {bank:replyText(w.bank),branch:replyText(w.branch),notes:[],rate:null,ltv:null,years:termWanted,grace:null};
+  const roleKeys = WHO[who]?.keys || [];
+  const rates = fields.filter(f => roleKeys.includes(f.key) && replyText(f.value));
+  const rateField = rates[0];
+  const text = key => replyText(fieldOf(safe,key)?.value);
+  out.rateText = replyText(rateField?.value);
+  const rate = numIn(/^(\d+(?:\.\d+)?)\s*%$/,out.rateText);
+  if (rates.length === 1 && rate > 0 && rate < 20) out.rate = rate;
+  out.ltvText = text("maxLtv");
+  out.ltv = parseLtv(out.ltvText,who);
+  out.checkLtv = out.ltv == null;
+  const yrs = numIn(/^(?:最長)?(\d+)\s*年$/,text("loanYears"));
+  if (yrs) { out.years = Math.min(yrs,termWanted); out.yearsCapped = yrs < termWanted; }
+  else if (text("loanYears")) out.format = "貸款年限待核";
+  else out.notes.push("年限採希望值");
+  const grace = text("graceYears");
+  const intake = [replyText(w.status),text("status"),text("intake")].filter(Boolean);
+  const relevant = fields.filter(f => !["first","nonFirst","owned","second","secondPlus","third","high"].includes(f.key) || roleKeys.includes(f.key));
+  const denial = [...intake, out.rateText, out.ltvText, ...(type === "shop" ? [text("shop")] : [])].find(v => NO_DEAL.test(v) && !NORMAL_BANK_REPLIES.has(v));
+  if (denial) out.blocked = denial;
+  out.accepting = intake.some(v => NORMAL_BANK_REPLIES.has(v) && /收件|接件|受理|送件|可送|停辦/.test(v.replace(/\s/g,"")));
+  if (!out.bank || typeof w.bank !== "string" || fields.length !== w.fields?.length || new Set(relevant.map(f=>f.key)).size !== relevant.length || rates.length > 1) out.format = "名稱或回覆欄位缺漏、重複";
+  const checked = checkGrace(w,relevant,grace,out.years,who);
+  out.grace = checked.years;
+  out.graceIssue = checked.issue;
+  if (checked.issue) out.format ||= checked.issue;
+  const others = relevant.filter(f => !["maxLtv",...roleKeys].includes(f.key)
+    && !(f.key==="graceYears" && out.grace!=null)
+    && !(graceNoteField(f.key) && graceRule(f.value)));
+  out.pending = pendingReplies({status:w.status,fields:others});
+  if (grace && out.grace == null) out.pending ||= grace;
+  for (const n of checked.notes) out.notes.push("寬限說明："+n);
+  if (checked.issue) out.notes.push("請向銀行確認寬限條件後更新回覆。");
+  if (relevant.some(f=>f.value != null && !["string","number"].includes(typeof f.value))) out.format = "回覆格式待核";
+  for (const [key,label] of [["status","狀態"],["intake","收件"],["queue","排撥"],["timing","時間"],["debtRatio","收支比"],["graceYears","寬限原答"],["loanYears","年限原答"]]) {
+    if (text(key)) out.notes.push(label+"："+text(key));
+  }
+  if (replyText(w.status)) out.notes.unshift("原狀態："+replyText(w.status));
+  if (relevant.some(f=>f.corrected)) out.notes.push("含 ERP 已核更正");
   return out;
 }
+function compareTerms(feed,c,type,term,now=Date.now()) {
+  const source = validity(feed,now,true);
+  const rows = (Array.isArray(feed?.windows) ? feed.windows : []).map((w,i)=>{
+    const t = bankTerms(w,c.kind,type,term);
+    const row = validity(w,now);
+    const fields = Array.isArray(w?.fields) ? w.fields : [];
+    const checks = fields.filter(f => f && typeof f === "object" && (["status","intake","maxLtv","loanYears","graceYears",...(WHO[c.kind]?.keys || [])].includes(f.key)
+      || graceMention(f.value) || Object.entries(f).some(([k,v])=>graceNoteField(k)&&graceMention(v)))).map(f=>validity(f,now));
+    t.i = i;
+    const dates = [source,row,...checks];
+    t.expires = Math.min(...dates.map(d=>d.expires ?? Infinity));
+    const expiry = dates.map(d=>d.until).filter(Boolean).sort()[0];
+    t.expiry = expiry;
+    const replyDay = row.from || dayOrInstant(w?.sourceAsOf || w?.replyDate || w?.repliedAt)?.day;
+    if (replyDay) t.notes.push("窗口回覆日 "+replyDay);
+    t.notes.push(expiry ? "最早到期日 "+expiry : "未載有效期限，送件前重問");
+    const issue = dates.find(d=>d.why)?.why;
+    t.why = issue || (!c.ok || !SUPPORTED.includes(c.kind) || !Number.isFinite(c.base) || c.base<=0 ? "案件條件或基數待查" :
+      t.blocked ? "不承作或停收" : t.format || (t.pending ? "原答含待查條件" :
+      !t.accepting ? "收件未明" : !t.ltv ? (t.ltvText ? "成數或適用身分待核" : "未答成數") :
+      !t.rate ? "此身分利率未明或僅有起價" :
+      c.cap && t.ltv > c.cap ? "成數高於適用上限" :
+      c.kind !== "first" && t.grace > 0 ? "寬限原答與適用條件衝突" : ""));
+    t.usable = !t.why;
+    t.loan = t.usable ? Math.floor(trimNoise(c.base*t.ltv)) : null;
+    t.pay = t.usable ? monthly(t.loan,t.rate,t.years) : null;
+    // 使用寬限時本金不減，寬限期包含在原總年限內。
+    const withGrace = t.usable && c.kind === "first" && c.cap === null && t.grace > 0 && t.grace < t.years;
+    t.payGrace = withGrace ? t.loan*10000*t.rate/100/12 : null;
+    t.payAfterGrace = withGrace ? monthly(t.loan,t.rate,t.years-t.grace) : null;
+    return t;
+  });
+  const usable = rows.filter(r=>r.usable).sort((a,b)=>b.loan-a.loan || a.rate-b.rate || a.i-b.i);
+  return {source,rows,usable,rest:rows.filter(r=>!r.usable),maxLoan:usable[0],lowRate:usable.slice().sort((a,b)=>a.rate-b.rate)[0]};
+}
+
 function monthly(principalWan, ratePct, years) {
   const p = principalWan * 10000, n = years * 12, i = ratePct / 100 / 12;
   return i > 0 ? p * i / (1 - Math.pow(1 + i, -n)) : p / n;
@@ -267,10 +503,18 @@ const wan0 = n => n == null ? "—" : Math.round(n).toLocaleString("zh-TW") + " 
 const trimNoise = n => n + Number.EPSILON * Math.abs(n) * 4;
 const yuan = n => n == null ? "—" : Math.round(trimNoise(n)).toLocaleString("zh-TW") + " 元";
 const ymd = n => { const s = String(n || ""); return s.length === 8 ? s.slice(0, 4) + "/" + s.slice(4, 6) + "/" + s.slice(6) : "—"; };
+function repaymentText(t) {
+  const plain = "無寬限月付約 " + yuan(t.pay);
+  if (t.payAfterGrace == null) return plain + "。";
+  return plain + "。若核准並使用 " + t.grace + " 年寬限，寬限中每月只付利息約 " + yuan(t.payGrace)
+    + "，寬限後剩 " + (t.years-t.grace) + " 年，本息月付約 " + yuan(t.payAfterGrace) + "。";
+}
 function setStatus(s) { $("status").textContent = s; }
 
-let evaluationVersion = 0;
+let evaluationVersion = 0, expiryTimer;
 function needsEvaluation() {
+  clearTimeout(expiryTimer);
+  showCase();
   evaluationVersion++;
   if ($("out").childElementCount || $("go").disabled) {
     $("go").disabled = false;
@@ -281,6 +525,7 @@ function needsEvaluation() {
 async function evaluate(ev) {
   ev?.preventDefault();
   if ($("go").disabled) return;
+  clearTimeout(expiryTimer);
   const version = ++evaluationVersion;
   const out = $("out"), addr = $("addr").value.trim();
   if (!index) { out.innerHTML = `<div class="card err">行情索引還沒讀到，請稍後再按一次。</div>`; return; }
@@ -304,7 +549,8 @@ async function evaluate(ev) {
   let comps;
   try { comps = pickComparables(await districtRows(dist), opt); }
   catch (e) { if (version !== evaluationVersion) return; out.innerHTML = `<div class="card err">行情資料讀取失敗：${esc(e.message)}。請按「開始評估」重試。</div>`; $("go").disabled = false; setStatus(""); return; }
-  if (bankState !== "ok") { setStatus("讀取銀行條件…"); await loadBanks(); }
+  if (version !== evaluationVersion) return;
+  setStatus("讀取銀行條件…"); await loadBanks(version);
   if (version !== evaluationVersion) return;
   $("go").disabled = false; setStatus("");
 
@@ -312,7 +558,7 @@ async function evaluate(ev) {
   const lowVal = hasArea && comps.p25 != null ? comps.p25 * ping + park : null;
   const midVal = hasArea && comps.median != null ? comps.median * ping + park : null;
   const highVal = hasArea && comps.p75 != null ? comps.p75 * ping + park : null;
-  const who = $("who").value, term = Number($("term").value);
+  const term = Number($("term").value);
 
   let html = `<div class="card"><h2>一、實價行情（${esc(dist)}${opt.road ? "・" + esc(opt.road) + (opt.no ? esc(opt.no) : "") : ""}・${esc(TYPES[opt.type].label)}）</h2>`;
   if (!comps.count) html += `<div class="err">近 ${opt.years} 年找不到符合條件的可比較成交。可放寬成交期間、屋齡或物件類型再試。</div>`;
@@ -320,7 +566,7 @@ async function evaluate(ev) {
     html += `<div class="kpis">
       <div class="kpi"><span>可比較成交</span><b>${comps.count} 筆</b><small>${esc(comps.label)}・近 ${opt.years} 年</small></div>
       <div class="kpi"><span>單價區間（萬／坪）</span><b>${(comps.p25).toFixed(1)}～${(comps.p75).toFixed(1)}</b><small>中位數 ${(comps.median).toFixed(1)}</small></div>
-      <div class="kpi gold"><span>估值（保守～中位）</span><b>${hasArea ? wan0(lowVal) + "～" + wan0(midVal) : "請填坪數"}</b><small>${hasArea ? "以 " + ping + " 坪計" + (park ? "，含車位 " + wan0(park) : "") + "；高標 " + wan0(highVal) : "填建物坪數後可算估值與可貸金額"}</small></div>
+      <div class="kpi gold"><span>行情估值（第 25 百分位至中位）</span><b>${hasArea ? wan0(lowVal) + "～" + wan0(midVal) : "請填坪數"}</b><small>${hasArea ? "以 " + ping + " 坪計" + (park ? "，含車位 " + wan0(park) : "") + "；高標 " + wan0(highVal) : "填坪數後顯示行情估值，不能代替銀行鑑價"}</small></div>
     </div>`;
     if (comps.count < 3) html += `<div class="warn">可比較成交少於 3 筆，行情參考性低。</div>`;
     if (comps.label === "同行政區" && opt.road) html += `<div class="warn">「${esc(opt.road)}」近 ${opt.years} 年同類型成交不足 3 筆，改用整個${esc(dist)}的行情，誤差可能較大。</div>`;
@@ -328,104 +574,119 @@ async function evaluate(ev) {
       comps.rows.slice(0, 12).map(r => `<tr><td>${ymd(dateInt(r.date))}</td><td>${esc(r.address)}</td><td>${esc(String(r.buildingType || "").replace(/\(.*\)/, ""))}</td><td class="n">${wan(r.priceWan)}</td><td class="n">${Number(r.unitWan).toFixed(1)}</td><td class="n">${r.areaPing != null ? Number(r.areaPing).toFixed(1) : "—"}</td><td>${esc(r.park || "")}</td></tr>`).join("") +
       `</tbody></table></div></details>`;
   }
-  html += `</div>`;
+  html += `<p class="muted">行情基準日 ${esc(index.asOf)}。附近成交的估值不能代替本案買賣總價或金融機構鑑價。</p></div>`;
 
-  const terms = bankState === "ok" ? banks.windows.map(w => bankTerms(w, who, opt.type, term, Number($("ltvDef").value))) : [];
+  const c = currentCase();
+  showCase(c);
+  const comparedAt = Date.now();
+  const {source,rows,usable,rest,maxLoan,lowRate} = compareTerms(bankState === "ok" ? banks : null,c,opt.type,term,comparedAt);
   const market = html;
+  const expires = usable.reduce((min,t)=>Math.min(min,t.expires),Infinity);
+  function expireIfNeeded() {
+    if (version !== evaluationVersion || !Number.isFinite(expires)) return;
+    const delay = expires-Date.now();
+    if (delay > 0) { expiryTimer=setTimeout(expireIfNeeded,Math.min(delay,2147483647)); return; }
+    needsEvaluation();
+    out.innerHTML = '<div class="card warn">部分回覆已到期，請再按「開始評估」重查銀行條件。</div>';
+  }
   draw();
+  expireIfNeeded();
   function draw(html = market) {
-  html += `<div class="card"><h2>二、各銀行可貸試算（${esc(WHO[who].label)}・希望 ${term} 年）</h2>`;
-  const ratio = t => Number((t.ltv * 10).toPrecision(15)) + " 成";
-  let summary;
-  if (bankState !== "ok") html += `<div class="err">${bankState === "notInErp" ? "銀行條件只在 ERP 內提供。請從 ERP 左側「行情與貸款評估」開啟本頁。" : bankState === "empty" ? "銀行條件目前沒有資料。" : "銀行條件暫時讀不到，請稍後再按「開始評估」。"}</div>`;
-  else {
-    const rows = terms.map((t,i) => {
-      t.i = i;
-      const ok = !t.blocked && !t.pending;
-      t.loan = ok && lowVal != null && t.ltv != null ? Math.floor(trimNoise(lowVal * t.ltv)) : null;
-      t.usable = ok && t.rate != null;
-      t.pay = t.loan != null && t.usable ? monthly(t.loan, t.rate, t.years) : null;
-      t.payGrace = t.pay != null && t.grace ? t.loan * 10000 * t.rate / 100 / 12 : null;
-      return t;
-    }).sort((a, b) => (b.usable - a.usable) || ((b.loan ?? -1) - (a.loan ?? -1)) || ((a.rate ?? 99) - (b.rate ?? 99)));
-    const usable = rows.filter(r => r.usable);
-    const maxLoan = usable.find(r => r.loan != null);
-    const lowRate = usable.slice().sort((a,b) => a.rate - b.rate)[0];
-    const pending = rows.some(r => r.pending), empty = pending ? "待確認" : "—";
-    summary = { maxLoan, lowRate, pending, checkLtv: usable.some(r => r.checkLtv) };
-    if (pending) html += `<div class="warn">收件條件待核對的窗口暫不列入比較，請先詢問銀行。</div>`;
-    if (rows.some(r => !r.blocked && r.checkLtv)) html += `<div class="warn">部分銀行的成數無法確認，已略過該筆可貸金額。請核對身分及銀行原答。</div>`;
-    if (usable.some(r => r.ltvDefaulted)) html += `<div class="warn">部分銀行沒有回答可貸成數，這些列用「銀行未答成數時用」的 ${Math.round(Number($("ltvDef").value) * 100) / 10} 成估算，送件前請向銀行確認。</div>`;
-    if (!banks.currentVerified) html += `<div class="warn">銀行條件目前標示為「歷史快照」，不是本輪最新報價，送件前請再確認。</div>`;
-    html += `<div class="kpis" style="margin-bottom:12px">
-      <div class="kpi gold"><span>最高可貸（以保守估值計）</span><b>${maxLoan ? wan0(maxLoan.loan) : empty}</b><small>${maxLoan ? esc(maxLoan.bank) + "・" + ratio(maxLoan) + (maxLoan.pay ? "・月付約 " + yuan(maxLoan.pay) : "") : pending ? "請確認是否收件" : hasArea ? "沒有可用的成數資料" : "請填坪數"}</small></div>
-      <div class="kpi"><span>最低利率（${esc(WHO[who].label)}）</span><b>${lowRate ? lowRate.rate + "%" : empty}</b><small>${lowRate ? esc(lowRate.bank) + "・" + esc(lowRate.rateText) : "沒有可列入比較的利率"}</small></div>
-      <div class="kpi"><span>有此身分報價的窗口</span><b>${usable.length} ／ ${rows.length}</b><small>資料截至 ${esc((banks.sourceAsOf || banks.generatedAt || "").slice(0, 10) || "未載")}</small></div>
-    </div>`;
-    const tableHead = `<div class="scroll"><table><thead><tr><th>銀行・窗口</th><th>狀態</th><th class="n">成數</th><th class="n">可貸</th><th class="n">利率</th><th class="n">年限</th><th class="n">月付（本息）</th><th class="n">寬限期月付</th><th>備註</th></tr></thead><tbody>`;
-    const rowHtml = r => `<tr class="${r.usable ? "" : "off"}"><td><b>${esc(r.bank)}</b><div class="muted">${esc(r.branch)}</div></td>
-        <td>${r.pending ? `<span class="tag no">收件狀態待確認</span><div>${esc(r.pending)}</div><button id="accept${r.i}" type="button" style="white-space:nowrap">已問過，可以收件</button>` : r.asked ? "已確認可收件" : ""}${r.blocked ? `<span class="tag no">不承作</span><div class="muted">${esc(r.blocked)}</div>` : r.rate == null ? `<span class="tag">未答此身分</span>` : r.pending ? "" : r === lowRate ? `<span class="tag best">利率最低</span>` : `<span class="tag ok">有報價</span>`}</td>
-        <td class="n">${r.ltv != null ? ratio(r) + (r.ltvDefaulted ? `<div class="muted">銀行未答，用預設</div>` : "") : `<span class="muted">${esc(r.ltvText || "未提供")}</span>`}</td>
-        <td class="n">${wan0(r.loan)}</td>
-        <td class="n">${r.rate != null ? r.rate + "%" : `<span class="muted">${esc(r.rateText || "未提供")}</span>`}</td>
-        <td class="n">${r.years} 年${r.yearsCapped ? `<div class="muted">銀行上限</div>` : ""}</td>
-        <td class="n">${yuan(r.pay)}</td>
-        <td class="n">${r.payGrace != null ? yuan(r.payGrace) + `<div class="muted">${r.grace} 年</div>` : "—"}</td>
-        <td class="muted">${r.notes.map(esc).join("<br>")}</td></tr>`;
-    const rest = rows.slice(usable.length);
-    html += usable.length ? tableHead + usable.map(rowHtml).join("") + `</tbody></table></div>` : `<div class="warn">目前沒有可列入比較的「${esc(WHO[who].label)}」利率。</div>`;
-    if (rest.length) html += `<details ${rest.some(r => r.pending || r.asked) ? "open" : ""} style="margin-top:12px"><summary>未列入比較的窗口（${rest.length}）</summary>` + tableHead + rest.map(rowHtml).join("") + `</tbody></table></div></details>`;
-  }
-  html += `</div>`;
-
-  if (comps.count) {
-    const lines = [`【行情與貸款初估】${dist}${opt.road}${opt.no}｜${TYPES[opt.type].label}${hasArea ? "｜" + ping + " 坪" : ""}`,
-      `行情：近 ${opt.years} 年${comps.label} ${comps.count} 筆，單價 ${comps.p25.toFixed(1)}～${comps.p75.toFixed(1)} 萬／坪（中位 ${comps.median.toFixed(1)}）`];
-    if (hasArea) lines.push(`估值：約 ${wan0(lowVal)}～${wan0(midVal)}（保守以 ${wan0(lowVal)} 計）`);
-    const top = summary?.maxLoan;
-    if (top) lines.push(`可貸：最高約 ${wan0(top.loan)}（${ratio(top)}）${top.pay ? "，" + top.years + " 年月付約 " + yuan(top.pay) : ""}`);
-    if (summary?.pending) lines.push((summary.lowRate ? "" : "最高可貸：待確認\n最低利率：待確認\n") + "※ 收件條件待核對的窗口未列入比較。");
-    const count = terms.filter(t => t.asked).length;
-    if (count) lines.push(`※ 已問過，可以收件（本次確認 ${count} 個窗口）。`);
-    if (summary?.checkLtv) lines.push("※ 部分銀行的可貸成數待核對，未列入金額試算。");
-    if (summary?.lowRate) lines.push(`利率：${WHO[who].label}最低約 ${summary.lowRate.rate}%`);
-    if (summary?.maxLoan?.ltvDefaulted) lines.push("※ 可貸成數採試算預設值，銀行尚未確認。");
-    if (summary?.maxLoan?.limited || summary?.lowRate?.limited) lines.push("※ 收件有限制，須再向銀行確認。");
-    if (bankState === "ok" && summary?.lowRate) {
-      const day = String(banks.sourceAsOf || banks.generatedAt || "").slice(0, 10);
-      lines.push("銀行條件：" + (day || "日期未提供") + (banks.currentVerified ? "" : "（歷史資料，請再確認）"));
+    const ratio = r => Number((r.ltv*10).toPrecision(15)) + " 成";
+    const sourceDay = source.from || dayOrInstant(banks?.sourceAsOf)?.day || "待查";
+    const later = usable.some(t=>!t.expiry);
+    const heldGrace = rest.filter(r=>r.graceIssue).length;
+    html += `<div class="card"><h2>二、銀行回覆比較（${esc(WHO[c.kind].label)}・希望 ${term} 年）</h2>
+      <p>${esc($("who").textContent)}</p>
+      <p class="muted">每列用同一組輸入金額試算，無法代表各銀行的實際鑑價或授信結果。銀行可能另有限制。金額捨去不足一萬元部分，假設利率不變，無寬限按全期本息平均攤還。若實際獲准並使用寬限，期間只繳息，期滿以剩餘年限攤還全部本金及利息。</p>`;
+    if (bankState !== "ok") html += `<div class="err">${bankState === "notInErp" ? "銀行條件只在 ERP 內提供。請從 ERP 左側「行情與貸款評估」開啟本頁。" : bankState === "empty" ? "銀行條件目前沒有資料。" : "銀行條件暫時讀不到，請稍後再按「開始評估」。"}</div>`;
+    else {
+      if (source.why) html += `<div class="warn">${esc(source.why)}，保留原答供查核，不參加比較。</div>`;
+      if (rest.length) html += `<div class="warn">有 ${rest.length} 個窗口未列入比較。請核對收件、身分、明確成數、利率、時效及個案限制。確認收件只註記本次畫面，不會補齊其他條件。</div>`;
+      if (heldGrace) html += `<p class="warn">有 ${heldGrace} 筆寬限條件待核，已排除於比較及轉傳試算。請向銀行確認後再評估。</p>`;
+      html += `<div class="kpis" style="margin-bottom:12px">
+        <div class="kpi"><span>符合比較條件的窗口</span><b>${usable.length} ／ ${rows.length}</b><small>來源日 ${esc(sourceDay)}${source.until ? "・到期日 "+esc(source.until) : ""}</small></div>
+        ${maxLoan ? `<div class="kpi gold"><span>回覆試算金額最高（非核貸）</span><b>${wan0(maxLoan.loan)}</b><small>${esc(maxLoan.bank)}・${ratio(maxLoan)}・${repaymentText(maxLoan)}</small></div>
+        <div class="kpi"><span>可比回覆最低利率</span><b>${lowRate.rate}%</b><small>${esc(lowRate.bank)}・同一窗口成數 ${ratio(lowRate)}</small></div>` : ""}
+      </div>`;
+      if (usable.length && later) html += '<p class="warn">有回覆未載有效期限，僅依回覆日估算。送件前須再確認，不能視為正式核准。</p>';
+      if (maxLoan && maxLoan !== lowRate) html += '<p class="muted">最高試算金額與最低利率來自不同窗口，條件不可合併。</p>';
+      const tableHead = '<div class="scroll"><table><thead><tr><th>銀行・窗口</th><th>狀態</th><th>成數原答</th><th class="n">試算金額</th><th>利率原答</th><th class="n">試算年限</th><th class="n">無寬限月付</th><th class="n">寬限中月付（利息）</th><th class="n">寬限後月付（本息）</th><th>備註</th></tr></thead><tbody>';
+      const rowHtml = r => `<tr class="${r.usable ? "" : "off"}"><td><b>${esc(r.bank || "名稱待查")}</b><div class="muted">${esc(r.branch)}</div></td>
+          <td>${r.usable ? r===lowRate ? '<span class="tag best">可比利率最低</span>' : '<span class="tag ok">列入比較</span>' : `<span class="tag no">${esc(r.why)}</span>${r.pending ? "<div>"+esc(r.pending)+"</div>" : ""}${r.asked ? '<div>已確認收件，其他條件待核</div>' : !r.blocked && (r.pending || !r.accepting) ? '<button id="accept'+r.i+'" type="button">已問過，可以收件（僅註記）</button>' : ""}`}</td>
+          <td>${esc(r.ltvText || "未提供")}${r.usable ? '<div class="muted">採 '+ratio(r)+'</div>' : ""}</td>
+          <td class="n">${wan0(r.loan)}</td><td>${esc(r.rateText || "未提供")}</td>
+          <td class="n">${r.usable ? r.years+" 年"+(r.yearsCapped ? '<div class="muted">銀行上限</div>' : "") : "—"}</td>
+          <td class="n">${yuan(r.pay)}</td>
+          <td class="n">${r.payGrace != null ? yuan(r.payGrace)+'<div class="muted">'+r.grace+' 年</div>' : "—"}</td>
+          <td class="n">${r.payAfterGrace != null ? yuan(r.payAfterGrace)+'<div class="muted">剩 '+(r.years-r.grace)+' 年</div>' : "—"}</td>
+          <td class="muted">${r.notes.map(esc).join("<br>")}</td></tr>`;
+      html += usable.length ? tableHead+usable.map(rowHtml).join("")+"</tbody></table></div>" : '<p>沒有可比的完整回覆，暫不列金額與利率排名。</p>';
+      if (rest.length) html += `<details ${rest.some(r=>r.pending || r.asked || r.graceIssue) ? "open" : ""} style="margin-top:12px"><summary>未列入比較的窗口（${rest.length}）</summary>`+tableHead+rest.map(rowHtml).join("")+"</tbody></table></div></details>";
     }
-    lines.push("※ 以上為初估，實際以銀行鑑價、徵審與核貸結果為準。", "宏國地政｜易丞地政");
-    html += `<div class="card"><h2>三、可轉傳摘要</h2><div class="copy" id="copyText">${esc(lines.join("\n"))}</div><div class="actions"><button type="button" id="copyBtn">複製摘要</button><span class="muted">摘要不列銀行名稱，方便轉給客戶。</span></div></div>`;
-  }
-  out.innerHTML = html;
-  terms.forEach((t,i) => {
-    if (t.pending) $("accept"+i)?.addEventListener("click", () => {
-      t.pending = false;
-      t.asked = true;
+    html += "</div>";
+    const ltv = Number($("ltvDef").value);
+    if (ltv > 0 && ltv <= 1) {
+      const base = c.ok ? c.base : c.marketOnly ? lowVal : null;
+      const rate = number("simRate");
+      html += '<div class="card"><h2>自設情境（獨立假設）</h2><p class="muted">不代表任何銀行回覆、政策成數或核准金額。未列入比較及摘要。</p>';
+      if (c.cap && ltv > c.cap) html += '<div class="warn">自設成數超過本案管制上限，請調降後再試。</div>';
+      else if (!base || !Number.isFinite(base) || base <= 0) html += '<div class="warn">試算基數不足或案件適用條件待查，暫不計算。</div>';
+      else {
+        const amount = Math.floor(trimNoise(base*ltv));
+        html += `<p>${c.ok ? "買賣與鑑價較低值" : "僅假設行情低分位估值，實際適用條件待查"} ${basisText(base)} × ${ratio({ltv})}，假設金額 <b>${wan0(amount)}</b>。</p>`;
+        if ($("simRate").value.trim()) html += rate > 0 && rate < 20 ? `<p>自設年利率 ${rate}%、${term} 年，無寬限本息月付約 ${yuan(monthly(amount,rate,term))}。</p>` : '<p>請核對自設年利率，暫不計月付。</p>';
+      }
+      html += "</div>";
+    }
+    if (comps.count || maxLoan) {
+      const lines = [`【行情與貸款初估】${dist}${opt.road}${opt.no}｜${TYPES[opt.type].label}${hasArea ? "｜" + ping + " 坪" : ""}`];
+      if (comps.count) {
+        lines.push(`行情基準日 ${index.asOf}，近 ${opt.years} 年${comps.label} ${comps.count} 筆，單價 ${comps.p25.toFixed(1)}～${comps.p75.toFixed(1)} 萬／坪（中位 ${comps.median.toFixed(1)}）`);
+        if (hasArea) lines.push(`行情估值約 ${wan0(lowVal)}～${wan0(midVal)}，不等於銀行鑑價。`);
+        if (comps.count < 3 || comps.label === "同行政區") lines.push("樣本少或範圍較廣，請個別查核。");
+      }
+      if (maxLoan) {
+        lines.push(`${WHO[c.kind].label}，資料日 ${sourceDay}。以買賣與鑑價較低值 ${basisText(c.base)} 統一試算。`);
+        lines.push(`同一窗口試算例（非核貸）｜${ratio(maxLoan)}、年利率 ${maxLoan.rate}%、${maxLoan.years} 年，約 ${wan0(maxLoan.loan)}。${repaymentText(maxLoan)}`);
+        lines.push(`僅比較 ${usable.length}／${rows.length} 個窗口。${later ? "部分效期待查，請先確認。" : "送件前請重查效期。"}`);
+      } else lines.push("本次無完整適用的銀行回覆可供比較，請向承貸銀行確認。");
+      if (heldGrace) lines.push("有寬限條件待核的回覆，未納入本次試算。");
+      lines.push("以上為初估，實際以各銀行鑑價、徵審與核貸結果為準。","宏國地政｜易丞地政");
+      html += `<div class="card"><h2>三、可轉傳摘要</h2><div class="copy" id="copyText">${esc(lines.join("\n"))}</div><div class="actions"><button type="button" id="copyBtn">複製摘要</button><span class="muted">摘要不列銀行名稱，轉傳前請核對資料、對象與有效期限。</span></div></div>`;
+    }
+    out.innerHTML = html;
+    rest.forEach(r => $("accept"+r.i)?.addEventListener("click", () => {
+      if (version !== evaluationVersion) return;
+      if (Date.now() >= expires) { expireIfNeeded(); return; }
+      r.asked = true;
       draw();
+    }));
+    $("copyBtn")?.addEventListener("click", async () => {
+      if (version !== evaluationVersion) return;
+      if (Date.now() >= expires) { expireIfNeeded(); return; }
+      const btn = $("copyBtn"), copy = $("copyText");
+      try { await navigator.clipboard.writeText(copy.textContent); btn.textContent = "已複製"; }
+      catch { const r = document.createRange(); r.selectNodeContents(copy); getSelection().removeAllRanges(); getSelection().addRange(r); btn.textContent = "請按 Ctrl+C"; }
     });
-  });
-  $("copyBtn")?.addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText($("copyText").textContent); $("copyBtn").textContent = "已複製"; }
-    catch { const r = document.createRange(); r.selectNodeContents($("copyText")); getSelection().removeAllRanges(); getSelection().addRange(r); $("copyBtn").textContent = "請按 Ctrl+C"; }
-  });
   }
 }
 
-async function loadBanks() {
-  const r = await readBanks();
-  if (r.ok && r.data && Array.isArray(r.data.windows)) { banks = r.data; bankState = "ok"; }
-  else if (r.ok && !r.data) bankState = "empty";
+async function loadBanks(version) {
+  let r;
+  try { r = await readBanks(); } catch { r = {ok:false}; }
+  if (version !== evaluationVersion) return;
+  banks = null;
+  if (r.ok === true && r.data && Array.isArray(r.data.windows) && r.data.windows.length) { banks = r.data; bankState = "ok"; }
+  else if (r.ok === true && (!r.data || r.data.windows?.length === 0)) bankState = "empty";
   else bankState = r.why === "notInErp" ? "notInErp" : "failed";
 }
 
 $("form").addEventListener("submit", evaluate);
 $("form").addEventListener("input", needsEvaluation);
 $("form").addEventListener("change", needsEvaluation);
-$("who").addEventListener("change", () => { $("ltvDef").value = LTV_DEFAULT[$("who").value] || "0.7"; });
+showCase();
 (async () => {
-  loadBanks();
   try {
     index = await fetchMarketIndex(MARKET_REF_BASE);
     const sel = $("dist");

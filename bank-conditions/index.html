@@ -3,8 +3,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; frame-src 'self'; font-src data:; base-uri 'none'; form-action 'none'">
 <title>銀行條件｜宏國地政 · 易丞地政</title>
-<style>html,body{margin:0;height:100%;font:16px system-ui,sans-serif;color:#193748;background:#f3f6f6}main{margin:0 auto;max-width:42rem;padding:3rem 1.25rem}iframe{width:100%;height:100%;border:0;background:white}a,button{color:#12534f;font:inherit}button{margin-right:1rem;padding:.4rem .75rem}[hidden]{display:none!important}</style>
-</head><body><main><small>宏國地政｜易丞地政 · 同仁專用</small><h1>銀行條件</h1><p role="status" id="status">正在向總控制管理確認權限…</p><button id="retry" type="button">重新確認</button><a href="../index.html" target="_top">回總控制管理</a></main>
+<style>html,body{margin:0;height:100%;font:16px system-ui,sans-serif;color:#193748;background:#f3f6f6}main{margin:0 auto;max-width:42rem;padding:3rem 1.25rem}body{display:flex;flex-direction:column}aside{font-size:.9rem;padding:.45rem .9rem;background:#fff6e6;color:#684514}iframe{flex:1;min-height:0;width:100%;height:100%;border:0;background:white}a,button{color:#12534f;font:inherit}button{margin-right:1rem;padding:.4rem .75rem}[hidden]{display:none!important}</style>
+</head><body><main><small>宏國地政｜易丞地政 · 同仁專用</small><h1>銀行條件</h1><p role="status" id="status">正在向總控制管理確認權限…</p><button id="retry" type="button">重新確認</button><a href="../index.html" target="_top">回總控制管理</a></main><aside id="bankCaption" hidden>請核對回覆日、效期、適用身分與收件限制。未答成數不可用自設值補入銀行報價。歷史資料或效期待查，請先向窗口確認。</aside>
 <script>
 'use strict';
 const outer=document.querySelector('main'),statusText=document.querySelector('#status');
@@ -28,7 +28,7 @@ window.addEventListener('message',e=>{
 });
 function sendFeed(){if(book&&loaded&&feed){book.contentWindow?.postMessage({type:'HOMEGO_BANK_FEED_V1',data:feed.data,status:feed.status},'*');}}
 function lock(s='請從總控制管理登入後，選擇「銀行條件」。'){
- bankEditReset();clearTimeout(timer);pending='';book?.remove();book=null;digest='';loaded=false;feed=null;feedAt=0;outer.hidden=false;statusText.textContent=s;
+ bankEditReset();clearTimeout(timer);pending='';book?.remove();book=null;digest='';loaded=false;feed=null;feedAt=0;outer.hidden=false;document.querySelector("#bankCaption").hidden=true;statusText.textContent=s;
 }
 function check(){
  if(window.parent===window){lock();return;}
@@ -51,7 +51,7 @@ window.addEventListener('message',e=>{
  book?.remove();loaded=false;book=document.createElement('iframe');book.title='銀行條件手冊';
  const newBook=book;book.addEventListener('load',()=>{if(book===newBook){loaded=true;sendFeed();bankEditRelayState();}},{once:true});
  book.setAttribute('sandbox','allow-scripts allow-modals');book.referrerPolicy='no-referrer';
- book.srcdoc=m.html;digest=m.sha256;document.body.appendChild(book);outer.hidden=true;
+ book.srcdoc=m.html;digest=m.sha256;document.body.appendChild(book);outer.hidden=true;document.querySelector("#bankCaption").hidden=false;
 });
 document.querySelector('#retry').onclick=()=>{lock('正在確認…');check();};
 window.addEventListener('offline',()=>lock('目前離線，銀行條件已關閉。'));
