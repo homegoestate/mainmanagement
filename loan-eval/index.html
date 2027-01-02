@@ -58,6 +58,17 @@ tr.off td{color:#526273}label,select,input{min-width:0;max-width:100%}td{min-wid
 #e03 .scroll:focus-visible,#e03 summary:focus-visible{outline:2px solid #a87925}
 @media(max-width:450px){#e03 .grid,#e03 .kpis{grid-template-columns:minmax(0,1fr)}#e03{padding:12px}}
 /* E03 end */
+#quotes fieldset{min-width:0;padding:12px;border:1px solid #dfe5ec;border-radius:10px;margin:12px 0}
+#quotes .grid{grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));align-items:end}
+#quotes input,#quotes select{font-size:16px}
+#quotes .confirm{flex-direction:row;align-items:center;padding:8px 0;cursor:pointer}
+#quotes .confirm input{width:18px;height:18px;flex-shrink:0}
+#quotes .quote-state{margin-top:10px;font-size:15px;overflow-wrap:anywhere}
+#quotes summary,#quotes legend{color:#0f2942;font-weight:700}
+#quotes summary:focus-visible{outline:2px solid #a87925}
+#q-result{border-left:4px solid #c99a3b}
+@media(max-width:460px){#quotes{padding:12px}}
+@media print{#quotes{display:none!important}}
 
 </style>
 </head>
@@ -100,7 +111,7 @@ tr.off td{color:#526273}label,select,input{min-width:0;max-width:100%}td{min-wid
         <label>自設成數<select id="ltvDef"><option value="">不試算</option><option value="0.8">8 成</option><option value="0.75">7.5 成</option><option value="0.7">7 成</option><option value="0.6">6 成</option><option value="0.5">5 成</option><option value="0.4">4 成</option><option value="0.3">3 成</option></select></label>
         <label>自設年利率（%）<input id="simRate" inputmode="decimal" placeholder="留白只看金額"></label>
       </div>
-      <p class="muted">以同一比較基數估算。一般案未填兩項金額、且已確認未達第 3 戶房貸時，可用行情第 25 百分位單價乘坪數加車位做獨立假設。只填其中一項請先補齊。自設值不會代填銀行回覆或放入摘要。</p>
+      <p class="muted">以同一比較基數估算。一般案未填兩項金額、且已確認未達第 3 戶房貸時，至少 3 筆可比成交才可用行情第 25 百分位單價乘坪數加車位做獨立假設。只填其中一項請先補齊。自設值不會代填銀行回覆或放入摘要。</p>
     </details>
     <div class="actions"><button class="primary" id="go" type="submit">開始評估</button><span class="muted" id="status" role="status" aria-live="polite">正在讀取行情索引…</span></div>
   </form>
@@ -148,6 +159,140 @@ tr.off td{color:#526273}label,select,input{min-width:0;max-width:100%}td{min-wid
   root.hgP0decide=decide;
 })(typeof window!=='undefined'?window:globalThis);
 </script>
+  <!-- Separate, local-only bank replies. Never build this from bank defaults or an address. -->
+  <details class="card" id="quotes">
+    <summary>銀行初覆核對　離目標貸款還差多少？</summary>
+    <p class="muted">先填上方物件類型、申貸範圍、兩種戶數與買賣總價。每列只填同一窗口對本案的初估。這裡不採用上方單筆鑑價或銀行手冊，不與案件或追蹤表同步。</p>
+    <div class="grid">
+      <label>希望貸款（萬元）<input id="q-target" inputmode="decimal" autocomplete="off" placeholder="例如 1200"></label>
+      <label>檢視重點<select id="q-role" autocomplete="off"><option value="staff">承辦補問</option><option value="client">客戶說明稿</option><option value="lead">主管檢視</option></select></label>
+    </div>
+    <p class="muted">僅用代號，勿貼地址或姓名。成數填 1 至 10，例如 75% 填 7.5。0 表示不貸，空白表示尚未回覆。確認本案成數、效期及基數可用後才勾選。改上方案件條件會清空此表。</p>
+    <div id="q-list"></div>
+    <div class="actions"><button type="button" id="q-add">＋ 增加窗口</button><button type="button" id="q-reset">清空這張表</button></div>
+    <div class="copy" id="q-result" role="status" aria-live="polite"></div>
+    <p class="muted">每列以成交總價和該行初估較低者乘成數，無條件捨去未滿一萬元部分。以各列獨立對照同一目標，不合併條件。此表不儲存、不列印、不會自動傳送。若需對客說明，只選取客戶說明稿，勿轉傳內部畫面。</p>
+  </details>
+  <script>
+  // Local-only comparison. Scope and caps come from the same rule as the main form.
+  (function(){
+    'use strict';
+    const by=id=>document.getElementById(id);
+    const panel=by('quotes'), list=by('q-list'), target=by('q-target'), role=by('q-role'), result=by('q-result');
+    const amount=n=>(n/10000).toLocaleString('zh-TW',{maximumFractionDigits:4})+' 萬';
+    const norm=s=>s.trim().replace(/[０-９]/g,d=>String.fromCharCode(d.charCodeAt(0)-65248)).replace(/，/g,',').replace(/．/g,'.');
+    const day=()=>new Date(Date.now()+8*3600000).toISOString().slice(0,10);
+    function money(s){
+      if(!/^(?:[0-9]{1,8}|[0-9]{1,2}(?:,[0-9]{3}){2}|[0-9]{1,3},[0-9]{3})(?:\.[0-9]{1,4})?$/.test(s))return null;
+      const [a,b='']=s.replaceAll(',','').split('.');
+      return Number(a)*10000+Number(b.padEnd(4,'0'));
+    }
+    function rowResult(row,ctx){
+      const {price,scope,mort,house,type,goal}=ctx;
+      const value=norm(row.querySelector('.valuation').value), raw=norm(row.querySelector('.ltv').value);
+      const checked=row.querySelector('input[type=checkbox]');
+      if(!value&&!raw)return {why:'待回覆'};
+      if(raw&&!/^(?:[0-9]|10)(?:\.\d{1,2})?$/.test(raw))return {why:'請依成數格式填寫，例如 7.5'};
+      const units=Math.round(Number(raw)*100);
+      if(raw&&units===0)return {why:'原答為 0 成，不列入試算，請核對原因'};
+      if(raw&&(units<100||units>1000))return {why:'請確認單位，8 成請填 8'};
+      if(!value)return {why:'補問鑑價'};
+      if(!money(value))return {why:'估值須為正數，最多四位小數'};
+      if(!raw)return {why:'補問本案可貸成數'};
+      if(!goal||!money(price)||goal>money(price))return {why:'請核對成交總價及貸款目標'};
+      if(!['tower','mid','apt','house','suite'].includes(type)||scope!=='new')return {why:'核對住宅用途及申貸範圍'};
+      let r;
+      try{r=window.hgP0decide({price,value,scope,mort,house,region:'tn'})}catch{return {why:'規則無法核對，請洽銀行'};}
+      const base=Math.min(money(price),money(value));
+      if(!r?.ok||!['first','nonFirst','second','third','high'].includes(r.kind)||r.base!==base/10000||r.cap!==(['high','third'].includes(r.kind)?0.4:null))return {why:'請核對房屋、房貸戶數或適用條件'};
+      if(r.cap!==null&&units>Math.round(r.cap*1000))return {why:'回覆高於適用上限，請向銀行重核'};
+      if(!checked.checked||checked.dataset.day!==day())return {why:'請核對該行初覆效期及適用條件'};
+      // Integer TWD and thousandths. The maximum allowed amount times 1000 fits in a safe integer.
+      const loan=Math.floor(base*units/10000000)*10000;
+      return {loan,base,gap:Math.max(goal-loan,0),cash:money(price)-loan};
+    }
+    function update(){
+      const price=norm(by('casePrice').value),goal=money(norm(target.value));
+      const ctx={price,goal,scope:by('caseScope').value,mort:by('caseMort').value,house:by('caseHouse').value,type:by('type').value};
+      const rows=Array.from(list.children).map((row,i)=>{
+        const entry=rowResult(row,ctx),name='窗口 '+String.fromCharCode(65+i);
+        const status=row.querySelector('.quote-state');
+        status.classList.toggle('warn',!!entry.why&&entry.why!=='待回覆');
+        status.textContent=entry.why||('基數 '+amount(entry.base)+' ｜ 試算 '+amount(entry.loan)+' ｜ '+(entry.gap?'距目標差 '+amount(entry.gap):'試算達標')+' ｜ 按此額度自備 '+amount(entry.cash)+'（另計費用）');
+        return {...entry,name,entered:!!(row.querySelector('.valuation').value.trim()||row.querySelector('.ltv').value.trim())};
+      });
+      const valid=rows.filter(a=>!a.why);
+      const count=rows.filter(a=>a.entered).length;
+      const top=valid.length?Math.max(...valid.map(a=>a.loan)):null;
+      const leaders=valid.filter(a=>a.loan===top);
+      const summary=leaders.length?(leaders[0].gap?'距目標尚差 '+amount(leaders[0].gap):'試算可達目標'):'尚無可用試算';
+      const header=day()+' ｜ 貸款初估　手填，未核貸';
+      const note='取成交與初估較低值，乘個別成數後捨去不足一萬元部分。實際額度、費用與撥款日仍待銀行確認。';
+      const issue=!money(price)?'請先填上方買賣總價。':!goal?'請填正數貸款目標，最多四位小數。':goal>money(price)?'目標超過成交總價，請先核對。':'';
+      const next=top===null?'先確認本案初估、成數及適用條件。':leaders[0].gap?'先核對自備款缺口及最晚付款日，再確認其他方案。':'先查正式核准金額、月付負擔與撥款日是否趕得上付款。';
+      const pending=rows.filter(r=>r.why&&r.entered);
+      const out=[header];
+      if(issue)out.push(issue);
+      if(role.value==='client'){
+        out.push('【客戶說明稿】'+(issue?'資料待核，暫不提供金額。':'希望貸款 '+amount(goal)+'。'));
+        if(top!==null)out.push('目前 '+valid.length+' 筆可試算，最高約 '+amount(top)+'，'+summary+'。若採此額度，買價中仍需自行準備 '+amount(leaders[0].cash)+'，另計費用。');
+        else out.push('暫無足夠條件推估貸款金額。');
+        out.push(next,note);
+      }else{
+        out.push('【內部｜'+(role.value==='lead'?'主管':'承辦')+'】已填 '+count+' 筆，可試算 '+valid.length+' 筆，待釐清 '+pending.length+' 筆。');
+        if(top!==null)out.push(leaders.map(a=>a.name).join('、')+' 試算最高 '+amount(top)+'，'+summary+'。');
+        if(role.value==='lead')out.push('達標 '+valid.filter(a=>!a.gap).length+' 筆。'+(valid.length<2?'可比窗口不足兩筆。':'逐行看利率、費用與時間，最高額度未必最合適。'));
+        else out.push(...pending.map(r=>r.name+' ｜ '+r.why));
+        out.push(next,note);
+      }
+      result.textContent=out.join('\n');
+    }
+    function add(){
+      const n=list.children.length;
+      if(n>=10)return;
+      const row=document.createElement('fieldset');
+      row.innerHTML='<legend></legend><div class="grid"><label>初估（萬元）<input class="valuation" inputmode="decimal" autocomplete="off"></label><label>可貸成數（成）<input class="ltv" inputmode="decimal" autocomplete="off" placeholder="例如 7.5"></label><label class="confirm"><input type="checkbox" autocomplete="off">已核對本案條件與效期</label></div><div class="quote-state"></div>';
+      row.querySelector('legend').textContent='窗口 '+String.fromCharCode(65+n);
+      list.append(row);by('q-add').disabled=list.children.length>=10;
+    }
+    function clear(){
+      list.replaceChildren();target.value='';role.value='staff';add();add();add();update();
+    }
+    function close(){panel.open=false;clear()}
+    function edit(e){
+      const row=e.target.closest('fieldset');
+      if(row){
+        const check=row.querySelector('input[type=checkbox]');
+        if(e.target===check)check.dataset.day=check.checked?day():'';
+        else check.checked=false;
+      }
+      update();
+    }
+    by('q-add').onclick=()=>{add();update();list.lastElementChild.querySelector('input').focus()};
+    by('q-reset').onclick=clear;
+    panel.addEventListener('input',edit);
+    panel.addEventListener('change',edit);
+    panel.addEventListener('toggle',update);
+    for(const kind of ['input','change','reset'])by('form').addEventListener(kind,e=>{
+      if(e.type==='reset'||['addr','dist','type','ping','park','caseScope','caseHouse','caseMort','casePrice','caseValue'].includes(e.target.id))clear();
+    });
+    window.addEventListener('pagehide',close);
+    window.addEventListener('pageshow',e=>{if(e.persisted)close()});
+    const gate=document.documentElement;
+    new MutationObserver(records=>{
+      if(gate.matches('.hg-locked,.hg-gate-error')||records.some(m=>/(?:^|\s)hg-(?:locked|gate-error)(?:\s|$)/.test(m.oldValue||'')))close();
+    }).observe(gate,{attributes:true,attributeOldValue:true,attributeFilter:['class']});
+    function recheck(){
+      for(const check of list.querySelectorAll('input[type=checkbox]'))if(check.dataset.day!==day())check.checked=false;
+      update();
+    }
+    function rollover(){
+      setTimeout(()=>{recheck();rollover()},86400000-(Date.now()+8*3600000)%86400000+50);
+    }
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)recheck()});
+    clear();rollover();
+  })();
+  </script>
   <!-- E03: independent manual worksheet, outside the valuation form -->
   <details class="card" id="e03">
     <summary>自備款時序核對　哪一天要先準備多少錢？</summary>
@@ -374,7 +519,7 @@ function pickComparables(rows, opt) {
     const a = nowY - y;
     return opt.age === 31 ? a > 30 : a <= opt.age;
   };
-  const base = rows.filter(r => r && r.eligible !== false && Number.isFinite(r.unitWan) && r.unitWan > 0 && typeRe.test(r.buildingType || "") && (dateInt(r.date) || 0) >= from && (!asOf || dateInt(r.date) <= asOf) && ageOk(r));
+  const base = rows.filter(r => r && r.eligible !== false && r.park !== "車位未拆價" && Number.isFinite(r.unitWan) && r.unitWan > 0 && typeRe.test(r.buildingType || "") && (dateInt(r.date) || 0) >= from && (!asOf || dateInt(r.date) <= asOf) && ageOk(r));
   const tiers = [];
   if (opt.road && opt.no) tiers.push({ label: "同門牌（同棟）", rows: base.filter(r => doorMatch(r.address, opt.road, opt.no)) });
   if (opt.road) tiers.push({ label: "同路段", rows: base.filter(r => normText(extractRoad(r.address)) === normText(opt.road)) });
@@ -707,9 +852,10 @@ async function evaluate(ev) {
   $("go").disabled = false; setStatus("");
 
   const hasArea = Number.isFinite(ping) && ping > 0;
-  const lowVal = hasArea && comps.p25 != null ? comps.p25 * ping + park : null;
-  const midVal = hasArea && comps.median != null ? comps.median * ping + park : null;
-  const highVal = hasArea && comps.p75 != null ? comps.p75 * ping + park : null;
+  const supported = comps.count >= 3;
+  const lowVal = supported && hasArea && comps.p25 != null ? comps.p25 * ping + park : null;
+  const midVal = supported && hasArea && comps.median != null ? comps.median * ping + park : null;
+  const highVal = supported && hasArea && comps.p75 != null ? comps.p75 * ping + park : null;
   const term = Number($("term").value);
 
   let html = `<div class="card"><h2>一、實價行情（${esc(dist)}${opt.road ? "・" + esc(opt.road) + (opt.no ? esc(opt.no) : "") : ""}・${esc(TYPES[opt.type].label)}）</h2>`;
@@ -717,16 +863,16 @@ async function evaluate(ev) {
   else {
     html += `<div class="kpis">
       <div class="kpi"><span>可比較成交</span><b>${comps.count} 筆</b><small>${esc(comps.label)}・近 ${opt.years} 年</small></div>
-      <div class="kpi"><span>單價區間（萬／坪）</span><b>${(comps.p25).toFixed(1)}～${(comps.p75).toFixed(1)}</b><small>中位數 ${(comps.median).toFixed(1)}</small></div>
-      <div class="kpi gold"><span>行情估值（第 25 百分位至中位）</span><b>${hasArea ? wan0(lowVal) + "～" + wan0(midVal) : "請填坪數"}</b><small>${hasArea ? "以 " + ping + " 坪計" + (park ? "，含車位 " + wan0(park) : "") + "；高標 " + wan0(highVal) : "填坪數後顯示行情估值，不能代替銀行鑑價"}</small></div>
+      <div class="kpi"><span>單價中段（P25～P75，萬／坪）</span><b>${supported ? comps.p25.toFixed(1)+"～"+comps.p75.toFixed(1) : "樣本不足"}</b><small>${supported ? "中位數 "+comps.median.toFixed(1) : "請查看下方逐筆成交"}</small></div>
+      <div class="kpi gold"><span>保守行情估值（P25～中位）</span><b>${!supported ? "暫不推估" : hasArea ? wan0(lowVal) + "～" + wan0(midVal) : "請填坪數"}</b><small>${supported && hasArea ? "市場中段 P25～P75 為 " + wan0(lowVal) + "～" + wan0(highVal) + "。按不含車位 " + ping + " 坪" + (park ? "，另加車位 " + basisText(park) : "，未另加車位價") : "附近成交不能代替銀行鑑價"}</small></div>
     </div>`;
-    if (comps.count < 3) html += `<div class="warn">可比較成交少於 3 筆，行情參考性低。</div>`;
+    if (comps.count < 3) html += `<div class="warn">可比較成交少於 3 筆，僅列成交明細。請補樣本或改查較長期間。</div>`;
     if (comps.label === "同行政區" && opt.road) html += `<div class="warn">「${esc(opt.road)}」近 ${opt.years} 年同類型成交不足 3 筆，改用整個${esc(dist)}的行情，誤差可能較大。</div>`;
     html += `<details style="margin-top:12px"><summary>最近成交明細（${Math.min(comps.rows.length, 12)} 筆）</summary><div class="scroll"><table><thead><tr><th>日期</th><th>地址</th><th>類型</th><th class="n">總價</th><th class="n">單價（萬／坪）</th><th class="n">坪數</th><th>車位</th></tr></thead><tbody>` +
       comps.rows.slice(0, 12).map(r => `<tr><td>${ymd(dateInt(r.date))}</td><td>${esc(r.address)}</td><td>${esc(String(r.buildingType || "").replace(/\(.*\)/, ""))}</td><td class="n">${wan(r.priceWan)}</td><td class="n">${Number(r.unitWan).toFixed(1)}</td><td class="n">${r.areaPing != null ? Number(r.areaPing).toFixed(1) : "—"}</td><td>${esc(r.park || "")}</td></tr>`).join("") +
       `</tbody></table></div></details>`;
   }
-  html += `<p class="muted">行情基準日 ${esc(index.asOf)}。附近成交的估值不能代替本案買賣總價或金融機構鑑價。</p></div>`;
+  html += `<p class="muted">行情基準日 ${esc(index.asOf)}。排除標示車位未拆價的樣本。P25～P75 是樣本中段，保守試算只取 P25～中位，兩者都不代表成交保證。附近成交的估值不能代替本案買賣總價或金融機構鑑價。</p></div>`;
 
   const c = currentCase();
   showCase(c);
@@ -792,10 +938,12 @@ async function evaluate(ev) {
       html += "</div>";
     }
     if (comps.count || maxLoan) {
-      const lines = [`【行情與貸款初估】${dist}${opt.road}${opt.no}｜${TYPES[opt.type].label}${hasArea ? "｜" + ping + " 坪" : ""}`];
+      const lines = [`【行情與貸款初估】${dist}｜${TYPES[opt.type].label}${hasArea ? "｜" + ping + " 坪" : ""}`];
       if (comps.count) {
-        lines.push(`行情基準日 ${index.asOf}，近 ${opt.years} 年${comps.label} ${comps.count} 筆，單價 ${comps.p25.toFixed(1)}～${comps.p75.toFixed(1)} 萬／坪（中位 ${comps.median.toFixed(1)}）`);
-        if (hasArea) lines.push(`行情估值約 ${wan0(lowVal)}～${wan0(midVal)}，不等於銀行鑑價。`);
+        lines.push(`行情基準日 ${index.asOf}，近 ${opt.years} 年${comps.label} ${comps.count} 筆。`);
+        if (supported) lines.push(`單價中段（P25～P75）${comps.p25.toFixed(1)}～${comps.p75.toFixed(1)} 萬／坪，中位 ${comps.median.toFixed(1)}。`);
+        else lines.push("不足 3 筆，暫不推估行情區間。");
+        if (supported && hasArea) lines.push(`保守行情估值（P25～中位）約 ${wan0(lowVal)}～${wan0(midVal)}，市場中段（P25～P75）約 ${wan0(lowVal)}～${wan0(highVal)}。按不含車位坪數計，${park ? "另加車位 " + basisText(park) : "未另加車位價"}，不等於銀行鑑價。`);
         if (comps.count < 3 || comps.label === "同行政區") lines.push("樣本少或範圍較廣，請個別查核。");
       }
       if (maxLoan) {
@@ -805,7 +953,7 @@ async function evaluate(ev) {
       } else lines.push("本次無完整適用的銀行回覆可供比較，請向承貸銀行確認。");
       if (heldGrace) lines.push("有寬限條件待核的回覆，未納入本次試算。");
       lines.push("以上為初估，實際以各銀行鑑價、徵審與核貸結果為準。","宏國地政｜易丞地政");
-      html += `<div class="card"><h2>三、可轉傳摘要</h2><div class="copy" id="copyText">${esc(lines.join("\n"))}</div><div class="actions"><button type="button" id="copyBtn">複製摘要</button><span class="muted">摘要不列銀行名稱，轉傳前請核對資料、對象與有效期限。</span></div></div>`;
+      html += `<div class="card"><h2>三、可轉傳摘要</h2><div class="copy" id="copyText">${esc(lines.join("\n"))}</div><div class="actions"><button type="button" id="copyBtn">複製摘要</button><span class="muted">摘要不列門牌或銀行名稱，轉傳前請核對資料、對象與有效期限。</span></div></div>`;
     }
     out.innerHTML = html;
     rest.forEach(r => $("accept"+r.i)?.addEventListener("click", () => {
