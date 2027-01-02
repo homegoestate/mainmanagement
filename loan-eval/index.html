@@ -745,7 +745,7 @@ function bankTerms(w, who, type, termWanted) {
   for (const n of checked.notes) out.notes.push("寬限說明："+n);
   if (checked.issue) out.notes.push("請向銀行確認寬限條件後更新回覆。");
   if (relevant.some(f=>f.value != null && !["string","number"].includes(typeof f.value))) out.format = "回覆格式待核";
-  for (const [key,label] of [["status","狀態"],["intake","收件"],["queue","排撥"],["timing","時間"],["debtRatio","收支比"],["graceYears","寬限原答"],["loanYears","年限原答"]]) {
+  for (const [key,label] of [["status","狀態"],["intake","收件"],["queue","排撥"],["timing","時間"],["debtRatio","收支比"],["graceYears","寬限原答"],["loanYears","年限原答"],...(type === "shop" ? [["shop","店面原答"]] : [])]) {
     if (text(key)) out.notes.push(label+"："+text(key));
   }
   if (replyText(w.status)) out.notes.unshift("原狀態："+replyText(w.status));

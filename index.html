@@ -795,24 +795,9 @@ const ROLE_META = {
   STAFF: { label: "一般人員", tag: "tag-ops", isCEO: false, isManager: false, canReview: false, permissions: ["QUOTE", "RECEIPT"] }
 };
 
-const DEFAULT_EMPLOYEES = [
-  { name: "張淑玲", roleCode: "MANAGER", onboardDate: "2017-07-01", note: "負責送件、資料整理", loginAliases: ["Ling"], primaryLogin: "Ling" },
-  { name: "李宜婷", roleCode: "MANAGER", onboardDate: "2024-06-17", note: "可審核請假", loginAliases: ["Jessica"], primaryLogin: "Jessica" },
-  { name: "楊雅婷", roleCode: "ACCOUNTING", onboardDate: "2025-08-01", note: "負責送件、資料整理、會計方向", loginAliases: ["YATING"], primaryLogin: "YATING" },
-  { name: "周美汎", roleCode: "OPS", onboardDate: "2025-05-02", note: "負責送件、資料整理", loginAliases: ["fan"], primaryLogin: "fan" },
-  { name: "楊翊晟", roleCode: "CEO", onboardDate: "2018-03-01", note: "擁有所有權限", loginAliases: ["Yi cheng", "YiCheng"], primaryLogin: "Yi cheng" },
-  { name: "楊欣樺", roleCode: "ACCOUNTING", onboardDate: "", note: "會計身分", loginAliases: ["Hua"], primaryLogin: "Hua" }
-];
-
-const EMPLOYEE_ALIAS_MAP = {
-  "jessica": "李宜婷",
-  "ling": "張淑玲",
-  "yating": "楊雅婷",
-  "yi cheng": "楊翊晟",
-  "yicheng": "楊翊晟",
-  "fan": "周美汎",
-  "hua": "楊欣樺"
-};
+// 人員與登入別名以資料庫為準，不寫在公開網頁。
+const DEFAULT_EMPLOYEES = [];
+const EMPLOYEE_ALIAS_MAP = {};
 
 // 2026-12-17 楊總：依職位決定看得到哪些系統。沒列 roles 的系統全員可用；一般人員（STAFF）不開案件管理與作業台。
 const CASE_ROLES = ["CHAIR", "CEO", "MANAGER", "SENIOR", "ACCOUNTING", "OPS"];
